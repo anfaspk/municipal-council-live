@@ -19,17 +19,19 @@ const HIT = 24,
   HIT_PX = 22.5;
 
 import { fp } from './page-strings';
+import { dirOf } from '../../../../domain/locale';
 
 @Component({
   selector: 'div[flPgRegion]',
   host: { class: 'fl-card fl-pg-region', dir: 'ltr', '[class.loc]': 'current() !== null' },
   template: `@if (geo(); as g) {<svg [attr.viewBox]="'0 0 ' + g.w + ' ' + g.h" role="group" [attr.aria-label]="label()"><path class="face" [attr.d]="g.d" aria-hidden="true"/>
       @for (p of pins(); track p.id) {<g class="pin" [class]="p.band" [class.me]="p.id === current()" role="button" [attr.tabindex]="p.id === current() ? -1 : 0" [attr.aria-label]="p.label" [attr.aria-current]="p.id === current() ? 'true' : null" (click)="choose(p.id)" (keydown.enter)="choose(p.id)" (keydown.space)="$event.preventDefault(); choose(p.id)"><circle class="hit" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="hit()"/><circle class="dot" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.r"/></g>}</svg>}
-    <p class="fl-hint" dir="rtl">{{ hint() }}</p>`,
+    <p class="fl-hint" [attr.dir]="pageDir">{{ hint() }}</p>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageRegionComponent {
+  protected readonly pageDir = dirOf();
   readonly gid = input.required<string>();
   readonly gname = input.required<string>();
   readonly rows = input.required<readonly RegionWil[]>();

@@ -14,6 +14,7 @@ import { CfRingComponent } from './cf-ring.component';
 import { CfTPipe } from './cf-t.pipe';
 import { ST_KEY, STATUSES } from './count-flow.model';
 import { CountView } from './count.view';
+import { listSep } from '../../../domain/locale';
 
 @Component({
   selector: 'section[cfGov]',
@@ -63,5 +64,5 @@ export class CfGovComponent {
     return cast ? g.wil.reduce((n, w) => n + w.counted, 0) / cast : 0;
   });
   protected readonly names = (l: readonly { name: string }[]): string =>
-    l.map((c) => c.name).join('، ');
+    l.map((c) => c.name).join(listSep());
 }

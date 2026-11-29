@@ -1,8 +1,6 @@
 {
   "tvfLabel": "التلفاز",
-  "tvfStories": "الشرائح",
   "tvfWils": "الولايات",
-  "tvfSegWil": "الولاية {i} من {n}",
   "tvfSettings": "إعدادات العرض",
   "tvfSetKind": "التلفاز",
   "tvfClose": "إغلاق التلفاز",
@@ -15,7 +13,6 @@
   "tvfMapL": "خريطة المحافظات حسب نسبة المشاركة",
   "tvfRegionL": "ولايات {g}، المس ولاية لإبرازها",
   "tvfMore": "الجنس والساعات",
-  "tvfNextL": "الانتقال إلى {s}",
   "tvfGovKick": "محافظة · {n|wil}",
   "tvfRankOf": "#{r} من {n}",
   "tvfAbove": "أعلى من المعدل الوطني بـ {p} نقطة",

@@ -38,7 +38,7 @@
       <div
         class="dt-loc mini"
         [gid]="g.id"
-        [gname]="g.ar"
+        [gname]="g | name"
         [rows]="g.wils"
         [wid]="wid()"
         (pick)="openWil($event)"

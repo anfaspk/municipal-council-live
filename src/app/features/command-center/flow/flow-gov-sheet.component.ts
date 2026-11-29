@@ -13,7 +13,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
-import { fmt, pct, pctOf } from '../../../domain/format';
+import { fmt, name, pct, pctOf } from '../../../domain/format';
 import { band, turnout } from '../../../domain/stats/turnout';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { shareLink, type Shared } from '../../../shared/ui/share';
@@ -26,6 +26,7 @@ import { FlTPipe } from './fl-t.pipe';
 import { FollowPref } from './follow-pref';
 import { fl } from './flow-strings';
 import { cmpOf } from './flow.model';
+import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 
 const TABS: readonly { tab: Tab; key: string }[] = [
   { tab: 'ov', key: 'flTabOv' },
@@ -35,7 +36,7 @@ const TABS: readonly { tab: Tab; key: string }[] = [
 
 @Component({
   selector: 'div[flGovSheet]',
-  imports: [TPipe, FlTPipe, FlIconComponent, GlyphComponent],
+  imports: [NamePipe, TPipe, FlTPipe, FlIconComponent, GlyphComponent, DigitsPipe],
   host: { class: 'fl-gs' },
   templateUrl: './flow-gov-sheet.component.html',
   encapsulation: ViewEncapsulation.None,
@@ -69,7 +70,7 @@ export class FlowGovSheetComponent {
     const t = turnout(g),
       c = cmpOf(t, this.stats.turnout());
     return {
-      ar: g.ar,
+      name: name(g),
       t,
       pct: pct(t),
       band: band(t),
@@ -95,7 +96,7 @@ export class FlowGovSheetComponent {
   });
   protected readonly wils = computed(() =>
     (this.gov()?.wils ?? [])
-      .map((w) => ({ id: w.id, ar: w.name, t: turnout(w), voted: w.voted }))
+      .map((w) => ({ id: w.id, name: w.name, t: turnout(w), voted: w.voted }))
       .sort((a, b) => b.t - a.t)
       .map((w, i) => ({ ...w, rank: i + 1, pct: pct(w.t), band: band(w.t), votes: fmt(w.voted) })),
   );
@@ -175,6 +176,6 @@ export class FlowGovSheetComponent {
     const h = this.head();
     if (!h) return;
     const url = location.origin + location.pathname + writeDetail({ gov: this.gid() }, '');
-    this.shared.emit(await shareLink({ title: h.ar, text: h.cmp, url }));
+    this.shared.emit(await shareLink({ title: h.name, text: h.cmp, url }));
   }
 }

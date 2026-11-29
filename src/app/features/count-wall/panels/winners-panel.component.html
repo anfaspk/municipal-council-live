@@ -9,12 +9,12 @@
   @for (c of r.top; track c.id; let k = $index) {
     <div class="cxr-card" [style.--k]="k">
       <span class="seat"
-        ><i class="mj-num">{{ k + 1 }}</i
+        ><i class="mj-num">{{ k + 1 | digits }}</i
         >{{ text(k < 2 ? 'cxSeat' + (k + 1) : 'cxSeat', { n: k + 1 }) }}</span
       ><span class="por"
         ><i class="ring"></i><span class="xl" [countAvatar]="c"></span
         ><i class="badge"><svg countStar></svg>{{ text('cxWinner') }}</i></span
-      ><b class="nm">{{ c.ar }}</b
+      ><b class="nm" lang="ar">{{ c | name }}</b
       ><span class="alt"></span
       ><span class="vv"
         ><b class="mj-num" [attr.data-cu]="c.v">{{ number(c.v) }}</b
@@ -32,12 +32,12 @@
 @if (r.chaser; as runner) {
   <div class="cxr-ru">
     <span class="k">{{ text('cxRunnerUp') }}</span
-    ><i [countAvatar]="runner"></i><b>{{ runner.ar }}</b
+    ><i [countAvatar]="runner"></i><b lang="ar">{{ runner | name }}</b
     ><em class="mj-num">{{ number(runner.v) }}</em
     ><span class="mg"
-      >{{ text('cxMarginL', { n: runner.ar })
+      >{{ text('cxMarginL', { n: (runner | name) })
       }}<b class="mj-num"
-        ><bdi dir="ltr">+{{ number(r.gap) }}</bdi></b
+        ><bdi>{{ signed(r.gap) }}</bdi></b
       ></span
     >
   </div>

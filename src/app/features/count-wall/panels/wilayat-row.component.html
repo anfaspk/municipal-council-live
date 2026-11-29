@@ -20,7 +20,7 @@
     <span class="ld aw">{{ text('cStarting') }}</span>
   } @else {
     <span class="ld"
-      ><i [countAvatar]="lead()!"></i><b dir="auto">{{ lead()!.ar }}</b>
+      ><i [countAvatar]="lead()!"></i><b dir="auto" lang="ar">{{ lead() | name }}</b>
       @if (w.st === 'decl') {
         <em class="ok">{{ text('cxWinner') }}</em>
       }

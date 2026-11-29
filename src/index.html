@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="night">
   <head>
     <meta charset="utf-8" />
-    <title>انتخابات المجالس البلدية 2026 · النتائج المباشرة</title>
+    <title>انتخابات المجالس البلدية ٢٠٢٦ · النتائج المباشرة</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="same-origin" />
@@ -16,18 +16,18 @@
     <meta name="apple-mobile-web-app-title" content="المجالس البلدية" />
     <meta
       name="description"
-      content="نسبة المشاركة وفرز الأصوات والفائزون في انتخابات المجالس البلدية 2026 في سلطنة عُمان، مباشرة"
+      content="نسبة المشاركة وفرز الأصوات والفائزون في انتخابات المجالس البلدية ٢٠٢٦ في سلطنة عُمان، مباشرة"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_OM" />
-    <meta property="og:site_name" content="انتخابات المجالس البلدية 2026" />
-    <meta property="og:title" content="انتخابات المجالس البلدية 2026 · النتائج المباشرة" />
+    <meta property="og:site_name" content="انتخابات المجالس البلدية ٢٠٢٦" />
+    <meta property="og:title" content="انتخابات المجالس البلدية ٢٠٢٦ · النتائج المباشرة" />
     <meta
       property="og:description"
       content="المشاركة والفرز والفائزون في كل محافظة وولاية، مباشرة"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="انتخابات المجالس البلدية 2026 · النتائج المباشرة" />
+    <meta name="twitter:title" content="انتخابات المجالس البلدية ٢٠٢٦ · النتائج المباشرة" />
     <meta
       name="twitter:description"
       content="المشاركة والفرز والفائزون في كل محافظة وولاية، مباشرة"
@@ -39,6 +39,39 @@
       type="font/woff2"
       crossorigin
     />
+    <script>
+      (function () {
+        if (/\/home\/wilayatcandidataccept\/?$/i.test(location.pathname)) return;
+        var l = (/[?&]lang=(ar|en)(?:&|$)/.exec(location.search) || [])[1];
+        if (!l)
+          try {
+            l = localStorage.getItem('majlis.lang');
+          } catch (e) {}
+        if (l !== 'en') return;
+        var d = document,
+          title = 'Municipal Council Elections 2026 · Live results',
+          about = 'Turnout, counting and winners in every governorate and wilayat, live';
+        d.documentElement.lang = 'en';
+        d.documentElement.dir = 'ltr';
+        d.title = title;
+        /* the page's metadata in English too (I18N 4.5): the tab, history, a share sheet; a crawler reads the Arabic as written */
+        var meta = {
+          description:
+            'Turnout, vote counting and winners of the 2026 Municipal Council Elections in the Sultanate of Oman, live',
+          'apple-mobile-web-app-title': 'Municipal councils',
+          'og:locale': 'en_GB',
+          'og:site_name': 'Municipal Council Elections 2026',
+          'og:title': title,
+          'og:description': about,
+          'twitter:title': title,
+          'twitter:description': about,
+        };
+        for (var k in meta) {
+          var m = d.querySelector('meta[name="' + k + '"],meta[property="' + k + '"]');
+          if (m) m.setAttribute('content', meta[k]);
+        }
+      })();
+    </script>
     <script>
       (function () {
         var gone = false;

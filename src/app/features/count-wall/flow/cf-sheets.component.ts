@@ -9,6 +9,7 @@ import {
 import { Fullscreen } from '../../../core/screen/fullscreen';
 import { CfIconComponent } from './cf-icon.component';
 import { CfTPipe } from './cf-t.pipe';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 
 export type CfSheet = 'set' | 'act';
 export interface CfLine {
@@ -20,7 +21,7 @@ export interface CfLine {
 
 @Component({
   selector: 'div[cfSheets]',
-  imports: [CfIconComponent, CfTPipe],
+  imports: [CfIconComponent, CfTPipe, LangSwitchComponent],
   host: { class: 'cf-sheets' },
   template: `@if (kind() === 'act') {
       <h2 class="cf-sh-h">{{ 'cfAct' | cfT }}</h2>
@@ -35,6 +36,7 @@ export interface CfLine {
         <div class="cf-seg" role="group" aria-labelledby="cf-secs">@for (s of secsList(); track s) {<button type="button" [class.on]="s === sec()" [attr.aria-pressed]="s === sec()" (click)="secChange.emit(s)">{{ 'cfSecN' | cfT: { n: s } }}</button>}</div></div>
       <button type="button" class="cf-opt" role="switch" [attr.aria-checked]="still()" [disabled]="osStill()" (click)="stillChange.emit(!still())"><span><b>{{ 'cfStill' | cfT }}</b><small>{{ 'cfStillD' | cfT }}</small></span><span class="cf-sw" [class.on]="still()" aria-hidden="true"><i></i></span></button>
       <button type="button" class="cf-opt" (click)="themeChange.emit()"><span><b>{{ 'cfTheme' | cfT }}</b><small>{{ (theme() === 'night' ? 'cfNight' : 'cfDay') | cfT }}</small></span><svg [cfIcon]="theme() === 'night' ? 'moon' : 'sun'"></svg></button>
+      <button mjLang="cf-lang-l" class="cf-opt link"><svg cfIcon="globe"></svg></button>
       @if (full.offered()) {<button type="button" class="cf-opt link" (click)="full.toggle()"><svg [cfIcon]="full.on() ? 'unfull' : 'full'"></svg><b>{{ (full.on() ? 'fullOff' : 'cfFull') | cfT }}</b></button>}
       <button type="button" class="cf-opt link" (click)="go.emit('draw')"><svg cfIcon="star"></svg><b>{{ 'cfDraw' | cfT }}</b></button>
       <button type="button" class="cf-opt link" (click)="go.emit('dashboard')"><svg cfIcon="grid"></svg><b>{{ 'cfDash' | cfT }}</b></button>

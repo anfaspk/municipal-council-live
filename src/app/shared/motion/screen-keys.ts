@@ -1,3 +1,5 @@
+import { forwardArrow } from '../../domain/locale';
+
 export type ScreenKeyAction =
   | { type: 'tab' }
   | { type: 'close' }
@@ -24,8 +26,6 @@ export const keyOf = (e: { key: string; keyCode?: number }): string =>
   e.key === 'Escape' || isBack(e) ? 'Escape' : e.key;
 
 const GO: Record<string, 'next' | 'prev' | 'first' | 'last'> = {
-  ArrowLeft: 'next',
-  ArrowRight: 'prev',
   PageDown: 'next',
   MediaTrackNext: 'next',
   PageUp: 'prev',
@@ -48,6 +48,8 @@ export function screenKey(e: KeyInfo, screen: 'tv' | 'wall' = 'tv'): ScreenKeyAc
     return { type: 'play' };
   if (k === 'MediaPlay') return { type: 'play', pause: false };
   if (k === 'MediaPause' || k === 'MediaStop') return { type: 'play', pause: true };
+  if (k === 'ArrowLeft' || k === 'ArrowRight')
+    return { type: 'go', to: k === forwardArrow() ? 'next' : 'prev' };
   const to = Object.hasOwn(GO, k) ? GO[k] : undefined;
   return to ? { type: 'go', to } : null;
 }

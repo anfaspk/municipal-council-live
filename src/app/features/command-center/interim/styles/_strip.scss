@@ -11,7 +11,7 @@
   overflow: hidden;
   pointer-events: auto;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent 40%,
     color-mix(in srgb, var(--gold) 9%, transparent)
   );
@@ -24,7 +24,7 @@
   z-index: $z-3;
   pointer-events: none;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent,
     color-mix(in srgb, var(--gold-pale) 55%, transparent) 50%,
     transparent
@@ -44,7 +44,7 @@
   height: 100%;
   margin: 0;
   padding-inline: $sp-16 $sp-18;
-  background: linear-gradient(90deg, var(--gold-pale), var(--gold) 45%);
+  background: linear-gradient(var(--to-start-deg), var(--gold-pale), var(--gold) 45%);
   color: var(--on-gold);
   font: 800 $fs-12 var(--font-sans);
   white-space: nowrap;
@@ -175,7 +175,7 @@
   z-index: $z-3;
   pointer-events: none;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent 44%,
     color-mix(in srgb, var(--gold-pale) 22%, transparent) 50%,
     transparent 56%

@@ -1,6 +1,6 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
-import { fmt, pct } from '../../../../domain/format';
+import { fmt, name, pct } from '../../../../domain/format';
 import type { VillageDetail } from '../../../../domain/stats/place';
 import type { Counts, Figures } from '../../../../domain/stats/stats';
 import { band, turnout } from '../../../../domain/stats/turnout';
@@ -87,7 +87,7 @@ export class PageView {
   readonly crumbs = computed(() => phoneCrumbs(this.head()?.crumbs ?? []));
   readonly upName = computed(() => {
     const l = this.level();
-    return l === 'wil' ? (this.gov()?.ar ?? '…') : l === 'vil' ? (this.wil()?.name ?? '…') : '';
+    return l === 'wil' ? name(this.gov()) || '…' : l === 'vil' ? (this.wil()?.name ?? '…') : '';
   });
   readonly rank = computed(() => {
     const h = this.head();

@@ -85,19 +85,19 @@ $ageb-cols: 62px minmax(0, 1fr) 58px minmax(0, 1fr) 62px 66px;
 }
 .dt-ageb .dt-ageb-bar.m i {
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--male) 75%, transparent),
     var(--male)
   );
-  transform-origin: 0 50%;
+  transform-origin: var(--end-x) 50%;
 }
 .dt-ageb .dt-ageb-bar.f i {
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     color-mix(in srgb, var(--female) 75%, transparent),
     var(--female)
   );
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
 }
 .dt-ageb .dt-ageb-b {
   justify-self: center;
@@ -107,7 +107,6 @@ $ageb-cols: 62px minmax(0, 1fr) 58px minmax(0, 1fr) 62px 66px;
   color: var(--ink);
   font: 700 #{$fs-12}/ 1 var(--font-display);
   white-space: nowrap;
-  direction: ltr;
 }
 .dt-ageb .dt-ageb-s {
   color: var(--ink);
@@ -160,8 +159,7 @@ $ageb-cols: 62px minmax(0, 1fr) 58px minmax(0, 1fr) 62px 66px;
 .dt-rate .dt-rate-b {
   color: var(--ink);
   font: 700 #{$fs-14}/ 1 var(--font-display);
-  direction: ltr;
-  text-align: end;
+  text-align: start;
 }
 .dt-rate .dt-rate-bars {
   display: flex;
@@ -185,7 +183,7 @@ $ageb-cols: 62px minmax(0, 1fr) 58px minmax(0, 1fr) 62px 66px;
   inset: 0;
   border-radius: inherit;
   transform: scaleX(var(--k, 0));
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transition: transform $t-1200 var(--ease-expo);
 }
 .dt-rate .dt-rate-line.m i {

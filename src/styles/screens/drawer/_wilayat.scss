@@ -16,7 +16,7 @@
   box-shadow: 0 0 10px -2px var(--band);
   inset-block: 0;
   inset-inline: 0 auto;
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 
 .dw-wl {

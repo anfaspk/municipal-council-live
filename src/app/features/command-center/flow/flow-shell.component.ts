@@ -119,7 +119,7 @@ export class FlowShellComponent {
   );
   protected readonly sheetLabel = computed(() => {
     const g = this.gid();
-    return (g && this.view.rows().find((r) => r.id === g)?.ar) || fl('flGov');
+    return (g && this.view.rows().find((r) => r.id === g)?.name) || fl('flGov');
   });
   protected readonly allLines = computed(() =>
     this.ticker.ticks().map((tick) => ({ tick, parts: tickWords(tick) })),

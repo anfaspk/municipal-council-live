@@ -29,6 +29,9 @@ import { DrawerWilayatComponent } from './drawer-wilayat.component';
 import { Tab, tabDir, tabKey, TABS, WilSort } from './drawer.model';
 import { DrawerState } from './drawer.state';
 import { t } from '../../../core/i18n/i18n';
+import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
+import { name } from '../../../domain/format';
+import { isRtl } from '../../../domain/locale';
 
 const TAB_ITEMS: { k: Tab; icon: IconName; label: string }[] = [
   { k: 'ov', icon: 'gauge', label: 'tabOverview' },
@@ -40,11 +43,13 @@ const SETTLE_MS = 1100;
 @Component({
   selector: 'div.mj-drawer',
   imports: [
+    NamePipe,
     IconComponent,
     TPipe,
     DrawerOverviewComponent,
     DrawerWilayatComponent,
     DrawerVillagesComponent,
+    DigitsPipe,
   ],
   providers: [DrawerState, CountUpGroup],
   host: {
@@ -72,9 +77,10 @@ export class DrawerComponent {
       trapTab(this.host, e as KeyboardEvent, 'button, select, input, [tabindex="0"]');
   }
   protected readonly title = computed(() => {
-    const name = (this.drawer.snap()?.g.ar ?? '').trim();
+    const n = name(this.drawer.snap()?.g).trim();
     const kind = t('govLabel');
-    return !name || name.startsWith(kind) ? name : kind + ' ' + name;
+    if (!n || n.startsWith(kind) || n.endsWith(kind)) return n;
+    return isRtl() ? kind + ' ' + n : n + ' ' + kind;
   });
   protected readonly crumbWil = computed(() =>
     this.drawer.tab() === 'vil' ? this.drawer.wil() : null,
@@ -286,7 +292,7 @@ export class DrawerComponent {
       chip = pick && pick.querySelector<HTMLElement>('.dw-wc.on');
     if (!pick || !chip) return;
     let x = chip.offsetLeft - (pick.clientWidth - chip.offsetWidth) / 2;
-    x = -(pick.scrollWidth - pick.clientWidth - x);
+    if (isRtl()) x = -(pick.scrollWidth - pick.clientWidth - x);
     pick.scrollTo({ left: x, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' });
   }
 

@@ -88,6 +88,26 @@
   }
 }
 
+@mixin ltr {
+  :where(:root[dir='ltr']) & {
+    @content;
+  }
+}
+
+@mixin lang($l) {
+  :where(:root[lang='#{$l}']) & {
+    @content;
+  }
+}
+
+@mixin icon-turn {
+  :where(:root[dir='ltr']) & > * {
+    scale: -1 1;
+    transform-box: view-box;
+    transform-origin: center;
+  }
+}
+
 @mixin hover {
   @media (hover: hover) and (pointer: fine) {
     @content;

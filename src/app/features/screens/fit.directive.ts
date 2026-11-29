@@ -1,5 +1,6 @@
 import { DestroyRef, Directive, DOCUMENT, effect, ElementRef, inject } from '@angular/core';
 import { ViewportState } from '../../core/screen/viewport.state';
+import { isRtl } from '../../domain/locale';
 import { BURN_STEP, type Drift, driftAt, NO_DRIFT } from '../../shared/motion/burn-in.model';
 import { setLiteFx } from '../../shared/motion/effects-tier';
 import { reducedMotion } from '../../shared/motion/reduced-motion';
@@ -61,15 +62,16 @@ export class FitDirective {
           st.removeProperty(p);
         return;
       }
-      const x = safe.left + Math.max(0, (safe.width - l.frameW * l.scale) / 2);
+      const x = safe.left + Math.max(0, (safe.width - l.frameW * l.scale) / 2),
+        rtl = isRtl();
       st.position = l.scroll ? 'absolute' : 'fixed';
-      st.left = l.scroll ? 'auto' : x > 0.05 ? x.toFixed(1) + 'px' : '0';
-      st.right = l.scroll ? '0' : 'auto';
+      st.left = l.scroll ? (rtl ? 'auto' : '0') : x > 0.05 ? x.toFixed(1) + 'px' : '0';
+      st.right = l.scroll && rtl ? '0' : 'auto';
       st.top = l.scroll || safe.top < 0.05 ? '0' : safe.top.toFixed(1) + 'px';
       st.margin = '0';
       st.width = l.frameW.toFixed(1) + 'px';
       st.height = (l.frameH ?? 0).toFixed(1) + 'px';
-      st.transformOrigin = l.scroll ? '100% 0' : '0 0';
+      st.transformOrigin = l.scroll && rtl ? '100% 0' : '0 0';
       st.transform = 'scale(' + l.scale.toFixed(5) + ')';
     });
     inject(DestroyRef).onDestroy(() => {

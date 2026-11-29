@@ -163,9 +163,9 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--gold-ink), var(--gold), var(--gold-glow));
+  background: linear-gradient(var(--to-start-deg), var(--gold-ink), var(--gold), var(--gold-glow));
   transform: scaleX(var(--w));
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transition: transform $t-1200 var(--ease-expo);
   animation: wn-grow $t-1500 var(--ease-expo) $t-500 both;
 }
@@ -361,7 +361,7 @@
 }
 @include mixins.hover {
   .wn-wil:hover .wn-wil-go {
-    transform: translate3d(-4px, 0, 0);
+    transform: translate3d(calc(var(--flip) * 4px), 0, 0);
   }
 }
 .wn-wil.on .wn-wil-go {
@@ -376,7 +376,7 @@
 
 @keyframes wn-rail-in {
   from {
-    transform: translate3d(40px, 0, 0);
+    transform: translate3d(calc(var(--flip) * -40px), 0, 0);
     opacity: 0;
   }
 }

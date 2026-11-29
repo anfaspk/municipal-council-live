@@ -1,4 +1,4 @@
-import { REGIONS, regionWils } from '../places/places';
+import { govEn, REGIONS, regionWils } from '../places/places';
 import { GEO } from '../geo/geo.data';
 import { keptList } from '../same';
 import { placeName } from '../stats/stats';
@@ -11,6 +11,7 @@ export function fillCount(govs: CGov[], prev: readonly CGov[] = []): CGov[] {
       id: String(r.id),
       apiId: r.id,
       ar: placeName(r.ar),
+      en: govEn(r.id),
       wil: [],
     }));
   let changed = added.length > 0;

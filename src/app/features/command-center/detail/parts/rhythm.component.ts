@@ -6,7 +6,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { fmt, pct } from '../../../../domain/format';
+import { dirIso, fmt, pct } from '../../../../domain/format';
 import { SegComponent, SegItem } from '../../../../shared/ui/seg.component';
 import { orDash } from '../charts/chart';
 import { boxOf } from '../charts/chart-box';
@@ -60,7 +60,7 @@ export class RhythmPlotComponent {
   protected readonly box = boxOf();
   protected readonly fmt = fmt;
   protected readonly model = computed(() => rhythmModel(this.series(), this.ref(), this.box()));
-  protected readonly endText = (name: string, t: string) => name + ' \u2066' + t + '\u2069';
+  protected readonly endText = (name: string, t: string) => dirIso(name + ' ' + t);
   protected readonly step = (p: Rhythm) => (p.bars.length ? (p.right - p.left) / p.bars.length : 0);
   protected readonly tips = computed(() =>
     this.model().bars.map((b) =>

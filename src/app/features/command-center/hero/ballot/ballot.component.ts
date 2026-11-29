@@ -23,10 +23,12 @@ import {
   OK,
   STEPS,
 } from './ballot.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div[mvBallot]',
   templateUrl: './ballot.component.html',
+  imports: [DigitsPipe],
   styleUrls: ['./ballot.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

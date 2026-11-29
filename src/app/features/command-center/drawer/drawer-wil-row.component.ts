@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { band } from '../../../domain/stats/turnout';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { DRow } from './drawer.model';
@@ -16,7 +16,7 @@ import { DrawerState } from './drawer.state';
 
 @Component({
   selector: 'button.dw-wr',
-  imports: [IconComponent, FmtPipe, PctPipe, TPipe],
+  imports: [IconComponent, FmtPipe, PctPipe, TPipe, DigitsPipe],
   host: {
     '[class]': 'band()',
     '[class.is-sel]': 'row().name === drawer.wil()',
@@ -25,7 +25,7 @@ import { DrawerState } from './drawer.state';
     '[style.--j]': 'index()',
   },
   template: `@let r = row();
-    <span class="rk mj-num">{{ r.rank }}</span>
+    <span class="rk mj-num">{{ r.rank | digits }}</span>
     <span class="nm"
       ><b>{{ r.name }}</b
       ><span>

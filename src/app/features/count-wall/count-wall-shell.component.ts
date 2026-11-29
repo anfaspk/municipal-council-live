@@ -17,6 +17,7 @@ import { LatticeComponent } from '../../shared/ui/lattice.component';
 import { SegComponent } from '../../shared/ui/seg.component';
 import { COUNT_TV_PREFS } from '../../shared/ui/tv-prefs';
 import { uid } from '../../shared/ui/uid';
+import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 
 export interface CountShellView {
   slides: string[];
@@ -37,7 +38,7 @@ export type CountShellAction =
 @Component({
   selector: 'div.ct-tv',
   templateUrl: './count-wall-shell.component.html',
-  imports: [HorizonComponent, IconComponent, LatticeComponent, SegComponent],
+  imports: [HorizonComponent, IconComponent, LatticeComponent, SegComponent, LangSwitchComponent],
   host: { role: 'region', '[attr.aria-label]': "text('tv')" },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,9 +59,6 @@ export class CountWallShell {
     v: String(n),
     label: ct('tvSec', { n }),
   }));
-  protected number(value: number): string {
-    return String(value).padStart(2, '0');
-  }
   protected secondsChanged(value: string): void {
     this.action.emit({ type: 'seconds', value: +value });
   }

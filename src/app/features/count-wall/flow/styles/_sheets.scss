@@ -36,6 +36,9 @@
 .cf-opt.link {
   justify-content: flex-start;
 }
+.cf-opt .cf-lang-l {
+  font-weight: 700;
+}
 .cf-opt span {
   display: flex;
   flex-direction: column;
@@ -71,7 +74,7 @@
 }
 .cf-sw.on i {
   background: var(--on-gold);
-  translate: -20px 0;
+  translate: calc(var(--flip) * 20px) 0;
 }
 .cf-lines {
   margin: 0;

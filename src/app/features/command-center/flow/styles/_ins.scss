@@ -48,11 +48,11 @@
 }
 .fl-bf .m i {
   background: var(--male);
-  transform-origin: left center;
+  transform-origin: var(--end-x) center;
 }
 .fl-bf .f i {
   background: var(--female);
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .fl-lead {
   display: flex;

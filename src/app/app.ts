@@ -25,6 +25,7 @@ import { prefetchScreens } from './features/screens/screen-chunks';
 import { ScreensComponent } from './features/screens/screens.component';
 import { IconSpriteComponent } from './shared/ui/icon.component';
 import { TPipe } from './shared/ui/t.pipe';
+import { dirOf, lang } from './domain/locale';
 
 @Component({
   selector: 'app-root',
@@ -41,7 +42,7 @@ import { TPipe } from './shared/ui/t.pipe';
     @switch (clock.phase()) {
       @case ('loading') {
         @if (clock.connecting()) {
-          <p class="mj-connecting" role="status" dir="rtl">{{ 'connecting' | t }}</p>
+          <p class="mj-connecting" role="status" [attr.dir]="pageDir">{{ 'connecting' | t }}</p>
         }
       }
       @case ('before') {
@@ -55,7 +56,7 @@ import { TPipe } from './shared/ui/t.pipe';
         @if (stats.ready() || clock.counting()) {
           <app-screens />
           @defer (when !!screen.auto()) {
-            <div mjAutoToast dir="rtl" lang="ar"></div>
+            <div mjAutoToast [attr.dir]="pageDir" [attr.lang]="pageLang"></div>
           }
         }
       }
@@ -67,6 +68,8 @@ import { TPipe } from './shared/ui/t.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   readonly clock = inject(ServerClock);
   readonly stats = inject(TurnoutStore);
 

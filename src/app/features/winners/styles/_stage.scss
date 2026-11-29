@@ -119,14 +119,14 @@
   margin: 0;
   @include mixins.ellipsis;
   font: 700 #{$fs-76}/ 1.2 var(--font-sans);
-  -webkit-mask-image: linear-gradient(270deg, var(--ink) 46%, transparent 54%);
-  mask-image: linear-gradient(270deg, var(--ink) 46%, transparent 54%);
+  -webkit-mask-image: linear-gradient(var(--to-end-deg), var(--ink) 46%, transparent 54%);
+  mask-image: linear-gradient(var(--to-end-deg), var(--ink) 46%, transparent 54%);
   -webkit-mask-size: 250% 100%;
   mask-size: 250% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
+  -webkit-mask-position: var(--start-x) 0;
+  mask-position: var(--start-x) 0;
   animation: wn-wipe $t-1100 var(--ease-expo) $t-250 both;
 }
 .wn-name-k {
@@ -285,8 +285,8 @@
 }
 @keyframes wn-wipe {
   from {
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
+    -webkit-mask-position: var(--end-x) 0;
+    mask-position: var(--end-x) 0;
   }
 }
 @keyframes wn-gleam {

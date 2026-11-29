@@ -50,17 +50,17 @@
 @keyframes ir-wipe {
   from {
     opacity: 1;
-    transform: translateX(100%);
+    transform: translateX(calc(var(--flip) * -100%));
   }
   to {
     opacity: 0;
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--flip) * 100%));
   }
 }
 @keyframes ir-lab-in {
   from {
     opacity: 0;
-    transform: translateX(40%);
+    transform: translateX(calc(var(--flip) * -40%));
   }
 }
 @keyframes ir-chip {
@@ -71,16 +71,16 @@
 }
 @keyframes ir-nudge {
   50% {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--flip) * 4px));
   }
 }
 @keyframes ir-sheen {
   0%,
   45% {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--flip) * -100%));
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--flip) * 100%));
   }
 }
 @keyframes ir-dial-in {

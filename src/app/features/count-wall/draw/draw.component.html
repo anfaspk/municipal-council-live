@@ -49,6 +49,7 @@
         @if (list.length) {
           <span class="tv-count mj-num">{{ pad(index() + 1) }} / {{ pad(list.length) }}</span>
         }
+        <button mjLang class="mj-btn cxd-lang"></button>
       </div>
     </div>
     <div class="cxd-body">
@@ -121,7 +122,7 @@
     </button>
   }
   <button type="button" class="mj-btn tv-dash" [class.cxd-dash]="full.offered()" (click)="toWall()">
-    <svg mjIcon="prev"></svg><span>{{ text('cxdWall') }}</span>
+    <svg class="mj-turn" mjIcon="prev"></svg><span>{{ text('cxdWall') }}</span>
   </button>
   <button
     type="button"

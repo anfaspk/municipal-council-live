@@ -16,13 +16,15 @@ import { DashboardView } from './dashboard.view';
 import { FlIconComponent } from './fl-icon.component';
 import { FlTPipe } from './fl-t.pipe';
 import { fl } from './flow-strings';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 
 @Component({
   selector: 'div[flMenu]',
-  imports: [TPipe, FlTPipe, FlIconComponent],
+  imports: [TPipe, FlTPipe, FlIconComponent, LangSwitchComponent],
   host: { class: 'fl-menu' },
   template: `<h2 class="fl-menu-h">{{ 'flMenu' | flT }}</h2>
     <div class="fl-menu-row"><svg flIcon="moon"></svg><span class="fl-menu-l">{{ 'theme' | t }}</span><div class="fl-seg small" role="group" [attr.aria-label]="'theme' | t"><button type="button" [class.on]="state.theme() === 'night'" [attr.aria-pressed]="state.theme() === 'night'" (click)="state.setTheme('night')">{{ 'flNight' | flT }}</button><button type="button" [class.on]="state.theme() === 'daylight'" [attr.aria-pressed]="state.theme() === 'daylight'" (click)="state.setTheme('daylight')">{{ 'flDay' | flT }}</button></div></div>
+    <button mjLang="fl-menu-l" class="fl-menu-row"><svg flIcon="globe"></svg></button>
     @if (full.offered()) {<button type="button" class="fl-menu-row" (click)="full.toggle()"><svg [flIcon]="full.on() ? 'unfull' : 'full'"></svg><span class="fl-menu-l">{{ (full.on() ? 'fullOff' : 'flFull') | flT }}</span></button>}
     @switch (install.hint()) {
       @case ('prompt') {<button type="button" class="fl-menu-row fl-install" (click)="install.ask()"><svg flIcon="add"></svg><span class="fl-menu-l">{{ 'flInstall' | flT }}</span></button>}

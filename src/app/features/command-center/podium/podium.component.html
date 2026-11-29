@@ -29,7 +29,7 @@
               ><span>{{ it.sub }}</span>
             </div>
             <div class="blk" [style.height.px]="heights[i]">
-              <i class="pd-sh"></i><span class="r">{{ i + 1 }}</span
+              <i class="pd-sh"></i><span class="r">{{ i + 1 | digits }}</span
               ><span class="s mj-num" [attr.data-pv]="it.v.toFixed(2)">{{ pct(it.v) }}</span>
             </div>
           </div>
@@ -41,7 +41,7 @@
     <div class="mj-runner">
       @for (it of v.items.slice(3, 5); track it.id) {
         <div class="rr" [attr.data-pod]="it.id" [class.pd-lat]="it.lat" [style.--j]="$index">
-          <span class="k">#{{ $index + 4 }}</span>
+          <span class="k">#{{ $index + 4 | digits }}</span>
           <div class="n">
             <b>{{ it.name }}</b
             ><span>{{ it.sub }}</span>

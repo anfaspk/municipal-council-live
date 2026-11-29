@@ -23,9 +23,13 @@ import { compareModel, flowModel } from '../parts/place.model';
 import { RhythmComponent } from '../parts/rhythm.component';
 import { LocatorCardComponent } from './locator-card.component';
 import { VillagesComponent } from './villages.component';
+import { NamePipe } from '../../../../shared/ui/format.pipes';
+import { name } from '../../../../domain/format';
+
 @Component({
   selector: 'div[dtWilPage]',
   imports: [
+    NamePipe,
     AgeBarsComponent,
     BandStripComponent,
     CompareComponent,
@@ -67,7 +71,7 @@ export class WilPageComponent {
       w = this.wil();
     return compareModel([
       { key: 'self', label: w?.name ?? '…', t: w ? this.t() : null },
-      { key: 'up', label: g?.ar ?? '…', t: g && g.reg > 0 ? turnout(g) : null },
+      { key: 'up', label: name(g) || '…', t: g && g.reg > 0 ? turnout(g) : null },
       { key: 'nat', label: dt('dtNatL'), t: natTurnout(this.stats.national()) },
     ]);
   });
@@ -91,7 +95,7 @@ export class WilPageComponent {
     return g && g.reg > 0 ? { hours: g.hours, reg: g.reg } : null;
   });
   protected readonly strip = computed(() =>
-    (this.villages() ?? []).map((v) => ({ id: v.id, name: v.ar, t: v.t })),
+    (this.villages() ?? []).map((v) => ({ id: v.id, name: name(v), t: v.t })),
   );
   protected sibling(wil: number): void {
     this.detail.sibling({ gov: this.gid(), wil });

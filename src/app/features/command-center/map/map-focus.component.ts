@@ -17,7 +17,7 @@ import { TurnoutStore } from '../../../data/turnout.store';
 import { ScreenUpdates } from '../../screens/screen-updates';
 import { FrameLoop } from '../../../shared/motion/frame-loop.service';
 import { countUp } from '../../../shared/motion/tween';
-import { pctNum } from '../../../domain/format';
+import { pctNum, pctSign } from '../../../domain/format';
 import { FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
@@ -33,6 +33,7 @@ import { FocusView, focusView } from './map-focus.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MapFocusComponent implements AfterViewInit {
+  protected readonly pctSign = pctSign();
   protected readonly view = signal<{ n: number; d: FocusView; animate: boolean } | null>(null);
   protected readonly min = Math.min;
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;

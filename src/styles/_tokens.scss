@@ -26,6 +26,7 @@
   --female: var(--c-red-400);
   --female-deep: var(--c-red-700);
   --live: var(--c-rose-500);
+  --live-ink: var(--c-rose-300);
   --tie: var(--c-red-400);
   --declared: var(--c-emerald-400);
   --stat-voted: var(--c-emerald-400);
@@ -85,6 +86,7 @@
   --female: var(--c-red-700);
   --female-deep: var(--c-red-800);
   --live: var(--c-rose-700);
+  --live-ink: var(--c-rose-800);
   --tie: var(--c-red-700);
   --declared: var(--c-emerald-800);
   --stat-voted: var(--c-emerald-800);
@@ -167,9 +169,11 @@
   --c-red-500: #e53945;
   --c-red-700: #c62834;
   --c-red-800: #a01f2a;
+  --c-rose-300: #ff95a5;
   --c-rose-500: #ff3b5c;
   --c-rose-600: #d6203a;
   --c-rose-700: #c81d36;
+  --c-rose-800: #a8182f;
   --c-green-400: #4ade80;
   --c-green-500: #22c55e;
   --c-green-700: #2e7d32;

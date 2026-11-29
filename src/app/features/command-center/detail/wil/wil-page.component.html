@@ -14,13 +14,13 @@
     <div class="mj-panel-head dt-chd">
       <div class="mj-ph-l">
         <h3 class="mj-micro gold dt-ch" id="dt-h-locator">{{ 'dtT.locator' | dtT }}</h3>
-        <p class="mj-panel-title dt-cs">{{ 'dtS.locator' | dtT: { g: g.ar } }}</p>
+        <p class="mj-panel-title dt-cs">{{ 'dtS.locator' | dtT: { g: (g | name) } }}</p>
       </div>
     </div>
     <div
       class="dt-loc"
       [gid]="g.id"
-      [gname]="g.ar"
+      [gname]="g | name"
       [rows]="g.wils"
       [wid]="w.id"
       (pick)="sibling($event)"
@@ -57,7 +57,7 @@
   </section>
   <section class="dt-card dt-c-rhythm mj-glass" [style.--j]="4" aria-labelledby="dt-h-rhythm">
     <span class="mj-crenel"></span>
-    <div class="dt-rhy" [series]="series()" [ref]="govSeries()" [refName]="g.ar"></div>
+    <div class="dt-rhy" [series]="series()" [ref]="govSeries()" [refName]="g | name"></div>
   </section>
   <section class="dt-card dt-c-ages mj-glass" [style.--j]="5" aria-labelledby="dt-h-ages">
     <span class="mj-crenel"></span>

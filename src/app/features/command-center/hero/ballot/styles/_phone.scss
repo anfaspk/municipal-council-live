@@ -30,7 +30,12 @@
 }
 .mv-edge {
   transform: translateZ(-6px);
-  background: linear-gradient(90deg, var(--mv-edge-1), var(--mv-edge-2) 60%, var(--mv-edge-3));
+  background: linear-gradient(
+    var(--to-start-deg),
+    var(--mv-edge-1),
+    var(--mv-edge-2) 60%,
+    var(--mv-edge-3)
+  );
   box-shadow: 0 24px 36px -14px var(--mv-shadow);
 }
 .mv-body {
@@ -140,7 +145,7 @@
     border-radius: $r-2;
     background: var(--mv-gold);
     transform: scaleX(0);
-    transform-origin: right center;
+    transform-origin: var(--start-x) center;
     transition: background $t-600 var(--mv-e);
   }
   i.on::after {
@@ -295,10 +300,10 @@
 @keyframes mv-sheen {
   0%,
   55% {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--flip) * 100%));
   }
   100% {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--flip) * -100%));
   }
 }
 @keyframes mv-seg {

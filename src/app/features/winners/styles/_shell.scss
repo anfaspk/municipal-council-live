@@ -59,7 +59,7 @@
   inset-block-end: 0;
   height: 1px;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent,
     color-mix(in srgb, var(--gold) 55%, transparent) 30%,
     color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%,
@@ -172,10 +172,10 @@
 .wn-kicker i {
   width: 36px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold));
+  background: linear-gradient(var(--to-start-deg), transparent, var(--gold));
 }
 .wn-kicker i:last-child {
-  background: linear-gradient(90deg, var(--gold), transparent);
+  background: linear-gradient(var(--to-start-deg), var(--gold), transparent);
 }
 .wn-chk {
   fill: none;

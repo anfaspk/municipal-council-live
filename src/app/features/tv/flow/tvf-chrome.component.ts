@@ -18,7 +18,7 @@ import { TvfTPipe } from './tvf-t.pipe';
     @if (!pinned()) {<ol class="tvf-prog" [class.held]="held()" [style.--seg-ms.ms]="segMs()" aria-hidden="true">@for (st of segs(); track round() + ':' + $index) {<li [class]="st"><i></i></li>}</ol>}
     <div class="tvf-head">
       @if (view.staleAt(); as at) {<span class="tvf-live stale"><i></i>{{ 'figuresAt' | tvfT: { t: at } }}</span>} @else {<span class="tvf-live"><i></i>{{ (s?.done ? 'declared' : 'live') | tvfT }}</span>}
-      @if (pinned()) {<span class="tvf-count pin"><svg tvfIcon="pin"></svg>{{ 'tvfPinned' | tvfT }}</span>} @else if (s) {<span class="tvf-count" dir="ltr">{{ s.count }}</span>}
+      @if (pinned()) {<span class="tvf-count pin"><svg tvfIcon="pin"></svg>{{ 'tvfPinned' | tvfT }}</span>} @else if (s) {<span class="tvf-count">{{ s.count }}</span>}
       @if (view.phase() === 'soon' && view.left(); as l) {
         <span class="tvf-int soon" [title]="'intSoonL' | tvfT: { t: view.fromAt() ?? '' }"><i></i>{{ 'intSoon' | tvfT }} <b>{{ l }}</b></span>
       } @else if (view.phase() === 'open' && view.left(); as l) {

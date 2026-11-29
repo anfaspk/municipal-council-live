@@ -1,4 +1,5 @@
-import { pts as ptsText } from '../../../domain/format';
+import { name, pts as ptsText } from '../../../domain/format';
+import { backArrow, compareText, forwardArrow } from '../../../domain/locale';
 import { ranksOf } from '../../../domain/rank';
 import { Gov, Village } from '../../../domain/stats/stats';
 import { Band, BANDS, band, turnout } from '../../../domain/stats/turnout';
@@ -50,11 +51,7 @@ export function dSort<X extends { voted: number; t: number }>(
   return list
     .slice()
     .sort((a, b) =>
-      how === 'votes'
-        ? b.voted - a.voted
-        : how === 'name'
-          ? nm(a).localeCompare(nm(b), 'ar')
-          : b.t - a.t,
+      how === 'votes' ? b.voted - a.voted : how === 'name' ? compareText(nm(a), nm(b)) : b.t - a.t,
     );
 }
 
@@ -68,7 +65,9 @@ export function wilList(rows: readonly DRow[], how: WilSort): DRow[] {
 
 export function villageList(list: readonly Village[], how: SortKey, q: string): Village[] {
   const s = q.trim().toLowerCase();
-  return dSort(list, how, (v) => v.ar).filter((v) => !s || v.ar.toLowerCase().indexOf(s) > -1);
+  return dSort(list, how, (v) => name(v)).filter(
+    (v) => !s || name(v).toLowerCase().indexOf(s) > -1,
+  );
 }
 
 export function bandCounts(list: readonly Village[] | null): Record<Band, number> {
@@ -86,9 +85,9 @@ export const tabDir = (from: Tab, to: Tab): number =>
 export function tabKey(from: Tab, key: string): Tab | null {
   const i = TABS.indexOf(from);
   const k =
-    key === 'ArrowLeft'
+    key === forwardArrow()
       ? i + 1
-      : key === 'ArrowRight'
+      : key === backArrow()
         ? i - 1
         : key === 'Home'
           ? 0

@@ -190,8 +190,9 @@ textarea {
   inset-inline-end: 50%;
   width: 88px;
   height: 5px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--gold) 50%, transparent 0) 0 0/11px 5px repeat-x;
+  transform: translateX(calc(var(--flip) * 50%));
+  background: linear-gradient(var(--to-start-deg), var(--gold) 50%, transparent 0) 0 0/11px 5px
+    repeat-x;
   opacity: 0.55;
   border-radius: 0 0 $r-2 $r-2;
   z-index: $z-3;
@@ -248,4 +249,13 @@ textarea {
   background: var(--canvas-0);
   font-family: var(--font-arabic);
   font-size: $fs-18;
+}
+
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

@@ -61,7 +61,7 @@
   height: 1px;
   pointer-events: none;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent,
     color-mix(in srgb, var(--rg-lite) 80%, transparent),
     transparent
@@ -97,7 +97,7 @@
   background: color-mix(in srgb, var(--rg) 38%, transparent);
 }
 .tv-ih-walk i.on {
-  background: linear-gradient(270deg, var(--rg-lite), var(--rg));
+  background: linear-gradient(var(--to-end-deg), var(--rg-lite), var(--rg));
   box-shadow: 0 0 12px color-mix(in srgb, var(--rg) 70%, transparent);
 }
 .tv-ih-top {
@@ -176,9 +176,9 @@
   position: absolute;
   inset: auto 0 0;
   height: 3px;
-  background: linear-gradient(270deg, var(--rg), var(--rg-lite));
+  background: linear-gradient(var(--to-end-deg), var(--rg), var(--rg-lite));
   box-shadow: 0 0 14px var(--rg);
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transform: scaleX(var(--w));
   animation: tv-int-bar $t-1200 var(--ease-expo) $t-400 both;
   transition: transform $t-600 var(--ease-std);
@@ -287,7 +287,7 @@
   inset: 0 0 auto;
   height: 1px;
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--rg) 55%, transparent),
     var(--hairline) 40%,
     transparent

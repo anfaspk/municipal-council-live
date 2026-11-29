@@ -1,5 +1,6 @@
 import { kept, keptList } from '../same';
 import { num } from '../validate/figure';
+import { digits } from '../format';
 
 export const AGE_BANDS = [21, 31, 41, 51, 61, 71] as const;
 export type AgeBand = (typeof AGE_BANDS)[number];
@@ -17,7 +18,8 @@ export interface AgeRow {
 }
 export type Age = readonly AgeRow[];
 
-export const ageLabel = (b: AgeBand): string => (b === 71 ? '71+' : b + '–' + (b + 9));
+export const ageLabel = (b: AgeBand): string =>
+  b === 71 ? digits(71) + '+' : digits(b) + '–' + digits(b + 9);
 
 export function ageOf(row: object | null | undefined): AgeRow[] {
   const r = (row ?? {}) as Readonly<Record<string, unknown>>;

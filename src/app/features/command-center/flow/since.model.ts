@@ -3,6 +3,7 @@ import { diffCount } from '../../../domain/count/diff';
 import { diffStats } from '../../../domain/stats/diff';
 import type { Gov } from '../../../domain/stats/stats';
 import { ranked } from '../../../domain/stats/turnout';
+import { name } from '../../../domain/format';
 
 export const SINCE_AFTER = 2 * 60_000;
 export const SINCE_SHOW = 10_000;
@@ -34,17 +35,17 @@ export function sinceOf(prev: SinceSnap, next: SinceSnap): Since {
   const crossed = new Map<string, { g: string; p: number }>();
   for (const e of stats)
     if (e.type === 'cross' && (crossed.get(e.gov.id)?.p ?? 0) < e.p)
-      crossed.set(e.gov.id, { g: e.gov.ar, p: e.p });
+      crossed.set(e.gov.id, { g: name(e.gov), p: e.p });
   for (const c of crossed.values())
     lines.push({ kind: 'cross', key: 'flSinceCross', params: { g: c.g, p: c.p + '%' } });
   if (prev.count && next.count)
     for (const e of diffCount(prev.count, next.count)) {
       if (e.type === 'declare')
-        lines.push({ kind: 'declare', key: 'flSinceDecl', params: { w: e.w.ar } });
+        lines.push({ kind: 'declare', key: 'flSinceDecl', params: { w: name(e.w) } });
       else if (e.type === 'lead' && e.inC)
-        lines.push({ kind: 'seat', key: 'flSinceSeat', params: { w: e.w.ar, c: e.inC.ar } });
+        lines.push({ kind: 'seat', key: 'flSinceSeat', params: { w: name(e.w), c: name(e.inC) } });
       else if (e.type === 'status' && e.to === 'pend')
-        lines.push({ kind: 'counted', key: 'flSinceCounted', params: { w: e.w.ar } });
+        lines.push({ kind: 'counted', key: 'flSinceCounted', params: { w: name(e.w) } });
     }
   lines.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   return { lines: lines.slice(0, SINCE_MAX), moved: movedOf(prev.govs, next.govs) };

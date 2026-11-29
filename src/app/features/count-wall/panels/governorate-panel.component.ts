@@ -10,10 +10,11 @@ import {
 } from '@angular/core';
 import { CGov, CWil, countGov, countRace } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
-import { fmt, pct, sharePct } from '../../../domain/format';
+import { fmt, pct, sharePct, signed } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { CountAvatar, CountStar, CountStats, CountTableHead } from './panel-parts';
 import { WilayatRow } from './wilayat-row.component';
+import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 
 export const STATUS_TEXT = {
   await: 'stAwait',
@@ -25,7 +26,16 @@ export const shareText = (vP: number | null): string => sharePct(vP);
 @Component({
   selector: 'div.cx-gov',
   templateUrl: './governorate-panel.component.html',
-  imports: [IconComponent, CountAvatar, CountStar, CountStats, CountTableHead, WilayatRow],
+  imports: [
+    NamePipe,
+    IconComponent,
+    CountAvatar,
+    CountStar,
+    CountStats,
+    CountTableHead,
+    WilayatRow,
+    DigitsPipe,
+  ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -56,6 +66,7 @@ export class GovernoratePanel {
   );
   protected readonly text = ct;
   protected readonly number = fmt;
+  protected readonly signed = signed;
   protected readonly percent = pct;
   protected readonly share = shareText;
   protected readonly decimal = (n: number) => n.toFixed(1);

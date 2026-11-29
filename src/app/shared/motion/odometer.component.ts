@@ -12,10 +12,14 @@ import {
 } from '@angular/core';
 import { FRAME_SCOPE, FrameHandle, FrameLoop } from './frame-loop.service';
 import { reducedMotion } from './reduced-motion';
-import { fmt } from '../../domain/format';
+import { fmt, shape as inDigits } from '../../domain/format';
 
 type Cell = { digit: true; n: number } | { digit: false; ch: string };
-const STRIP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const DIGIT = /[0-9٠-٩]/;
+const valueOf = (ch: string): number => {
+  const c = ch.charCodeAt(0);
+  return c >= 0x660 ? c - 0x660 : c - 48;
+};
 
 @Component({
   selector: '.mj-odo[odoValue]',
@@ -25,7 +29,7 @@ const STRIP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
       @if (c.digit) {
         <span class="d"
           ><span class="s" [style.transform]="offsets()[c.n]">
-            @for (i of strip; track i) {
+            @for (i of strip; track $index) {
               <span>{{ i }}</span>
             }
           </span></span
@@ -41,7 +45,7 @@ const STRIP = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 export class OdometerComponent {
   readonly value = input.required<number>({ alias: 'odoValue' });
   readonly odoInstant = input(false);
-  protected readonly strip = STRIP;
+  protected readonly strip = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => inDigits(String(n)));
   protected readonly text = signal<string | null>(null);
   protected readonly shape = computed(
     () => {
@@ -49,17 +53,17 @@ export class OdometerComponent {
       let n = 0;
       const cells = s
         .split('')
-        .map((ch): Cell => (/\d/.test(ch) ? { digit: true, n: n++ } : { digit: false, ch }));
-      return { key: s.replace(/\d/g, '0'), cells };
+        .map((ch): Cell => (DIGIT.test(ch) ? { digit: true, n: n++ } : { digit: false, ch }));
+      return { key: s.replace(/[0-9٠-٩]/g, '0'), cells };
     },
     { equal: (a, b) => a.key === b.key },
   );
   private readonly rolled = signal<string | null>(null);
   protected readonly offsets = computed(() =>
     (this.rolled() ?? '')
-      .replace(/\D/g, '')
       .split('')
-      .map((d) => 'translateY(-' + d + 'em)'),
+      .filter((ch) => DIGIT.test(ch))
+      .map((d) => 'translateY(-' + valueOf(d) + 'em)'),
   );
   private readonly frames = inject(FrameLoop);
   private readonly scope = inject(FRAME_SCOPE);

@@ -11,14 +11,15 @@ import { dt } from '../detail-strings';
 import { DtTPipe } from '../dt-t.pipe';
 import { ChartDirective } from './chart-tip';
 import { bandStripModel, StripPlace } from './band-strip.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div.dt-strip',
-  imports: [ChartDirective, DtTPipe],
+  imports: [ChartDirective, DtTPipe, DigitsPipe],
   template: `@let m = model();
 <div class="dt-strip-bar" [dtChart]="summary()" [dtTips]="tips()" #c="dtChart">
   @for (s of m.segs; track s.band; let i = $index) {
-    <span class="dt-seg" [class]="s.band" [class.on]="c.active() === i" [attr.data-i]="i" [style.--x]="s.x" [style.--w]="s.w"><b class="mj-num">{{ s.n }}</b></span>
+    <span class="dt-seg" [class]="s.band" [class.on]="c.active() === i" [attr.data-i]="i" [style.--x]="s.x" [style.--w]="s.w"><b class="mj-num">{{ s.n | digits }}</b></span>
   }
 </div>
 <div class="dt-strip-lists">
@@ -35,7 +36,7 @@ import { bandStripModel, StripPlace } from './band-strip.model';
 </div>
 <table class="mj-sr">
   <thead><tr><th scope="col">{{ 'dtTurnoutL' | dtT }}</th><th scope="col">{{ 'dtCountL' | dtT }}</th></tr></thead>
-  <tbody>@for (b of bands; track b) {<tr><th scope="row">{{ 'dtBand.' + b | dtT }}</th><td>{{ m.counts[b] }}</td></tr>}</tbody>
+  <tbody>@for (b of bands; track b) {<tr><th scope="row">{{ 'dtBand.' + b | dtT }}</th><td>{{ m.counts[b] | digits }}</td></tr>}</tbody>
 </table>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

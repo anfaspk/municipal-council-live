@@ -223,12 +223,12 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent,
     color-mix(in srgb, var(--ink) 7%, transparent),
     transparent
   );
-  transform: translateX(100%);
+  transform: translateX(calc(var(--flip) * -100%));
   animation: dt-shimmer $t-1600 var(--ease-std) infinite;
   animation-delay: calc(var(--j, 0) * #{$t-80});
 }
@@ -270,6 +270,6 @@
 
 @keyframes dt-shimmer {
   to {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--flip) * 100%));
   }
 }

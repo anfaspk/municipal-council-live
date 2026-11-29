@@ -14,7 +14,8 @@ import { FRAME_SCOPE, FrameHandle, FrameLoop } from '../motion/frame-loop.servic
 import { reducedMotion } from '../motion/reduced-motion';
 import { tween } from '../motion/tween';
 import { easeExpo } from '../motion/easing';
-import { pct, pctNum } from '../../domain/format';
+import { pct, pctNum, pctSign } from '../../domain/format';
+
 const SVGNS = 'http://www.w3.org/2000/svg';
 const f2 = (n: number) => n.toFixed(2),
   f1 = (n: number) => n.toFixed(1);
@@ -26,6 +27,8 @@ const f2 = (n: number) => n.toFixed(2),
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GaugeComponent implements AfterViewInit {
+  protected readonly pctSign = pctSign();
+  protected readonly zero = pctNum(0);
   readonly size = input(260);
   readonly label = input('');
   readonly sub = input('');

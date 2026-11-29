@@ -1,4 +1,5 @@
 import { bareGov, REGIONS } from '../../../domain/places/places';
+import { name } from '../../../domain/format';
 
 export interface CueGov {
   id: string;
@@ -6,5 +7,5 @@ export interface CueGov {
 }
 export const CUE_GOVS: readonly CueGov[] = REGIONS.map((r) => ({
   id: String(r.id),
-  name: bareGov(r.ar),
+  name: bareGov(name(r)),
 }));

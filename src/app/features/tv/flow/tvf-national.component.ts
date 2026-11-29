@@ -7,7 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../domain/format';
-import { PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TvView } from '../tv.view';
 import { TvfIconComponent } from './tvf-icon.component';
@@ -25,6 +25,7 @@ import { TvfTPipe } from './tvf-t.pipe';
     TvfMoreComponent,
     TvfRingComponent,
     TvfTPipe,
+    DigitsPipe,
   ],
   host: { class: 'tvf-story tvf-nat' },
   template: `@if (view.nat(); as n) {
@@ -45,18 +46,18 @@ import { TvfTPipe } from './tvf-t.pipe';
             <path class="ol" [attr.d]="c.outline"/>
             @for (r of c.regions; track r.id) {<path [class]="r.band" [attr.d]="r.d"/>}
           </svg>
-          @for (m of c.marks; track $index) {<span class="tvf-mark" aria-hidden="true" [style.--x]="m.x" [style.--y]="m.y">{{ m.rank }}</span>}
+          @for (m of c.marks; track $index) {<span class="tvf-mark" aria-hidden="true" [style.--x]="m.x" [style.--y]="m.y">{{ m.rank | digits }}</span>}
         </div>
         <div class="tvf-side">
           @if (view.wide()) {
             <p class="tvf-micro">{{ 'tvfRanking' | tvfT }}</p>
             <ol class="tvf-list tvf-rank-all" [attr.aria-label]="'tvfRanking' | tvfT">
-              @for (r of view.ranking(); track r.id) {<li class="tvf-row" [class]="r.band"><span class="tvf-rank">{{ r.rank }}</span><span class="tvf-row-m"><b>{{ r.name }}</b><span class="tvf-bar"><i [style.--k]="r.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="$index < 3 ? 'tv.lead.' + $index : null">{{ r.t | pct }}</b><small>{{ votes(r.voted) }}</small></span></li>}
+              @for (r of view.ranking(); track r.id) {<li class="tvf-row" [class]="r.band"><span class="tvf-rank">{{ r.rank | digits }}</span><span class="tvf-row-m"><b>{{ r.name }}</b><span class="tvf-bar"><i [style.--k]="r.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="$index < 3 ? 'tv.lead.' + $index : null">{{ r.t | pct }}</b><small>{{ votes(r.voted) }}</small></span></li>}
             </ol>
           } @else {
             <p class="tvf-micro">{{ 'tvfTop' | tvfT }}</p>
             <ol class="tvf-top">
-              @for (l of n.leaders; track $index) {<li [class]="l.band"><span class="tvf-rank">{{ l.rank }}</span><b class="nm">{{ l.name }}</b><b class="tvf-ink" [attr.data-fig]="'tv.lead.' + $index">{{ l.t | pct }}</b></li>}
+              @for (l of n.leaders; track $index) {<li [class]="l.band"><span class="tvf-rank">{{ l.rank | digits }}</span><b class="nm">{{ l.name }}</b><b class="tvf-ink" [attr.data-fig]="'tv.lead.' + $index">{{ l.t | pct }}</b></li>}
             </ol>
           }
           <div class="tvf-legend">@for (b of bands; track b) {<span class="tvf-chip band" [class]="b"><i></i>{{ 'tvfBand-' + b | tvfT }}</span>}</div>

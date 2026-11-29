@@ -42,6 +42,8 @@ import {
 } from './insights.model';
 import { InsightsWilayatComponent } from './insights-wilayat.component';
 import { TouchHold } from '../../../shared/motion/touch-hold';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
+
 const SLIDES = [
   { k: 'gen', t: 'ixGenT', s: 'ixGenS' },
   { k: 'wil', t: 'ixWilT', s: 'ixWilS' },
@@ -58,6 +60,7 @@ const SLIDE_COUNT = SLIDES.length,
     InsightsGenderComponent,
     InsightsWilayatComponent,
     TPipe,
+    DigitsPipe,
   ],
   host: { class: 'ix' },
   templateUrl: './insights.component.html',

@@ -48,11 +48,11 @@
   transition: width $t-1400 var(--ease-expo);
 }
 .mj-gender .bar.m {
-  background: linear-gradient(270deg, var(--male-neon), var(--male));
+  background: linear-gradient(var(--to-end-deg), var(--male-neon), var(--male));
   box-shadow: 0 0 12px color-mix(in srgb, var(--male) 50%, transparent);
 }
 .mj-gender .bar.f {
-  background: linear-gradient(90deg, var(--female), var(--female-deep));
+  background: linear-gradient(var(--to-start-deg), var(--female), var(--female-deep));
   box-shadow: 0 0 12px color-mix(in srgb, var(--female) 45%, transparent);
 }
 .mj-gender .axis {

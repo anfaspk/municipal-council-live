@@ -1,6 +1,8 @@
 import { candInitials, shareOf } from '../count/count';
 import { photoOf } from '../count/reduce';
 import { num, Ref } from '../stats/stats';
+import { digits, pad2 } from '../format';
+import { shownWil } from '../places/places';
 
 
 export interface InterimCandRow {
@@ -67,7 +69,7 @@ export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
     .sort((a, b) => a.pos - b.pos || b.v - a.v);
   return {
     id,
-    name: r?.w?.n || fallbackName,
+    name: shownWil(id, r?.w?.n || fallbackName),
     seats: whole(r?.m),
     votes: num(r?.v),
     candCount: num(r?.cC) ?? cands.length,
@@ -108,7 +110,6 @@ export function interimPhase(from: number | null, to: number | null, now: number
 export function timeLeft(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000)),
     h = Math.floor(s / 3600),
-    m = Math.floor((s % 3600) / 60),
-    two = (n: number) => String(n).padStart(2, '0');
-  return h ? h + ':' + two(m) + ':' + two(s % 60) : m + ':' + two(s % 60);
+    m = Math.floor((s % 3600) / 60);
+  return h ? digits(h) + ':' + pad2(m) + ':' + pad2(s % 60) : digits(m) + ':' + pad2(s % 60);
 }

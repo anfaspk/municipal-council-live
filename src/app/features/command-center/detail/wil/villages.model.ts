@@ -2,6 +2,7 @@ import { normalizeAr } from '../../../../domain/validate/search';
 import { Village } from '../../../../domain/stats/stats';
 import { Band, band, BANDS } from '../../../../domain/stats/turnout';
 import { RankInput } from '../charts/ranked.model';
+import { name } from '../../../../domain/format';
 
 export { normalizeAr };
 
@@ -26,4 +27,4 @@ export function bandCounts(list: readonly Village[]): Record<Band, number> {
 }
 
 export const villageRows = (list: readonly Village[]): RankInput<number>[] =>
-  list.map((v) => ({ id: v.id, name: v.ar, reg: v.reg, voted: v.voted, rank: v.rank }));
+  list.map((v) => ({ id: v.id, name: name(v), reg: v.reg, voted: v.voted, rank: v.rank }));

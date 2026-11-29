@@ -35,7 +35,7 @@
       (click)="toggle(b)"
     >
       <i class="mj-sw" [class]="b"></i><span>{{ 'dtBand.' + b | dtT }}</span
-      ><b class="mj-num">{{ counts()[b] }}</b>
+      ><b class="mj-num">{{ counts()[b] | digits }}</b>
     </button>
   }
   <p class="dt-vcount mj-muted" role="status">

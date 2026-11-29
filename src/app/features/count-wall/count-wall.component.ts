@@ -38,6 +38,9 @@ import { WallScreens } from './wall-screens';
 import { wallAction, wallKey, wallRemote } from './wall-input';
 import { handOffToWinners } from './wall-handoff';
 import { watchPortraits } from '../../shared/ui/portrait';
+import { dirOf, lang } from '../../domain/locale';
+import { name } from '../../domain/format';
+
 @Component({
   selector: 'div.ct-root',
   providers: [{ provide: FRAME_SCOPE, useValue: 'wall' }],
@@ -165,7 +168,7 @@ export class CountWallComponent implements AfterViewInit {
     this.chrome.set(
       chromeOf(this.tvList, this.tvK, this.state, this.play, (i) => this.tvLabel(i), {
         os: reducedMotion(),
-        next: next && next !== 'nat' ? this.feed.gov(next)?.ar : undefined,
+        next: next && next !== 'nat' ? name(this.feed.gov(next)) || undefined : undefined,
       }),
     );
   }
@@ -249,7 +252,7 @@ export class CountWallComponent implements AfterViewInit {
   private tvLabel(k: number): string {
     const key = this.tvList[k]!,
       g = key === 'nat' ? null : this.feed.gov(key);
-    return ct('tvGoTo', { n: k + 1, m: this.tvList.length, name: g ? g.ar : ct('cTvNat') });
+    return ct('tvGoTo', { n: k + 1, m: this.tvList.length, name: g ? name(g) : ct('cTvNat') });
   }
   private tvSay(text: string, polite?: boolean): void {
     const r = this.root.querySelector('.ct-tv .tva-live');
@@ -319,8 +322,8 @@ export class CountWallComponent implements AfterViewInit {
   private mount(k: number): void {
     const root = this.root,
       state = this.state;
-    root.setAttribute('dir', 'rtl');
-    root.setAttribute('lang', 'ar');
+    root.setAttribute('dir', dirOf());
+    root.setAttribute('lang', lang());
     root.setAttribute('aria-label', ct('cLiveCount'));
     this.play.reset();
     this.stage()?.stop();

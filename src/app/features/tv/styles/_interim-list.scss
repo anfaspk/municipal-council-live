@@ -60,11 +60,11 @@
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--rg) 8%, transparent),
     color-mix(in srgb, var(--rg) 40%, transparent)
   );
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transform: scaleX(var(--w));
   animation: tv-int-bar $t-1200 var(--ease-expo) $t-300 both;
   transition: transform $t-600 var(--ease-std);
@@ -116,13 +116,13 @@
 @keyframes tv-int-in {
   from {
     opacity: 0;
-    transform: translateX(22px);
+    transform: translateX(calc(var(--flip) * -22px));
   }
 }
 @keyframes tv-int-swap {
   from {
     opacity: 0;
-    transform: translateX(-28px) scale(0.985);
+    transform: translateX(calc(var(--flip) * 28px)) scale(0.985);
   }
 }
 @keyframes tv-int-pop {

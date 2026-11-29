@@ -1,6 +1,7 @@
 import { ranksOf } from '../../../../domain/rank';
 import { Band, band, turnout } from '../../../../domain/stats/turnout';
 import { clamp, r2 } from './chart';
+import { compareText } from '../../../../domain/locale';
 
 export type RankSort = 'turnout' | 'votes' | 'name';
 export interface RankInput<K> {
@@ -25,8 +26,6 @@ export interface Ranked<K> {
   tick: number | null;
 }
 
-const COLLATOR = new Intl.Collator('ar');
-
 export function rankedModel<K>(
   list: readonly RankInput<K>[],
   sort: RankSort,
@@ -47,7 +46,7 @@ export function rankedModel<K>(
     order = rows.map((r, i) => ({ r, i }));
   order.sort((a, b) =>
     sort === 'name'
-      ? COLLATOR.compare(a.r.name, b.r.name) || a.i - b.i
+      ? compareText(a.r.name, b.r.name) || a.i - b.i
       : sort === 'votes'
         ? b.r.voted - a.r.voted || a.i - b.i
         : b.r.t - a.r.t || a.i - b.i,

@@ -3,6 +3,7 @@ import { fmt, name, pct, pctNum, pts } from '../../../domain/format';
 import { Gov } from '../../../domain/stats/stats';
 import { Band, band, National, turnout } from '../../../domain/stats/turnout';
 import { ringGeom } from '../../../shared/ui/marks';
+import { listSep } from '../../../domain/locale';
 
 export interface GenderRow {
   id: 'registered' | 'votesCast' | 'notVoted';
@@ -52,13 +53,15 @@ function genderRow(
     fmt(m) +
     ' (' +
     pct(pm) +
-    ')، ' +
+    ')' +
+    listSep() +
     t('female') +
     ' ' +
     fmt(f) +
     ' (' +
     pct(100 - pm) +
-    ')، ' +
+    ')' +
+    listSep() +
     t('total') +
     ' ' +
     fmt(total);

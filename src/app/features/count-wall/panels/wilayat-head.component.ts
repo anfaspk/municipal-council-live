@@ -9,15 +9,18 @@ import { ct } from '../../../core/i18n/count-strings';
 import { CGov, CWil, countRace } from '../../../domain/count/count';
 import { STATUS_LABEL } from '../stage/stage-markup';
 import { CountStats } from './panel-parts';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
+import { pctSign } from '../../../domain/format';
 
 @Component({
   selector: 'div.cx-whw',
   templateUrl: './wilayat-head.component.html',
-  imports: [CountStats],
+  imports: [CountStats, DigitsPipe],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WilayatHead {
+  protected readonly pctSign = pctSign();
   readonly revision = input(0);
   readonly governorate = input.required<CGov>();
   readonly wilayat = input.required<CWil>();

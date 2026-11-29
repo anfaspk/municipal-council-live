@@ -56,7 +56,7 @@
           [attr.data-w]="r.name"
           [style.--j]="i"
         >
-          <span class="rk">{{ r.rank }}</span
+          <span class="rk">{{ r.rank | digits }}</span
           ><i class="mj-sw" [class]="r.band" [title]="r.band | t" aria-hidden="true"></i
           ><span class="nm" [title]="r.name"
             ><b>{{ r.name }}</b></span
@@ -95,7 +95,7 @@
           [style.--j]="i"
         >
           @if (r.rk === 1) {}
-          <span class="rk">{{ r.rk }}</span
+          <span class="rk">{{ r.rk | digits }}</span
           ><i class="mj-sw rg" aria-hidden="true" [style.--rg]="shade(r.id)"></i
           ><span class="nm" [title]="r.full"
             ><b>{{ r.short }}</b></span

@@ -187,7 +187,7 @@
     color-mix(in srgb, var(--gold-pale) 38%, transparent),
     transparent
   );
-  transform: translateX(-240%) skewX(-12deg);
+  transform: translateX(calc(var(--flip) * 240%)) skewX(-12deg);
   animation: wn-shine $t-8000 var(--ease-std) $t-2000 infinite;
   pointer-events: none;
 }
@@ -248,11 +248,11 @@
 }
 @keyframes wn-shine {
   0% {
-    transform: translateX(-240%) skewX(-12deg);
+    transform: translateX(calc(var(--flip) * 240%)) skewX(-12deg);
   }
   16%,
   100% {
-    transform: translateX(260%) skewX(-12deg);
+    transform: translateX(calc(var(--flip) * -260%)) skewX(-12deg);
   }
 }
 @keyframes wn-spark {

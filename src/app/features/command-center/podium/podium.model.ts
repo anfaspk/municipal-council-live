@@ -1,4 +1,4 @@
-import { fmt } from '../../../domain/format';
+import { fmt, name } from '../../../domain/format';
 import { Gov } from '../../../domain/stats/stats';
 import { Band, band, turnout } from '../../../domain/stats/turnout';
 
@@ -38,7 +38,7 @@ export function podiumView(govs: readonly Gov[], g: Gov | null, animate: boolean
         .map((x) => ({
           id: x.id,
           rank: 0,
-          name: x.ar,
+          name: name(x),
           sub: '',
           v: total ? (x.voted / total) * 100 : 0,
         }));
@@ -50,6 +50,6 @@ export function podiumView(govs: readonly Gov[], g: Gov | null, animate: boolean
     items,
     animate,
     lead: items[0]?.v || 1,
-    gov: g ? { name: g.ar, band: band(turnout(g)) } : null,
+    gov: g ? { name: name(g), band: band(turnout(g)) } : null,
   };
 }

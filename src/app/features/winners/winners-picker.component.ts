@@ -11,6 +11,8 @@ import { IconComponent } from '../../shared/ui/icon.component';
 import { wt } from './winners-strings';
 import { GovCard, omanMap, titled } from './winners.model';
 import { WnTPipe } from './wn-t.pipe';
+import { pad2 } from '../../domain/format';
+
 const MAP = omanMap();
 @Component({
   selector: 'div.wn-pick[wnPicker]',
@@ -42,7 +44,7 @@ export class WinnersPickerComponent {
     return n ? wt('wilCount', { n }) : '';
   }
   protected two(n: number): string {
-    return String(n).padStart(2, '0');
+    return pad2(n);
   }
   protected sum(c: GovCard): { done: number; all: number } | null {
     const s = this.sums().get(c.apiId);

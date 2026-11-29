@@ -113,9 +113,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--wf-g3), var(--wf-g1));
+  background: linear-gradient(var(--to-start-deg), var(--wf-g3), var(--wf-g1));
   transform: scaleX(var(--p));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .wf-gov-p em {
   display: inline-flex;

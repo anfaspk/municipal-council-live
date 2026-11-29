@@ -360,11 +360,11 @@
 }
 .fl-split-bar i.m {
   background: var(--male);
-  transform-origin: left center;
+  transform-origin: var(--end-x) center;
 }
 .fl-split-bar i.f {
   background: var(--female);
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .fl-more {
   display: flex;

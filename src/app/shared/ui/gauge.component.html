@@ -65,7 +65,8 @@
 <div class="center">
   <div class="mj-micro gold">{{ label() }}</div>
   <div class="big" [attr.data-fig]="fig() || null">
-    <span class="n">0.0</span><small class="u">%</small>
+    <span class="n">{{ zero }}</span
+    ><small class="u">{{ pctSign }}</small>
   </div>
   @if (sub()) {
     <div class="mj-muted sub">{{ sub() }}</div>

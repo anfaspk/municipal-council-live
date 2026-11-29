@@ -1,5 +1,5 @@
 import { t } from '../../../core/i18n/i18n';
-import { fmt, name, pct, pctNum, pctOf } from '../../../domain/format';
+import { dirIso, fmt, hourStr, name, pct, pctNum, pctOf } from '../../../domain/format';
 import { Age, AGE_BANDS, ageLabel, AgeRow } from '../../../domain/stats/age';
 import { Gov, Hour } from '../../../domain/stats/stats';
 import { Band, band, turnout } from '../../../domain/stats/turnout';
@@ -17,7 +17,7 @@ export interface Scope {
 export const HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
 export const WILAYAT_SHOWN = 6;
-const hourLabel = (h: number) => (h < 10 ? '0' : '') + h + ':00';
+const hourLabel = (h: number) => hourStr(h);
 const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
 
 const perHour = (hours: Hour[], k: 'm' | 'f') =>
@@ -164,8 +164,7 @@ export interface AgeView {
   head: string;
 }
 
-const ltr = (s: string) => '\u2066' + s + '\u2069';
-
+const ltr = dirIso;
 function axisTop(n: number): number {
   const p = Math.pow(10, Math.floor(Math.log10(n)));
   return [1, 2, 2.5, 5, 10].find((k) => k * p >= n)! * p;

@@ -4,6 +4,8 @@ import { Age, AgeFields, sumAges } from './age';
 import { stampOf } from './stamp';
 import { num } from '../validate/figure';
 import { cleanText } from '../validate/text';
+import { hourStr } from '../format';
+import { govEn, shownWil, wilEn } from '../places/places';
 
 export interface Counts {
   t: number;
@@ -64,11 +66,13 @@ export interface GovMeta {
   id: string;
   apiId: number;
   ar: string;
+  en?: string | undefined;
 }
 export interface WilRow {
   id: number;
   name: string;
   ar: string;
+  en?: string | undefined;
   reg: number;
   regM: number;
   regF: number;
@@ -242,8 +246,9 @@ export function wilRowsOf(r: RegionResp, prev: readonly WilRow[] = []): WilRow[]
       return kept(
         {
           id: x.w.i,
-          name: n,
+          name: shownWil(x.w.i, n),
           ar: n,
+          en: wilEn(x.w.i),
           reg: reg.t,
           regM: reg.m,
           regF: reg.f,
@@ -280,6 +285,7 @@ export function buildGovs(
           id,
           apiId,
           ar: n,
+          en: govEn(apiId),
           reg: reg.t,
           regM: reg.m,
           regF: reg.f,
@@ -343,6 +349,6 @@ export function hourLabels(from: number, to: number, n: number): string[] {
     const t = Math.round((from + ((to - from) * i) / (n - 1)) * 60),
       h = Math.floor(t / 60) % 24,
       m = t % 60;
-    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    return hourStr(h, m);
   });
 }

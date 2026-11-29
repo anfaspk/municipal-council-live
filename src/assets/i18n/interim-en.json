@@ -1,0 +1,13 @@
+{
+  "irKick": "Preliminary results",
+  "irTag": "Not final",
+  "irCueT": "Announced at {t}",
+  "irCueTNow": "Announced in a moment",
+  "irCueS": "The governorates will appear in the strip below; choose one to follow its results",
+  "irSec": "seconds",
+  "irCueL": "Preliminary results are announced in {n|second}",
+  "irEnds": "Ends in",
+  "irPick": "Choose a governorate",
+  "irNav": "Preliminary results by governorate",
+  "irGo": "{g}: show the preliminary results in presentation mode"
+}

@@ -208,7 +208,7 @@
   block-size: 100%;
   background: color-mix(in srgb, var(--ink) 45%, transparent);
   transform: scaleX(var(--k));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
   transition: transform $t-600 var(--ease-std);
 }
 .cf-cr.other .cf-nm {

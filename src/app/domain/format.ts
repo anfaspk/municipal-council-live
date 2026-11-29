@@ -1,14 +1,38 @@
+import { intlTag, lang } from './locale';
+
 export interface Named {
   ar: string;
+  en?: string | undefined;
 }
 const WHOLE = new Intl.NumberFormat('en-US');
-const MUSCAT_CLOCK = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Muscat',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-});
-export const fmt = (n: number): string => WHOLE.format(Math.round(n));
+const CLOCKS = new Map<string, Intl.DateTimeFormat>();
+
+export const ALM = '\u061C';
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export function shape(s: string): string {
+  if (lang() !== 'ar') return s;
+  const body = s.replace(/[0-9.,]/g, (c) => (c === '.' ? '٫' : c === ',' ? '٬' : AR_DIGITS[+c]!));
+  return /^[+-]/.test(body) ? ALM + body : body;
+}
+export function unshape(s: string): string {
+  return s
+    .replace(/[\u061C\u200E\u200F]/g, '')
+    .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x6f0))
+    .replace(/٫/g, '.')
+    .replace(/٬/g, ',')
+    .replace(/٪/g, '%');
+}
+export const pad2 = (n: number): string => shape(String(n).padStart(2, '0'));
+export const hourStr = (h: number, m = 0): string => pad2(h % 24) + ':' + pad2(m);
+export const dirIso = (s: string): string => (lang() === 'ar' ? '\u2067' : '\u2066') + s + '\u2069';
+export const pctSign = (): string => (lang() === 'ar' ? '٪' : '%');
+export const digits = (n: number): string => shape(String(Math.round(n)));
+
+export const signed = (n: number): string =>
+  shape((n < 0 ? '' : '+') + WHOLE.format(Math.round(n)));
+export const fmt = (n: number): string => shape(WHOLE.format(Math.round(n)));
+
 const EPS = 1e-9;
 const two = (h: number): string => {
   const s = String(Math.abs(h)).padStart(3, '0'),
@@ -27,14 +51,14 @@ export function hundredthsOf(part: number, whole: number): number {
   return q;
 }
 export const LRM = '\u200E';
-const percent = (n: string): string => LRM + n + '%';
-export const pctNum = (x: number): string => two(cutOf(x));
+const percent = (n: string): string => (lang() === 'ar' ? shape(n) + '٪' + ALM : n + '%');
+export const pctNum = (x: number): string => shape(two(cutOf(x)));
 export const pct = (x: number): string => percent(pctNum(x));
 export const pctOf = (part: number, whole: number): string =>
   percent(two(hundredthsOf(part, whole)));
 export const pts = (x: number): string => {
   const h = cutOf(x);
-  return (h < 0 ? '' : '+') + two(h);
+  return shape((h < 0 ? '' : '+') + two(h));
 };
 export function sharePct(x: number | string | null | undefined): string {
   if (x === null || x === undefined || x === '') return '';
@@ -43,7 +67,22 @@ export function sharePct(x: number | string | null | undefined): string {
   const d = ((m[2] ?? '') + '00').slice(0, 2);
   return percent(String(+m[1]!) + (d === '00' ? '' : '.' + d));
 }
-export const clockStr = (ms: number): string => MUSCAT_CLOCK.format(ms);
+export function clockStr(ms: number): string {
+  const tag = intlTag('number');
+  let f = CLOCKS.get(tag);
+  if (!f)
+    CLOCKS.set(
+      tag,
+      (f = new Intl.DateTimeFormat(tag, {
+        timeZone: 'Asia/Muscat',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      })),
+    );
+  return f.format(ms);
+}
+
 const ESC: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
@@ -52,4 +91,5 @@ const ESC: Record<string, string> = {
   "'": '&#39;',
 };
 export const esc = (s: unknown): string => String(s).replace(/[&<>"']/g, (c) => ESC[c]!);
-export const name = (o: Named): string => o.ar;
+export const name = (o: Named | null | undefined): string =>
+  o ? (lang() === 'en' && o.en) || o.ar : '';

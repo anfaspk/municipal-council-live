@@ -7,7 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
-import { pctOf } from '../../../domain/format';
+import { pctOf, pctSign } from '../../../domain/format';
 import { hourLabels, turnoutCurve } from '../../../domain/stats/stats';
 import { band } from '../../../domain/stats/turnout';
 import { CountUpDirective } from '../../../shared/motion/count-up.directive';
@@ -20,6 +20,7 @@ import { DrawerKpiComponent } from './drawer-kpi.component';
 import { barPos, DrawerWilRowComponent } from './drawer-wil-row.component';
 import { deltaText, dSort } from './drawer.model';
 import { DrawerState } from './drawer.state';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 const RING = { size: 120, sw: 9, r: (120 - 9) / 2, c: 2 * Math.PI * ((120 - 9) / 2) };
 
@@ -32,12 +33,14 @@ const RING = { size: 120, sw: 9, r: (120 - 9) / 2, c: 2 * Math.PI * ((120 - 9) /
     DrawerGenderComponent,
     DrawerKpiComponent,
     DrawerWilRowComponent,
+    DigitsPipe,
   ],
   templateUrl: './drawer-overview.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DrawerOverviewComponent {
+  protected readonly pctSign = pctSign();
   readonly pick = output<string>();
   readonly more = output<void>();
   protected readonly ring = RING;

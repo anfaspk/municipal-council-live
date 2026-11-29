@@ -9,11 +9,12 @@ import { IconComponent } from '../../../shared/ui/icon.component';
 import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
 import { DrawToss } from './draw-toss';
 import { TieItem } from './draw.model';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'section[cxdStage]',
   templateUrl: './draw-stage.component.html',
-  imports: [IconComponent, RaceAvatarComponent],
+  imports: [IconComponent, RaceAvatarComponent, DigitsPipe],
   host: {
     class: 'cxd-stage',
     '[attr.aria-label]': "text('cxTossL', { w: item().name })",

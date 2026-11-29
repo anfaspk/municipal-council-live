@@ -153,7 +153,7 @@
   block-size: 100%;
   background: var(--gold-ink);
   transform: scaleX(0);
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .cf-prog li.done i {
   transform: none;
@@ -184,7 +184,7 @@
   gap: $sp-6;
   padding-inline: $sp-10;
   border-radius: var(--radius-pill);
-  color: var(--live);
+  color: var(--live-ink);
   background: color-mix(in srgb, var(--live) 14%, transparent);
   font-size: $fs-12;
   font-weight: 600;
@@ -198,6 +198,9 @@
   inline-size: 8px;
   block-size: 8px;
   border-radius: $radius-round;
+  background: var(--live);
+}
+.cf-live.stale i {
   background: currentcolor;
 }
 

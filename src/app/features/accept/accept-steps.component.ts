@@ -8,13 +8,14 @@ import {
 import { TieStage } from '../../domain/conflict/conflict';
 import { AcceptGlyphComponent } from './accept-glyph.component';
 import { CaTPipe } from './ca-t.pipe';
+import { DigitsPipe } from '../../shared/ui/format.pipes';
 
 const STEPS = ['caStep1', 'caStep2', 'caStep3', 'caStep4'];
 const AT: Record<TieStage, number> = { prep: 0, ready: 0, notified: 1, resolving: 2, resolved: 4 };
 
 @Component({
   selector: 'section.ca-steps[caSteps]',
-  imports: [AcceptGlyphComponent, CaTPipe],
+  imports: [AcceptGlyphComponent, CaTPipe, DigitsPipe],
   host: { '[style.--p]': 'fill()' },
   template: `
     <h2 class="ca-sec-t">{{ 'caSteps' | caT }}</h2>
@@ -25,7 +26,7 @@ const AT: Record<TieStage, number> = { prep: 0, ready: 0, notified: 1, resolving
             @if (i < at()) {
               <svg caGlyph="check"></svg>
             } @else {
-              <b>{{ i + 1 }}</b>
+              <b>{{ i + 1 | digits }}</b>
             }
           </i>
           <span class="ca-step-l">{{ s | caT }}</span>

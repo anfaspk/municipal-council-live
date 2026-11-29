@@ -1,5 +1,5 @@
 import { GEO } from '../../../domain/geo/geo.data';
-import { pctNum } from '../../../domain/format';
+import { pad2, pctNum } from '../../../domain/format';
 import { Band } from '../../../domain/stats/turnout';
 import { sparkGeom } from '../../../shared/ui/marks';
 import { f2, TvBox } from '../tv-geometry';
@@ -128,5 +128,5 @@ export function hoursSpark(
   let acc = 0;
   const cum = rows.map((x) => (acc += x.v)),
     g = sparkGeom(cum, w, h, { min: 0 });
-  return { d: g.d, area: g.area, from: String(rows[0]!.h).padStart(2, '0') + ':00' };
+  return { d: g.d, area: g.area, from: pad2(rows[0]!.h) + ':' + pad2(0) };
 }

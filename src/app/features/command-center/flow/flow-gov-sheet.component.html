@@ -2,7 +2,7 @@
   <div class="fl-gs-head">
     <div class="fl-gs-name">
       <small>{{ 'flGov' | flT }}</small>
-      <h2>{{ h.ar }}</h2>
+      <h2>{{ h.name }}</h2>
       <div class="fl-chips">
         <span class="fl-chip">{{ 'flRankOf' | flT: { r: h.rank, n: h.n } }}</span
         ><span class="fl-chip band" [class]="h.band"
@@ -89,9 +89,9 @@
           <ol class="fl-plain">
             @for (w of wils(); track w.id) {
               <li class="fl-prow">
-                <span class="fl-rank" [class]="w.band">{{ w.rank }}</span
+                <span class="fl-rank" [class]="w.band">{{ w.rank | digits }}</span
                 ><span class="fl-row-main"
-                  ><b>{{ w.ar }}</b
+                  ><b>{{ w.name }}</b
                   ><span class="fl-track" aria-hidden="true"
                     ><span
                       class="fl-fill"
@@ -104,8 +104,8 @@
                 ><button
                   type="button"
                   class="fl-btn icon quiet"
-                  [attr.aria-label]="'flWilOpen' | flT: { w: w.ar }"
-                  [title]="'flWilOpen' | flT: { w: w.ar }"
+                  [attr.aria-label]="'flWilOpen' | flT: { w: w.name }"
+                  [title]="'flWilOpen' | flT: { w: w.name }"
                   (click)="openPage(w.id)"
                 >
                   <svg flIcon="out"></svg>
@@ -132,7 +132,7 @@
             ><span>{{ 'flPickWil' | flT }}</span
             ><select [attr.aria-label]="'flPickWilL' | flT" (change)="pickWil($event)">
               @for (w of wils(); track w.id) {
-                <option [value]="w.id" [selected]="w.id === vilWid()">{{ w.ar }}</option>
+                <option [value]="w.id" [selected]="w.id === vilWid()">{{ w.name }}</option>
               }</select
             ><svg flIcon="down"></svg
           ></label>
@@ -146,9 +146,9 @@
                     [attr.aria-expanded]="vid() === v.id"
                     (click)="toggleVil(v.id)"
                   >
-                    <span class="fl-rank" [class]="v.band">{{ v.rank }}</span
+                    <span class="fl-rank" [class]="v.band">{{ v.rank | digits }}</span
                     ><span class="fl-row-main"
-                      ><b>{{ v.ar }}</b
+                      ><b>{{ v | name }}</b
                       ><span class="fl-track" aria-hidden="true"
                         ><span
                           class="fl-fill"

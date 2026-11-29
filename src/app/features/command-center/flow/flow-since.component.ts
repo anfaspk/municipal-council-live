@@ -17,6 +17,7 @@ import { FlIconComponent } from './fl-icon.component';
 import { FlTPipe } from './fl-t.pipe';
 import { fl } from './flow-strings';
 import { SINCE_AFTER, SINCE_SHOW, sinceOf, type SinceLine, type SinceSnap } from './since.model';
+import { listSep } from '../../../domain/locale';
 
 @Component({
   selector: 'div[flSince]',
@@ -63,7 +64,9 @@ export class FlowSinceComponent {
         if (!s.lines.length) return;
         this.lines.set(s.lines);
         this.view.moved.set(new Set(s.moved));
-        this.said.emit(fl('flSinceT') + ': ' + s.lines.map((l) => fl(l.key, l.params)).join('، '));
+        this.said.emit(
+          fl('flSinceT') + ': ' + s.lines.map((l) => fl(l.key, l.params)).join(listSep()),
+        );
         clearTimeout(this.shut);
         this.shut = setTimeout(() => this.close(), SINCE_SHOW);
       });

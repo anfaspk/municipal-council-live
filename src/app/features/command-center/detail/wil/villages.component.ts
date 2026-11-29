@@ -19,13 +19,14 @@ import { dt } from '../detail-strings';
 import { DetailState } from '../detail.state';
 import { DtTPipe } from '../dt-t.pipe';
 import { bandCounts, filterVillages, villageRows } from './villages.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 const SORTS: readonly RankSort[] = ['turnout', 'votes', 'name'];
 const SKELETON = [0, 1, 2, 3, 4, 5, 6, 7];
 
 @Component({
   selector: 'div.dt-vils',
-  imports: [DtTPipe, IconComponent, RankedListComponent, SegComponent],
+  imports: [DtTPipe, IconComponent, RankedListComponent, SegComponent, DigitsPipe],
   templateUrl: './villages.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

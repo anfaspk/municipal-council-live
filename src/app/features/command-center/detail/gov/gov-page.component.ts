@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
-import { pct } from '../../../../domain/format';
+import { name, pct } from '../../../../domain/format';
 import { Counts } from '../../../../domain/stats/stats';
 import { band, turnout } from '../../../../domain/stats/turnout';
 import { SegComponent, SegItem } from '../../../../shared/ui/seg.component';
@@ -26,10 +26,13 @@ import { RhythmComponent } from '../parts/rhythm.component';
 import { GlanceComponent } from './glance.component';
 import { glanceModel, natTurnout } from './gov.model';
 import { RegionCardComponent } from './region-card.component';
+import { NamePipe } from '../../../../shared/ui/format.pipes';
+
 const SORTS: readonly RankSort[] = ['turnout', 'votes', 'name'];
 @Component({
   selector: 'div[dtGovPage]',
   imports: [
+    NamePipe,
     AgeBarsComponent,
     CompareComponent,
     DtTPipe,
@@ -64,7 +67,7 @@ export class GovPageComponent {
   protected readonly cmp = computed(() => {
     const g = this.gov();
     return compareModel([
-      { key: 'self', label: g?.ar ?? '…', t: g ? this.t() : null },
+      { key: 'self', label: name(g) || '…', t: g ? this.t() : null },
       { key: 'nat', label: dt('dtNatL'), t: natTurnout(this.stats.national()) },
     ]);
   });

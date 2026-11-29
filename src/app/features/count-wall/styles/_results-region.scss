@@ -71,7 +71,7 @@
   top: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(var(--to-start-deg), transparent, var(--gold), transparent);
 }
 .cxr-c::after {
   content: '';
@@ -84,17 +84,17 @@
     color-mix(in srgb, var(--gold) 16%, transparent) 50%,
     transparent 60%
   );
-  translate: -110% 0;
+  translate: calc(var(--flip) * 110%) 0;
   animation: cxr-glint 7s ease-in-out infinite;
   animation-delay: calc(1.4s + var(--j, 0) * 0.35s);
 }
 @keyframes cxr-glint {
   0%,
   82% {
-    translate: -110% 0;
+    translate: calc(var(--flip) * 110%) 0;
   }
   100% {
-    translate: 110% 0;
+    translate: calc(var(--flip) * -110%) 0;
   }
 }
 .cxr-c.hov {
@@ -173,7 +173,7 @@
 .cxr-c .go svg {
   width: 16px;
   height: 16px;
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .cxr-c .ws {
   display: grid;
@@ -261,8 +261,8 @@
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold), var(--gold-glow));
-  transform-origin: 100% 50%;
+  background: linear-gradient(var(--to-start-deg), var(--gold), var(--gold-glow));
+  transform-origin: var(--start-x) 50%;
 }
 .cxr-grid.many {
   gap: 10px;
@@ -339,13 +339,13 @@
 @keyframes cxr-win {
   from {
     opacity: 0;
-    translate: -18px 0;
+    translate: calc(var(--flip) * 18px) 0;
   }
 }
 @keyframes cxr-win-r {
   from {
     opacity: 0;
-    translate: 18px 0;
+    translate: calc(var(--flip) * -18px) 0;
   }
 }
 .cx-pv.cx-in .cxr-w .bar s {

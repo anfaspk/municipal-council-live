@@ -15,6 +15,10 @@ import { LOGO, LOGO_DARK, logoFor, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/
 import { HorizonComponent } from '../../shared/ui/horizon.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { loadTheme, themeOf } from '../command-center/theme-pref';
+import { dirOf, intlTag, lang } from '../../domain/locale';
+import { hourStr, pad2 } from '../../domain/format';
+import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+
 const STR = {
   title: t('cdnTitle'),
   moi: t('moiLogoAlt'),
@@ -27,30 +31,32 @@ const STR = {
   full: t('full'),
   fullOff: t('fullOff'),
 };
-const DATE = new Intl.DateTimeFormat('ar-u-nu-latn', {
+const DATE = new Intl.DateTimeFormat(intlTag('number'), {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
   timeZone: 'Asia/Muscat',
 });
-const two = (n: number) => (n < 10 ? '0' : '') + n;
+const two = pad2;
+
 @Component({
   selector: 'app-countdown',
-  imports: [AmbientComponent, HorizonComponent, IconComponent],
+  imports: [AmbientComponent, HorizonComponent, IconComponent, LangSwitchComponent],
   host: {
     class: 'mj-root mj-countdown',
     '[class.cdn-flow]': 'flow()',
     '[attr.data-form]': 'flow() ? "flow" : null',
     '[attr.data-fx]': 'flow() ? viewport.fx() : null',
     '[attr.data-theme]': 'theme()',
-    dir: 'rtl',
-    lang: 'ar',
+    '[attr.dir]': 'pageDir',
+    '[attr.lang]': 'pageLang',
     '(document:keydown)': 'onKey($event)',
   },
   template: `
     <div class="mj-ambient"></div>
     <div class="mj-horizon"></div>
     @if (full.offered()) {<button class="mj-btn icon cdn-full" type="button" [title]="full.on() ? s().fullOff : s().full" [attr.aria-label]="full.on() ? s().fullOff : s().full" (click)="full.toggle()"><svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg></button>}
+    <button mjLang class="mj-btn cdn-lang"></button>
     <main class="cdn-in">
       <span class="cdn-logos"><img [attr.src]="logos().moi.src" [attr.srcset]="logos().moi.srcset" [alt]="s().moi" decoding="async" width="790" height="875"><i aria-hidden="true"></i><img [attr.src]="logos().el.src" [attr.srcset]="logos().el.srcset" [alt]="s().title" decoding="async" width="1000" height="1082"></span>
       <h1 class="cdn-title">{{ s().title }}</h1>
@@ -69,6 +75,8 @@ const two = (n: number) => (n < 10 ? '0' : '') + n;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountdownComponent {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   private readonly clock = inject(ServerClock);
   protected readonly viewport = inject(ViewportState);
   protected readonly full = inject(Fullscreen);
@@ -116,7 +124,7 @@ export class CountdownComponent {
     const o = new Date(ms + 4 * 3600 * 1000);
     return t('cdnAt', {
       d: DATE.format(ms),
-      t: two(o.getUTCHours()) + ':' + two(o.getUTCMinutes()),
+      t: hourStr(o.getUTCHours(), o.getUTCMinutes()),
     });
   });
 }

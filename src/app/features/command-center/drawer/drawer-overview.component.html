@@ -10,7 +10,7 @@
           [countDuration]="1000"
           [countGroup]="'ov'"
         ></b
-        ><small>%</small>
+        ><small>{{ pctSign }}</small>
       </div>
       <div class="dw-chips">
         <span class="mj-chip sm" [class.up]="v.delta >= 0" [class.down]="v.delta < 0">{{
@@ -43,8 +43,8 @@
       </svg>
       <div class="dw-rr">
         <span class="mj-micro">{{ 'rank' | t }}</span
-        ><b class="mj-num">#{{ v.rank }}</b
-        ><span class="of mj-num">/ {{ v.of }}</span>
+        ><b class="mj-num">#{{ v.rank | digits }}</b
+        ><span class="of mj-num">/ {{ v.of | digits }}</span>
       </div>
     </div>
   </div>

@@ -23,6 +23,9 @@ import { compareModel, flowModel } from '../parts/place.model';
 import { RateComponent } from '../parts/rate.component';
 import { LocatorCardComponent } from '../wil/locator-card.component';
 import { NO_AGES, vilAges, vilTurnout } from './vil.model';
+import { NamePipe } from '../../../../shared/ui/format.pipes';
+import { name } from '../../../../domain/format';
+
 type Shown = VillageDetail | undefined;
 const SKEL = [0, 1, 2, 3, 4, 5],
   SKEL3 = [0, 1, 2],
@@ -30,6 +33,7 @@ const SKEL = [0, 1, 2, 3, 4, 5],
 @Component({
   selector: 'div[dtVilPage]',
   imports: [
+    NamePipe,
     AgeBarsComponent,
     ColsComponent,
     CompareComponent,
@@ -83,7 +87,7 @@ export class VilPageComponent {
   });
   protected readonly cmp = computed(() =>
     compareModel([
-      { key: 'self', label: this.row()?.ar ?? '…', t: this.turnoutNow() },
+      { key: 'self', label: name(this.row()) || '…', t: this.turnoutNow() },
       { key: 'up', label: this.wil()?.name ?? '…', t: this.wilT() },
       { key: 'nat', label: dt('dtNatL'), t: natTurnout(this.stats.national()) },
     ]),
@@ -98,7 +102,7 @@ export class VilPageComponent {
   });
   protected readonly none = computed(() => this.data()?.voted.t === 0);
   protected readonly places = computed(() =>
-    (this.villages() ?? []).map((v) => ({ id: v.id, name: v.ar, t: v.t })),
+    (this.villages() ?? []).map((v) => ({ id: v.id, name: name(v), t: v.t })),
   );
   protected sibling(vil: number): void {
     this.detail.sibling({ gov: this.gid(), wil: this.wid(), vil });

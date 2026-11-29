@@ -9,7 +9,7 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
-import { fmt, pct } from '../../../../domain/format';
+import { fmt, name, pct } from '../../../../domain/format';
 import type { Village } from '../../../../domain/stats/stats';
 import { colsModel } from '../../detail/parts/cols.model';
 import { FpTPipe } from './fp-t.pipe';
@@ -33,7 +33,7 @@ export class PageColsComponent {
   readonly pick = output<number>();
   protected readonly model = computed(() =>
     colsModel(
-      this.villages().map((v) => ({ id: v.id, name: v.ar, t: v.t })),
+      this.villages().map((v) => ({ id: v.id, name: name(v), t: v.t })),
       this.current(),
       this.wturnout(),
     ),

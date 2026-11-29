@@ -80,11 +80,11 @@
 }
 .ix-gmeter .m {
   background: var(--male);
-  transform-origin: left;
+  transform-origin: var(--end-x);
 }
 .ix-gmeter .f {
   background: var(--female);
-  transform-origin: right;
+  transform-origin: var(--start-x);
 }
 .ix-gpc {
   display: flex;
@@ -138,19 +138,19 @@
 }
 .ix-gb.m i {
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     var(--male-neon),
     color-mix(in srgb, var(--male) 34%, transparent)
   );
-  transform-origin: left;
+  transform-origin: var(--end-x);
 }
 .ix-gb.f i {
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--female) 34%, transparent),
     var(--female)
   );
-  transform-origin: right;
+  transform-origin: var(--start-x);
 }
 .ix-gb.m.pk i {
   box-shadow: 0 0 10px color-mix(in srgb, var(--male-neon) 55%, transparent);

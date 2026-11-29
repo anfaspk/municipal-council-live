@@ -64,7 +64,8 @@
         [title]="h.prev ? ('dtPrev' | dtT: { p: h.prev.name }) : ''"
         (click)="h.prev && go(h.prev.at, true)"
       >
-        <svg [mjIcon]="'next'"></svg><span>{{ h.prev?.name ?? ('dtPrev0' | dtT) }}</span>
+        <svg class="mj-turn" [mjIcon]="'next'"></svg
+        ><span>{{ h.prev?.name ?? ('dtPrev0' | dtT) }}</span>
       </button>
       <button
         type="button"
@@ -75,7 +76,7 @@
         (click)="h.next && go(h.next.at, true)"
       >
         <span>{{ h.next?.name ?? ('dtNext0' | dtT) }}</span
-        ><svg [mjIcon]="'prev'"></svg>
+        ><svg class="mj-turn" [mjIcon]="'prev'"></svg>
       </button>
     </div>
     @let gt = gaugeT();
@@ -83,7 +84,7 @@
       <div
         class="gwrap dt-hgauge"
         [size]="gauge"
-        [label]="'dtKind.' + h.level | dtT"
+        [label]="'dtGauge.' + h.level | dtT"
         [sub]="h.title ?? ''"
         [value]="gt"
         [gid]="'dtg'"

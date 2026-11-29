@@ -33,6 +33,8 @@ import { wt } from './winners-strings';
 import { SCENE_IMG, stepIndex, WIL_STEP, winnersKey } from './winners.model';
 import { WinnersView } from './winners.view';
 import { WnTPipe } from './wn-t.pipe';
+import { listSep } from '../../domain/locale';
+import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 
 @Component({
   selector: 'div.wn-root',
@@ -42,6 +44,7 @@ import { WnTPipe } from './wn-t.pipe';
     WinnersRegionComponent,
     WinnersSkyComponent,
     WnTPipe,
+    LangSwitchComponent,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'winners' }, WinnerPhotos, WinnersView],
   host: {
@@ -231,7 +234,9 @@ export class WinnersComponent {
     const w = this.wils()[this.cur()];
     if (!w) return;
     this.say.set(
-      w.name + ': ' + (w.published ? w.winners.map((c) => c.name).join('، ') : wt('wnPending')),
+      w.name +
+        ': ' +
+        (w.published ? w.winners.map((c) => c.name).join(listSep()) : wt('wnPending')),
     );
   }
 

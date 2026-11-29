@@ -75,9 +75,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--wf-g3), var(--wf-g1));
+  background: linear-gradient(var(--to-start-deg), var(--wf-g3), var(--wf-g1));
   transform: scaleX(var(--w));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .wf-tally.full :is(b, span) {
   color: var(--declared);
@@ -161,7 +161,7 @@
 }
 .wf-wil.on {
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     color-mix(in srgb, var(--gold) 22%, transparent),
     color-mix(in srgb, var(--gold) 8%, transparent)
   );

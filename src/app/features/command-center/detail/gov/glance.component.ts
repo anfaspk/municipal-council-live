@@ -12,13 +12,15 @@ import { ChartDirective } from '../charts/chart-tip';
 import { dt } from '../detail-strings';
 import { DtTPipe } from '../dt-t.pipe';
 import { Glance } from './gov.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
+
 @Component({
   selector: 'div.dt-glance',
-  imports: [ChartDirective, DtTPipe],
+  imports: [ChartDirective, DtTPipe, DigitsPipe],
   template: `@let m = model();
 <div class="dt-gn-bar" [dtChart]="summary()" [dtTips]="tips()" #c="dtChart">
   @for (s of m.strip.segs; track s.band; let i = $index) {
-    <span class="dt-gn-seg" [class]="s.band" [class.on]="c.active() === i" [attr.data-i]="i" [style.--x]="s.x" [style.--w]="s.w"><b class="mj-num">{{ s.n }}</b></span>
+    <span class="dt-gn-seg" [class]="s.band" [class.on]="c.active() === i" [attr.data-i]="i" [style.--x]="s.x" [style.--w]="s.w"><b class="mj-num">{{ s.n | digits }}</b></span>
   }
 </div>
 <ul class="dt-gn-key" aria-hidden="true">

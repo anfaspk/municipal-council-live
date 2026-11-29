@@ -5,6 +5,7 @@
 @layer tokens {
   @include meta.load-css('styles/tokens');
   @include meta.load-css('styles/gov-colors');
+  @include meta.load-css('styles/direction');
 }
 @layer base {
   @include meta.load-css('styles/fonts');

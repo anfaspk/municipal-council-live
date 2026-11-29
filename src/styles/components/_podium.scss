@@ -1,3 +1,4 @@
+@use '../mixins';
 @use '../scales' as *;
 
 .mj-podium {
@@ -21,11 +22,15 @@
 }
 .mj-pod .who {
   margin-bottom: $sp-6;
+  @include mixins.lang(en) {
+    margin-bottom: $sp-12;
+  }
 }
 .mj-pod .who b {
   display: block;
-  font: 600 #{$fs-15}/ 20px var(--font-arabic);
-  white-space: nowrap;
+  font: 600 #{$fs-15}/ 17px var(--font-arabic);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .mj-pod .who span {
   font-size: $fs-11;
@@ -94,6 +99,7 @@
 .mj-runner .rr .n b {
   display: block;
   font: 600 #{$fs-14}/ 18px var(--font-arabic);
+  overflow-wrap: anywhere;
 }
 .mj-runner .rr .n span {
   font-size: $fs-11;
@@ -113,7 +119,7 @@
   border-radius: $r-4;
   width: 100%;
   transform: translateX(calc(var(--sb-dir) * (100% - min(var(--w, 0%), 100%))));
-  --sb-dir: 1;
+  --sb-dir: calc(-1 * var(--flip));
 }
 .mj-runner .rr .v {
   font: 700 $fs-14 var(--font-display);

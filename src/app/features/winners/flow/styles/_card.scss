@@ -175,9 +175,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--wf-g3), var(--wf-g2));
+  background: linear-gradient(var(--to-start-deg), var(--wf-g3), var(--wf-g2));
   transform: scaleX(var(--w));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .wf-cshare {
   position: absolute;

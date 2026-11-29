@@ -15,6 +15,8 @@ const PATHS = {
   down: 'M6 9l6 6 6-6',
   back: 'M15 6l-6 6 6 6',
   pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7',
+  globe:
+    'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3.5 9h17M3.5 15h17M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9',
   full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   unfull: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -22,12 +24,14 @@ const PATHS = {
   ballot: 'M4 10h16v10H4zM8 10V4h8v6M10 14h4',
 } as const;
 export type TvfIconName = keyof typeof PATHS;
+const TURN: ReadonlySet<TvfIconName> = new Set(['back']);
 const FILLED: ReadonlySet<TvfIconName> = new Set(['play']);
 
 @Component({
   selector: 'svg[tvfIcon]',
   host: {
     class: 'tvf-ic',
+    '[class.mj-turn]': 'turn()',
     '[class.fill]': 'filled()',
     viewBox: '0 0 24 24',
     'aria-hidden': 'true',
@@ -39,6 +43,7 @@ const FILLED: ReadonlySet<TvfIconName> = new Set(['play']);
 })
 export class TvfIconComponent {
   readonly tvfIcon = input.required<TvfIconName>();
+  protected readonly turn = computed(() => TURN.has(this.tvfIcon()));
   protected readonly d = computed(() => PATHS[this.tvfIcon()]);
   protected readonly filled = computed(() => FILLED.has(this.tvfIcon()));
 }

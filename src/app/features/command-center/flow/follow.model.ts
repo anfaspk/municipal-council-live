@@ -1,5 +1,5 @@
 import { countRace, type CGov, type CSt, type CWil } from '../../../domain/count/count';
-import { pct, pctOf } from '../../../domain/format';
+import { name, pct, pctOf } from '../../../domain/format';
 import { ranksOf } from '../../../domain/rank';
 import type { Gov } from '../../../domain/stats/stats';
 import { band, turnout, type Band } from '../../../domain/stats/turnout';
@@ -45,8 +45,8 @@ export function followVote(f: Follow, govs: readonly Gov[]): FollowVote | null {
   const t = turnout(p),
     ranks = ranksOf(list, (x) => turnout(x));
   return {
-    name: p.ar,
-    within: f.wil === null ? null : g.ar,
+    name: name(p),
+    within: f.wil === null ? null : name(g),
     t,
     pct: pct(t),
     band: band(t),
@@ -87,14 +87,14 @@ export function followCount(f: Follow, govs: readonly CGov[]): FollowCount | nul
     ? 'count'
     : ORDER[Math.min(...ws.map((w) => ORDER.indexOf(w.st)))]!;
   return {
-    name: one ? one.ar : g.ar,
+    name: one ? name(one) : name(g),
     st,
     counted,
     cast,
     pct: pctOf(counted, cast),
     k: cast ? Math.min(1, counted / cast) : 0,
     seats: one ? one.seats : 0,
-    holders: one ? countRace(one).top.map((c, i) => ({ seat: i + 1, name: c.ar, v: c.v })) : [],
+    holders: one ? countRace(one).top.map((c, i) => ({ seat: i + 1, name: name(c), v: c.v })) : [],
     done: ws.filter((w) => w.st === 'pend' || w.st === 'decl').length,
     n: ws.length,
   };

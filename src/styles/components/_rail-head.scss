@@ -69,12 +69,12 @@
     transform $t-500 var(--ease-spring),
     background var(--dur-micro),
     box-shadow var(--dur-micro);
-  --rdir: -1;
+  --rdir: var(--flip);
 }
 .mr-back svg {
   width: 16px;
   height: 16px;
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .mj-cc.cc-drill .mr-back {
   opacity: 1;

@@ -1,3 +1,5 @@
+import { digits } from '../../domain/format';
+
 export function ringGeom(p: number, size: number, sw: number) {
   const r = (size - sw) / 2,
     c = 2 * Math.PI * r;
@@ -7,7 +9,7 @@ export function ringGeom(p: number, size: number, sw: number) {
     r,
     dash: ((c * p) / 100).toFixed(2) + ' ' + c.toFixed(2),
     rot: 'rotate(-90 ' + size / 2 + ' ' + size / 2 + ')',
-    text: Math.round(p),
+    text: digits(p),
   };
 }
 export function sparkGeom(

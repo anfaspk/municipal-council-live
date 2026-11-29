@@ -59,7 +59,7 @@
       </main>
       <footer class="wf-foot">
         @if (wil()?.published) {<p class="wf-official"><svg wfIcon="check"></svg>{{ 'wnOfficial' | wfT }}</p>} @else {<span></span>}
-        @if (next(); as n) {<button type="button" class="wf-next" [attr.aria-label]="'wfNextL' | wfT: { w: n.name }" (click)="move(1)"><span>{{ 'wfNext' | wfT }}</span><b>{{ n.name }}</b><svg wfIcon="go"></svg></button>}
+        @if (next(); as n) {<button type="button" class="wf-next" (click)="move(1)"><span>{{ 'wfNext' | wfT }}</span> <b>{{ n.name }}</b><svg wfIcon="go"></svg></button>}
       </footer>
     </div>
     @if (comp() === 'sign') {
@@ -81,6 +81,7 @@
       <div wfWils [card]="c" [govs]="view.cards()" [wils]="wils()" [cur]="cur()" [tally]="view.tally()" (choose)="choose($event, true)" (pickGov)="pick($event, 'side')"></div>
     } @else if (sheet() === 'menu') {
       <div class="wf-menu">
+        <button mjLang="wf-lang-l" class="wf-opt"><svg wfIcon="globe"></svg></button>
         @if (full.offered()) {<button type="button" class="wf-opt" (click)="sheet.set(null); full.toggle()"><svg [wfIcon]="full.on() ? 'unfull' : 'full'"></svg><b>{{ (full.on() ? 'fullOff' : 'wnFull') | wfT }}</b></button>}
         <button type="button" class="wf-opt" (click)="show('dashboard')"><svg wfIcon="grid"></svg><b>{{ 'wfDash' | wfT }}</b></button>
       </div>

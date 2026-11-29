@@ -1,5 +1,6 @@
 import type { Screen } from '../../../core/screen/screen-prefs';
-import { fmt, pct, pctNum } from '../../../domain/format';
+import { fmt, hourStr, name, pct, pctNum } from '../../../domain/format';
+import { compareText } from '../../../domain/locale';
 import type { Gov, Hour } from '../../../domain/stats/stats';
 import { band, turnout, type Band } from '../../../domain/stats/turnout';
 
@@ -10,7 +11,7 @@ export const GOV_SORTS: readonly GovSort[] = ['turnout', 'votes', 'name'];
 export interface GovRow {
   id: string;
   apiId: number;
-  ar: string;
+  name: string;
   rank: number;
   t: number;
   pct: string;
@@ -29,7 +30,7 @@ export function govRows(
     return {
       id: g.id,
       apiId: g.apiId,
-      ar: g.ar,
+      name: name(g),
       rank: rankOf(g.id),
       t,
       pct: pct(t),
@@ -39,7 +40,7 @@ export function govRows(
     };
   });
   if (sort === 'votes') return rows.sort((a, b) => b.voted - a.voted || a.rank - b.rank);
-  if (sort === 'name') return rows.sort((a, b) => a.ar.localeCompare(b.ar, 'ar'));
+  if (sort === 'name') return rows.sort((a, b) => compareText(a.name, b.name));
   return rows;
 }
 
@@ -59,7 +60,7 @@ export function sparkOf(hours: readonly Hour[], w = 320, h = 40): Spark {
   const pts = cum.map(at);
   if (cum.length === 1) pts.push(w.toFixed(1) + ',' + (4).toFixed(1));
   const first = rows[0]!.h;
-  return { points: pts.join(' '), from: (first < 10 ? '0' : '') + first + ':00' };
+  return { points: pts.join(' '), from: hourStr(first) };
 }
 
 export const RING_R = 44;

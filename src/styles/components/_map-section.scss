@@ -54,6 +54,11 @@
 }
 .map-rail .mj-row .nm b {
   font-size: $fs-13;
+  @include mixins.lang(en) {
+    white-space: normal;
+    line-height: 15px;
+    @include mixins.lines(2);
+  }
 }
 .map-rail .mj-crown {
   top: 50%;

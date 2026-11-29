@@ -76,7 +76,7 @@
   block-size: 100%;
   background: var(--gold-ink);
   transform: scaleX(0);
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .tvf-prog li.done i {
   transform: none;

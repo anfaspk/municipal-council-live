@@ -14,16 +14,17 @@ import { cf } from './cf-strings';
 import { CfTPipe } from './cf-t.pipe';
 import { ST_KEY } from './count-flow.model';
 import { CountView } from './count.view';
+import { NamePipe } from '../../../shared/ui/format.pipes';
 
 const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
 
 @Component({
   selector: 'section[cfWil]',
-  imports: [CfBoardComponent, CfIconComponent, CfRingComponent, CfTPipe],
+  imports: [NamePipe, CfBoardComponent, CfIconComponent, CfRingComponent, CfTPipe],
   host: { class: 'cf-page cf-wil' },
   template: `@if (view.wil(); as w) {
     @let h = view.head()!;
-    <header class="cf-ph"><p class="cf-kind">{{ 'cfKindWil' | cfT }}</p><h1 class="cf-name" tabindex="-1">{{ w.ar }}</h1>
+    <header class="cf-ph"><p class="cf-kind">{{ 'cfKindWil' | cfT }}</p><h1 class="cf-name" tabindex="-1">{{ w | name }}</h1>
       <div class="cf-chips"><span [class]="'cf-chip cf-st ' + h.st"><i class="cf-dot" aria-hidden="true"></i>{{ st[h.st] | cfT }}</span>@if (h.seats) {<span class="cf-chip">{{ 'cxSeatsN' | cfT: { s: h.seats } }}</span>}<span class="cf-chip">{{ 'cCandCount' | cfT: { n: h.cands } }}</span></div></header>
     <div class="cf-card cf-headcard">
       <div class="cf-ringrow"><div [cfRing]="h.k"><b class="cf-ring-fig">{{ h.p }}</b></div>
@@ -38,7 +39,7 @@ const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
     @if (view.tie(); as t) {
       <div class="cf-tieline" [class.drawn]="t.state === 'drawn'">
         <b>{{ tieText() }}</b><small>{{ tieSub() }}</small>
-        <button type="button" class="cf-btn gold" [attr.aria-label]="'cxTossGoL' | cfT: { w: w.ar }" (click)="draw.emit()"><svg cfIcon="play"></svg>{{ 'cxTossGo' | cfT }}</button>
+        <button type="button" class="cf-btn gold" [attr.aria-label]="'cxTossGoL' | cfT: { w: (w | name) }" (click)="draw.emit()"><svg cfIcon="play"></svg>{{ 'cxTossGo' | cfT }}</button>
       </div>
     }
     @if (view.board(); as b) {

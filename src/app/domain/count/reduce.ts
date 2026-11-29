@@ -2,6 +2,7 @@ import { GEO } from '../geo/geo.data';
 import { LARGE_PHOTOS } from '../photo-size';
 import { num, placeName, Ref } from '../stats/stats';
 import { cleanText } from '../validate/text';
+import { govEn, shownWil, wilEn } from '../places/places';
 import {
   candInitials,
   CCand,
@@ -76,8 +77,9 @@ export function blankWil(gid: string, id: number, n: string): CWil {
   return {
     id,
     gid,
-    n,
+    n: shownWil(id, n),
     ar: n,
+    en: wilEn(id),
     cast: 0,
     counted: 0,
     m: 0,
@@ -106,7 +108,7 @@ function withGovs(govs: CGov[], refs: Ref[]): CGov[] {
       i = at.get(r.i);
     if (i === undefined) {
       at.set(r.i, out.length);
-      out.push({ id: String(r.i), apiId: r.i, ar: n, wil: [] });
+      out.push({ id: String(r.i), apiId: r.i, ar: n, en: govEn(r.i), wil: [] });
     } else if (n && out[i]!.ar !== n) out[i] = { ...out[i]!, ar: n };
   });
   return sameList(out, govs) ? govs : out;
@@ -126,7 +128,7 @@ function withRows(g: CGov, rows: CWilRow[], detail: boolean, winners: boolean): 
       return;
     }
     const old = wil[i]!,
-      w = !detail && n && (old.n !== n || old.ar !== n) ? { ...old, n, ar: n } : old;
+      w = !detail && n && old.ar !== n ? { ...old, n: shownWil(old.id, n), ar: n } : old;
     wil[i] = applyRow(w, row, detail, winners);
   });
   return sameList(wil, g.wil) ? g : { ...g, wil };

@@ -51,6 +51,8 @@ import { WfTPipe } from './wf-t.pipe';
 import { WfWideComponent } from './wf-wide.component';
 import { WfWilsComponent } from './wf-wils.component';
 import { BAR, cardSize, govKey, govOfKey, segStates } from './winners-flow.model';
+import { isRtl, listSep } from '../../../domain/locale';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 
 const TOAST_MS = 3000;
 
@@ -67,6 +69,7 @@ const TOAST_MS = 3000;
     WfTPipe,
     WfWideComponent,
     WfWilsComponent,
+    LangSwitchComponent,
   ],
   providers: [WinnersView, WinnerPhotos, { provide: FRAME_SCOPE, useValue: 'winners' }],
   host: {
@@ -295,9 +298,8 @@ export class WinnersFlowComponent {
   private announce(): void {
     const w = this.wil();
     if (!w) return;
-    this.say.set(
-      w.name + ': ' + (w.published ? w.winners.map((c) => c.name).join('، ') : wf('wnPending')),
-    );
+    const names = w.winners.map((c) => c.name).join(listSep());
+    this.say.set(w.name + ': ' + (w.published ? names : wf('wnPending')));
   }
 
   protected tap(e: MouseEvent): void {
@@ -310,7 +312,7 @@ export class WinnersFlowComponent {
     )
       return;
     const box = this.host.getBoundingClientRect();
-    this.move(tapZone(e.clientX, box.left, box.width, true) === 'next' ? 1 : -1);
+    this.move(tapZone(e.clientX, box.left, box.width, isRtl()) === 'next' ? 1 : -1);
   }
 
 

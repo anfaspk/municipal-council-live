@@ -2,6 +2,7 @@ import { bigPhoto } from '../winners/winners';
 import { candInitials } from '../count/count';
 import { num } from '../stats/stats';
 import { cleanText } from '../validate/text';
+import { digits, pad2 } from '../format';
 import { ConflictInfoResp, ConflictRoundRow, TieAck, tieAck, TieStage, tieStage } from './conflict';
 
 export interface AcceptLink {
@@ -233,9 +234,8 @@ export const acceptSettled = (s: AcceptState): boolean =>
 
 export function leftClock(ms: number): string {
   const t = Math.max(0, Math.ceil(ms / 1000)),
-    two = (n: number) => (n < 10 ? '0' : '') + n,
     h = Math.floor(t / 3600),
     m = Math.floor(t / 60) % 60,
     s = t % 60;
-  return (h ? h + ':' + two(m) : two(m)) + ':' + two(s);
+  return (h ? digits(h) + ':' + pad2(m) : pad2(m)) + ':' + pad2(s);
 }

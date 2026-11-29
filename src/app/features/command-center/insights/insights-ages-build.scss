@@ -11,7 +11,7 @@
     transform: translateY(6px) scale(0.94);
   }
   .ix-age:not(.ix-ain) .ix-apill::after {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--flip) * -100%));
     transition: none;
   }
   .ix-age:not(.ix-ain) .ix-agrid i {
@@ -27,7 +27,7 @@
     transition: none;
   }
   .ix-age:not(.ix-ain) .ix-alift b {
-    transform: translateX(50%) translateY(6px);
+    transform: translateX(calc(var(--flip) * -50%)) translateY(6px);
   }
   .ix-age:not(.ix-ain) .ix-aspot {
     opacity: 0;

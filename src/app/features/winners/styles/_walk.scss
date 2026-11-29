@@ -62,7 +62,7 @@
   border-radius: inherit;
   background: var(--gold);
   box-shadow: 0 0 8px var(--gold);
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   animation: wn-prog var(--dur) linear both;
 }
 

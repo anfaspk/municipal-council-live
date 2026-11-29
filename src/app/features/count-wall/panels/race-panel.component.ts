@@ -23,6 +23,7 @@ import { RaceBoardComponent } from '../../../shared/ui/race-board.component';
 import { raceView } from '../../../shared/ui/race-board.model';
 import { DrawFocus } from '../draw/draw-focus';
 import { CountStatus } from './panel-parts';
+import { NamePipe } from '../../../shared/ui/format.pipes';
 
 const ENTER_MS = 1600;
 const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
@@ -31,7 +32,7 @@ const NONE: readonly string[] = [];
 @Component({
   selector: 'div[countRacePanel]',
   templateUrl: './race-panel.component.html',
-  imports: [CountStatus, FitLineDirective, IconComponent, RaceBoardComponent],
+  imports: [NamePipe, CountStatus, FitLineDirective, IconComponent, RaceBoardComponent],
   host: { '[class.rs-enter]': 'entering()' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

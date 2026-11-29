@@ -108,11 +108,11 @@
   box-shadow: 0 0 12px -2px var(--band);
   transition: width $t-900 var(--ease-expo);
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--band) 30%, transparent),
     var(--band)
   );
-  transform-origin: right;
+  transform-origin: var(--start-x);
 }
 .ix-wf::after {
   content: '';
@@ -121,18 +121,18 @@
   bottom: 0;
   inset-inline-end: 0;
   width: 36%;
-  background: linear-gradient(90deg, transparent, var(--shine), transparent);
+  background: linear-gradient(var(--to-start-deg), transparent, var(--shine), transparent);
   opacity: 0.55;
   animation: ix-sheen $t-3600 var(--ease-std) infinite;
   animation-delay: calc(var(--i) * $t-250 + $t-1600);
 }
 @keyframes ix-sheen {
   0% {
-    transform: translateX(-124.444%);
+    transform: translateX(calc(var(--flip) * 124.444%));
   }
   60%,
   100% {
-    transform: translateX(302.222%);
+    transform: translateX(calc(var(--flip) * -302.222%));
   }
 }
 .ix-wv {

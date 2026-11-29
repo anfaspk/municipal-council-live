@@ -27,7 +27,7 @@
         [class.on]="s.on"
         [attr.aria-current]="s.on ? 'step' : null"
       >
-        <i class="mj-num">{{ i + 1 }}</i
+        <i class="mj-num">{{ i + 1 | digits }}</i
         ><span>{{ text(s.k) }}</span>
       </li>
     }
@@ -50,7 +50,7 @@
           [style.--d]="i"
         >
           <span class="cxd-av" mjRaceAv [cand]="c"></span>
-          <b class="cxd-nm">{{ c.name }}</b>
+          <b class="cxd-nm" lang="ar">{{ c.name }}</b>
           <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
           @if (it.state === 'open') {
             @if (it.acks.get(c.id); as a) {

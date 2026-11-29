@@ -2,7 +2,7 @@
   type="button"
   class="mj-btn cx-bk"
   style="--i: 0"
-  [attr.aria-label]="text('cBackL', { g: governorate().ar })"
+  [attr.aria-label]="text('cBackL', { g: (governorate() | name) })"
 >
   <svg mjIcon="prev"></svg><span>{{ text('cBack') }}</span>
 </button>

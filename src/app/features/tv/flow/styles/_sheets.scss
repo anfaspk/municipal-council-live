@@ -150,7 +150,7 @@
   block-size: 100%;
   background: color-mix(in srgb, var(--ink) 45%, transparent);
   transform: scaleX(var(--k));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .tvf-cr.seat .tvf-cbar i {
   background: var(--gold-ink);
@@ -213,6 +213,9 @@
 .tvf-opt.link .tvf-ic {
   color: var(--gold-ink);
 }
+.tvf-opt .tvf-lang-l {
+  font-weight: 700;
+}
 .tvf-opt[aria-disabled='true'] {
   opacity: 0.5;
 }
@@ -250,5 +253,5 @@
 }
 .tvf-sw.on::after {
   background: var(--on-gold);
-  transform: translateX(-20px);
+  transform: translateX(calc(var(--flip) * 20px));
 }

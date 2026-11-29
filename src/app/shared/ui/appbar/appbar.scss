@@ -36,6 +36,9 @@
     visibility: visible;
     transition-delay: 0s;
   }
+  .mj-appbar-slim .mj-appbar-menu {
+    scroll-margin-block-start: calc(-2 * (var(--appbar-slim) + var(--safe-top)));
+  }
   .mj-appbar-marks {
     display: inline-flex;
     flex: none;
@@ -143,7 +146,7 @@
     min-block-size: 26px;
     padding-inline: $sp-10;
     border-radius: $radius-round;
-    color: var(--live);
+    color: var(--live-ink);
     background: color-mix(in srgb, var(--live) 14%, transparent);
     font-size: $fs-13;
     font-weight: 600;

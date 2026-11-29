@@ -11,7 +11,7 @@
         [attr.stroke-dasharray]="ring().dash"
         transform="rotate(-90 42 42)"
       />
-      <text x="42" y="48" class="v">{{ ring().value }}<tspan>%</tspan></text>
+      <text x="42" y="48" class="v">{{ ring().value | digits }}<tspan>{{ pctSign }}</tspan></text>
     </svg>
     <div class="cx-wt">
       <h2 class="cx-wn" [class.long]="w.n.length > 12">{{ w.n }}</h2>

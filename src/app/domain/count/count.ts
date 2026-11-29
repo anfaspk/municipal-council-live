@@ -16,6 +16,7 @@ export interface CWil {
   gid: string;
   n: string;
   ar: string;
+  en?: string | undefined;
   cast: number;
   counted: number;
   m: number;
@@ -36,6 +37,7 @@ export interface CGov {
   id: string;
   apiId: number;
   ar: string;
+  en?: string | undefined;
   wil: CWil[];
 }
 export interface CRace {

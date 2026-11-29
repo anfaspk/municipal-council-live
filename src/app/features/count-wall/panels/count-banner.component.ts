@@ -11,7 +11,7 @@ import { CountAvatar, CountStar } from './panel-parts';
     ><span class="w">
       <!-- A name is followed directly by the next separator: no whitespace before the block ends. -->
       <!-- prettier-ignore -->
-      @for (candidate of event().winners; track candidate.id) {@if (!$first) {<s></s>}<i [countAvatar]="candidate"></i>{{ candidate.ar }}}
+      @for (candidate of event().winners; track candidate.id) {@if (!$first) {<s></s>}<i [countAvatar]="candidate"></i>{{ name(candidate) }}}
     </span>`,
   imports: [CountAvatar, CountStar],
   encapsulation: ViewEncapsulation.None,

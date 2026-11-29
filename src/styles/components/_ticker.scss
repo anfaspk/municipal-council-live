@@ -29,7 +29,13 @@
   overflow: hidden;
   position: relative;
   z-index: $z-3;
-  mask: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask: linear-gradient(
+    var(--to-start-deg),
+    transparent,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent
+  );
 }
 .mj-ticker .track {
   display: flex;
@@ -79,6 +85,6 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(var(--tk-shift, 50%));
+    transform: translateX(calc(var(--tk-shift, 50%) * -1 * var(--flip)));
   }
 }

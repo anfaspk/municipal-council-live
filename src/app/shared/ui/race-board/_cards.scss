@@ -179,7 +179,7 @@
   display: block;
   height: 100%;
   box-shadow: 0 0 14px var(--gold-glow);
-  background: linear-gradient(270deg, var(--gold), var(--gold-glow));
+  background: linear-gradient(var(--to-end-deg), var(--gold), var(--gold-glow));
 }
 .rs-sheen {
   position: absolute;
@@ -193,7 +193,7 @@
     color-mix(in srgb, var(--gold-pale) 34%, transparent),
     transparent
   );
-  transform: translateX(120%) skewX(-14deg);
+  transform: translateX(calc(var(--flip) * -120%)) skewX(-14deg);
 }
 .rs-row {
   position: relative;
@@ -206,7 +206,7 @@
   border-radius: $r-14;
   overflow: hidden;
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--canvas-1) 70%, transparent),
     color-mix(in srgb, var(--canvas-1) 35%, transparent)
   );
@@ -226,7 +226,7 @@
 }
 .rs-fill {
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--data-cyan) 45%, transparent),
     var(--data-cyan)
   );
@@ -321,6 +321,6 @@
 }
 @keyframes rs-sweep {
   to {
-    transform: translateX(-300%) skewX(-14deg);
+    transform: translateX(calc(var(--flip) * 300%)) skewX(-14deg);
   }
 }

@@ -1,5 +1,6 @@
 import { CCand, CWil } from '../../domain/count/count';
 import { Gain, raceOf, VoteHistory } from '../../domain/count/leading';
+import { name } from '../../domain/format';
 
 const f2 = (v: number): string => (+v).toFixed(2);
 
@@ -50,7 +51,7 @@ const SPARK_W = 168,
 export function raceCand(c: CCand, top: number): ResCand {
   return {
     id: c.id,
-    name: c.ar,
+    name: name(c),
     ini: c.ini,
     photo: c.photo ?? null,
     v: c.v,

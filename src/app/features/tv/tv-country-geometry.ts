@@ -15,6 +15,7 @@ import {
   Spot,
   TvBox,
 } from './tv-geometry-primitives';
+import { name } from '../../domain/format';
 export interface CountryRegion {
   id: string;
   k: number;
@@ -93,10 +94,10 @@ export function countryMap(ranked: readonly Gov[], box: TvBox = COUNTRY_STAGE): 
       y2: '',
       y3: '',
       t,
-      name: g.ar,
+      name: name(g),
       wilCount: g.wil.length,
     });
-    const lb = labelBox(g.ar, m);
+    const lb = labelBox(name(g), m);
     boxes.push({ x: geo.c[0], y: geo.c[1] - 13 * m + lb.h / 2, ...lb });
   });
   layoutLabels(boxes, GEO.w, GEO.h, box.bleed / u);

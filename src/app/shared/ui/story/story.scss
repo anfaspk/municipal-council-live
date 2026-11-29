@@ -34,7 +34,7 @@
     block-size: 100%;
     background: var(--gold);
     transform: scaleX(0);
-    transform-origin: right center;
+    transform-origin: var(--start-x) center;
   }
   .mj-story-seg.done i {
     transform: none;

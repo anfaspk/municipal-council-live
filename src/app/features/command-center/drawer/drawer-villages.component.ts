@@ -7,11 +7,11 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { t, tParts } from '../../../core/i18n/i18n';
-import { pctOf } from '../../../domain/format';
+import { name, pctOf, pctSign } from '../../../domain/format';
 import { band } from '../../../domain/stats/turnout';
 import { CountUpDirective } from '../../../shared/motion/count-up.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, FmtPipe, NamePipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { DrawerGenderComponent } from './drawer-gender.component';
@@ -23,6 +23,7 @@ import { DrawerState } from './drawer.state';
 @Component({
   selector: 'section[data-tab=vil]',
   imports: [
+    NamePipe,
     CountUpDirective,
     IconComponent,
     FmtPipe,
@@ -30,12 +31,14 @@ import { DrawerState } from './drawer.state';
     TPipe,
     DrawerGenderComponent,
     DrawerKpiComponent,
+    DigitsPipe,
   ],
   templateUrl: './drawer-villages.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DrawerVillagesComponent {
+  protected readonly pctSign = pctSign();
   readonly pick = output<string>();
   readonly query = output<string>();
   readonly openVil = output<number>();
@@ -56,7 +59,7 @@ export class DrawerVillagesComponent {
     return {
       w,
       band: band(w.t),
-      rank: t('ofWil', { n: w.rank, m: s.rows.length, g: g.ar }),
+      rank: t('ofWil', { n: w.rank, m: s.rows.length, g: name(g) }),
       count: n,
       countText: n === null ? '' : t('vilCount', { n }),
       delta: w.t - this.drawer.gt(),

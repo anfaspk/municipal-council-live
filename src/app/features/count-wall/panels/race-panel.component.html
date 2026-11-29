@@ -7,7 +7,7 @@
         <span>{{ text('cxDrawnSub') }}</span>
       }
     </span>
-    <button type="button" class="mj-btn cx-toss-go" [attr.aria-label]="text('cxTossGoL', { w: w.ar })" (click)="play()">
+    <button type="button" class="mj-btn cx-toss-go" [attr.aria-label]="text('cxTossGoL', { w: (w | name) })" (click)="play()">
       <svg mjIcon="play"></svg><span>{{ text('cxTossGo') }}</span>
     </button>
   </div>

@@ -85,7 +85,7 @@
   inset: 0 0 auto;
   height: 1px;
   background: linear-gradient(
-    90deg,
+    var(--to-start-deg),
     transparent,
     color-mix(in srgb, var(--rg, var(--gold)) 60%, transparent),
     transparent
@@ -170,14 +170,14 @@
   height: 100%;
   border-radius: $r-8;
   width: var(--w);
-  transform-origin: right;
+  transform-origin: var(--start-x);
 }
 .tv-gbar .m {
   background: var(--male-neon);
 }
 .tv-gbar .f {
   background: var(--female);
-  transform-origin: left;
+  transform-origin: var(--end-x);
 }
 .tv-face.on .tv-gbar i {
   animation: tv-w $t-1400 var(--ease-expo) $t-900 both;

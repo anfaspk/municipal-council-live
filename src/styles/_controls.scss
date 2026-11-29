@@ -8,6 +8,9 @@
   overflow: hidden;
 }
 
+.mj-turn {
+  @include mixins.icon-turn;
+}
 .mj-track {
   stroke: var(--hairline);
 }

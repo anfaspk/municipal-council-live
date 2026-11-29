@@ -16,10 +16,11 @@ import { CountStar } from './panel-parts';
 import { WilayatHead } from './wilayat-head.component';
 import { RacePanel } from './race-panel.component';
 import { WinnersPanel } from './winners-panel.component';
+import { NamePipe } from '../../../shared/ui/format.pipes';
 @Component({
   selector: 'div.cx-wil',
   templateUrl: './wilayat-panel.component.html',
-  imports: [IconComponent, CountStar, WilayatHead, RacePanel, WinnersPanel],
+  imports: [NamePipe, IconComponent, CountStar, WilayatHead, RacePanel, WinnersPanel],
   host: {
     '[attr.data-w]': 'wilayat().n',
     '[attr.data-st]': "wilayat().st === 'await' ? 'await' : 'on'",

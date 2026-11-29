@@ -1,3 +1,5 @@
+import { langUrl } from '../../domain/locale';
+
 export interface ShareData {
   title: string;
   text: string;
@@ -24,7 +26,8 @@ export async function shareLink(
   d: ShareData,
   host: ShareHost = browserShareHost(),
 ): Promise<Shared> {
-  const data = { title: d.title, text: d.text, url: d.url };
+  const url = langUrl(d.url),
+    data = { title: d.title, text: d.text, url };
   if (host.share && (!host.canShare || host.canShare(data))) {
     try {
       await host.share(data);
@@ -35,7 +38,7 @@ export async function shareLink(
   }
   if (host.writeText) {
     try {
-      await host.writeText(d.url);
+      await host.writeText(url);
       return 'copied';
     } catch {
     }

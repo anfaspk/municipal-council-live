@@ -37,7 +37,7 @@
       >
         <span class="nm"
           ><span class="t"
-            ><b>{{ row.gov.ar }}</b
+            ><b>{{ row.gov | name }}</b
             ><em class="pc mj-num" [attr.data-fig]="'count.gov.' + row.gov.id + '.p'">{{
               percent(s.p)
             }}</em></span

@@ -1,3 +1,5 @@
+import { hourStr } from '../format';
+
 const STAMP = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2})(?::(\d{2}))? ?([AP]M)?$/i;
 const ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/;
 
@@ -17,5 +19,5 @@ export function stampOf(lV: unknown): string | null {
     if (h < 1 || h > 12) return null;
     h = (h % 12) + (ap === 'PM' ? 12 : 0);
   } else if (h > 23) return null;
-  return (h < 10 ? '0' : '') + h + ':' + (min < 10 ? '0' : '') + min;
+  return hourStr(h, min);
 }

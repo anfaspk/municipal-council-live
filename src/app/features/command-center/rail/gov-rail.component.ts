@@ -25,6 +25,7 @@ import { Gov } from '../../../domain/stats/stats';
 import { indexGovs } from '../../../domain/stats/gov-index';
 import { Band, band, turnout } from '../../../domain/stats/turnout';
 import { govShade } from '../../../shared/ui/gov-shade';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 interface RailRow {
   id: string;
@@ -46,7 +47,7 @@ interface WilRow {
 
 @Component({
   selector: '.map-rail',
-  imports: [IconComponent, SegComponent, TPipe],
+  imports: [IconComponent, SegComponent, TPipe, DigitsPipe],
   templateUrl: './gov-rail.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -89,8 +90,8 @@ export class GovRailComponent {
         band: band(t),
         t,
         rk: sort === 'order' ? i + 1 : index.rankOf(g.id),
-        short: g.ar,
-        full: g.ar,
+        short: name(g),
+        full: name(g),
         voted: g.voted,
       };
     });

@@ -14,9 +14,11 @@ import { IconComponent } from '../../../shared/ui/icon.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { DetailState } from '../detail/detail.state';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
+
 @Component({
   selector: 'header.cc-bar',
-  imports: [IconComponent, TPipe],
+  imports: [IconComponent, TPipe, LangSwitchComponent],
   templateUrl: './header.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

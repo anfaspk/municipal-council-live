@@ -42,9 +42,9 @@ import { liveLine, segState, stepTo, storyKey, tapZone, type StoryStep } from '.
     <ol class="mj-story-segs" aria-hidden="true">@for (k of segs(); track round() + ':' + k) {<li [class]="seg(k)"><i></i></li>}</ol>
     <div class="mj-story-ctl">
       <span class="mj-story-at">{{ at() }}</span>
-      <button type="button" class="mj-btn icon" [attr.aria-label]="prevL" [title]="prevL" (click)="go('prev')"><svg [mjIcon]="'next'"></svg></button>
+      <button type="button" class="mj-btn icon" [attr.aria-label]="prevL" [title]="prevL" (click)="go('prev')"><svg class="mj-turn" [mjIcon]="'next'"></svg></button>
       <button type="button" class="mj-btn icon mj-story-pp" [attr.aria-label]="paused() ? playL : pauseL" [title]="paused() ? playL : pauseL" (click)="toggle()"><svg [mjIcon]="paused() ? 'play' : 'pause'"></svg></button>
-      <button type="button" class="mj-btn icon" [attr.aria-label]="nextL" [title]="nextL" (click)="go('next')"><svg [mjIcon]="'prev'"></svg></button>
+      <button type="button" class="mj-btn icon" [attr.aria-label]="nextL" [title]="nextL" (click)="go('next')"><svg class="mj-turn" [mjIcon]="'prev'"></svg></button>
       @if (closable()) {<button type="button" class="mj-btn icon" [attr.aria-label]="closeL" [title]="closeL" (click)="closed.emit()"><svg [mjIcon]="'close'"></svg></button>}
     </div>
   </div>

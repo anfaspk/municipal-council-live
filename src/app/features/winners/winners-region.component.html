@@ -13,7 +13,7 @@
     <div class="wn-tally" [class.full]="full()" [attr.data-fig]="'win.' + card().id + '.tally'">
       <span class="wn-tally-t"
         ><b
-          >{{ tally().done }}<small>/{{ tally().all }}</small></b
+          >{{ tally().done | digits }}<small>/{{ tally().all | digits }}</small></b
         ></span
       >
       <span class="wn-tally-l">{{ (full() ? 'wnAllDone' : 'wnAnnouncedOf') | wnT }}</span>
@@ -71,7 +71,7 @@
                 }
               </small></span
             >
-            <svg class="wn-wil-go" [mjIcon]="'prev'"></svg>
+            <svg class="wn-wil-go mj-turn" [mjIcon]="'prev'"></svg>
           </button>
         </li>
       }
@@ -91,7 +91,7 @@
           [title]="'wnPrev' | wnT"
           (click)="move.emit(-1)"
         >
-          <svg [mjIcon]="'next'"></svg>
+          <svg class="mj-turn" [mjIcon]="'next'"></svg>
         </button>
         <button
           type="button"
@@ -109,7 +109,7 @@
           [title]="'wnNext' | wnT"
           (click)="move.emit(1)"
         >
-          <svg [mjIcon]="'prev'"></svg>
+          <svg class="mj-turn" [mjIcon]="'prev'"></svg>
         </button>
       </div>
       <div class="wn-dots" aria-hidden="true">

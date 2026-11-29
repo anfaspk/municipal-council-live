@@ -58,7 +58,7 @@
   top: $sp-8;
   block-size: 1.5px;
   border-radius: $r-2;
-  background: linear-gradient(90deg, transparent, var(--mv-cy), transparent);
+  background: linear-gradient(var(--to-start-deg), transparent, var(--mv-cy), transparent);
   box-shadow: 0 0 6px var(--mv-cy);
   opacity: 0;
 }
@@ -199,7 +199,7 @@
     color-mix(in srgb, var(--mv-white) 45%, transparent) 50%,
     transparent 60%
   );
-  transform: translateX(-100%);
+  transform: translateX(calc(var(--flip) * 100%));
 }
 .mv-pass.run {
   .mv-who {
@@ -278,6 +278,6 @@
 }
 @keyframes mv-shim {
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--flip) * -100%));
   }
 }

@@ -37,7 +37,7 @@
     >{{ posKey(cand().pos) | wnT: { n: cand().pos } }}</span
   >
   <div class="wn-plate">
-    <h3 class="wn-cname" [style.--len]="cand().name.length">{{ cand().name }}</h3>
+    <h3 class="wn-cname" lang="ar" [style.--len]="cand().name.length">{{ cand().name }}</h3>
     <p class="wn-fig">
       <span class="wn-votes" [attr.data-fig]="'win.' + cand().id + '.votes'">
         @if (cand().votes !== null) {

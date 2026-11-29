@@ -91,7 +91,7 @@
     color-mix(in srgb, var(--gold-glow) 22%, transparent),
     transparent
   );
-  transform: translateX(150%);
+  transform: translateX(calc(var(--flip) * -150%));
   opacity: 0;
   pointer-events: none;
 }
@@ -147,7 +147,7 @@
   @include mixins.cover;
   background: var(--gold);
   transform: scaleX(var(--p));
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
 }
 .wn-gov-p em {
   font-style: normal;
@@ -169,7 +169,7 @@
 }
 .wn-gov.hot .wn-gov-go {
   opacity: 1;
-  transform: translateX(-6px);
+  transform: translateX(calc(var(--flip) * 6px));
 }
 .wn-pick-map {
   position: relative;
@@ -262,11 +262,11 @@
 }
 @keyframes wn-sheen {
   from {
-    transform: translateX(150%);
+    transform: translateX(calc(var(--flip) * -150%));
     opacity: 1;
   }
   to {
-    transform: translateX(-260%);
+    transform: translateX(calc(var(--flip) * 260%));
     opacity: 1;
   }
 }

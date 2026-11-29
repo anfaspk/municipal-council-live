@@ -7,6 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { isRtl } from '../../../../domain/locale';
 import { FrameHandle, FrameLoop } from '../../../../shared/motion/frame-loop.service';
 
 @Injectable()
@@ -35,7 +36,12 @@ export class ChartTip {
           const a = anchor.getBoundingClientRect(),
             p = this.page.getBoundingClientRect(),
             s = p.width / (this.page.offsetWidth || p.width || 1);
-          x = Math.min(Math.max((p.right - (a.left + a.width / 2)) / s, 96), p.width / s - 96);
+          const mid = a.left + a.width / 2;
+          x = Math.min(
+            Math.max((isRtl() ? p.right - mid : mid - p.left) / s, 96),
+            p.width / s - 96,
+          );
+          if (!isRtl()) x = -x;
           y = (a.top - p.top) / s;
           below = y < 72;
           if (below) y = (a.bottom - p.top) / s;

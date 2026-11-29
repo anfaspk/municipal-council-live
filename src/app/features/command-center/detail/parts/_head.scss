@@ -83,7 +83,7 @@
 .dt-page .dt-sep svg {
   width: 12px;
   height: 12px;
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .dt-page .dt-ttl {
   display: flex;

@@ -23,12 +23,13 @@ import { fmt, pct } from '../../../domain/format';
 import { PodItem, PodView, podiumView } from './podium.model';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 const HEIGHTS = [84, 66, 54];
 
 @Component({
   selector: 'section.cc-podium',
-  imports: [TPipe],
+  imports: [TPipe, DigitsPipe],
   templateUrl: './podium.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

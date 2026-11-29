@@ -30,7 +30,7 @@ import { CardSize } from './winners-flow.model';
       <span class="wf-seal"><span class="wf-medal" aria-hidden="true"><svg wfIcon="check"></svg></span>{{ posKey(cand().pos) | wfT: { n: cand().pos } }}</span>
     </div>
     <div class="wf-plate">
-      <h3 class="wf-cname">{{ cand().name }}</h3>
+      <h3 class="wf-cname" lang="ar">{{ cand().name }}</h3>
       <p class="wf-fig">
         <span class="wf-votes" [attr.data-fig]="'win.' + cand().id + '.votes'">@if (cand().votes !== null) {<b [mjCountUp]="cand().votes ?? 0" countGroup="wf" [countDuration]="1400"></b>} @else {<b>—</b>}<small>{{ 'wnVotes' | wfT }}</small></span>
         @if (share()) {<span class="wf-pct" [attr.data-fig]="'win.' + cand().id + '.share'"><b>{{ share() }}</b><small>{{ 'wnShare' | wfT }}</small></span>}

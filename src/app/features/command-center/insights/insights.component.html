@@ -1,5 +1,5 @@
 <div class="ix-head">
-  <div class="ix-hl"><span class="mj-micro ix-micro"><i class="ix-live"></i>{{ 'ixMicro' | t }} <span #scope
+  <div class="ix-hl"><span class="mj-micro ix-micro"><i class="ix-live"></i>{{ 'ixHead' | t }} <span #scope
         class="ix-scope" [class.gold]="!!scopeGov()">{{ scopeName() }}</span></span>
     <div class="ix-titles">@for (s of slides; track s.k; let i = $index) {<div class="ix-tt" [class.on]="i === 0"><span
           class="mj-panel-title">{{ s.t | t }}</span></div>}</div>
@@ -31,7 +31,7 @@
   <div class="ix-inks" [style.filter]="'url(#' + u + '-goo)'" aria-hidden="true"><i class="ix-ink"></i><i
       class="ix-drop d1"></i><i class="ix-drop d2"></i></div>@for (s of slides; track s.k; let i = $index) {<button
     type="button" role="tab" class="ix-tab" [class.on]="i === 0" [id]="u + 't' + i" [attr.aria-controls]="u + 's' + i"
-    [attr.aria-selected]="i === 0" [tabIndex]="i === 0 ? 0 : -1"><span class="ix-n">0{{ i + 1 }}</span><span
+    [attr.aria-selected]="i === 0" [tabIndex]="i === 0 ? 0 : -1"><span class="ix-n">{{ i + 1 | digits: 2 }}</span><span
       class="ix-tl">{{ s.s | t }}</span><i class="ix-prog"><b></b></i></button>}
 </div>
 <span #sr class="ix-sr" aria-live="polite"></span>

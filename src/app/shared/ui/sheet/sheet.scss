@@ -134,12 +134,12 @@
   }
   @keyframes mj-sheet-in {
     from {
-      transform: translateX(-100%);
+      transform: translateX(calc(var(--flip) * 100%));
     }
   }
   @keyframes mj-sheet-away {
     to {
-      transform: translateX(-100%);
+      transform: translateX(calc(var(--flip) * 100%));
     }
   }
   @keyframes mj-sheet-fade {

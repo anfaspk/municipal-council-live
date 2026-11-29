@@ -24,10 +24,11 @@ import { FollowPref } from './follow-pref';
 import { followCount, followPhase, followVote, followWin, placeWils } from './follow.model';
 import { ringDash, RING_R } from './flow.model';
 import { fl } from './flow-strings';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'section[flFollow]',
-  imports: [FlTPipe, FlIconComponent],
+  imports: [FlTPipe, FlIconComponent, DigitsPipe],
   host: {
     class: 'fl-card fl-follow',
     '[attr.aria-label]': 'label',
@@ -48,12 +49,12 @@ import { fl } from './flow-strings';
         <div class="fl-chips"><span class="fl-chip st" [class]="c.st">{{ 'flSt-' + c.st | flT }}</span>@if (c.seats) {<span class="fl-chip">{{ seatN(c.seats) }}</span>} @else {<span class="fl-chip">{{ 'flFollowDone' | flT: { d: c.done, n: c.n } }}</span>}</div>
         <p class="fl-say small">{{ 'flFollowCounted' | flT: { c: fmt(c.counted), t: fmt(c.cast) } }}</p></div>
         <div class="fl-ring sm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" [attr.r]="r"/><circle class="arc" cx="50" cy="50" [attr.r]="r" [attr.stroke-dasharray]="dash(c.k)" transform="rotate(-90 50 50)"/></svg><div class="fl-ring-in"><b>{{ c.pct }}</b><small>{{ 'flFollowCountL' | flT }}</small></div></div></div>
-      @if (c.holders.length) {<ol class="fl-follow-seats">@for (h of c.holders; track h.seat) {<li><em>{{ h.seat }}</em><b>{{ h.name }}</b><span>{{ 'flVoteN' | flT: { n: fmt(h.v) } }}</span></li>}</ol>}
+      @if (c.holders.length) {<ol class="fl-follow-seats">@for (h of c.holders; track h.seat) {<li><em>{{ h.seat | digits }}</em><b>{{ h.name }}</b><span>{{ 'flVoteN' | flT: { n: fmt(h.v) } }}</span></li>}</ol>}
       <button type="button" class="fl-btn ghost" (click)="openOn('wall')">{{ c.name }} {{ 'flFollowToCount' | flT }}<svg flIcon="back"></svg></button>
     } @else {<p class="fl-gs-note">{{ 'flFollowWait' | flT }}</p>}}
     @case ('win') {@if (win(); as w) {
       <div class="fl-follow-wh"><b class="fl-follow-name">{{ w.name }}</b><span class="fl-chip gold">{{ 'flFollowWinT' | flT }}</span></div>
-      @if (w.winners.length) {<ol class="fl-follow-wins">@for (c of w.winners; track c.id) {<li><span class="fl-follow-av" aria-hidden="true"><i>{{ c.ini }}</i>@if (c.thumb) {<img [src]="c.thumb" alt="" loading="lazy" decoding="async" (error)="$any($event.target).remove()">}</span><b>{{ c.name }}</b><small>{{ 'flVoteN' | flT: { n: c.votes === null ? '—' : fmt(c.votes) } }} · {{ share(c.share) }}</small><em>{{ 'flFollowSeat' | flT: { n: c.pos } }}</em></li>}</ol>}
+      @if (w.winners.length) {<ol class="fl-follow-wins">@for (c of w.winners; track c.id) {<li><span class="fl-follow-av" aria-hidden="true"><i>{{ c.ini }}</i>@if (c.thumb) {<img [src]="c.thumb" alt="" loading="lazy" decoding="async" (error)="$any($event.target).remove()">}</span><b lang="ar">{{ c.name }}</b><small>{{ 'flVoteN' | flT: { n: c.votes === null ? '—' : fmt(c.votes) } }} · {{ share(c.share) }}</small><em>{{ 'flFollowSeat' | flT: { n: c.pos } }}</em></li>}</ol>}
       @else {<p class="fl-say small">{{ 'flFollowTally' | flT: { d: w.done, n: w.n } }}</p>}
       <button type="button" class="fl-btn ghost" (click)="openOn('winners')">{{ 'flFollowToWin' | flT: { w: w.name } }}<svg flIcon="back"></svg></button>
     } @else {<p class="fl-gs-note">{{ 'flFollowWait' | flT }}</p>}}

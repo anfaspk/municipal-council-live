@@ -10,6 +10,7 @@ import { ViewportState } from '../../../core/screen/viewport.state';
 import { AppbarComponent } from '../../../shared/ui/appbar/appbar.component';
 import { loadTheme, themeOf } from '../theme-pref';
 import { fl } from './flow-strings';
+import { dirOf, lang } from '../../../domain/locale';
 
 @Component({
   selector: 'div[flSkel]',
@@ -21,8 +22,8 @@ import { fl } from './flow-strings';
     class: 'mj-root fl-skel',
     'data-form': 'flow',
     '[attr.data-theme]': 'theme()',
-    dir: 'rtl',
-    lang: 'ar',
+    '[attr.dir]': 'pageDir',
+    '[attr.lang]': 'pageLang',
     'aria-busy': 'true',
   },
   template: `<p class="mj-sr" role="status">{{ busy }}</p>
@@ -39,6 +40,8 @@ import { fl } from './flow-strings';
     </div>`,
 })
 export class FlowSkeletonComponent {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   private readonly viewport = inject(ViewportState);
   protected readonly theme = computed(() => themeOf(loadTheme(), 'flow', this.viewport.scheme()));
   protected readonly heading = t('title').split(' · ')[0] ?? t('title');

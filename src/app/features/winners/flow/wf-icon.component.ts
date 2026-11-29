@@ -18,6 +18,8 @@ const PATHS = {
   search: 'M11 5a6 6 0 1 1 0 12a6 6 0 0 1 0-12zM16 16l4 4',
   down: 'M6 9l6 6 6-6',
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  globe:
+    'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3.5 9h17M3.5 15h17M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9',
   full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   unfull: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
@@ -28,12 +30,14 @@ const PATHS = {
   warn: 'M12 7v6M12 17h.01M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18z',
 } as const;
 export type WfIconName = keyof typeof PATHS;
+const TURN: ReadonlySet<WfIconName> = new Set(['back', 'go']);
 const FILLED: ReadonlySet<WfIconName> = new Set(['play']);
 
 @Component({
   selector: 'svg[wfIcon]',
   host: {
     class: 'wf-ic',
+    '[class.mj-turn]': 'turn()',
     '[class.fill]': 'filled()',
     viewBox: '0 0 24 24',
     'aria-hidden': 'true',
@@ -45,6 +49,7 @@ const FILLED: ReadonlySet<WfIconName> = new Set(['play']);
 })
 export class WfIconComponent {
   readonly wfIcon = input.required<WfIconName>();
+  protected readonly turn = computed(() => TURN.has(this.wfIcon()));
   protected readonly d = computed(() => PATHS[this.wfIcon()]);
   protected readonly filled = computed(() => FILLED.has(this.wfIcon()));
 }

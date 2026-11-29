@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#060b1a" />
-    <title>الخدمة غير متاحة مؤقتًا · انتخابات المجالس البلدية 2026</title>
+    <title>الخدمة غير متاحة مؤقتًا · انتخابات المجالس البلدية ٢٠٢٦</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
-      (function(){var t;try{t=localStorage.getItem('majlis.theme')}catch(e){}if(t!=='night'&&t!=='daylight')t=matchMedia('(prefers-color-scheme: light)').matches?'daylight':'night';document.documentElement.setAttribute('data-theme',t)})();
+      (function(){var t;try{t=localStorage.getItem('majlis.theme')}catch(e){}if(t!=='night'&&t!=='daylight')t=matchMedia('(prefers-color-scheme: light)').matches?'daylight':'night';document.documentElement.setAttribute('data-theme',t)})();(function(){var l=(/[?&]lang=(ar|en)(?:&|$)/.exec(location.search)||[])[1];if(!l)try{l=localStorage.getItem('majlis.lang')}catch(e){}if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}})();
     </script>
     <style>
       @font-face {
@@ -540,6 +540,9 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+:root[dir='ltr'] #ep-back svg {
+  transform: scaleX(-1);
+}
 .ep-btn.pri {
   color: var(--on-gold);
   background: linear-gradient(135deg, #ffd27a, #e8b04a 55%, #d4a64a);
@@ -773,10 +776,16 @@ h1 {
       <img
         class="ep-logo"
         data-logo="election-logo-2026"
-        alt="شعار انتخابات المجالس البلدية 2026"
+        alt="شعار انتخابات المجالس البلدية ٢٠٢٦"
+        data-en-alt="Municipal Council Elections 2026 logo"
       />
       <span class="ep-sep" aria-hidden="true"></span>
-      <img class="ep-logo" data-logo="moi-logo" alt="وزارة الداخلية" />
+      <img
+        class="ep-logo"
+        data-logo="moi-logo"
+        alt="وزارة الداخلية"
+        data-en-alt="Ministry of Interior"
+      />
     </header>
     <main class="ep-main">
       <div class="ep-art" dir="ltr" aria-hidden="true">
@@ -812,21 +821,23 @@ h1 {
       </div>
       <section class="ep-card" aria-labelledby="ep-title">
         <p class="ep-chip">
-          <span class="ep-dot" aria-hidden="true"></span><span id="ep-code">خطأ 503</span>
+          <span class="ep-dot" aria-hidden="true"></span><span id="ep-code" data-en="Error 503">خطأ ٥٠٣</span>
         </p>
-        <h1 id="ep-title">الخدمة غير متاحة مؤقتًا</h1>
-        <p class="ep-text" id="ep-text">نعمل على إعادتها في أقرب وقت. ستعود الصفحة تلقائيًا فور توفّر الخدمة، ولا حاجة لأي إجراء منك.</p>
+        <h1 id="ep-title" data-en="Service temporarily unavailable">الخدمة غير متاحة مؤقتًا</h1>
+        <p class="ep-text" id="ep-text" data-en="We are working to bring it back as soon as possible. The page will return by itself once the service is available; there is nothing you need to do.">نعمل على إعادتها في أقرب وقت. ستعود الصفحة تلقائيًا فور توفّر الخدمة، ولا حاجة لأي إجراء منك.</p>
         <div class="ep-retry" id="ep-retry" data-state="wait">
           <svg class="ep-cd" viewBox="0 0 40 40" aria-hidden="true"><circle class="trk" cx="20" cy="20" r="17"/><circle class="arc" id="ep-arc" cx="20" cy="20" r="17"/><path class="chk" d="M13 20.5l5 5 9-10"/></svg>
           <span id="ep-left" aria-hidden="true"></span>
           <span class="ep-sr" id="ep-live" role="status" aria-live="polite"></span>
         </div>
-        <div class="ep-acts"><button class="ep-btn pri" id="ep-now" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>أعد المحاولة الآن</span></button><a class="ep-btn sec" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الصفحة الرئيسية</span></a></div>
-        <p class="ep-ref">وقت الحدوث <time id="ep-time"></time></p>
+        <div class="ep-acts"><button class="ep-btn pri" id="ep-now" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span data-en="Try again now">أعد المحاولة الآن</span></button><a class="ep-btn sec" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-en="Home page">الصفحة الرئيسية</span></a></div>
+        <p class="ep-ref"><span data-en="Occurred at">وقت الحدوث</span> <time id="ep-time"></time></p>
       </section>
     </main>
-    <footer class="ep-foot">انتخابات المجالس البلدية 2026 · سلطنة عُمان</footer>
-    <script type="application/json" id="ep-t">{"code":"خطأ {c}","h500":"حدث خلل مؤقت","bootTitle":"تعذّر تشغيل الصفحة","bootText":"قد يكون الموقع قيد التحديث الآن. ستعود الصفحة تلقائيًا بعد لحظات، وإن تكرر ذلك فحدِّث متصفحك إلى أحدث إصدار.","wait":"المحاولة التالية بعد {n} ث","check":"جارٍ التحقق من الخدمة…","again":"ما زالت الخدمة غير متاحة، سنحاول مجددًا","ok":"عادت الخدمة، جارٍ التحويل…","offTitle":"لا يوجد اتصال بالإنترنت","offText":"تحقّق من اتصال جهازك بالشبكة. ستعود الصفحة تلقائيًا فور عودة الاتصال.","offChip":"غير متصل","off":"بانتظار عودة الاتصال…","apis":["https://result-stg.elections.om/PublicResultApi/api/v1634/","http://localhost:4300/api/"]}</script>
+    <footer class="ep-foot" data-en="Municipal Council Elections 2026 · Sultanate of Oman">
+      انتخابات المجالس البلدية ٢٠٢٦ · سلطنة عُمان
+    </footer>
+    <script type="application/json" id="ep-t">{"code":"خطأ {c}","h500":"حدث خلل مؤقت","bootTitle":"تعذّر تشغيل الصفحة","bootText":"قد يكون الموقع قيد التحديث الآن. ستعود الصفحة تلقائيًا بعد لحظات، وإن تكرر ذلك فحدِّث متصفحك إلى أحدث إصدار.","wait":"المحاولة التالية بعد {n} ث","check":"جارٍ التحقق من الخدمة…","again":"ما زالت الخدمة غير متاحة، سنحاول مجددًا","ok":"عادت الخدمة، جارٍ التحويل…","offTitle":"لا يوجد اتصال بالإنترنت","offText":"تحقّق من اتصال جهازك بالشبكة. ستعود الصفحة تلقائيًا فور عودة الاتصال.","offChip":"غير متصل","off":"بانتظار عودة الاتصال…","titleEn":"Service temporarily unavailable","en":{"code":"Error {c}","h500":"A temporary fault occurred","bootTitle":"The page could not start","bootText":"The site may be updating right now. The page will return by itself in a moment; if this happens again, update your browser to its latest version.","wait":"Next try in {n} s","check":"Checking the service…","again":"The service is still unavailable; we will try again","ok":"The service is back, redirecting…","offTitle":"No internet connection","offText":"Check your device’s network connection. The page will return by itself once you are back online.","offChip":"Offline","off":"Waiting for the connection…"},"apis":["https://result-stg.elections.om/PublicResultApi/api/v1634/","http://localhost:4300/api/"]}</script>
     <script>
       (() => {
   const root = document.documentElement;
@@ -834,7 +845,15 @@ h1 {
   const day = root.dataset.theme === 'daylight';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
-  const T = JSON.parse($('ep-t').textContent);
+  const all = JSON.parse($('ep-t').textContent);
+  const en = root.lang === 'en';
+  const T = en ? { ...all, ...all.en } : all;
+  const fig = (v) => (en ? String(v) : String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]));
+  if (en) {
+    for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en;
+    for (const img of document.querySelectorAll('[data-en-alt]')) img.alt = img.dataset.enAlt;
+    if (all.titleEn) document.title = all.titleEn + ' · Municipal Council Elections 2026';
+  }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = day ? '#f7f1e6' : '#060b1a';
   const logos = [...document.querySelectorAll('img[data-logo]')];
@@ -848,7 +867,7 @@ h1 {
       base + 'assets/logos/' + img.dataset.logo + (day ? '' : '-dark') + '-' + size + '.png';
   }
   try {
-    $('ep-time').textContent = new Intl.DateTimeFormat('ar-u-nu-latn', {
+    $('ep-time').textContent = new Intl.DateTimeFormat(en ? 'en-GB' : 'ar-OM-u-nu-arab', {
       dateStyle: 'long',
       timeStyle: 'short',
       hour12: false,
@@ -936,7 +955,7 @@ h1 {
     text = $('ep-text'),
     chip = $('ep-code');
   $('ep-d3').textContent = String(code % 10);
-  chip.textContent = T.code.replace('{c}', code);
+  chip.textContent = T.code.replace('{c}', fig(code));
   if (onSelf && why === 'boot') {
     title.textContent = T.bootTitle;
     text.textContent = T.bootText;
@@ -969,7 +988,7 @@ h1 {
     tries++;
     state('wait');
     let n = secs;
-    left.textContent = T.wait.replace('{n}', n);
+    left.textContent = T.wait.replace('{n}', fig(n));
     if (!still && arc.animate)
       anim = arc.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: C }], {
         duration: secs * 1000,
@@ -978,7 +997,7 @@ h1 {
       });
     timer = setInterval(() => {
       n--;
-      if (n > 0) left.textContent = T.wait.replace('{n}', n);
+      if (n > 0) left.textContent = T.wait.replace('{n}', fig(n));
       else check();
     }, 1000);
   }

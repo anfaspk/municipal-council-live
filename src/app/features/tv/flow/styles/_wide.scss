@@ -185,7 +185,7 @@
     block-size: 100%;
     background: color-mix(in srgb, var(--ink) 45%, transparent);
     transform: scaleX(var(--k));
-    transform-origin: right center;
+    transform-origin: var(--start-x) center;
   }
   .tvf-chips-row {
     flex-wrap: wrap;

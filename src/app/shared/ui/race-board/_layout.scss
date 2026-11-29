@@ -105,7 +105,7 @@
 
 .rs-chal .rs-bar i {
   box-shadow: 0 0 14px color-mix(in srgb, var(--stat-pending) 60%, transparent);
-  background: linear-gradient(270deg,
+  background: linear-gradient(var(--to-end-deg),
       var(--stat-pending),
       color-mix(in srgb, var(--stat-pending) 55%, var(--gold-glow)));
 }
@@ -235,7 +235,7 @@
 .rs-bar i,
 .rs-fill {
   transform: scaleX(var(--w));
-  transform-origin: right;
+  transform-origin: var(--start-x);
   transition: transform $t-800 var(--ease-expo);
 }
 

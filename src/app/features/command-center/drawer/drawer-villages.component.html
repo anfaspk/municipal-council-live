@@ -23,7 +23,7 @@
 <div class="dw-whead">
   @if (h) {
     <div class="dw-wh-l" [class]="h.band">
-      <div class="mj-micro gold">{{ h.rank }}</div>
+      <div class="mj-micro gold">{{ h.rank | digits }}</div>
       <h3>{{ h.w.name }}</h3>
       <div class="dw-alt">
         @if (h.countText) {
@@ -41,7 +41,7 @@
           [countDuration]="1000"
           [countGroup]="'vil'"
         ></b
-        ><small>%</small>
+        ><small>{{ pctSign }}</small>
       </div>
       <span class="mj-chip sm" [class.up]="h.delta >= 0" [class.down]="h.delta < 0">{{
         h.deltaText
@@ -93,7 +93,7 @@
       @for (b of bands; track b) {
         @if (cnt[b]) {
           <i [class]="b" [style.flex]="cnt[b]"
-            ><b class="mj-num">{{ cnt[b] }}</b></i
+            ><b class="mj-num">{{ cnt[b] | digits }}</b></i
           >
         }
       }
@@ -101,7 +101,8 @@
     <div class="dw-dl">
       @for (b of bands; track b) {
         <span [class]="b" [class.none]="!cnt[b]"
-          ><i class="mj-sw" [class]="b"></i>{{ b | t }} <b class="mj-num">{{ cnt[b] }}</b></span
+          ><i class="mj-sw" [class]="b"></i>{{ b | t }}
+          <b class="mj-num">{{ cnt[b] | digits }}</b></span
         >
       }
     </div>
@@ -137,13 +138,13 @@
           [attr.data-v]="v.id"
           tabindex="0"
           [attr.aria-expanded]="open"
-          [attr.aria-label]="openLabel(v.ar)"
+          [attr.aria-label]="openLabel(v | name)"
           (click)="openVil.emit(v.id)"
           (keydown)="key($event, v.id)"
         >
-          <span class="rk mj-num">{{ v.rank }}</span
+          <span class="rk mj-num">{{ v.rank | digits }}</span
           ><span class="nm"
-            ><b>{{ v.ar }}</b
+            ><b lang="ar">{{ v | name }}</b
             ><span></span
           ></span>
           <span class="dw-br" [style.--t]="bar(v.t)"><i></i></span>

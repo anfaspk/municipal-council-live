@@ -1,0 +1,18 @@
+{
+  "mvStart": "Vote with your civil ID card",
+  "mvStep": "Step {n} of {t}",
+  "mvCivil": "Civil ID card",
+  "mvTap": "Hold the card near the phone",
+  "mvCivilOk": "Card read",
+  "mvFace": "Face ID",
+  "mvVerify": "Verifying identity",
+  "mvFaceOk": "Identity verified",
+  "mvPass": "Anonymous pass",
+  "mvPassSub": "Your identity is separated from your vote",
+  "mvApp": "Cast your vote",
+  "mvSwipe": "Swipe to vote",
+  "mvDc": "Data centre",
+  "mvSending": "Sending securely",
+  "mvRecorded": "Vote recorded",
+  "mvSecure": "Encrypted"
+}

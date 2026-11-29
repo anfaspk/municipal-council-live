@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#060b1a" />
-    <title>الصفحة غير موجودة · انتخابات المجالس البلدية 2026</title>
+    <title>الصفحة غير موجودة · انتخابات المجالس البلدية ٢٠٢٦</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
-      (function(){var t;try{t=localStorage.getItem('majlis.theme')}catch(e){}if(t!=='night'&&t!=='daylight')t=matchMedia('(prefers-color-scheme: light)').matches?'daylight':'night';document.documentElement.setAttribute('data-theme',t)})();
+      (function(){var t;try{t=localStorage.getItem('majlis.theme')}catch(e){}if(t!=='night'&&t!=='daylight')t=matchMedia('(prefers-color-scheme: light)').matches?'daylight':'night';document.documentElement.setAttribute('data-theme',t)})();(function(){var l=(/[?&]lang=(ar|en)(?:&|$)/.exec(location.search)||[])[1];if(!l)try{l=localStorage.getItem('majlis.lang')}catch(e){}if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}})();
     </script>
     <style>
       @font-face {
@@ -540,6 +540,9 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+:root[dir='ltr'] #ep-back svg {
+  transform: scaleX(-1);
+}
 .ep-btn.pri {
   color: var(--on-gold);
   background: linear-gradient(135deg, #ffd27a, #e8b04a 55%, #d4a64a);
@@ -773,10 +776,16 @@ h1 {
       <img
         class="ep-logo"
         data-logo="election-logo-2026"
-        alt="شعار انتخابات المجالس البلدية 2026"
+        alt="شعار انتخابات المجالس البلدية ٢٠٢٦"
+        data-en-alt="Municipal Council Elections 2026 logo"
       />
       <span class="ep-sep" aria-hidden="true"></span>
-      <img class="ep-logo" data-logo="moi-logo" alt="وزارة الداخلية" />
+      <img
+        class="ep-logo"
+        data-logo="moi-logo"
+        alt="وزارة الداخلية"
+        data-en-alt="Ministry of Interior"
+      />
     </header>
     <main class="ep-main">
       <div class="ep-art" dir="ltr" aria-hidden="true">
@@ -812,17 +821,19 @@ h1 {
       </div>
       <section class="ep-card" aria-labelledby="ep-title">
         <p class="ep-chip">
-          <span class="ep-dot" aria-hidden="true"></span><span id="ep-code">خطأ 404</span>
+          <span class="ep-dot" aria-hidden="true"></span><span id="ep-code" data-en="Error 404">خطأ ٤٠٤</span>
         </p>
-        <h1 id="ep-title">الصفحة غير موجودة</h1>
-        <p class="ep-text" id="ep-text">قد يكون الرابط غير صحيح، أو أن الصفحة نُقلت. نتائج الانتخابات المباشرة متاحة دائمًا في الصفحة الرئيسية.</p>
+        <h1 id="ep-title" data-en="Page not found">الصفحة غير موجودة</h1>
+        <p class="ep-text" id="ep-text" data-en="The link may be wrong, or the page may have moved. The live election results are always on the home page.">قد يكون الرابط غير صحيح، أو أن الصفحة نُقلت. نتائج الانتخابات المباشرة متاحة دائمًا في الصفحة الرئيسية.</p>
         
-        <div class="ep-acts"><a class="ep-btn pri" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>الصفحة الرئيسية</span></a><button class="ep-btn sec" id="ep-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>رجوع</span></button></div>
-        <p class="ep-ref">وقت الحدوث <time id="ep-time"></time></p>
+        <div class="ep-acts"><a class="ep-btn pri" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-en="Home page">الصفحة الرئيسية</span></a><button class="ep-btn sec" id="ep-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Back">رجوع</span></button></div>
+        <p class="ep-ref"><span data-en="Occurred at">وقت الحدوث</span> <time id="ep-time"></time></p>
       </section>
     </main>
-    <footer class="ep-foot">انتخابات المجالس البلدية 2026 · سلطنة عُمان</footer>
-    <script type="application/json" id="ep-t">{}</script>
+    <footer class="ep-foot" data-en="Municipal Council Elections 2026 · Sultanate of Oman">
+      انتخابات المجالس البلدية ٢٠٢٦ · سلطنة عُمان
+    </footer>
+    <script type="application/json" id="ep-t">{"titleEn":"Page not found"}</script>
     <script>
       (() => {
   const root = document.documentElement;
@@ -830,7 +841,15 @@ h1 {
   const day = root.dataset.theme === 'daylight';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
-  const T = JSON.parse($('ep-t').textContent);
+  const all = JSON.parse($('ep-t').textContent);
+  const en = root.lang === 'en';
+  const T = en ? { ...all, ...all.en } : all;
+  const fig = (v) => (en ? String(v) : String(v).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]));
+  if (en) {
+    for (const el of document.querySelectorAll('[data-en]')) el.textContent = el.dataset.en;
+    for (const img of document.querySelectorAll('[data-en-alt]')) img.alt = img.dataset.enAlt;
+    if (all.titleEn) document.title = all.titleEn + ' · Municipal Council Elections 2026';
+  }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = day ? '#f7f1e6' : '#060b1a';
   const logos = [...document.querySelectorAll('img[data-logo]')];
@@ -844,7 +863,7 @@ h1 {
       base + 'assets/logos/' + img.dataset.logo + (day ? '' : '-dark') + '-' + size + '.png';
   }
   try {
-    $('ep-time').textContent = new Intl.DateTimeFormat('ar-u-nu-latn', {
+    $('ep-time').textContent = new Intl.DateTimeFormat(en ? 'en-GB' : 'ar-OM-u-nu-arab', {
       dateStyle: 'long',
       timeStyle: 'short',
       hour12: false,
@@ -932,7 +951,7 @@ h1 {
     text = $('ep-text'),
     chip = $('ep-code');
   $('ep-d3').textContent = String(code % 10);
-  chip.textContent = T.code.replace('{c}', code);
+  chip.textContent = T.code.replace('{c}', fig(code));
   if (onSelf && why === 'boot') {
     title.textContent = T.bootTitle;
     text.textContent = T.bootText;
@@ -965,7 +984,7 @@ h1 {
     tries++;
     state('wait');
     let n = secs;
-    left.textContent = T.wait.replace('{n}', n);
+    left.textContent = T.wait.replace('{n}', fig(n));
     if (!still && arc.animate)
       anim = arc.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: C }], {
         duration: secs * 1000,
@@ -974,7 +993,7 @@ h1 {
       });
     timer = setInterval(() => {
       n--;
-      if (n > 0) left.textContent = T.wait.replace('{n}', n);
+      if (n > 0) left.textContent = T.wait.replace('{n}', fig(n));
       else check();
     }, 1000);
   }

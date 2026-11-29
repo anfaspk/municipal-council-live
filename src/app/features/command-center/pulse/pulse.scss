@@ -160,7 +160,7 @@
     border-radius: $r-1;
     background: var(--gold);
     box-shadow: var(--glow-gold);
-    transform: translateX(50%);
+    transform: translateX(calc(var(--flip) * -50%));
   }
   .gp-tr {
     position: relative;
@@ -179,13 +179,13 @@
     transform: scaleX(var(--k));
   }
   .gp-tr.m .gp-fill {
-    transform-origin: left;
-    background: linear-gradient(270deg, var(--male), var(--male-neon));
+    transform-origin: var(--end-x);
+    background: linear-gradient(var(--to-end-deg), var(--male), var(--male-neon));
     box-shadow: 0 0 12px color-mix(in srgb, var(--male) 50%, transparent);
   }
   .gp-tr.f .gp-fill {
-    transform-origin: right;
-    background: linear-gradient(90deg, var(--female-deep), var(--female));
+    transform-origin: var(--start-x);
+    background: linear-gradient(var(--to-start-deg), var(--female-deep), var(--female));
     box-shadow: 0 0 12px color-mix(in srgb, var(--female) 45%, transparent);
   }
   .gp-foot {

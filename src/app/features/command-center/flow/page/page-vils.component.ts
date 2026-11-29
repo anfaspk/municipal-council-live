@@ -20,14 +20,15 @@ import { fp } from './page-strings';
 
 import { lowFirst, type PageSort, VIL_SORTS } from './page.model';
 import { PageListComponent } from './page-list.component';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div[flPgVils]',
-  imports: [FlIconComponent, FpTPipe, PageListComponent],
+  imports: [FlIconComponent, FpTPipe, PageListComponent, DigitsPipe],
   host: { class: 'fl-pg-vils' },
   template: `<label class="fl-pg-q"><svg flIcon="search"></svg><input type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" [value]="q()" [placeholder]="'flPgSearchP' | fpT" [attr.aria-label]="'flPgSearchL' | fpT" (input)="q.set($any($event.target).value)" (keydown.arrowdown)="down($event)" (keydown.enter)="$any($event.target).blur()"/>@if (q()) {<button type="button" class="fl-btn icon quiet" [attr.aria-label]="'flPgClear' | fpT" (click)="q.set('')"><svg flIcon="close"></svg></button>}</label>
     <div class="fl-sort" role="group" [attr.aria-label]="'flPgSortL' | fpT">@for (s of sorts; track s) {<button type="button" class="fl-chip" [class.on]="sort() === s" [attr.aria-pressed]="sort() === s" (click)="sort.set(s)">{{ 'flPgSort-' + s | fpT }}</button>}</div>
-    <div class="fl-sort" role="group" [attr.aria-label]="'flPgBandsL' | fpT"><button type="button" class="fl-chip" [class.on]="!bands().length" [attr.aria-pressed]="!bands().length" [disabled]="villages() === undefined" (click)="bands.set([])">{{ 'flPgAll' | fpT: { n: all() } }}</button>@for (b of bandList; track b) {<button type="button" class="fl-chip band" [class]="b" [class.on]="bands().includes(b)" [attr.aria-pressed]="bands().includes(b)" [disabled]="villages() === undefined" (click)="toggle(b)"><i aria-hidden="true"></i><span class="mj-sr">{{ 'flBand-' + b | fpT }} </span>{{ counts()[b] }}</button>}</div>
+    <div class="fl-sort" role="group" [attr.aria-label]="'flPgBandsL' | fpT"><button type="button" class="fl-chip" [class.on]="!bands().length" [attr.aria-pressed]="!bands().length" [disabled]="villages() === undefined" (click)="bands.set([])">{{ 'flPgAll' | fpT: { n: all() } }}</button>@for (b of bandList; track b) {<button type="button" class="fl-chip band" [class]="b" [class.on]="bands().includes(b)" [attr.aria-pressed]="bands().includes(b)" [disabled]="villages() === undefined" (click)="toggle(b)"><i aria-hidden="true"></i><span class="mj-sr">{{ 'flBand-' + b | fpT }} </span>{{ counts()[b] | digits }}</button>}</div>
     <p class="fl-say small" role="status">{{ villages() === undefined ? ('flPgLoading' | fpT) : status() }}</p>
     @if (villages() === undefined) {<div class="fl-skel-rows" aria-hidden="true">@for (i of skel; track i) {<i></i>}</div>}
     @else if (!villages()!.length) {<p class="fl-say small">{{ 'flPgNoVils' | fpT }}</p>}

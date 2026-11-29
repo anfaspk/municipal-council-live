@@ -14,10 +14,11 @@ import { WinnersMemo } from '../winners-memo';
 import { GovCard, matchWils } from '../winners.model';
 import { WfIconComponent } from './wf-icon.component';
 import { WfTPipe } from './wf-t.pipe';
+import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div[wfWils]',
-  imports: [WfIconComponent, WfTPipe],
+  imports: [WfIconComponent, WfTPipe, DigitsPipe],
   host: { class: 'wf-wils' },
   template: `<label class="wf-gsel">
       <span class="wf-gsel-k">{{ 'wnGovLabel' | wfT }}</span>
@@ -27,7 +28,7 @@ import { WfTPipe } from './wf-t.pipe';
       </select>
     </label>
     <div class="wf-tally" [class.full]="full()" [attr.data-fig]="'win.' + card().id + '.tally'">
-      <b>{{ tally().done }}<small>/{{ tally().all }}</small></b><span>{{ (full() ? 'wnAllDone' : 'wnAnnouncedOf') | wfT }}</span>
+      <b>{{ tally().done | digits }}<small>/{{ tally().all | digits }}</small></b><span>{{ (full() ? 'wnAllDone' : 'wnAnnouncedOf') | wfT }}</span>
       <i class="wf-tally-bar" aria-hidden="true" [style.--w]="tally().all ? tally().done / tally().all : 0"></i>
     </div>
     <label class="wf-find" [class.typed]="!!q()">

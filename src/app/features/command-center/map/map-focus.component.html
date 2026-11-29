@@ -6,7 +6,8 @@
       <div class="mj-micro gold">{{ d.micro }}</div>
       <div class="fc-name">{{ d.name }}</div>
       <div class="fc-big" [class]="d.band">
-        <small>%</small><span class="n mj-num">{{ d.big }}</span
+        <span class="n mj-num">{{ d.big }}</span
+        ><small>{{ pctSign }}</small
         ><svg
           class="mj-ring"
           [attr.width]="d.ring.size"

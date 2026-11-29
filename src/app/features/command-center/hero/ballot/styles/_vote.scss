@@ -69,12 +69,12 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--mv-c) 22%, transparent),
     color-mix(in srgb, var(--mv-c) 55%, transparent)
   );
   transform: scaleX(0);
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .mv-swl {
   position: absolute;
@@ -110,7 +110,7 @@
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transform: scaleX(-1);
+    transform: scaleX(var(--flip));
   }
   .mv-chev,
   .mv-tck {
@@ -210,7 +210,7 @@
     background: var(--mv-c);
     box-shadow: 0 0 4px var(--mv-c);
     transform: scaleX(0);
-    transform-origin: right center;
+    transform-origin: var(--start-x) center;
   }
 }
 .mv-send {
@@ -265,7 +265,7 @@
 }
 @keyframes mv-thumb {
   to {
-    transform: translateX(calc(var(--mv-sw) * -1));
+    transform: translateX(calc(var(--mv-sw) * var(--flip)));
   }
 }
 @keyframes mv-fill {

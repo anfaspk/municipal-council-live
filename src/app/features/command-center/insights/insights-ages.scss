@@ -59,7 +59,7 @@
       color-mix(in srgb, var(--paper) 55%, transparent),
       transparent
     );
-    transform: translateX(-260%);
+    transform: translateX(calc(var(--flip) * 260%));
     transition: transform $t-1100 var(--ease-std);
     pointer-events: none;
   }
@@ -115,7 +115,7 @@
     bottom: calc(var(--j) * 25%);
     height: 1px;
     background: var(--hairline);
-    transform-origin: right;
+    transform-origin: var(--start-x);
     transition: transform $t-700 var(--ease-expo);
   }
   .ix-agrid i:first-child {
@@ -259,7 +259,7 @@
     font: 600 #{$fs-9}/ 1 var(--font-display);
     color: var(--ink-muted);
     white-space: nowrap;
-    transform: translateX(50%);
+    transform: translateX(calc(var(--flip) * -50%));
     transition:
       opacity $t-400 var(--ease-std),
       transform $t-400 var(--ease-expo),
@@ -271,7 +271,7 @@
     font-weight: 700;
   }
   .ix-ag.hv .ix-alift b {
-    transform: translateX(50%) scale(1.15);
+    transform: translateX(calc(var(--flip) * -50%)) scale(1.15);
   }
 
   .ix-axs,
@@ -289,7 +289,6 @@
     border-radius: var(--radius-pill);
     font: 700 #{$fs-11}/ 1 var(--font-display);
     color: var(--ink-muted);
-    direction: ltr;
     transition:
       opacity $t-500 var(--ease-std),
       transform $t-500 var(--ease-expo),
@@ -329,9 +328,9 @@
     inset-inline: 0;
     bottom: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--gold-glow), var(--gold));
+    background: linear-gradient(var(--to-start-deg), var(--gold-glow), var(--gold));
     transform: scaleX(var(--s));
-    transform-origin: right;
+    transform-origin: var(--start-x);
     transition: transform $t-900 var(--ease-expo);
   }
   .ix-acell.top {

@@ -11,6 +11,8 @@ import { GovCard, titled } from '../winners.model';
 import { WfIconComponent } from './wf-icon.component';
 import { wf } from './wf-strings';
 import { WfTPipe } from './wf-t.pipe';
+import { pad2 } from '../../../domain/format';
+
 @Component({
   selector: 'section[wfPick]',
   imports: [WfIconComponent, WfTPipe],
@@ -75,7 +77,7 @@ export class WfPickComponent {
     return titled(name, wf('wnGovLabel'));
   }
   protected two(n: number): string {
-    return String(n).padStart(2, '0');
+    return pad2(n);
   }
   protected sum(c: GovCard): { done: number; all: number } | null {
     const s = this.sums().get(c.apiId);

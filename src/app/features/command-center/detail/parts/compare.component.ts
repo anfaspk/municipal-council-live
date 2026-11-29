@@ -20,7 +20,7 @@ import { Compare } from './place.model';
     <!-- <span class="dt-cmp-nm"></span> -->
     <span class="dt-cmp-zones">
       <i class="z low"><em>{{ 'dtZone.low' | dtT }}</em></i><i class="z mid"><em>{{ 'dtZone.mid' | dtT }}</em></i><i class="z high"><em>{{ 'dtZone.high' | dtT }}</em></i>
-      <b class="mj-num t50">50%</b><b class="mj-num t70">70%</b>
+      <b class="mj-num t50">{{ t50 }}</b><b class="mj-num t70">{{ t70 }}</b>
     </span>
     <span></span>
   </li>
@@ -32,6 +32,8 @@ import { Compare } from './place.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompareComponent {
+  protected readonly t50 = pct(50);
+  protected readonly t70 = pct(70);
   readonly model = input.required<Compare>();
   protected readonly pct = pct;
   protected readonly dash = DASH;

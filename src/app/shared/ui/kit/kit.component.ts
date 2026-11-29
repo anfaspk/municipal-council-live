@@ -19,6 +19,7 @@ import { SplitComponent } from '../split/split.component';
 import { StoryComponent } from '../story/story.component';
 import { SummaryComponent } from '../summary/summary.component';
 import { GOVS, KIT, KPIS, SIZES, WEIGHTS } from './kit-data';
+import { dirOf, lang } from '../../../domain/locale';
 
 @Component({
   selector: 'app-root',
@@ -33,13 +34,20 @@ import { GOVS, KIT, KPIS, SIZES, WEIGHTS } from './kit-data';
     StoryComponent,
     SummaryComponent,
   ],
-  host: { class: 'mj-root mj-kit-page', 'data-theme': 'night', dir: 'rtl', lang: 'ar' },
+  host: {
+    class: 'mj-root mj-kit-page',
+    'data-theme': 'night',
+    '[attr.dir]': 'pageDir',
+    '[attr.lang]': 'pageLang',
+  },
   templateUrl: './kit.component.html',
   styleUrl: './kit.scss',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KitComponent {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   protected readonly k = KIT;
   protected readonly govs = GOVS;
   protected readonly kpis = KPIS;

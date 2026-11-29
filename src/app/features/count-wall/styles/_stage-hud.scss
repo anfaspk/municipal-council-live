@@ -258,6 +258,9 @@
   position: absolute;
   top: $sp-22;
   inset-inline-start: $sp-26;
+  @include mixins.ltr {
+    inset-inline: auto $sp-26;
+  }
   z-index: $z-3;
   height: 40px;
   gap: $sp-8;

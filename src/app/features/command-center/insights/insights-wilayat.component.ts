@@ -6,14 +6,15 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { CountUpDirective } from '../../../shared/motion/count-up.directive';
-import { FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { WilView } from './insights.model';
+import { listSep } from '../../../domain/locale';
 
 @Component({
   selector: 'div.ix-wil',
-  imports: [CountUpDirective, FmtPipe, IconComponent, PctPipe, TPipe],
+  imports: [CountUpDirective, FmtPipe, IconComponent, PctPipe, TPipe, DigitsPipe],
   template: `@let v = view();
     <div class="ix-wref">
       <span class="mj-micro">{{ 'sTurnoutL' | t }} · {{ 'votesOfReg' | t }}</span>
@@ -26,13 +27,13 @@ import { WilView } from './insights.model';
           [class.top]="i === 0"
           [style.--i]="i"
           [style.display]="r ? null : 'none'"
-          [attr.aria-label]="r ? r.name + '، ' + r.sub + ': ' + (r.t | pct) : null"
+          [attr.aria-label]="r ? r.name + sep + r.sub + ': ' + (r.t | pct) : null"
         >
           <span class="ix-rk">
             @if (i === 0) {
               <svg [mjIcon]="'crown'"></svg>
             }
-            <b>{{ i + 1 }}</b></span
+            <b>{{ i + 1 | digits }}</b></span
           >
           <div class="ix-wn">
             <bdi>{{ r?.name }}</bdi>
@@ -62,6 +63,7 @@ import { WilView } from './insights.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InsightsWilayatComponent {
+  protected readonly sep = listSep();
   readonly view = input.required<WilView>();
   protected readonly min = Math.min;
   private readonly counts = viewChildren(CountUpDirective);

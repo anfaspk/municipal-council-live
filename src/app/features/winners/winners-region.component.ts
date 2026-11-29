@@ -23,10 +23,11 @@ import { WinnersStageComponent } from './winners-stage.component';
 import { wt } from './winners-strings';
 import { GovCard, matchWils } from './winners.model';
 import { WnTPipe } from './wn-t.pipe';
+import { DigitsPipe } from '../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div.wn-reg[wnRegion]',
-  imports: [IconComponent, WinnersStageComponent, WnTPipe],
+  imports: [IconComponent, WinnersStageComponent, WnTPipe, DigitsPipe],
   templateUrl: './winners-region.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

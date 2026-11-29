@@ -3,6 +3,8 @@ import { boundsOf, pathRings } from '../../domain/geo/shapes';
 import { bareGov, Region, REGIONS, regionWils } from '../../domain/places/places';
 import { normalizeAr } from '../../domain/validate/search';
 import { KeyInfo, screenKey } from '../../shared/motion/screen-keys';
+import { name } from '../../domain/format';
+import { isRtl } from '../../domain/locale';
 
 export type MapSource = Pick<Geo, 'w' | 'h' | 'g' | 'wilPt' | 'outline'>;
 
@@ -25,7 +27,7 @@ export function govCards(
   return regions.map((r, k) => ({
     id: String(r.id),
     apiId: r.id,
-    name: bareGov(r.ar),
+    name: bareGov(name(r)),
     wils: wils(r.id),
     n: k + 1,
   }));
@@ -102,7 +104,8 @@ export function titleParts(name: string, kind: string): { kind: string; name: st
 }
 export const titled = (name: string, kind: string): string => {
   const t = titleParts(name, kind);
-  return t.kind ? t.kind + ' ' + t.name : t.name;
+  if (!t.kind) return t.name;
+  return isRtl() ? t.kind + ' ' + t.name : t.name + ' ' + t.kind;
 };
 
 export function matchWils(names: readonly string[], q: string): number[] {

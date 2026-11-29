@@ -7,6 +7,7 @@ import { band, turnout } from '../../domain/stats/turnout';
 import { againstNation, phoneCountry, phoneRegion } from './flow/tv-flow.model';
 import { interimGov, InterimRow } from './tv-interim.model';
 import type { TvSlide } from './tv-slide.model';
+import { name } from '../../domain/format';
 
 @Injectable()
 export class TvView {
@@ -40,7 +41,14 @@ export class TvView {
     const index = this.stats.index();
     return index.ranked.map((g) => {
       const t = turnout(g);
-      return { id: g.id, rank: index.rankOf(g.id), name: g.ar, t, band: band(t), voted: g.voted };
+      return {
+        id: g.id,
+        rank: index.rankOf(g.id),
+        name: name(g),
+        t,
+        band: band(t),
+        voted: g.voted,
+      };
     });
   });
   readonly country = computed(() => {

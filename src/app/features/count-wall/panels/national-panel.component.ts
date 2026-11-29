@@ -10,11 +10,12 @@ import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { CountStats, CountTableHead } from './panel-parts';
+import { NamePipe } from '../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div.cx-natp',
   templateUrl: './national-panel.component.html',
-  imports: [IconComponent, CountStats, CountTableHead],
+  imports: [NamePipe, IconComponent, CountStats, CountTableHead],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

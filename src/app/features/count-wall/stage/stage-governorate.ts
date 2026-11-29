@@ -8,6 +8,7 @@ import { setMarkup, svgEl } from '../../../shared/ui/markup';
 import * as C from './stage-camera';
 import { StageContext } from './stage-context';
 import { labelInner, lockReadout, nodeInner, nodeMarkup, STATUS_LABEL } from './stage-markup';
+import { listSep } from '../../../domain/locale';
 
 interface Node {
   wid: number;
@@ -50,7 +51,7 @@ export class GovernorateOverlay {
           'data-w': w.n,
           tabindex: '0',
           role: 'button',
-          'aria-label': w.n + '، ' + ct(STATUS_LABEL[w.st]),
+          'aria-label': w.n + listSep() + ct(STATUS_LABEL[w.st]),
         },
         els.nodes,
       ) as SVGGElement;

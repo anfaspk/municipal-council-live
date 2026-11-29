@@ -123,7 +123,7 @@
   border: 1px solid color-mix(in srgb, var(--gold-ink) 55%, transparent);
   border-radius: $r-14;
   background: linear-gradient(
-    to left,
+    var(--to-end),
     color-mix(in srgb, var(--gold-ink) 16%, transparent),
     color-mix(in srgb, var(--gold-ink) 4%, transparent)
   );

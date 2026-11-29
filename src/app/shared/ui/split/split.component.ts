@@ -33,7 +33,7 @@ import { splitMode, type SplitMode } from './split.model';
   },
   template: `<div class="mj-split-list" [hidden]="mode() === 'stack' && open()"><ng-content select="[mjSplitList]" /></div>
   <section class="mj-split-detail" #detail tabindex="-1" [attr.aria-label]="label()" [hidden]="mode() === 'stack' && !open()">
-    @if (mode() === 'stack') {<button type="button" class="mj-btn mj-split-back" (click)="open.set(false)"><svg [mjIcon]="'next'"></svg>{{ backL }}</button>}
+    @if (mode() === 'stack') {<button type="button" class="mj-btn mj-split-back" (click)="open.set(false)"><svg class="mj-turn" [mjIcon]="'next'"></svg>{{ backL }}</button>}
     <ng-content select="[mjSplitDetail]" />
   </section>`,
 })

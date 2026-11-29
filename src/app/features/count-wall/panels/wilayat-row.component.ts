@@ -11,10 +11,11 @@ import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { CountAvatar, CountStatus } from './panel-parts';
+import { NamePipe } from '../../../shared/ui/format.pipes';
 @Component({
   selector: 'button[countWilayatRow]',
   templateUrl: './wilayat-row.component.html',
-  imports: [IconComponent, CountAvatar, CountStatus],
+  imports: [NamePipe, IconComponent, CountAvatar, CountStatus],
   host: { '[class.tie]': '!!current().conflict' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

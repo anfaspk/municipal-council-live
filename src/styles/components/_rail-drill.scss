@@ -2,10 +2,10 @@
 @use '../scales' as *;
 
 .mj-rail {
-  --dir: -1;
+  --dir: var(--flip);
 }
 .mj-rail.rl-back {
-  --dir: 1;
+  --dir: calc(-1 * var(--flip));
 }
 .mj-rail.rl-out .mj-row {
   animation: rl-out $t-300 var(--ease-std) both;
@@ -29,7 +29,7 @@
   animation-delay: calc(var(--j, 0) * $t-40 + $t-40);
 }
 .mj-rail.rl-in .mj-row .mb i {
-  transform-origin: right;
+  transform-origin: var(--start-x);
   animation: rl-bar $t-900 var(--ease-expo) both;
   animation-delay: calc(var(--j, 0) * $t-40 + $t-200);
 }

@@ -12,26 +12,26 @@ import {
 import { fmt, pct } from '../../../../domain/format';
 import { FRAME_SCOPE, FrameLoop } from '../../../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../../../shared/motion/reduced-motion';
-import { dt } from '../detail-strings';
 import { IconComponent } from '../../../../shared/ui/icon.component';
 import { DtTPipe } from '../dt-t.pipe';
-import { RankInput, rankedModel, RankRow, RankSort } from './ranked.model';
+import { RankInput, rankedModel, RankSort } from './ranked.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div.dt-ranked',
-  imports: [DtTPipe, IconComponent],
+  imports: [DtTPipe, IconComponent, DigitsPipe],
   host: { '(keydown)': 'key($event)' },
   template: `@let m = model();
 <ol class="dt-rows">
   @for (r of m.rows; track r.id; let i = $index) {
     <li [style.--j]="i" [attr.data-id]="r.id">
-      <button type="button" class="dt-row" [class]="r.band" [class.hot]="hot() === r.id" [attr.aria-label]="say(r)" (click)="pick.emit(r.id)" (pointerenter)="hover.emit(r.id)" (pointerleave)="hover.emit(null)" (focus)="hover.emit(r.id)" (blur)="hover.emit(null)">
-        <span class="dt-rk mj-num">{{ r.rank }}</span>
+      <button type="button" class="dt-row" [class]="r.band" [class.hot]="hot() === r.id" (click)="pick.emit(r.id)" (pointerenter)="hover.emit(r.id)" (pointerleave)="hover.emit(null)" (focus)="hover.emit(r.id)" (blur)="hover.emit(null)">
+        <span class="dt-rk mj-num">{{ r.rank | digits }}</span>
         <span class="dt-nm">{{ r.name }}</span>
         <span class="dt-track" aria-hidden="true"><i class="dt-fill" [style.--k]="r.k"></i></span>
         <b class="dt-t mj-num"><i class="mj-sw" [class]="r.band"></i>{{ pct(r.t) }}</b>
         <small class="dt-v mj-num">{{ 'dtVotesN' | dtT: { n: fmt(r.voted) } }}</small>
-        <svg class="dt-go" [mjIcon]="'prev'"></svg>
+        <svg class="dt-go mj-turn" [mjIcon]="'prev'"></svg>
       </button>
     </li>
   }
@@ -82,8 +82,5 @@ export class RankedListComponent<K = number | string> {
     const j = k === 'Home' ? 0 : k === 'End' ? rows.length - 1 : i + (k === 'ArrowDown' ? 1 : -1);
     e.preventDefault();
     rows[Math.max(0, Math.min(rows.length - 1, j))]!.focus();
-  }
-  protected say(r: RankRow<K>): string {
-    return dt('dtRankRow', { r: r.rank, p: r.name, t: pct(r.t), n: fmt(r.voted) });
   }
 }

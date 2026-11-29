@@ -21,7 +21,7 @@ const DASH = '—';
   host: { class: 'fl-pg-chart' },
   template: `@if (model().top) {<p class="fl-say">@for (x of say(); track $index) {@if (x.bold) {<b>{{ x.text }}</b>} @else {{{ x.text }}}}</p>} @else {<p class="fl-say small">{{ 'flPgAges0' | fpT }}</p>}
     <div class="fl-pg-bfh" aria-hidden="true"><span><span class="fl-sex m" mjGlyph="m"></span>{{ 'male' | t }}</span><span>{{ 'female' | t }}<span class="fl-sex f" mjGlyph="f"></span></span></div>
-    <ul class="fl-pg-bf">@for (r of rows(); track r.band) {<li [class.top]="r.top" [attr.aria-label]="r.label"><span class="m" aria-hidden="true"><small>{{ r.m }}</small><i [style.--k]="r.km"></i></span><em aria-hidden="true"><b dir="ltr">{{ r.name }}</b><small>{{ r.share }}</small></em><span class="f" aria-hidden="true"><i [style.--k]="r.kf"></i><small>{{ r.f }}</small></span></li>}</ul>`,
+    <ul class="fl-pg-bf">@for (r of rows(); track r.band) {<li [class.top]="r.top" [attr.aria-label]="r.label"><span class="m" aria-hidden="true"><small>{{ r.m }}</small><i [style.--k]="r.km"></i></span><em aria-hidden="true"><b>{{ r.name }}</b><small>{{ r.share }}</small></em><span class="f" aria-hidden="true"><i [style.--k]="r.kf"></i><small>{{ r.f }}</small></span></li>}</ul>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

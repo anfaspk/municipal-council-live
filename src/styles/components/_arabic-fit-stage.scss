@@ -2,8 +2,10 @@
 @use '../scales' as *;
 
 .fc-name {
-  font-size: $fs-18;
   @include mixins.ellipsis;
+  @include mixins.lang(ar) {
+    font-size: $fs-18;
+  }
 }
 .fc-gt .glyphs,
 .fc-gt .glyph {
@@ -14,10 +16,14 @@
   height: 35px;
 }
 .mj-pod .who b {
-  font-size: $fs-13-5;
+  @include mixins.lang(ar) {
+    font-size: $fs-13-5;
+  }
 }
 
 .fc-gt .mj-chip.sm {
-  font-size: $fs-9-5;
   padding: 0 $sp-6;
+  @include mixins.lang(ar) {
+    font-size: $fs-9-5;
+  }
 }

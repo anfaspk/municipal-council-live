@@ -31,25 +31,12 @@
   max-width: 100%;
   min-width: 0;
 }
-.mj-pod.pd-lat .who b,
-.mj-runner .rr.pd-lat .n b {
-  font-family: var(--font-sans);
-  @include mixins.ellipsis;
-}
 .mj-pod.pd-lat .who span,
 .mj-runner .rr.pd-lat .n span {
   font-variant-numeric: tabular-nums;
 }
 .mj-pod.pd-empty {
   visibility: hidden;
-}
-.pd-lat .who b,
-.pd-lat .n b {
-  direction: ltr;
-}
-.mj-runner .rr.pd-lat .n b {
-  font-size: $fs-14;
-  text-align: end;
 }
 .pd-lat .who span,
 .pd-lat .n span {
@@ -122,7 +109,7 @@
 .mj-podium.pd-in .rr {
   animation: pd-slide $t-600 var(--ease-expo) both;
   animation-delay: calc($t-500 + var(--j) * $t-90);
-  --dx: -16px;
+  --dx: calc(var(--flip) * 16px);
 }
 @keyframes pd-slide {
   from {

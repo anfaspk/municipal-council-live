@@ -113,29 +113,15 @@
       }
     </div>
     <div class="fl-pg-pills">
-      <button
-        type="button"
-        class="fl-pg-pill"
-        [disabled]="!h.prev"
-        [attr.aria-label]="h.prev ? ('flPgPrevL' | fpT: { p: h.prev.name }) : ('flPgPrev' | fpT)"
-        (click)="go(h.prev)"
-      >
+      <button type="button" class="fl-pg-pill" [disabled]="!h.prev" (click)="go(h.prev)">
         <svg flIcon="fwd"></svg
         ><span
-          ><small>{{ 'flPgPrev' | fpT }}</small
-          ><b>{{ h.prev?.name ?? '—' }}</b></span
+          ><small>{{ 'flPgPrev' | fpT }}</small> <b>{{ h.prev?.name ?? '—' }}</b></span
         >
       </button>
-      <button
-        type="button"
-        class="fl-pg-pill end"
-        [disabled]="!h.next"
-        [attr.aria-label]="h.next ? ('flPgNextL' | fpT: { p: h.next.name }) : ('flPgNext' | fpT)"
-        (click)="go(h.next)"
-      >
+      <button type="button" class="fl-pg-pill end" [disabled]="!h.next" (click)="go(h.next)">
         <span
-          ><small>{{ 'flPgNext' | fpT }}</small
-          ><b>{{ h.next?.name ?? '—' }}</b></span
+          ><small>{{ 'flPgNext' | fpT }}</small> <b>{{ h.next?.name ?? '—' }}</b></span
         ><svg flIcon="back"></svg>
       </button>
     </div>
@@ -155,9 +141,9 @@
                 [attr.aria-current]="x.on ? 'page' : null"
                 (click)="siblingVil(x.id)"
               >
-                <span class="fl-rank" [class]="x.band">{{ x.rank }}</span
+                <span class="fl-rank" [class]="x.band">{{ x.rank | digits }}</span
                 ><span class="fl-row-main"
-                  ><b>{{ x.ar }}</b
+                  ><b>{{ x.name }}</b
                   ><span class="fl-track" aria-hidden="true"
                     ><span
                       class="fl-fill"
@@ -267,7 +253,7 @@
             <div
               flPgRegion
               [gid]="g.id"
-              [gname]="g.ar"
+              [gname]="g | name"
               [rows]="wils()"
               (pick)="openWil($event)"
             ></div>
@@ -287,7 +273,7 @@
             <ol
               flPgList
               [rows]="ranking()"
-              [attr.aria-label]="'flPgWilsL' | fpT: { p: g.ar }"
+              [attr.aria-label]="'flPgWilsL' | fpT: { p: (g | name) }"
               (pick)="openWil($event)"
             ></ol>
           } @else {
@@ -309,7 +295,7 @@
           <div
             flPgRegion
             [gid]="g.id"
-            [gname]="g.ar"
+            [gname]="g | name"
             [rows]="wils()"
             [current]="detail.at()?.wil ?? null"
             (pick)="siblingWil($event)"

@@ -11,6 +11,8 @@ import { STATUS_LABEL } from './stage/stage-markup';
 import { Face, Origin, WallFaces } from './wall-faces';
 import { cssEscape, LiveHost, RACE_SCROLL, WallLive } from './wall-live';
 import { WallPlayback } from './wall-playback';
+import { listSep } from '../../domain/locale';
+
 export interface ScreensHost extends Omit<LiveHost, 'manualHold' | 'selectWil' | 'backToList'> {
   play: WallPlayback;
   wilPanel(face: Face): WilayatPanel | undefined;
@@ -135,7 +137,7 @@ export class WallScreens {
     this.live.wireWil(this.h.faces.swap(view, origin || WallFaces.origin(face)));
     this.h.stage().showWilayat(w);
     this.page(user);
-    this.h.say(w.n + '، ' + ct(STATUS_LABEL[w.st]), !!user);
+    this.h.say(w.n + listSep() + ct(STATUS_LABEL[w.st]), !!user);
   }
   backToList(user?: boolean): void {
     const state = this.h.state;

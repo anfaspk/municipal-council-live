@@ -17,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { guard } from '../../../core/log/log';
 import { screenComp } from '../../../core/screen/layout.model';
 import { ViewportState } from '../../../core/screen/viewport.state';
+import { isRtl } from '../../../domain/locale';
 import { FRAME_SCOPE } from '../../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { SwipeDirective } from '../../../shared/motion/swipe.directive';
@@ -252,7 +253,7 @@ export class TvFlowComponent extends TvfPlayer {
     )
       return;
     const box = this.host.getBoundingClientRect();
-    this.step(tapZone(e.clientX, box.left, box.width, true) === 'next' ? 1 : -1);
+    this.step(tapZone(e.clientX, box.left, box.width, isRtl()) === 'next' ? 1 : -1);
   }
   protected swipe(dir: 1 | -1): void {
     this.wake();

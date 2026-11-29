@@ -20,11 +20,17 @@
   white-space: pre-line;
   pointer-events: none;
   opacity: 0;
-  transform: translate(calc(50% - var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px - 100% - 10px));
+  transform: translate(
+    calc(var(--flip) * -50% - var(--tx, 0) * 1px),
+    calc(var(--ty, 0) * 1px - 100% - 10px)
+  );
   transition: opacity $t-150 var(--ease-std);
 }
 .dt-page .dt-tip.below {
-  transform: translate(calc(50% - var(--tx, 0) * 1px), calc(var(--ty, 0) * 1px + 10px));
+  transform: translate(
+    calc(var(--flip) * -50% - var(--tx, 0) * 1px),
+    calc(var(--ty, 0) * 1px + 10px)
+  );
 }
 .dt-page .dt-tip.on {
   opacity: 1;
@@ -123,12 +129,12 @@
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(
-    270deg,
+    var(--to-end-deg),
     color-mix(in srgb, var(--band) 60%, transparent),
     var(--band)
   );
   transform: scaleX(var(--k, 0));
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transition: transform $t-900 var(--ease-expo);
 }
 .dt-ranked .dt-t {
@@ -164,13 +170,13 @@
 .dt-ranked .dt-row.hot .dt-go {
   color: var(--gold-ink);
   opacity: 1;
-  transform: translateX(-3px);
+  transform: translateX(calc(var(--flip) * 3px));
 }
 @include mixins.hover {
   .dt-ranked .dt-row:hover .dt-go {
     color: var(--gold-ink);
     opacity: 1;
-    transform: translateX(-3px);
+    transform: translateX(calc(var(--flip) * 3px));
   }
 }
 
@@ -204,7 +210,7 @@
 .dt-strip .dt-seg {
   position: absolute;
   inset: 0;
-  transform: translateX(calc(var(--x, 0) * -100%));
+  transform: translateX(calc(var(--x, 0) * var(--flip) * 100%));
   transition: transform $t-900 var(--ease-expo);
 }
 .dt-strip .dt-seg::before {
@@ -213,7 +219,7 @@
   inset: 0;
   background: var(--band);
   transform: scaleX(var(--w, 0));
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
   transition: transform $t-900 var(--ease-expo);
 }
 .dt-strip .dt-seg.on::before {

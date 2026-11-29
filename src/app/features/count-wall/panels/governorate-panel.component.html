@@ -1,6 +1,6 @@
 @let gov = governorate(); @let s = summary(); @let resultView = result();
 @if (results()) {
-  <h2 class="ctv-name cx-nm" style="--i: 1">{{ gov.ar }}</h2>
+  <h2 class="ctv-name cx-nm" style="--i: 1">{{ gov | name }}</h2>
   <div class="cx-gs four" style="--i: 2">
     <div class="cx-st g">
       <span>{{ text('cxSeatsFilled') }}</span
@@ -22,7 +22,7 @@
     </div>
     <div class="cx-st l">
       <span>{{ text('cxClosest') }}</span>
-      <b class="mj-num">@if (resultView.closest; as close) {<bdi dir="ltr">+{{ number(close.gap) }}</bdi>} @else {—}</b
+      <b class="mj-num">@if (resultView.closest; as close) {<bdi>{{ signed(close.gap) }}</bdi>} @else {—}</b
       ><em>{{ resultView.closest?.w?.n || '' }}</em>
     </div>
   </div>
@@ -50,9 +50,10 @@
           @for (candidate of card.race.top; track candidate.id; let k = $index) {
             <span class="cxr-w" [style.--k]="k"
               ><span class="pv"
-                ><i [countAvatar]="candidate"></i><i class="sn mj-num">{{ k + 1 }}</i></span
+                ><i [countAvatar]="candidate"></i
+                ><i class="sn mj-num">{{ k + 1 | digits }}</i></span
               ><span class="tx"
-                ><b>{{ candidate.ar }}</b
+                ><b lang="ar">{{ candidate | name }}</b
                 ><span class="vl"
                   ><b class="mj-num">{{ number(candidate.v) }}</b
                   ><em class="mj-num">{{ share(candidate.vP) }}</em></span
@@ -69,7 +70,7 @@
     }
   </div>
 } @else {
-  <h2 class="ctv-name cx-nm" style="--i: 1">{{ gov.ar }}</h2>
+  <h2 class="ctv-name cx-nm" style="--i: 1">{{ gov | name }}</h2>
   <div
     class="cx-gs four"
     style="--i: 2"

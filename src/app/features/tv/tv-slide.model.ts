@@ -14,6 +14,7 @@ import {
   WilayatStat,
   wilayatStats,
 } from './tv-geometry';
+import { name, pad2 } from '../../domain/format';
 
 export const NATIONAL = 'nat';
 export const SPLIT_NATIONAL = 5.6,
@@ -95,7 +96,6 @@ export function genderOf(d: {
   };
 }
 
-const two = (n: number): string => String(n).padStart(2, '0');
 let seq = 0;
 
 export interface SlideBoxes {
@@ -118,8 +118,8 @@ export function buildSlide(
     key,
     done,
     govCount: index.list.length,
-    count: two(k + 1) + ' / ' + two(keys.length),
-    next: keys.length < 2 ? null : { name: nk === NATIONAL ? null : (index.get(nk)?.ar ?? null) },
+    count: pad2(k + 1) + ' / ' + pad2(keys.length),
+    next: keys.length < 2 ? null : { name: nk === NATIONAL ? null : name(index.get(nk)) || null },
   };
   if (key === NATIONAL) {
     const t = nat.turnout;
@@ -134,7 +134,7 @@ export function buildSlide(
       gender: genderOf(nat),
       leaders: index.ranked.slice(0, 3).map((g) => {
         const tg = turnout(g);
-        return { id: g.id, rank: index.rankOf(g.id), name: g.ar, t: tg, band: band(tg) };
+        return { id: g.id, rank: index.rankOf(g.id), name: name(g), t: tg, band: band(tg) };
       }),
       map: countryMap(index.ranked, boxes.country),
     };
@@ -152,7 +152,7 @@ export function buildSlide(
     voted: g.voted,
     reg: g.reg,
     gender: genderOf(g),
-    name: g.ar,
+    name: name(g),
     rank: index.rankOf(key),
     delta: t - nat.turnout,
     share: nat.voted ? (g.voted / nat.voted) * 100 : 0,

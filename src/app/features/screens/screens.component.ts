@@ -32,6 +32,7 @@ import { WinnersComponent } from '../winners/winners.component';
 import { FitDirective } from './fit.directive';
 import { RecoverDirective } from './recover.directive';
 import { ScreenActivity } from './screen-activity';
+import { dirOf, lang } from '../../domain/locale';
 
 @Component({
   selector: 'app-screens',
@@ -62,8 +63,8 @@ import { ScreenActivity } from './screen-activity';
     '[class.cc-paged]': '!!detail.at() && !detail.beside()',
     '[class.cc-beside]': '!!detail.at() && detail.beside()',
     '[attr.data-theme]': 'look()',
-    dir: 'rtl',
-    lang: 'ar',
+    '[attr.dir]': 'pageDir',
+    '[attr.lang]': 'pageLang',
   },
   template: `@if (screen.built() && stats()) {@if (flowShell()) {@defer (on immediate) {<div ccFlow></div>} @error {<i hidden [mjRecover]="'dashboard'"></i>}} @else {@defer (on immediate) {<app-command-center class="cc-dash" />} @error {<i hidden [mjRecover]="'dashboard'"></i>}}}
     @if (!stats()) {@if (waiting()) {<p class="mj-connecting" role="status">{{ 'connecting' | t }}</p>}} @else if (tvFlow()) {@defer (when screen.is('tv')) {<div tvFlow role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}} @else {@defer (when screen.is('tv')) {<div class="mj-tv" role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}}
@@ -74,6 +75,8 @@ import { ScreenActivity } from './screen-activity';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScreensComponent {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   readonly frames = inject(ScreenActivity).frames;
   protected readonly screen = inject(ScreenState);
   protected readonly state = inject(CommandCenterState);

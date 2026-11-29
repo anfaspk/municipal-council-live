@@ -48,7 +48,7 @@
   transition:
     background $t-350,
     box-shadow $t-350;
-  transform: translateX(12px);
+  transform: translateX(calc(var(--flip) * -12px));
 }
 .tv-face.on .tv-wr {
   animation: tv-rise $t-600 var(--ease-expo) calc(var(--sp) + $t-450 + var(--j) * $t-60) forwards;
@@ -129,7 +129,7 @@
   width: 22px;
   height: 10px;
   overflow: hidden;
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .tv-next i::before {
   content: '';
@@ -153,7 +153,7 @@
     opacity: 1;
   }
   100% {
-    transform: translateX(12px) rotate(45deg);
+    transform: translateX(calc(var(--flip) * -12px)) rotate(45deg);
     opacity: 0;
   }
 }

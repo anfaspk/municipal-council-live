@@ -221,8 +221,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--ir-c), var(--gold-pale));
-  transform-origin: 100% 50%;
+  background: linear-gradient(var(--to-start-deg), var(--ir-c), var(--gold-pale));
+  transform-origin: var(--start-x) 50%;
   transform: scaleX(var(--k, 0));
   transition: transform $t-1000 linear;
 }

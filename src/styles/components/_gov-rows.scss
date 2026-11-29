@@ -70,7 +70,7 @@
   padding-inline: $sp-8;
   background:
     linear-gradient(
-      to left,
+      var(--to-end),
       color-mix(in srgb, var(--gold) 24%, transparent) calc(var(--k, 0) * 100%),
       transparent 0
     ),

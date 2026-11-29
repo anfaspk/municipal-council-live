@@ -33,6 +33,7 @@ import { MapExtrusion } from './oman-map-motion';
 import { MapLabels } from './oman-map-labels';
 import { arrange, hoverWiring } from './oman-map-dom';
 import * as M from './oman-map.model';
+import { listSep } from '../../../domain/locale';
 
 @Component({
   selector: '.map-stage',
@@ -189,9 +190,9 @@ export class OmanMapComponent implements AfterViewInit {
       pinned = g.id === this.pin;
     n.g.setAttribute('class', M.regionClass(b, hot, pinned));
     n.lab.className = M.labelClass(b, hot, pinned, !!M.LABEL_OFFSET[g.id]);
-    n.nm.textContent = g.ar;
+    n.nm.textContent = name(g);
     n.pc.textContent = pct(p);
-    n.g.setAttribute('aria-label', name(g) + '، ' + pct(p) + '، ' + t(b));
+    n.g.setAttribute('aria-label', name(g) + listSep() + pct(p) + listSep() + t(b));
   }
 
   private layout(): void {

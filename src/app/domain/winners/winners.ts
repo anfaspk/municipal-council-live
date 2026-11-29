@@ -3,6 +3,9 @@ import { photoOf } from '../count/reduce';
 import { LARGE_PHOTOS } from '../photo-size';
 import { kept, keptList } from '../same';
 import { num, Ref } from '../stats/stats';
+import { name as nameOf } from '../format';
+import { compareText } from '../locale';
+import { shownGov, shownWil } from '../places/places';
 
 
 export interface WinnerCandRow {
@@ -87,8 +90,6 @@ function candOf(x: WinnerCandRow, k: number, n: number): WCand | null {
   };
 }
 
-const AR = new Intl.Collator('ar');
-
 export function winnersOf(r: WinnerResp, prev: WRegion | null = null): WRegion {
   const old = new Map((prev?.wils ?? []).map((w) => [w.id, w]));
   const wils = (Array.isArray(r?.wL) ? r.wL : [])
@@ -102,7 +103,7 @@ export function winnersOf(r: WinnerResp, prev: WRegion | null = null): WRegion {
       const was = old.get(x.w.i);
       const next: WWil = {
         id: x.w.i,
-        name: x.w.n || '',
+        name: shownWil(x.w.i, x.w.n || ''),
         seats: whole(x.m),
         published: winners.length > 0,
         winners: was
@@ -114,10 +115,11 @@ export function winnersOf(r: WinnerResp, prev: WRegion | null = null): WRegion {
       };
       return kept(next, was);
     })
-    .sort((a, b) => AR.compare(a.name, b.name) || a.id - b.id);
+    .sort((a, b) => compareText(a.name, b.name) || a.id - b.id);
+  const id = r?.r?.i ?? prev?.id ?? 0;
   const next: WRegion = {
-    id: r?.r?.i ?? prev?.id ?? 0,
-    name: r?.r?.n || prev?.name || '',
+    id,
+    name: (r?.r?.n && shownGov(id, r.r.n)) || prev?.name || '',
     wils: prev ? keptList(wils, prev.wils) : wils,
   };
   return prev ? kept(next, prev) : next;
@@ -127,6 +129,7 @@ const NONE: WCand[] = [];
 export interface WRow {
   id: number;
   ar: string;
+  en?: string | undefined;
 }
 export function regionOf(
   id: number,
@@ -140,7 +143,7 @@ export function regionOf(
     (r): WWil =>
       read.get(r.id) ??
       kept(
-        { id: r.id, name: r.ar, seats: null, published: false, winners: NONE, unread: true },
+        { id: r.id, name: nameOf(r), seats: null, published: false, winners: NONE, unread: true },
         old.get(r.id),
       ),
   );

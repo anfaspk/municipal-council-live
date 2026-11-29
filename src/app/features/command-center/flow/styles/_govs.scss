@@ -154,7 +154,7 @@ li.fl-prow {
   border-radius: $r-3;
   background: var(--band);
   transform: scaleX(var(--k));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
   transition: transform var(--dur-card) var(--ease-std);
 }
 

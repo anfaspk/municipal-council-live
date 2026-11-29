@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../../shared/ui/brand';
 import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
-import { PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
 import { TvSlide } from '../tv-slide.model';
 import { TvCountryMapComponent } from './tv-country-map.component';
@@ -45,6 +45,7 @@ import { TvInterimComponent } from './tv-interim.component';
     TvLocatorComponent,
     TvInterimComponent,
     IconComponent,
+    DigitsPipe,
   ],
   providers: [CountUpGroup, TvSlideState],
   host: {

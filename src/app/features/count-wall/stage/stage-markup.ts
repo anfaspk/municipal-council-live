@@ -1,6 +1,6 @@
 import { ct } from '../../../core/i18n/count-strings';
 import { CCand, CGov, countGov, countRace, CSt, CWil, seedOf } from '../../../domain/count/count';
-import { pct } from '../../../domain/format';
+import { name, pct } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { Pt } from '../../../domain/geo/shapes';
 import { html, Markup } from '../../../shared/ui/markup';
@@ -44,18 +44,18 @@ export function labelInner(w: CWil): Markup {
     st = w.st;
   const head = html`<b>${w.n}</b><span class="pc mj-num">${pct(r.p)}</span>`;
   if (st === 'decl' && w.counted && lead)
-    return html`${head}${r.top.map((c) => html`<span class="ld el">${avatar(c)}<span>${c.ar}</span></span>`)}`;
+    return html`${head}${r.top.map((c) => html`<span class="ld el">${avatar(c)}<span lang="ar">${name(c)}</span></span>`)}`;
   const sub =
     st === 'await'
       ? ct('stAwait')
       : !w.counted || !lead
         ? ct('cStarting')
-        : html`${avatar(lead)}${lead.ar}`;
+        : html`${avatar(lead)}${name(lead)}`;
   return html`${head}<span class="ld">${sub}</span>`;
 }
 export function natLabelInner(gv: CGov): Markup {
   const s = countGov(gv);
-  return html`<b>${gv.ar}</b><span class="pc mj-num">${pct(s.p)}</span><i class="bar"><s style="--fill:${f1(s.p)}%"></s></i>`;
+  return html`<b>${name(gv)}</b><span class="pc mj-num">${pct(s.p)}</span><i class="bar"><s style="--fill:${f1(s.p)}%"></s></i>`;
 }
 export function natGroups(): Markup {
   const dots = Object.keys(GEO.wilPt || {}).flatMap((gid) =>
@@ -70,5 +70,5 @@ export const natLine = (p: Readonly<Pt>, dx: number, dy: number): Markup =>
   html`<path d="M${f1(p[0])} ${f1(p[1])}L${f1(p[0] + dx * 0.72)} ${f1(p[1] + dy * 0.72)}"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="2.4"/>`;
 export function lockReadout(gv: CGov): Markup {
   const s = countGov(gv);
-  return html`<b>${gv.ar}</b> ${ct('cxLock', { n: s.n, p: pct(s.p) })}`;
+  return html`<b>${name(gv)}</b> ${ct('cxLock', { n: s.n, p: pct(s.p) })}`;
 }

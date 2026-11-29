@@ -7,14 +7,15 @@ import {
 } from '@angular/core';
 import { CWil, countRace, seedOf } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
-import { fmt, pct } from '../../../domain/format';
+import { fmt, pct, signed } from '../../../domain/format';
 import { rng } from '../../../shared/ui/ornament';
 import { CountAvatar, CountStar } from './panel-parts';
 import { shareText } from './governorate-panel.component';
+import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 @Component({
   selector: 'div[countWinnersPanel]',
   templateUrl: './winners-panel.component.html',
-  imports: [CountAvatar, CountStar],
+  imports: [NamePipe, CountAvatar, CountStar, DigitsPipe],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +35,7 @@ export class WinnersPanel {
   });
   protected readonly text = ct;
   protected readonly number = fmt;
+  protected readonly signed = signed;
   protected readonly percent = pct;
   protected readonly decimal = (n: number) => n.toFixed(1);
 }

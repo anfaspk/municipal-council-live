@@ -7,7 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../domain/format';
-import { PctPipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TvView } from '../tv.view';
 import { sayParts } from './tvf-national.component';
 import { TvfIconComponent } from './tvf-icon.component';
@@ -28,6 +28,7 @@ import { TvfTPipe } from './tvf-t.pipe';
     TvfRingComponent,
     TvfTabsComponent,
     TvfTPipe,
+    DigitsPipe,
   ],
   host: { class: 'tvf-story tvf-gov' },
   template: `@if (view.gov(); as g) {
@@ -45,7 +46,7 @@ import { TvfTPipe } from './tvf-t.pipe';
     @if (view.top().length) {
       <ol class="tvf-list">
         @for (w of view.top(); track w.id) {
-          <li class="tvf-row" [class]="w.band" [class.lit]="view.lit() === w.i"><span class="tvf-rank">{{ w.rank }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="'tv.wil.' + w.id + '.turnout'">{{ w.t | pct }}</b><small>{{ votes(w.voted) }}</small></span></li>
+          <li class="tvf-row" [class]="w.band" [class.lit]="view.lit() === w.i"><span class="tvf-rank">{{ w.rank | digits }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="'tv.wil.' + w.id + '.turnout'">{{ w.t | pct }}</b><small>{{ votes(w.voted) }}</small></span></li>
         }
       </ol>
       @if (!view.wide()) {<button type="button" class="tvf-all" (click)="all.emit()">{{ 'tvfAllWil' | tvfT: { n: g.wilayat.length } }}<svg tvfIcon="up"></svg></button>}

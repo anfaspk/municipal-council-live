@@ -1,4 +1,5 @@
-import { pctNum } from '../../../../domain/format';
+import { hourStr, pad2, pctNum } from '../../../../domain/format';
+import { backArrow, forwardArrow } from '../../../../domain/locale';
 import type { Hour } from '../../../../domain/stats/stats';
 import { clamp, r2 } from '../../detail/charts/chart';
 import type { RankRow } from '../../detail/charts/ranked.model';
@@ -23,8 +24,8 @@ export function tabStep(level: DetailLevel, on: PageTab, key: string): PageTab |
     n = list.length;
   if (key === 'Home') return list[0]!;
   if (key === 'End') return list[n - 1]!;
-  if (key === 'ArrowLeft') return list[(i + 1) % n]!;
-  if (key === 'ArrowRight') return list[(i - 1 + n) % n]!;
+  if (key === forwardArrow()) return list[(i + 1) % n]!;
+  if (key === backArrow()) return list[(i - 1 + n) % n]!;
   return null;
 }
 
@@ -71,7 +72,7 @@ export interface Hours {
   cols: HourCol[];
   peak: HourCol | null;
 }
-const two = (h: number) => (h % 24 < 10 ? '0' : '') + (h % 24);
+const two = (h: number) => pad2(h % 24);
 export function hoursView(hours: readonly Hour[]): Hours {
   if (!hours.length) return { cols: [], peak: null };
   const from = Math.min(...hours.map((x) => x.h)),
@@ -84,7 +85,7 @@ export function hoursView(hours: readonly Hour[]): Hours {
     cols = raw.map((x): HourCol => ({
       ...x,
       label: two(x.h),
-      time: two(x.h) + ':00',
+      time: hourStr(x.h),
       k: r2(clamp(x.v / max, 0, 1)),
       peak: false,
     }));

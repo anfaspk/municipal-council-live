@@ -19,6 +19,7 @@ import { keyOf } from '../../../shared/motion/screen-keys';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { DetailAt, sameAt, upOf } from './detail-url';
 import { fmt } from '../../../domain/format';
+import { forwardArrow } from '../../../domain/locale';
 import { turnout } from '../../../domain/stats/turnout';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { dt, dtParts } from './detail-strings';
@@ -176,7 +177,7 @@ export class DetailPageComponent {
     if (field) return;
     const h = this.head();
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const to = e.key === 'ArrowLeft' ? h?.next : h?.prev;
+      const to = e.key === forwardArrow() ? h?.next : h?.prev;
       if (!to) return;
       e.preventDefault();
       this.detail.sibling(to.at);

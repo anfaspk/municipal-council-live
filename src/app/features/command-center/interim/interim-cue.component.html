@@ -9,7 +9,7 @@
         <span class="ir-left">{{ s.ends }}&ngsp;<time>{{ l }}</time></span>
       }
     </p>
-    <span class="ir-hint" aria-hidden="true">{{ s.pick }}<svg [mjIcon]="'prev'"></svg></span>
+    <span class="ir-hint" aria-hidden="true">{{ s.pick }}<svg class="mj-turn" [mjIcon]="'prev'"></svg></span>
     <nav class="ir-govs" [attr.aria-label]="s.nav">
       @for (g of govs; track g.id; let i = $index) {
         <button

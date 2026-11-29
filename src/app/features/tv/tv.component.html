@@ -80,7 +80,7 @@
       >
         <option value="nat" [selected]="region() === 'nat'">{{ 'tvOman' | t }}</option>
         @for (g of regions(); track g.id) {
-          <option [value]="g.id" [selected]="region() === g.id">{{ g.ar }}</option>
+          <option [value]="g.id" [selected]="region() === g.id">{{ g | name }}</option>
         }
       </select>
       <button
@@ -112,6 +112,7 @@
       >
         <i class="tva-sw" aria-hidden="true"></i><span>{{ 'tvStill' | t }}</span>
       </button>
+      <button mjLang class="mj-btn tva-lang"></button>
       @if (full.offered()) {
         <button
           type="button"

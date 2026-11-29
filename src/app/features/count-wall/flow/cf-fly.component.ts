@@ -23,6 +23,7 @@ import { camMatrix, clamp, easeIO, f2, flightMs, interpZoom } from '../stage/sta
 import { flyView, pinR } from './cf-fly.model';
 import { cf } from './cf-strings';
 import { mapGeom, Place } from './count-flow.model';
+import { name } from '../../../domain/format';
 
 @Component({
   selector: 'div[cfFly]',
@@ -64,7 +65,7 @@ export class CfFlyComponent {
   });
   protected readonly label = computed(() => {
     const g = this.gid();
-    return g ? cf('cfGovMapL', { g: this.store.gov(g)?.ar ?? '' }) : cf('cfMapL');
+    return g ? cf('cfGovMapL', { g: name(this.store.gov(g)) }) : cf('cfMapL');
   });
   private readonly size = signal<Size>({ width: 0, height: 0 });
   private cam: FlatCamera | null = null;

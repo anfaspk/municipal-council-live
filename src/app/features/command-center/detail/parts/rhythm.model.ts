@@ -1,4 +1,4 @@
-import { fmt, pct } from '../../../../domain/format';
+import { fmt, hourStr, pct } from '../../../../domain/format';
 import { Hour } from '../../../../domain/stats/stats';
 import { Box, lineOf, niceMax, Pt, r2, ticksOf } from '../charts/chart';
 
@@ -44,7 +44,7 @@ export interface Rhythm {
 
 const PAD = { l: 52, r: 18, t: 34, b: 28 };
 const steps = (max: number): number => [4, 5, 2, 1].find((n) => Number.isInteger(max / n)) ?? 1;
-export const hourLabel = (h: number): string => (h % 24 < 10 ? '0' : '') + (h % 24) + ':00';
+export const hourLabel = (h: number): string => hourStr(h);
 
 function cumulative(s: RhythmSeries, from: number, to: number): (number | null)[] {
   const out: (number | null)[] = [];

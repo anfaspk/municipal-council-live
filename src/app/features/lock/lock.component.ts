@@ -10,7 +10,6 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { t } from '../../core/i18n/i18n';
 import { type Display, formOf, fxOf, parseForm } from '../../core/screen/layout.model';
 import { AmbientComponent } from '../../shared/ui/ambient.component';
 import { LOGO, LOGO_DARK, logoFor, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
@@ -18,6 +17,9 @@ import { HorizonComponent } from '../../shared/ui/horizon.component';
 import { loadTheme, themeOf } from '../command-center/theme-pref';
 import { KEY_PARAM, remember, withoutParam } from './gate';
 import { keyMatches } from './lock.model';
+import { lk } from './lock-strings';
+import { dirOf, lang } from '../../domain/locale';
+import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 
 const mq = (q: string) => matchMedia(q).matches;
 function readEnv() {
@@ -46,32 +48,33 @@ function readEnv() {
 }
 
 const STR = {
-  title: t('cdnTitle'),
-  moi: t('moiLogoAlt'),
-  soon: 'قيد الإعداد',
-  lead: 'نعمل على تجهيز هذه المنصة، وستكون متاحة للجميع قريبًا.',
-  label: 'رمز الدخول',
-  go: 'دخول',
-  opening: 'جارٍ الفتح…',
-  wrong: 'رمز الدخول غير صحيح. تحقّق منه وحاول مرة أخرى.',
+  title: lk('cdnTitle'),
+  moi: lk('moiLogoAlt'),
+  soon: lk('lkSoon'),
+  lead: lk('lkLead'),
+  label: lk('lkLabel'),
+  go: lk('lkGo'),
+  opening: lk('lkOpening'),
+  wrong: lk('lkWrong'),
 };
 
 @Component({
   selector: 'app-root',
-  imports: [AmbientComponent, HorizonComponent],
+  imports: [AmbientComponent, HorizonComponent, LangSwitchComponent],
   host: {
     class: 'mj-root mj-countdown mj-lock',
     '[class.cdn-flow]': 'flow()',
     '[attr.data-form]': 'flow() ? "flow" : null',
     '[attr.data-fx]': 'flow() ? env().fx : null',
     '[attr.data-theme]': 'theme()',
-    dir: 'rtl',
-    lang: 'ar',
+    '[attr.dir]': 'pageDir',
+    '[attr.lang]': 'pageLang',
     '(window:resize)': 'env.set(readEnv())',
   },
   template: `
     <div class="mj-ambient"></div>
     <div class="mj-horizon"></div>
+    <button mjLang class="mj-btn cdn-lang"></button>
     <main class="cdn-in">
       <!-- prettier-ignore --><span class="cdn-logos"><img [attr.src]="logos().moi.src" [attr.srcset]="logos().moi.srcset" [alt]="s.moi" decoding="async" width="790" height="875"><i aria-hidden="true"></i><img [attr.src]="logos().el.src" [attr.srcset]="logos().el.srcset" [alt]="s.title" decoding="async" width="1000" height="1082"></span>
       <h1 class="cdn-title">{{ s.title }}</h1>
@@ -112,6 +115,8 @@ const STR = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LockComponent {
+  protected readonly pageDir = dirOf();
+  protected readonly pageLang = lang();
   protected readonly env = signal(readEnv());
   protected readonly readEnv = readEnv;
   protected readonly s = STR;

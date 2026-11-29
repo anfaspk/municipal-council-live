@@ -16,13 +16,13 @@
       | t }}</span></button>
   <span class="sep" aria-hidden="true"><svg [mjIcon]="'next'"></svg></span>
   @if (crumbWil(); as wn) {
-  <button type="button" class="cr" data-cr="gov" (click)="tabGo('wil')">{{ s.g.ar }}</button>
+  <button type="button" class="cr" data-cr="gov" (click)="tabGo('wil')">{{ s.g | name }}</button>
   <span class="sep" aria-hidden="true"><svg [mjIcon]="'next'"></svg></span>
   <span class="cr on" aria-current="page">{{ wn }}</span>
   } @else {
-  <span class="cr on" aria-current="page">{{ s.g.ar }}</span>
+  <span class="cr on" aria-current="page">{{ s.g | name }}</span>
   }
-  <button class="mj-btn dw-full" type="button" [attr.aria-label]="'fullDetailsOf' | t: { p: s.g.ar }"
+  <button class="mj-btn dw-full" type="button" [attr.aria-label]="'fullDetailsOf' | t: { p: (s.g | name) }"
     (click)="openPage()">
     <svg [mjIcon]="'expand'"></svg><span>{{ 'fullDetails' | t }}</span>
   </button>
@@ -34,8 +34,8 @@
   <button type="button" role="tab" class="dw-tab" [attr.data-tab]="tb.k" [id]="'dwt-' + tb.k"
     [attr.aria-controls]="'dwp-' + tb.k" [attr.aria-selected]="on" [tabIndex]="on ? 0 : -1" (click)="tabGo(tb.k)"
     (keydown)="tabKey($event, tb.k)">
-    <svg [mjIcon]="tb.icon"></svg><span>{{ tb.label | t }}</span><span class="dw-cnt mj-num">{{ tb.k === 'wil' ?
-      s.g.wil.length : tb.k === 'vil' ? vilCount() : '' }}</span>
+    <svg [mjIcon]="tb.icon"></svg><span>{{ tb.label | t }}</span><span class="dw-cnt mj-num">{{ (tb.k === 'wil' ?
+      s.g.wil.length : tb.k === 'vil' ? vilCount() : '') | digits }}</span>
   </button>
   }
 </div>

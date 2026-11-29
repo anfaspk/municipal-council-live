@@ -15,6 +15,7 @@ import { GEO } from '../../../domain/geo/geo.data';
 import { CGov } from '../../../domain/count/count';
 import { cf } from './cf-strings';
 import { mapGeom } from './count-flow.model';
+import { name } from '../../../domain/format';
 
 @Component({
   selector: 'div[cfMap]',
@@ -51,7 +52,7 @@ export class CfMapComponent {
   protected readonly hit = computed(() => (22 * this.geom().perPx).toFixed(2));
   protected readonly label = computed(() => {
     const g = this.gid();
-    return g ? cf('cfGovMapL', { g: this.govs().find((x) => x.id === g)?.ar ?? '' }) : cf('cfMapL');
+    return g ? cf('cfGovMapL', { g: name(this.govs().find((x) => x.id === g)) }) : cf('cfMapL');
   });
 
   constructor() {

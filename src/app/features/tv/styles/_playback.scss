@@ -45,7 +45,7 @@
   border-radius: $r-4;
   background: var(--gold);
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: var(--start-x);
 }
 .tv-prog i.done::after {
   transform: none;

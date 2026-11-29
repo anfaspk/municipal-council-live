@@ -19,11 +19,19 @@ import { LatticeComponent } from '../../../shared/ui/lattice.component';
 import { DrawScreen } from './draw-screen';
 import { DrawStageComponent } from './draw-stage.component';
 import { drawKey, STAGE_ROW, stepTie } from './draw.model';
+import { pad2 } from '../../../domain/format';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 
 @Component({
   selector: 'div.cxd-root',
   templateUrl: './draw.component.html',
-  imports: [DrawStageComponent, HorizonComponent, IconComponent, LatticeComponent],
+  imports: [
+    DrawStageComponent,
+    HorizonComponent,
+    IconComponent,
+    LatticeComponent,
+    LangSwitchComponent,
+  ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'draw' }],
   styleUrls: ['../../tv/tv.scss', '../../tv/tv-slides.scss', '../count-wall.scss', './draw.scss'],
   host: {
@@ -78,7 +86,7 @@ export class DrawComponent extends DrawScreen {
       );
   }
   protected pad(n: number): string {
-    return String(n).padStart(2, '0');
+    return pad2(n);
   }
 
   private focusIn(): void {

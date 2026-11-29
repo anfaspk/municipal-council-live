@@ -22,6 +22,8 @@ const PATHS = {
   down: 'M6 9l6 6 6-6',
   out: 'M14 5h5v5M19 5l-8 8M10 5H5v14h14v-5',
   moon: 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',
+  globe:
+    'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3.5 9h17M3.5 15h17M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9',
   full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   add: 'M5 4h14v16H5zM12 8v8M8 12h8',
   unfull: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',
@@ -29,15 +31,23 @@ const PATHS = {
   star: 'M12 4l2.4 5 5.6.8-4 4 1 5.6L12 17l-5 2.4 1-5.6-4-4 5.6-.8z',
 } as const;
 export type FlIconName = keyof typeof PATHS;
+const TURN: ReadonlySet<FlIconName> = new Set(['back', 'fwd']);
 
 @Component({
   selector: 'svg[flIcon]',
-  host: { class: 'fl-ic', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' },
+  host: {
+    class: 'fl-ic',
+    '[class.mj-turn]': 'turn()',
+    viewBox: '0 0 24 24',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  },
   template: `<svg:path [attr.d]="d()" />`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FlIconComponent {
   readonly flIcon = input.required<FlIconName>();
+  protected readonly turn = computed(() => TURN.has(this.flIcon()));
   protected readonly d = computed(() => PATHS[this.flIcon()]);
 }

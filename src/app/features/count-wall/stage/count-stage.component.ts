@@ -26,6 +26,7 @@ import { CountStageActions, findEls, StageContext, StageEls } from './stage-cont
 import { GovernorateOverlay } from './stage-governorate';
 import { NationalOverlay } from './stage-national';
 import { stageMarkup } from './stage-markup';
+import { name } from '../../../domain/format';
 
 export type { CountStageActions } from './stage-context';
 
@@ -92,7 +93,7 @@ export class CountStage implements AfterViewInit {
   }
   ngAfterViewInit(): void {
     const u = uid('cx');
-    this.host.prepend(fragment(stageMarkup(u, (id) => this.feed.gov(id)?.ar ?? null)));
+    this.host.prepend(fragment(stageMarkup(u, (id) => name(this.feed.gov(id)) || null)));
     this.initStage();
   }
   stop(): void {

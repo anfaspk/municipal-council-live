@@ -19,9 +19,9 @@ const DASH = '—';
   imports: [GlyphComponent, TPipe, FpTPipe],
   host: { class: 'fl-pg-chart' },
   template: `@let r = rate();
-    @if (r.hi && r.lo) {<p class="fl-say">@for (x of say(); track $index) {@if (x.bold) {<b dir="ltr">{{ x.text }}</b>} @else {{{ x.text }}}}</p>} @else {<p class="fl-say small">{{ 'flPgRate0' | fpT }}</p>}
+    @if (r.hi && r.lo) {<p class="fl-say">@for (x of say(); track $index) {@if (x.bold) {<b>{{ x.text }}</b>} @else {{{ x.text }}}}</p>} @else {<p class="fl-say small">{{ 'flPgRate0' | fpT }}</p>}
     <div class="fl-pg-bfh" aria-hidden="true"><span><span class="fl-sex m" mjGlyph="m"></span>{{ 'male' | t }}</span><span>{{ 'female' | t }}<span class="fl-sex f" mjGlyph="f"></span></span></div>
-    <ul class="fl-pg-rate">@for (x of rows(); track x.band) {<li [class.hi]="x.hi" [class.lo]="x.lo" [attr.aria-label]="x.label"><em dir="ltr" aria-hidden="true">{{ x.name }}</em>
+    <ul class="fl-pg-rate">@for (x of rows(); track x.band) {<li [class.hi]="x.hi" [class.lo]="x.lo" [attr.aria-label]="x.label"><em aria-hidden="true">{{ x.name }}</em>
       <span class="fl-track m" aria-hidden="true"><span class="fl-fill" [style.--k]="x.kM"></span></span><small aria-hidden="true">{{ x.m }}</small>
       <span class="fl-track f" aria-hidden="true"><span class="fl-fill" [style.--k]="x.kF"></span></span><small aria-hidden="true">{{ x.f }}</small></li>}</ul>`,
   encapsulation: ViewEncapsulation.None,

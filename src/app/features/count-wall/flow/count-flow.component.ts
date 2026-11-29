@@ -24,7 +24,7 @@ import { ScreenState } from '../../../core/screen/screen.state';
 import { ViewportState } from '../../../core/screen/viewport.state';
 import { CountStore } from '../../../data/count.store';
 import { CEvent } from '../../../domain/count/count';
-import { clockStr } from '../../../domain/format';
+import { clockStr, name } from '../../../domain/format';
 import { FRAME_SCOPE } from '../../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { screenKey } from '../../../shared/motion/screen-keys';
@@ -134,7 +134,7 @@ export class CountFlowComponent {
   protected readonly crumbs = computed(() => {
     const g = this.view.gov(),
       w = this.view.wil();
-    return { up: w ? (g?.ar ?? '') : cf('cfOman'), here: w ? w.ar : (g?.ar ?? '') };
+    return { up: w ? name(g) : cf('cfOman'), here: w ? name(w) : name(g) };
   });
   protected readonly segList = computed(() => {
     const s = this.walk.segs();
@@ -273,8 +273,8 @@ export class CountFlowComponent {
   }
   private placeName(p: Place): string {
     if (p.k === 'nat') return cf('cfOman');
-    if (p.k === 'gov') return this.store.gov(p.gid)?.ar ?? '';
-    return this.store.wilById(p.wid)?.ar ?? '';
+    if (p.k === 'gov') return name(this.store.gov(p.gid));
+    return name(this.store.wilById(p.wid));
   }
 
 
@@ -292,7 +292,7 @@ export class CountFlowComponent {
     const w = this.view.wil();
     if (!w) return;
     const url = location.origin + location.pathname + '?screen=counting&wil=' + w.id;
-    void shareLink({ title: w.ar, text: cf('cfTitle') + ' · ' + w.ar, url });
+    void shareLink({ title: name(w), text: cf('cfTitle') + ' · ' + name(w), url });
   }
   protected play(): void {
     if (this.walk.on()) return this.walk.stop();
@@ -328,8 +328,8 @@ export class CountFlowComponent {
     this.lines.update((l) => [line, ...l].slice(0, KEEP));
   }
   private lineOf(type: string, e: CEvent): string {
-    const w = e.w.ar;
-    if (type === 'lead' && e.inC) return cf('cfActLead', { c: e.inC.ar, w });
+    const w = name(e.w);
+    if (type === 'lead' && e.inC) return cf('cfActLead', { c: name(e.inC), w });
     if (type === 'declare') return cf('cfActDecl', { w });
     if (type !== 'status') return '';
     return e.to === 'count'

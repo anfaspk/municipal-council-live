@@ -220,6 +220,6 @@
   margin-top: $sp-10;
 }
 .fc-in.swap .fc-gt .bar {
-  transform-origin: left;
+  transform-origin: var(--end-x);
   animation: fc-grow $t-1100 var(--ease-expo);
 }

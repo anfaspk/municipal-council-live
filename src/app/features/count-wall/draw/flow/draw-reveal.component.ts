@@ -10,10 +10,11 @@ import { CfIconComponent } from '../../flow/cf-icon.component';
 import { CfTPipe } from '../../flow/cf-t.pipe';
 import { DrawToss } from '../draw-toss';
 import { TieItem } from '../draw.model';
+import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'section[cfdReveal]',
-  imports: [CfIconComponent, CfTPipe, RaceAvatarComponent],
+  imports: [CfIconComponent, CfTPipe, RaceAvatarComponent, DigitsPipe],
   host: {
     class: 'cfd-reveal',
     '[attr.aria-label]': "text('cxTossL', { w: item().name })",
@@ -27,7 +28,7 @@ import { TieItem } from '../draw.model';
     @if (steps().length) {
       <ol class="cfd-steps" [attr.aria-label]="'cxdSteps' | cfT">
         @for (s of steps(); track s.k; let i = $index) {
-          <li [class.done]="s.done" [class.on]="s.on" [attr.aria-current]="s.on ? 'step' : null"><i class="mj-num" aria-hidden="true">{{ i + 1 }}</i><span>{{ s.k | cfT }}</span></li>
+          <li [class.done]="s.done" [class.on]="s.on" [attr.aria-current]="s.on ? 'step' : null"><i class="mj-num" aria-hidden="true">{{ i + 1 | digits }}</i><span>{{ s.k | cfT }}</span></li>
         }
       </ol>
     }
@@ -38,7 +39,7 @@ import { TieItem } from '../draw.model';
           @let s = w.get(c.id);
           <li class="cfd-c" [class.lit]="at === i" [class.won]="s !== undefined" [class.lost]="ph === 'end' && s === undefined">
             <span class="cfd-av" mjRaceAv [cand]="c"></span>
-            <b class="cfd-nm">{{ c.name }}</b>
+            <b class="cfd-nm" lang="ar">{{ c.name }}</b>
             <small class="mj-num">{{ 'cxdVotes' | cfT: { v: number(c.v) } }}</small>
             @if (it.state === 'open') {
               @if (it.acks.get(c.id); as a) {<em class="cfd-ack" [class.ok]="a === 'accepted'" [class.off]="a === 'expired'"><i aria-hidden="true"></i>{{ ackText[a] | cfT }}</em>}
@@ -53,7 +54,7 @@ import { TieItem } from '../draw.model';
     <p class="cf-sr-only" aria-live="polite">{{ say() }}</p>
     @if (it.held.length) {
       <div class="cfd-held"><span>{{ 'cxdHeld' | cfT }}</span>
-        @for (h of it.held; track h.cand.id) {<b><span class="cfd-hav" mjRaceAv [cand]="h.cand"></span><span class="cfd-hn">{{ h.cand.name }}</span><em>{{ 'cxdSeatN' | cfT: { n: h.seat } }}</em></b>}</div>
+        @for (h of it.held; track h.cand.id) {<b><span class="cfd-hav" mjRaceAv [cand]="h.cand"></span><span class="cfd-hn" lang="ar">{{ h.cand.name }}</span><em>{{ 'cxdSeatN' | cfT: { n: h.seat } }}</em></b>}</div>
     }
     @if (it.draw) {
       <button type="button" class="cf-btn cfd-go" (click)="ask.emit()"><svg cfIcon="play"></svg>{{ (seen() ? 'cxdAgain' : 'cxTossGo') | cfT }}</button>

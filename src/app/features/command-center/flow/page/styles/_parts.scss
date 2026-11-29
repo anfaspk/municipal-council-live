@@ -179,12 +179,12 @@
 .fl-pg-bf .m i {
   background: var(--male);
   transform: scaleX(var(--k));
-  transform-origin: left center;
+  transform-origin: var(--end-x) center;
 }
 .fl-pg-bf .f i {
   background: var(--female);
   transform: scaleX(var(--k));
-  transform-origin: right center;
+  transform-origin: var(--start-x) center;
 }
 .fl-pg-bf small {
   flex: none;

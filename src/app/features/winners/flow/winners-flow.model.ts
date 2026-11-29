@@ -3,6 +3,7 @@ import { fmt } from '../../../domain/format';
 import type { WCand, WWil } from '../../../domain/winners/winners';
 import { titled } from '../winners.model';
 import { wf } from './wf-strings';
+import { listSep } from '../../../domain/locale';
 
 export const BAR: readonly { s: Screen; icon: 'box' | 'medal' | 'grid' | 'tv'; key: string }[] = [
   { s: 'wall', icon: 'box', key: 'wfBarCount' },
@@ -35,5 +36,5 @@ export function candShare(c: WCand, w: WWil): string {
 export const wilShare = (w: WWil): string =>
   wf('wfShareWilText', {
     wil: titled(w.name, wf('wnWilayat')),
-    names: w.winners.map((c) => c.name).join('، '),
+    names: w.winners.map((c) => c.name).join(listSep()),
   });

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { InterimStore } from '../../../data/interim.store';
 import { restartAnimation } from '../../../shared/motion/restart-animation';
-import { FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
+import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
@@ -22,7 +22,7 @@ import { TvSlideState } from './tv-slide-state';
 
 @Component({
   selector: 'div[appTvInterim]',
-  imports: [FmtPipe, SharePipe, TPipe, IconComponent, RaceAvatarComponent],
+  imports: [FmtPipe, SharePipe, TPipe, IconComponent, RaceAvatarComponent, DigitsPipe],
   host: { class: 'tv-int' },
   templateUrl: './tv-interim.component.html',
   encapsulation: ViewEncapsulation.None,

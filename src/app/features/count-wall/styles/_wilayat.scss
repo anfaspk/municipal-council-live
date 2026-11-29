@@ -44,7 +44,7 @@
   padding-inline: $sp-10 $sp-16;
 }
 .cx-bk svg {
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .cx-wil .cx-bk {
   position: absolute;

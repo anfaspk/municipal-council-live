@@ -47,14 +47,9 @@
     @if (view.inter() && view.gov()) {
       <p class="tvf-honest"><i></i>{{ 'intNote' | tvfT }}</p>
     } @else if (!pinned() && s?.next; as nx) {
-      <button
-        type="button"
-        class="tvf-next"
-        [attr.aria-label]="'tvfNextL' | tvfT: { s: nx.name ?? ('tvOman' | tvfT) }"
-        (click)="show(k() + 1, true)"
-      >
-        <span>{{ 'tvNext' | tvfT }}</span
-        ><b>{{ nx.name ?? ('tvOman' | tvfT) }}</b
+      <button type="button" class="tvf-next" (click)="show(k() + 1, true)">
+        <span>{{ 'tvNext' | tvfT }}</span>
+        <b>{{ nx.name ?? ('tvOman' | tvfT) }}</b
         ><svg tvfIcon="back"></svg>
       </button>
     }

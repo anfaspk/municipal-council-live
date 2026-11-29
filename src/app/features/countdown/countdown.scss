@@ -16,6 +16,15 @@
     inset-inline-end: calc(var(--safe-left) + #{$sp-16});
     z-index: $z-2;
   }
+  .mj-countdown .cdn-lang {
+    position: absolute;
+    inset-block-start: calc(var(--safe-top) + #{$sp-16});
+    inset-inline-end: calc(var(--safe-left) + #{$sp-16});
+    z-index: $z-2;
+  }
+  .mj-countdown .cdn-full ~ .cdn-lang {
+    inset-inline-end: calc(var(--safe-left) + #{$sp-16} + #{$sp-36} + #{$sp-8});
+  }
   .mj-countdown .cdn-in {
     position: relative;
     z-index: $z-1;

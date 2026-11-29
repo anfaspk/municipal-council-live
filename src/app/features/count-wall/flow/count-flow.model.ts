@@ -1,5 +1,5 @@
 import { CGov, CSt, countGov, countNat, countRace, CWil } from '../../../domain/count/count';
-import { fmt, pctOf } from '../../../domain/format';
+import { fmt, name, pctOf } from '../../../domain/format';
 import type { Geo } from '../../../domain/geo/geo.data';
 import { raceCand, ResCand } from '../../../shared/ui/race-board.model';
 
@@ -89,7 +89,7 @@ export function govRow(g: CGov): GovRow {
     f = g.wil.reduce((a, w) => a + w.f, 0);
   return {
     id: g.id,
-    name: g.ar,
+    name: name(g),
     st: placeStatus(counts, s.n, s.counted),
     p: pctOf(s.counted, s.cast),
     counted: fmt(s.counted),
@@ -129,7 +129,7 @@ export function wilRow(w: CWil): WilRow {
     top = Math.max(1, ...w.cands.map((c) => c.v));
   return {
     id: w.id,
-    name: w.ar,
+    name: name(w),
     st: w.st,
     seats: w.seats,
     p: pctOf(w.counted, w.cast),

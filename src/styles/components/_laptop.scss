@@ -1,5 +1,7 @@
 @use '../mixins';
 @use '../scales' as *;
+
+
 :where(.cc-grid) {
   @include mixins.tier(lg) {
     > .cc-hero {
@@ -87,9 +89,6 @@
       gap: $sp-6;
       padding: $sp-6 $sp-8;
     }
-    .cc-podium .mj-runner .rr .n b {
-      @include mixins.ellipsis;
-    }
     @include mixins.box-w($bp-hero-narrow) {
       .cc-hero :is(.gwrap, .hero-in .bb) {
         zoom: 0.7;
@@ -97,6 +96,7 @@
     }
   }
 }
+
 .cc-grid {
   @include mixins.short {
     grid-template-rows: 56px clamp(260px, 29.5%, 300px) minmax(0, 1fr) 34px;
@@ -113,6 +113,7 @@
     .cc-pulse .gp-row {
       gap: $sp-4;
     }
+
     .cc-side {
       @include mixins.box;
     }
@@ -152,7 +153,6 @@
     }
     .cc-podium .mj-pod .who b {
       font-size: $fs-13;
-      @include mixins.ellipsis;
     }
     .cc-podium .mj-pod .blk {
       flex: none;
@@ -179,6 +179,7 @@
         display: none;
       }
     }
+
     .map-focus .fc-in {
       display: flex;
       flex-flow: column wrap;
@@ -203,6 +204,7 @@
       margin-top: $sp-5;
     }
   }
+
   @include mixins.tight {
     .cc-age .ix-gr:nth-child(even) .ix-gh {
       visibility: hidden;

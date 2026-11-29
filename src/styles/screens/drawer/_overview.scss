@@ -19,7 +19,6 @@
   color: var(--ink);
 }
 .dw-big small {
-  order: -1;
   font: 700 #{$fs-30}/ 1 var(--font-display);
   color: var(--band-ink);
 }
@@ -63,8 +62,12 @@
   transition: width $t-1000 var(--ease-expo);
   inset-block: 0;
   inset-inline: 0 auto;
-  transform-origin: right center;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--rg) 55%, transparent), var(--rg));
+  transform-origin: var(--start-x) center;
+  background: linear-gradient(
+    var(--to-end-deg),
+    color-mix(in srgb, var(--rg) 55%, transparent),
+    var(--rg)
+  );
 }
 
 .dw-kpis {
@@ -212,7 +215,7 @@
 .dw-more svg {
   width: 16px;
   height: 16px;
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .dw-note {
   margin: 0;

@@ -2,6 +2,7 @@ import { ranksOf } from '../../../domain/rank';
 import { Gov, Village } from '../../../domain/stats/stats';
 import { Band, band, turnout } from '../../../domain/stats/turnout';
 import { DetailAt, DetailLevel, levelOf } from './detail-url';
+import { name } from '../../../domain/format';
 
 export interface Crumb {
   label: string;
@@ -60,25 +61,25 @@ export function detailHead(
     v = vil === undefined ? undefined : villages?.find((x) => x.id === vil),
     crumbs: Crumb[] = [
       { label: oman, to: null, current: false },
-      { label: g?.ar ?? '…', to: { gov }, current: level === 'gov' },
+      { label: name(g) || '…', to: { gov }, current: level === 'gov' },
     ];
   if (wil !== undefined)
     crumbs.push({ label: w?.name ?? '…', to: { gov, wil }, current: level === 'wil' });
-  if (vil !== undefined) crumbs.push({ label: v?.ar ?? '…', to: null, current: true });
+  if (vil !== undefined) crumbs.push({ label: name(v) || '…', to: null, current: true });
 
   let title: string | null = null,
     place: Ranked | null = null;
   if (level === 'gov' && g) {
-    title = g.ar;
-    const list = govs.map((x) => ({ id: x.id, name: x.ar, t: turnout(x) }));
+    title = name(g);
+    const list = govs.map((x) => ({ id: x.id, name: name(x), t: turnout(x) }));
     place = placeIn(list, g.id, (id) => ({ gov: id }));
   } else if (level === 'wil' && g && w) {
     title = w.name;
     const list = g.wils.map((x) => ({ id: x.id, name: x.name, t: turnout(x) }));
     place = placeIn(list, w.id, (id) => ({ gov, wil: id }));
   } else if (level === 'vil' && v && villages && wil !== undefined) {
-    title = v.ar;
-    const list = villages.map((x) => ({ id: x.id, name: x.ar, t: x.t }));
+    title = name(v);
+    const list = villages.map((x) => ({ id: x.id, name: name(x), t: x.t }));
     place = placeIn(list, v.id, (id) => ({ gov, wil, vil: id }));
   }
   return {

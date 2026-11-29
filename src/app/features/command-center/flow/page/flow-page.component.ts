@@ -17,7 +17,8 @@ import {
 } from '@angular/core';
 import { ScreenState } from '../../../../core/screen/screen.state';
 import { TurnoutStore } from '../../../../data/turnout.store';
-import { fmt, pct } from '../../../../domain/format';
+import { fmt, name, pct } from '../../../../domain/format';
+import { forwardArrow } from '../../../../domain/locale';
 import { FRAME_SCOPE } from '../../../../shared/motion/frame-loop.service';
 import { keyOf } from '../../../../shared/motion/screen-keys';
 import { SwipeDirective } from '../../../../shared/motion/swipe.directive';
@@ -47,10 +48,12 @@ import { FollowPref } from '../follow-pref';
 import { compOf } from '../flow.model';
 import { ViewportState } from '../../../../core/screen/viewport.state';
 import { band } from '../../../../domain/stats/turnout';
+import { DigitsPipe, NamePipe } from '../../../../shared/ui/format.pipes';
 
 @Component({
   selector: 'div[flPage]',
   imports: [
+    NamePipe,
     FlIconComponent,
     FpTPipe,
     GlyphComponent,
@@ -63,6 +66,7 @@ import { band } from '../../../../domain/stats/turnout';
     PageRateComponent,
     PageRegionComponent,
     PageVilsComponent,
+    DigitsPipe,
   ],
   providers: [DetailHold, PageView, { provide: FRAME_SCOPE, useValue: 'detail' }],
   host: { class: 'fl-pg', role: 'region', '[attr.aria-label]': 'label()' },
@@ -96,7 +100,7 @@ export class FlowPageComponent {
       .sort((a, b) => a.rank - b.rank)
       .map((x) => ({
         id: x.id,
-        ar: x.ar,
+        name: name(x),
         rank: x.rank,
         t: x.t,
         pct: pct(x.t),
@@ -250,7 +254,7 @@ export class FlowPageComponent {
     if (el?.closest?.('input, select, textarea, [contenteditable="true"], [data-keys]')) return;
     const h = this.v.head();
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const to = e.key === 'ArrowLeft' ? h?.next : h?.prev;
+      const to = e.key === forwardArrow() ? h?.next : h?.prev;
       if (!to) return;
       e.preventDefault();
       this.detail.sibling(to.at);

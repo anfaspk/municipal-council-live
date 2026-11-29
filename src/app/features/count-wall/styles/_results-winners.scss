@@ -96,7 +96,7 @@
 .cxr-pane.in .cxr-card .shr i {
   animation: cxr-grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(0.9s + var(--k, 0) * 0.2s);
-  transform-origin: 100% 50%;
+  transform-origin: var(--start-x) 50%;
 }
 .cxr-pane.in .cxr-ru {
   animation: cx-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;

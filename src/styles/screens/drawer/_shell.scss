@@ -29,7 +29,7 @@
 .dw .dw-glow,
 .dw-crumbs .sep svg,
 .dw-wr .go svg {
-  transform: scaleX(-1);
+  transform: scaleX(var(--flip));
 }
 .dw-head {
   position: relative;
@@ -180,6 +180,9 @@
   transition:
     transform $t-550 var(--ease-spring),
     width $t-550 var(--ease-spring);
+  @include mixins.ltr {
+    inset-inline: 0 auto;
+  }
 }
 .dw-tab {
   position: relative;
@@ -247,12 +250,12 @@
   outline: none;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(calc(var(--dx, 1) * 36px));
+  transform: translateX(calc(var(--dx, 1) * var(--flip) * -36px));
   transition:
     opacity $t-250 var(--ease-std),
     transform $t-450 var(--ease-expo),
     visibility 0s linear $t-450;
-  --rd: -1;
+  --rd: var(--flip);
 }
 .dw-pane.on {
   opacity: 1;

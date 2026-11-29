@@ -36,7 +36,6 @@ import { fp } from './page-strings';
 
 import { LIST_SORTS, PAGE_TABS, type PageSort, type PageTab, tabOf, tabStep } from './page.model';
 import { PageAgesComponent } from './page-ages.component';
-import { PageColsComponent } from './page-cols.component';
 import { PageGenderComponent } from './page-gender.component';
 import { PageHoursComponent } from './page-hours.component';
 import { PageListComponent } from './page-list.component';
@@ -59,7 +58,6 @@ import { DigitsPipe, NamePipe } from '../../../../shared/ui/format.pipes';
     GlyphComponent,
     SwipeDirective,
     PageAgesComponent,
-    PageColsComponent,
     PageGenderComponent,
     PageHoursComponent,
     PageListComponent,
@@ -162,13 +160,6 @@ export class FlowPageComponent {
       document.removeEventListener('keydown', key, true);
       this.detail.move = move;
       io.disconnect();
-      this.stats.release(this);
-    });
-    effect(() => {
-      const g = this.v.gov()?.apiId;
-      untracked(() =>
-        g === undefined ? this.stats.release(this) : this.stats.needRegions(this, [g]),
-      );
     });
     let level: string | null = null;
     effect(() => {

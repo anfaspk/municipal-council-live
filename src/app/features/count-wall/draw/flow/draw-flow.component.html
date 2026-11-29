@@ -6,7 +6,7 @@
     } @error {}
   }
   <div class="cf-scroll">
-    @if (c !== 'phone' && counting() && store.ready() && items().length) {
+    @if (c !== 'phone' && counting() && loaded() && items().length) {
       <div class="cf-top">
         <button
           type="button"
@@ -182,7 +182,7 @@
             <b>{{ 'cxdBefore' | cfT }}</b
             ><br />{{ 'cxdBeforeSub' | cfT }}
           </p>
-        } @else if (!store.ready()) {
+        } @else if (!loaded()) {
           <p class="cf-empty" aria-busy="true">
             <b>{{ 'cxdLoadingC' | cfT }}</b
             ><br />{{ 'cxdLoadingSub' | cfT }}

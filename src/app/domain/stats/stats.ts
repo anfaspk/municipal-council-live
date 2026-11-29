@@ -187,13 +187,13 @@ export function tally(list: HourlyItem[] | null | undefined): Tally | null {
   return out;
 }
 
-interface Votes {
+export interface Votes {
   voted: number;
   votedM: number;
   votedF: number;
   hours: Hour[];
 }
-function votesOf(list: HourlyItem[] | null | undefined, prev?: Votes): Votes {
+export function votesOf(list: HourlyItem[] | null | undefined, prev?: Votes): Votes {
   const t = tally(list);
   if (prev && (!t || t.broken))
     return { voted: prev.voted, votedM: prev.votedM, votedF: prev.votedF, hours: prev.hours };

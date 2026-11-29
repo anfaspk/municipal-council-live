@@ -2,11 +2,13 @@ import { computed, DestroyRef, Directive, effect, inject, signal, untracked } fr
 import { ServerClock } from '../../../core/clock/server-clock.service';
 import { ct } from '../../../core/i18n/count-strings';
 import { Fullscreen } from '../../../core/screen/fullscreen';
+import { govOfWil } from '../../../core/screen/screen-prefs';
 import { ScreenState } from '../../../core/screen/screen.state';
 import { ConflictStore } from '../../../data/conflict.store';
 import { CountStore } from '../../../data/count.store';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { COUNT_TV_PREFS, loadTvPrefs } from '../../../shared/ui/tv-prefs';
+import { GEO } from '../../../domain/geo/geo.data';
 import { DrawFocus } from './draw-focus';
 import { TieItem, tiesOf } from './draw.model';
 
@@ -25,9 +27,16 @@ export abstract class DrawScreen {
   protected readonly isOpen = signal(false);
   protected readonly still = signal(false);
   protected readonly viewing = signal(true);
-  protected readonly items = computed(() =>
+  protected readonly loaded = computed(() => this.store.ready() && this.store.regionsIn());
+  private readonly ties = computed(() =>
     tiesOf(this.store.govs, this.conflicts.draws(), this.conflicts.ties()),
   );
+  protected readonly items = computed((): TieItem[] => {
+    if (this.store.regionsIn()) return this.ties();
+    const id = this.sel(),
+      it = id === null ? undefined : this.ties().find((x) => x.id === id);
+    return it ? [it] : [];
+  });
   protected readonly sel = signal<number | null>(null);
   protected readonly item = computed(
     (): TieItem | null => this.items().find((x) => x.id === this.sel()) ?? this.items()[0] ?? null,
@@ -81,6 +90,12 @@ export abstract class DrawScreen {
     } else if (kept) this.sel.set(kept.id);
     this.still.set(loadTvPrefs(COUNT_TV_PREFS).still || reducedMotion());
     this.isOpen.set(true);
+    const id = this.sel(),
+      gid = id === null ? null : govOfWil(id, GEO.wilPt);
+    if (id !== null && gid) {
+      this.store.focus(gid);
+      this.store.want(id);
+    }
     this.store.start(this, true);
     this.opened(!!w || !!kept?.full);
   }

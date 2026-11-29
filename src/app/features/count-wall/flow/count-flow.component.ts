@@ -147,7 +147,7 @@ export class CountFlowComponent {
   private lineN = 0;
   private stopNav: (() => void) | null = null;
   protected readonly pacer = new EventPacer(
-    this.store.every,
+    () => this.store.every(),
     (e) => ({ ...e, gov: this.store.gov(e.gov.id) ?? e.gov, w: this.store.wilById(e.w.id) ?? e.w }),
     (ev) => guard('count flow ' + ev.type, () => this.paced(ev)),
   );

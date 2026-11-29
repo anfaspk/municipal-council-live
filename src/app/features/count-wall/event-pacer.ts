@@ -16,14 +16,15 @@ export class EventPacer {
   private holdT: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
-    private readonly every: number,
+    private readonly every: number | (() => number),
     private readonly resolve: (e: CountEvent) => CEvent,
     private readonly emit: (ev: PacedEvent) => void,
   ) {}
 
   deliver(events: readonly CountEvent[], complete: boolean): void {
     const n = events.length,
-      gap = n ? Math.min(420, (this.every * 0.78) / n) : 0;
+      every = typeof this.every === 'number' ? this.every : this.every(),
+      gap = n ? Math.min(420, (every * 0.78) / n) : 0;
     events.forEach((e, i) =>
       this.queue.push({
         after: i ? gap : 0,

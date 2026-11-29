@@ -1,18 +1,17 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
 import { endpoints } from '../core/api/endpoints';
+import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
 import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
 import { CDraw, CTie, tieInfoOf } from '../domain/conflict/conflict';
 import { checkConflictInfo } from '../domain/validate/conflict-answers';
 import { IssueLog } from './issue-log';
 
-const RETRY = 10 * 1000;
-const EVERY = 10 * 1000;
-
 @Injectable({ providedIn: 'root' })
 export class ConflictStore {
   private readonly api = inject(ApiClient);
+  private readonly clock = inject(ServerClock);
   private readonly issueLog = new IssueLog('conflict');
   private readonly _draws = signal<ReadonlyMap<number, CDraw>>(new Map());
   readonly draws = this._draws.asReadonly();
@@ -39,8 +38,7 @@ export class ConflictStore {
     this.watched = want;
     if (want === null) return;
     this.poll = this.polls.create({
-      every: () => EVERY,
-      maxBackoff: 3 * EVERY,
+      every: () => this.clock.countEvery('fast'),
       run: (signal) => this.pull(want, signal),
       while: () => this.watched === want && !this._draws().has(want),
     });
@@ -50,7 +48,7 @@ export class ConflictStore {
   want(id: number): void {
     if (this._draws().has(id) || this.busy.has(id)) return;
     const at = this.failed.get(id);
-    if (at !== undefined && performance.now() - at < RETRY) return;
+    if (at !== undefined && performance.now() - at < this.clock.countEvery('fast')) return;
     const ctrl = new AbortController();
     this.busy.set(id, ctrl);
     void this.fetch(id, ctrl);

@@ -250,46 +250,6 @@
   background: var(--female);
 }
 
-.fl-pg-vcols {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: $sp-2;
-  block-size: 200px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  border-block-end: 1px solid var(--hairline);
-}
-.fl-pg-vcol {
-  display: flex;
-  flex: 1 0 24px;
-  align-items: flex-end;
-  block-size: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-
-  @include mixins.touch-control;
-}
-.fl-pg-vcol i {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  border-radius: $r-4 $r-4 0 0;
-  background: color-mix(in srgb, var(--band) 45%, var(--canvas-1));
-  transform: scaleY(var(--k));
-  transform-origin: bottom center;
-  transition: transform var(--dur-card) var(--ease-std);
-}
-.fl-pg-vcol.me {
-  cursor: default;
-}
-.fl-pg-vcol.me i {
-  background: var(--band);
-  box-shadow: 0 0 0 2px var(--gold-ink);
-}
-
 .fl-pg-vils {
   display: flex;
   flex-direction: column;
@@ -342,7 +302,6 @@
 
 .fl-pg-crumbs button:active,
 .fl-pg-col:active,
-.fl-pg-vcol:active,
 .fl-pg-region .pin:active {
   scale: var(--press);
 }

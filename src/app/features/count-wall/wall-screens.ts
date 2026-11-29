@@ -27,6 +27,7 @@ export class WallScreens {
   private link: string | null = null;
   private linkWil: number | null = null;
   private readonly pager: ListPager;
+  private walked = false;
   constructor(private readonly h: ScreensHost) {
     this.pager = new ListPager(h.frames, h.play.clock, 'wall');
     this.live = new WallLive({
@@ -78,6 +79,7 @@ export class WallScreens {
       this.live.wireWil(f);
       const sc2 = f.querySelector(RACE_SCROLL);
       if (sc2) sc2.scrollTop = top;
+      if (this.walked) this.page();
       return;
     }
     const panel = this.h.wilPanel(f);
@@ -193,6 +195,7 @@ export class WallScreens {
   }
   private page(user?: boolean): void {
     this.pager.stop();
+    this.walked = !user;
     if (user) return;
     const clock = this.h.play.clock;
     this.pager.run(() => this.h.faces.current()?.querySelector<HTMLElement>(RACE_SCROLL) ?? null, {

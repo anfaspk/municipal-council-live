@@ -217,9 +217,7 @@
 }
 .fl-pg-sum {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: $sp-16;
+  justify-content: center;
 }
 .fl-pg-sum .fl-ring {
   inline-size: 148px;
@@ -239,33 +237,6 @@
   border-radius: $radius-round;
   box-sizing: border-box;
 }
-.fl-pg-cmp {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-8;
-}
-.fl-pg-cmpc {
-  display: flex;
-  align-items: center;
-  gap: $sp-8;
-  margin: 0;
-  padding: $sp-10;
-  border-radius: $r-14;
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  font-size: $fs-14;
-  line-height: $lh-label;
-}
-.fl-pg-cmpc .fl-ic {
-  inline-size: 18px;
-  block-size: 18px;
-}
-.fl-pg-cmpc.up .fl-ic {
-  color: var(--band-high-ink);
-}
-.fl-pg-cmpc.down .fl-ic {
-  color: var(--band-low-ink);
-}
-
 .fl-pg-flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);

@@ -1,6 +1,5 @@
 @if (wil(); as w) {
   @let g = gov()!;
-  <div class="dt-c-cmp dt-cmpb mj-glass" [model]="cmp()"></div>
   <section class="dt-card dt-c-flow mj-glass" [style.--j]="0" aria-labelledby="dt-h-flow">
     <h3 class="mj-sr" id="dt-h-flow">{{ 'dtFlowT' | dtT }}</h3>
     <div class="dt-flow" [steps]="flow()"></div>
@@ -57,7 +56,7 @@
   </section>
   <section class="dt-card dt-c-rhythm mj-glass" [style.--j]="4" aria-labelledby="dt-h-rhythm">
     <span class="mj-crenel"></span>
-    <div class="dt-rhy" [series]="series()" [ref]="govSeries()" [refName]="g | name"></div>
+    <div class="dt-rhy" [series]="series()" [name]="w.name"></div>
   </section>
   <section class="dt-card dt-c-ages mj-glass" [style.--j]="5" aria-labelledby="dt-h-ages">
     <span class="mj-crenel"></span>

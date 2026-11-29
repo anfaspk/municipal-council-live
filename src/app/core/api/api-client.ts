@@ -11,6 +11,7 @@ const browserFetch: Fetch = (input, init) => fetch(input, init);
 export interface GetOptions {
   signal?: AbortSignal;
   timeout?: number;
+  onMeta?: (m: { age: number; at: number }) => void;
 }
 
 function either(a: AbortSignal, b: AbortSignal): AbortSignal {
@@ -45,6 +46,10 @@ export class ApiClient {
         : { Accept: 'application/json' },
       ...(route.fresh ? { cache: 'no-store' as const } : {}),
     });
+    if (opts.onMeta) {
+      const age = Number.parseInt(res.headers?.get('Age') ?? '', 10);
+      opts.onMeta({ age: age > 0 ? age : 0, at: performance.now() });
+    }
     if (!res.ok)
       throw new Error(
         (route.bare ? route.path.split('/')[0] : route.path) + ': HTTP ' + res.status,

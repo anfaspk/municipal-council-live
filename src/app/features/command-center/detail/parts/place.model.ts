@@ -1,46 +1,6 @@
-import { pctNum, pctOf, pts } from '../../../../domain/format';
+import { pctNum, pctOf } from '../../../../domain/format';
 import { Counts, Figures } from '../../../../domain/stats/stats';
-import { Band, band } from '../../../../domain/stats/turnout';
 import { clamp, r2 } from '../charts/chart';
-
-export type Side = 'up' | 'down' | 'level';
-export const sideOf = (d: number): Side => (d > 0 ? 'up' : d < 0 ? 'down' : 'level');
-
-export type CmpKey = 'self' | 'up' | 'nat';
-export interface CmpInput {
-  key: CmpKey;
-  label: string;
-  t: number | null;
-}
-export interface CmpRow extends CmpInput {
-  k: number;
-  band: Band | null;
-}
-export interface Compare {
-  rows: CmpRow[];
-  diff: string | null;
-  gap: string | null;
-  side: Side | null;
-  against: string | null;
-}
-
-export function compareModel(list: readonly CmpInput[]): Compare {
-  const rows = list.map((r): CmpRow => ({
-      ...r,
-      k: r.t === null ? 0 : r2(clamp(r.t / 100, 0, 1)),
-      band: r.t === null ? null : band(r.t),
-    })),
-    self = rows.find((r) => r.key === 'self'),
-    other = rows.find((r) => r.key !== 'self' && r.t !== null),
-    d = self?.t != null && other?.t != null ? self.t - other.t : null;
-  return {
-    rows,
-    diff: d === null ? null : pts(d),
-    gap: d === null ? null : pctNum(Math.abs(d)),
-    side: d === null ? null : sideOf(d),
-    against: d === null ? null : other!.label,
-  };
-}
 
 export type FlowKey = 'pop' | 'reg' | 'voted' | 'not';
 export interface FlowStep {

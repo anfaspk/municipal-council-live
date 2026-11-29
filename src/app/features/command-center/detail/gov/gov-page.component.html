@@ -1,7 +1,5 @@
 @if (gov(); as g) {
-  @let c = cmp()!;
   @let gl = glance();
-  <div class="dt-c-cmp dt-cmpb mj-glass" [model]="c"></div>
   <section class="dt-c-glance mj-glass">
     <span class="mj-crenel"></span>
     <div class="dt-glance" [model]="gl" (pick)="open($event)"></div>
@@ -64,13 +62,7 @@
   </section>
   <section class="dt-card dt-c-rhythm mj-glass" [style.--j]="3" aria-labelledby="dt-h-rhythm">
     <span class="mj-crenel"></span>
-    <div
-      class="dt-rhy"
-      [series]="series()"
-      [ref]="natSeries()"
-      [name]="g | name"
-      [refName]="'dtNatL' | dtT"
-    ></div>
+    <div class="dt-rhy" [series]="series()" [name]="g | name"></div>
   </section>
   <section class="dt-card dt-c-ages mj-glass" [style.--j]="4" aria-labelledby="dt-h-ages">
     <span class="mj-crenel"></span>

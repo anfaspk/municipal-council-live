@@ -1,6 +1,7 @@
 import { DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SCREEN_FRAME } from '../../../core/screen/screen.state';
+import { SCREEN_FRAME, ScreenState } from '../../../core/screen/screen.state';
+import { OwnFigures } from '../../../data/own-figures';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { FrameLoop } from '../../../shared/motion/frame-loop.service';
 import { ScreenUpdates } from '../../screens/screen-updates';
@@ -17,7 +18,8 @@ export class DetailHold {
   constructor() {
     const frames = inject(FrameLoop),
       updates = inject(ScreenUpdates),
-      cc = inject(CommandCenterState);
+      cc = inject(CommandCenterState),
+      screen = inject(ScreenState);
     const frame = inject(SCREEN_FRAME);
     let held: Animation[] | null = null;
     const hold = (on: boolean) => {
@@ -61,6 +63,13 @@ export class DetailHold {
           this.stats.watchVillage(at.vil ?? null);
         });
     });
+    const own = inject(OwnFigures);
+    effect(() => {
+      const at = this.detail.at(),
+        on = screen.is('dashboard');
+      untracked(() => this.stats.focus(on ? at : null, own));
+    });
+    inject(DestroyRef).onDestroy(() => this.stats.focus(null));
     effect(() => {
       const at = this.detail.at();
       this.tick();

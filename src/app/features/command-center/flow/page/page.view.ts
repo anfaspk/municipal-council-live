@@ -1,6 +1,6 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
-import { fmt, name, pct } from '../../../../domain/format';
+import { fmt, pct } from '../../../../domain/format';
 import type { VillageDetail } from '../../../../domain/stats/place';
 import type { Counts, Figures } from '../../../../domain/stats/stats';
 import { band, turnout } from '../../../../domain/stats/turnout';
@@ -8,18 +8,12 @@ import { DetailHold } from '../../detail/detail-hold';
 import { detailHead } from '../../detail/detail.model';
 import { levelOf } from '../../detail/detail-url';
 import { DetailState } from '../../detail/detail.state';
-import { natTurnout } from '../../detail/gov/gov.model';
 import { rateModel } from '../../detail/parts/age.model';
-import {
-  type CmpInput,
-  compareModel,
-  flowModel,
-  genderModel,
-} from '../../detail/parts/place.model';
+import { flowModel, genderModel } from '../../detail/parts/place.model';
 import { vilAges, vilTurnout } from '../../detail/vil/vil.model';
 
 import { ringDash } from '../flow.model';
-import { cmpChips, phoneCrumbs } from './page.model';
+import { phoneCrumbs } from './page.model';
 
 interface PlaceCounts {
   reg: Counts;
@@ -85,17 +79,6 @@ export class PageView {
     return a ? detailHead(a, this.stats.govs(), this.villages(), fp('tvOman')) : null;
   });
   readonly crumbs = computed(() => phoneCrumbs(this.head()?.crumbs ?? []));
-  readonly upName = computed(() => {
-    const l = this.level();
-    return l === 'wil' ? name(this.gov()) || '…' : l === 'vil' ? (this.wil()?.name ?? '…') : '';
-  });
-  readonly rank = computed(() => {
-    const h = this.head();
-    if (!h || h.rank === null) return null;
-    return h.level === 'gov'
-      ? fp('flRankOf', { r: h.rank, n: h.of ?? 0 })
-      : fp('flPgRankIn', { r: h.rank, n: h.of ?? 0, p: this.upName() });
-  });
   readonly stamp = computed(() => {
     const at = this.stats.staleAt();
     if (at) return { stale: true, text: fp('figuresAt', { t: at }) };
@@ -147,23 +130,6 @@ export class PageView {
     return t === null ? '—' : pct(t);
   });
   readonly dash = computed(() => ringDash((this.t() ?? 0) / 100));
-  readonly upT = computed((): number | null => {
-    const l = this.level(),
-      x = l === 'wil' ? this.gov() : l === 'vil' ? this.wil() : undefined;
-    return x && x.reg > 0 ? turnout(x) : null;
-  });
-  readonly cmp = computed(() => {
-    const rows: CmpInput[] = [{ key: 'self', label: this.head()?.title ?? '…', t: this.t() }];
-    if (this.level() !== 'gov') rows.push({ key: 'up', label: this.upName(), t: this.upT() });
-    rows.push({ key: 'nat', label: fp('flPgNat'), t: natTurnout(this.stats.national()) });
-    return cmpChips(compareModel(rows)).map((c) => ({
-      ...c,
-      text: fp(c.side === 'up' ? 'flPgAbove' : c.side === 'down' ? 'flPgBelow' : 'flPgLevel', {
-        p: c.label,
-        n: c.gap,
-      }),
-    }));
-  });
   readonly say = computed(() => {
     const c = this.counts(),
       r = this.vrow(),

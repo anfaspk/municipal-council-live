@@ -10,7 +10,6 @@ import { checkWinners } from '../domain/validate/winners-answers';
 import { allAnnounced, announcedOf, regionOf, winnersOf, WRegion } from '../domain/winners/winners';
 import { IssueLog } from './issue-log';
 
-const EVERY = 60 * 1000;
 const STALE_POLLS = 2;
 
 export type WinnersLoad = 'idle' | 'wait' | 'loading' | 'ready' | 'failed';
@@ -67,7 +66,7 @@ export class WinnersStore {
   });
   readonly stale = computed(() => {
     const id = this._region();
-    return id !== null && this.cache().has(id) && !this.final(id) && this.fails() >= STALE_POLLS;
+    return id !== null && this.cache().has(id) && this.fails() >= STALE_POLLS;
   });
 
   constructor() {
@@ -106,18 +105,23 @@ export class WinnersStore {
     this.stop();
     this.fails.set(0);
     const gov = this._region();
-    if (gov !== null && this.clock.counting() && !this.final(gov)) this.poll = this.pollGov(gov);
+    if (gov !== null && this.clock.counting()) this.poll = this.pollGov(gov);
+  }
+  private every(gov: number): number {
+    return this.clock.countEvery(this.final(gov) ? 'final' : 'slow');
   }
 
   private pollGov(gov: number): Poll {
     const poll = this.polls.create({
       every: () => {
-        const e = this.cache().get(gov);
-        return e ? Math.max(1000, EVERY - (this.clock.now() - e.at)) : EVERY;
+        const e = this.cache().get(gov),
+          every = this.every(gov),
+          left = e ? every - (this.clock.now() - e.at) : 0;
+        return left > 0 ? Math.max(1000, left) : every;
       },
       run: async (signal) => {
         const e = this.cache().get(gov);
-        if (e && this.clock.now() - e.at < EVERY) return;
+        if (e && this.clock.now() - e.at < this.every(gov)) return;
         try {
           await this.fetch(gov, signal);
           if (this._region() === gov) this.fails.set(0);
@@ -127,7 +131,7 @@ export class WinnersStore {
           throw err;
         }
       },
-      while: () => this._region() === gov && !this.final(gov),
+      while: () => this._region() === gov,
     });
     poll.start();
     return poll;

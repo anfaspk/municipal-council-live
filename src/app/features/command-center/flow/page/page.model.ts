@@ -5,13 +5,13 @@ import { clamp, r2 } from '../../detail/charts/chart';
 import type { RankRow } from '../../detail/charts/ranked.model';
 import type { Crumb } from '../../detail/detail.model';
 import type { DetailLevel } from '../../detail/detail-url';
-import { type Compare, type Gender, type Side, sideOf } from '../../detail/parts/place.model';
+import type { Gender } from '../../detail/parts/place.model';
 
-export type PageTab = 'wil' | 'hours' | 'ages' | 'gender' | 'vils' | 'loc' | 'cmp' | 'rate';
+export type PageTab = 'wil' | 'hours' | 'ages' | 'gender' | 'vils' | 'loc' | 'rate';
 export const PAGE_TABS: Readonly<Record<DetailLevel, readonly PageTab[]>> = {
   gov: ['wil', 'hours', 'ages', 'gender'],
   wil: ['vils', 'loc', 'hours', 'ages', 'gender'],
-  vil: ['cmp', 'rate', 'gender'],
+  vil: ['rate', 'gender'],
 };
 export type TabChoice = Readonly<Partial<Record<DetailLevel, PageTab>>>;
 export const tabOf = (level: DetailLevel, kept: TabChoice): PageTab => {
@@ -42,22 +42,6 @@ export function phoneCrumbs(list: readonly Crumb[]): PhoneCrumb[] {
     { ...near, label: '…', full: mid.map((c) => c.label).join(' › ') },
     ...list.slice(-2).map(plain),
   ];
-}
-
-export interface CmpChip {
-  label: string;
-  side: Side;
-  gap: string;
-}
-export function cmpChips(c: Compare): CmpChip[] {
-  const self = c.rows.find((r) => r.key === 'self');
-  if (!self || self.t === null) return [];
-  return c.rows
-    .filter((r) => r.key !== 'self' && r.t !== null)
-    .map((r) => {
-      const d = self.t! - r.t!;
-      return { label: r.label, side: sideOf(d), gap: pctNum(Math.abs(d)) };
-    });
 }
 
 export interface HourCol {

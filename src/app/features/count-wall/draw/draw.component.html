@@ -86,7 +86,7 @@
           </ul>
         } @else {
           <p class="cxd-none">
-            {{ text(!counting() ? 'cxdBefore' : store.ready() ? 'cxdNone' : 'cxdLoadingC') }}
+            {{ text(!counting() ? 'cxdBefore' : loaded() ? 'cxdNone' : 'cxdLoadingC') }}
           </p>
         }
       </nav>
@@ -102,9 +102,9 @@
       } @else {
         <section class="cxd-stage cxd-empty">
           <span class="cxd-coin" aria-hidden="true"><i></i></span>
-          <b>{{ text(!counting() ? 'cxdBefore' : store.ready() ? 'cxdNone' : 'cxdLoadingC') }}</b>
+          <b>{{ text(!counting() ? 'cxdBefore' : loaded() ? 'cxdNone' : 'cxdLoadingC') }}</b>
           <span>{{
-            text(!counting() ? 'cxdBeforeSub' : store.ready() ? 'cxdNoneSub' : 'cxdLoadingSub')
+            text(!counting() ? 'cxdBeforeSub' : loaded() ? 'cxdNoneSub' : 'cxdLoadingSub')
           }}</span>
         </section>
       }

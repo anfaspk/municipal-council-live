@@ -33,27 +33,27 @@
   }
   .dt-gov {
     grid-template-areas:
-      'h h h h h cmp cmp cmp cmp glance glance glance'
+      'h h h h h h h h h glance glance glance'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
       'region region region wilayat wilayat wilayat rhythm rhythm rhythm rhythm rhythm rhythm'
       'region region region wilayat wilayat wilayat ages ages ages gender gender gender';
   }
   .dt-wil {
     grid-template-areas:
-      'h h h h h cmp cmp cmp cmp cmp cmp cmp'
+      'h h h h h h h h h h h h'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
       'locator locator locator villages villages villages rhythm rhythm rhythm rhythm rhythm rhythm'
       'bands bands bands villages villages villages ages ages ages gender gender gender';
   }
   .dt-vil {
     grid-template-areas:
-      'h h h h h cmp cmp cmp cmp cmp cmp cmp'
+      'h h h h h h h h h h h h'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
-      'place place place place place place place place rate rate rate rate'
-      'ages ages ages ages gender gender gender gender rate rate rate rate';
+      'place place place place ages ages ages ages rate rate rate rate'
+      'place place place place gender gender gender gender rate rate rate rate';
   }
-  @each $c in cmp, glance, flow, region, wilayat, rhythm, ages, gender, locator, villages, bands,
-    place, rate
+  @each $c in glance, flow, region, wilayat, rhythm, ages, gender, locator, villages, bands, place,
+    rate
   {
     .dt-page .dt-c-#{$c} {
       grid-area: $c;
@@ -163,12 +163,10 @@
   @include meta.load-css('charts/charts');
   @include meta.load-css('charts/charts-html');
   @include meta.load-css('parts/head');
-  @include meta.load-css('parts/hero');
   @include meta.load-css('parts/flow');
   @include meta.load-css('parts/gender');
   @include meta.load-css('parts/ages');
   @include meta.load-css('parts/rhythm');
-  @include meta.load-css('parts/cols');
   @include meta.load-css('gov/region');
   @include meta.load-css('gov/glance');
   @include meta.load-css('wil/wil');
@@ -176,19 +174,10 @@
   @media (forced-colors: active) {
     .dt-page :is(.dt-svg, .dt-fill, .dt-seg, .dt-sw, .mj-sw),
     .dt-page
-      :is(
-        .dt-cmp-fill,
-        .dt-gn-seg,
-        .dt-step-bar,
-        .dt-gnd-split,
-        .dt-gnd-track,
-        .dt-ageb-bar,
-        .dt-rate-tr,
-        .dt-vcol
-      ) {
+      :is(.dt-gn-seg, .dt-step-bar, .dt-gnd-split, .dt-gnd-track, .dt-ageb-bar, .dt-rate-tr) {
       forced-color-adjust: none;
     }
-    .dt-page :is(.dt-track, .dt-cmp-track, .dt-gnd-track, .dt-rate-tr, .dt-step-bar) {
+    .dt-page :is(.dt-track, .dt-gnd-track, .dt-rate-tr, .dt-step-bar) {
       outline: 1px solid graytext;
     }
     .dt-page .dt-tip {
@@ -230,8 +219,6 @@
     .dt-page .dt-ageb-row,
     .dt-page .dt-rate-row,
     .dt-page .dt-rhy-bar,
-    .dt-page .dt-vcol i,
-    .dt-page .dt-c-cmp,
     .dt-page .dt-c-glance,
     .dt-page .dt-rg-halo,
     .dt-page .dt-rg-ext use,

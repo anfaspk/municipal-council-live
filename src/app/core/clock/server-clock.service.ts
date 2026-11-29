@@ -4,12 +4,18 @@ import { endpoints } from '../api/endpoints';
 import { log } from '../log/log';
 import { PollScheduler } from '../poll/poll-scheduler';
 import { parseOman } from './oman-time';
-import { serverOffset } from './offset';
+import {
+  CLOSED_FLOOR,
+  countPace,
+  CountSpeed,
+  OffsetWindow,
+  refreshMs,
+  REFRESH_DEFAULT,
+  sampleOf,
+} from './refresh';
 
-const POLL = 10 * 1000,
-  SLOW = 60 * 1000,
-  NEAR = 2 * 60 * 1000,
-  FAIL_OPEN = 30 * 1000;
+const FAIL_OPEN = 30 * 1000,
+  TEN = REFRESH_DEFAULT * 1000;
 
 const opt = (s?: string | null): number | null => (s ? parseOman(s) : null);
 
@@ -19,6 +25,10 @@ export type Phase = 'loading' | 'before' | 'live';
 export class ServerClock {
   private readonly api = inject(ApiClient);
   private offset = Date.now() - performance.now();
+  private readonly offsets = new OffsetWindow();
+  private readonly dRS = signal(TEN);
+  private readonly sRS = signal(TEN);
+  private readonly cRS = signal(TEN);
   private readonly start = signal<number | null>(null);
   private readonly end = signal<number | null>(null);
   private readonly countStart = signal<number | null>(null);
@@ -57,22 +67,23 @@ export class ServerClock {
     }, FAIL_OPEN);
     inject(PollScheduler)
       .create({
-        every: () => this.pace(),
+        every: () => this.dRS(),
         run: (signal) => this.load(signal),
         phase: true,
-        while: () => !(this.latched() && this.endLatched() && this.countLatched()),
       })
       .start();
   }
 
-  private pace(): number {
-    const next = !this.latched()
-        ? this.start()
-        : this.endLatched() && !this.countLatched()
-          ? this.countStart()
-          : null,
-      ahead = next === null || this.failed() ? 0 : next - this.now() - NEAR;
-    return Math.max(POLL, Math.min(SLOW, ahead));
+  detailEvery(): number {
+    return this.dRS();
+  }
+  statsEvery(): number {
+    const s = this.sRS(),
+      end = this.end();
+    return this.endLatched() || (end !== null && this.now() >= end) ? Math.max(s, CLOSED_FLOOR) : s;
+  }
+  countEvery(speed: CountSpeed = 'fast'): number {
+    return countPace(this.cRS(), speed);
   }
 
   now(): number {
@@ -81,14 +92,19 @@ export class ServerClock {
 
   private async load(signal: AbortSignal): Promise<void> {
     try {
-      const sent = performance.now(),
-        d = await this.api.get(endpoints.electionDetail, { signal }),
-        got = performance.now();
+      let meta = { age: 0, at: 0 };
+      const d = await this.api.get(endpoints.electionDetail, { signal, onMeta: (m) => (meta = m) }),
+        got = meta.at || performance.now();
       const start = opt(d.gVS),
         server = opt(d.sT);
       if (start === null) throw new Error('no voting start');
       this.offset =
-        server === null ? Date.now() - performance.now() : serverOffset(server, sent, got);
+        server === null
+          ? (this.offsets.value() ?? Date.now() - performance.now())
+          : this.offsets.add(sampleOf(server, meta.age, got));
+      this.dRS.set(refreshMs(d.dRS));
+      this.sRS.set(refreshMs(d.sRS));
+      this.cRS.set(refreshMs(d.cRS));
       this.clock.set(performance.now());
       this.start.set(start);
       this.end.set(opt(d.gVF));

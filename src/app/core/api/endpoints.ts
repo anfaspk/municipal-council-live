@@ -3,7 +3,13 @@ import { ConflictInfoResp } from '../../domain/conflict/conflict';
 import { CountOverallResp, CountRegionResp, CountWilayatResp } from '../../domain/count/count';
 import { InterimResp } from '../../domain/interim/interim';
 import { WinnerResp } from '../../domain/winners/winners';
-import { OverallResp, RegionsResp, VillageResp, WilayatResp } from '../../domain/stats/stats';
+import {
+  OverallResp,
+  RegionResp,
+  RegionsResp,
+  VillageResp,
+  WilayatResp,
+} from '../../domain/stats/stats';
 
 export interface Endpoint<T> {
   readonly path: string;
@@ -22,14 +28,18 @@ export interface ElectionDetail {
   sT?: string;
   iRF?: string | null;
   iRT?: string | null;
+  dRS?: number | null;
+  sRS?: number | null;
+  cRS?: number | null;
 }
 
 const at = <T>(path: string): Endpoint<T> => ({ path });
 
 export const endpoints = {
-  electionDetail: { path: 'election/detail', fresh: true } as Endpoint<ElectionDetail>,
+  electionDetail: at<ElectionDetail>('election/detail'),
   statsOverall: at<OverallResp>('statistics/overall'),
   statsRegions: { path: 'statistics/region/all?hPSL=true', list: true } as Endpoint<RegionsResp>,
+  statsRegion: (id: number) => at<RegionResp>('statistics/region/' + id),
   statsWilayat: (id: number) => at<WilayatResp>('statistics/wilayat/' + id),
   statsVillage: (id: number) => at<VillageResp>('statistics/village/' + id),
   countOverall: at<CountOverallResp>('counting/overall'),

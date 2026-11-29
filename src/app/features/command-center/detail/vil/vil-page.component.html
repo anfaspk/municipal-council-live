@@ -1,6 +1,5 @@
 @let d = data();
 @let t = turnoutNow();
-<div class="dt-c-cmp dt-cmpb mj-glass" [model]="cmp()"></div>
 <section class="dt-card dt-c-flow mj-glass" [style.--j]="0" aria-labelledby="dt-h-flow">
   <h3 class="mj-sr" id="dt-h-flow">{{ 'dtFlowT' | dtT }}</h3>
   @if (flow(); as f) {
@@ -18,22 +17,13 @@
   <span class="mj-crenel"></span>
   <div class="mj-panel-head dt-chd">
     <div class="mj-ph-l">
-      <h3 class="mj-micro gold dt-ch" id="dt-h-place">{{ 'dtT.place' | dtT }}</h3>
-      <p class="mj-panel-title dt-cs">{{ 'dtS.place' | dtT }}</p>
+      <h3 class="mj-micro gold dt-ch" id="dt-h-place">{{ 'dtT.locator' | dtT }}</h3>
+      @if (gov(); as g) {
+        <p class="mj-panel-title dt-cs">{{ 'dtS.locator' | dtT: { g: (g | name) } }}</p>
+      }
     </div>
   </div>
   <div class="dt-place">
-    @if (villages()?.length) {
-      <div
-        class="dt-cols"
-        [places]="places()"
-        [current]="vid()"
-        [ref]="wilT()"
-        (pick)="sibling($event)"
-      ></div>
-    } @else {
-      <div class="dt-skel dt-skel-strip" aria-hidden="true"></div>
-    }
     @if (gov(); as g) {
       <div
         class="dt-loc mini"

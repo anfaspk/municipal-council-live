@@ -96,7 +96,7 @@ export class CountWallComponent implements AfterViewInit {
     still: () => this.still(),
   };
   private readonly pacer = new EventPacer(
-    this.feed.every,
+    () => this.feed.every(),
     (e) => ({ ...e, gov: this.feed.gov(e.gov.id) ?? e.gov, w: this.feed.wilById(e.w.id) ?? e.w }),
     (ev) => guard('wall ' + ('e' in ev ? ev.e.w.id : ev.type), () => this.paced(ev)),
   );

@@ -8,35 +8,29 @@ import {
 } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
 import { VillageDetail } from '../../../../domain/stats/place';
-import { turnout } from '../../../../domain/stats/turnout';
 import { DetailHold } from '../detail-hold';
-import { dt } from '../detail-strings';
 import { DetailState } from '../detail.state';
 import { DtTPipe } from '../dt-t.pipe';
-import { natTurnout } from '../gov/gov.model';
 import { AgeBarsComponent } from '../parts/age-bars.component';
-import { ColsComponent } from '../parts/cols.component';
-import { CompareComponent } from '../parts/compare.component';
 import { FlowComponent } from '../parts/flow.component';
 import { GenderComponent } from '../parts/gender.component';
-import { compareModel, flowModel } from '../parts/place.model';
+import { flowModel } from '../parts/place.model';
 import { RateComponent } from '../parts/rate.component';
 import { LocatorCardComponent } from '../wil/locator-card.component';
 import { NO_AGES, vilAges, vilTurnout } from './vil.model';
 import { NamePipe } from '../../../../shared/ui/format.pipes';
-import { name } from '../../../../domain/format';
 
 type Shown = VillageDetail | undefined;
+
 const SKEL = [0, 1, 2, 3, 4, 5],
   SKEL3 = [0, 1, 2],
   SKEL4 = [0, 1, 2, 3];
+
 @Component({
   selector: 'div[dtVilPage]',
   imports: [
     NamePipe,
     AgeBarsComponent,
-    ColsComponent,
-    CompareComponent,
     DtTPipe,
     FlowComponent,
     GenderComponent,
@@ -52,16 +46,15 @@ export class VilPageComponent {
   readonly gid = input.required<string>();
   readonly wid = input.required<number>();
   readonly vid = input.required<number>();
-  readonly rank = input<number | null>(null);
-  readonly of = input<number | null>(null);
+
   private readonly stats = inject(TurnoutStore);
   private readonly detail = inject(DetailState);
   private readonly hold = inject(DetailHold);
   protected readonly skel = SKEL;
   protected readonly skel3 = SKEL3;
   protected readonly skel4 = SKEL4;
+
   protected readonly gov = computed(() => this.stats.gov(this.gid()));
-  private readonly wil = computed(() => this.gov()?.wils.find((w) => w.id === this.wid()));
   protected readonly villages = computed(() => {
     this.hold.tick();
     return this.stats.villages(this.wid());
@@ -80,18 +73,8 @@ export class VilPageComponent {
     const d = this.data();
     return d?.id === this.vid() ? d : undefined;
   });
+
   protected readonly turnoutNow = computed(() => vilTurnout(this.own(), this.row()));
-  protected readonly wilT = computed(() => {
-    const w = this.wil();
-    return w && w.reg > 0 ? turnout(w) : null;
-  });
-  protected readonly cmp = computed(() =>
-    compareModel([
-      { key: 'self', label: name(this.row()) || '…', t: this.turnoutNow() },
-      { key: 'up', label: this.wil()?.name ?? '…', t: this.wilT() },
-      { key: 'nat', label: dt('dtNatL'), t: natTurnout(this.stats.national()) },
-    ]),
-  );
   protected readonly flow = computed(() => {
     const d = this.data();
     return d ? flowModel(d.pop, d.reg, d.voted, d.notVoted) : null;
@@ -101,12 +84,6 @@ export class VilPageComponent {
     return d ? vilAges(d) : NO_AGES;
   });
   protected readonly none = computed(() => this.data()?.voted.t === 0);
-  protected readonly places = computed(() =>
-    (this.villages() ?? []).map((v) => ({ id: v.id, name: name(v), t: v.t })),
-  );
-  protected sibling(vil: number): void {
-    this.detail.sibling({ gov: this.gid(), wil: this.wid(), vil });
-  }
   protected openWil(wil: number): void {
     this.detail.open({ gov: this.gid(), wil });
   }

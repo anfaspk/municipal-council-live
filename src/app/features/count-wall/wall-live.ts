@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { ct } from '../../core/i18n/count-strings';
 import { CountStore } from '../../data/count.store';
 import { CEvent, CGov, countGov, CWil, govTied } from '../../domain/count/count';
-import { fmt, pct } from '../../domain/format';
+import { fmt, pct, pctOf } from '../../domain/format';
 import { FrameLoop } from '../../shared/motion/frame-loop.service';
 import { restartAnimation } from '../../shared/motion/restart-animation';
 import { countUp } from '../../shared/motion/tween';
@@ -120,6 +120,11 @@ export class WallLive {
     set('.cx-xp', pct(n.p));
     set('.cx-xpp', pct(n.p));
     set('.cx-nd', ct('cxDeclN', { d: n.decl, t: n.wil }));
+    set('.cx-gs .cx-st.l em', ct('cOfCast', { v: fmt(n.cast) }));
+    set('.cx-gs .cx-st.m b', fmt(n.m));
+    set('.cx-gs .cx-st.m em', pctOf(n.m, n.cast));
+    set('.cx-gs .cx-st.f b', fmt(n.f));
+    set('.cx-gs .cx-st.f em', pctOf(n.f, n.cast));
     (gid ? [gid] : feed.govs.map((g) => g.id)).forEach((id) => {
       const row = f.querySelector<HTMLElement>('.cx-gr[data-g="' + id + '"]'),
         gv = feed.gov(id);
@@ -135,6 +140,9 @@ export class WallLive {
       row.querySelector<HTMLElement>('.pg i')!.style.width = f1(s.p) + '%';
       row.querySelector('.n.c')!.textContent = fmt(s.counted);
       row.querySelector('.n.l')!.textContent = fmt(s.cast - s.counted);
+      const g = gv.wil.reduce((a, w) => ({ m: a.m + w.m, f: a.f + w.f }), { m: 0, f: 0 });
+      row.querySelector('.n.m')!.textContent = fmt(g.m);
+      row.querySelector('.n.f')!.textContent = fmt(g.f);
       if (gid) setTimeout(() => row.classList.remove('upd'), 1200);
     });
   }

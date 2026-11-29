@@ -1,9 +1,8 @@
 import { Hour } from '../../../../domain/stats/stats';
-import { National, turnout } from '../../../../domain/stats/turnout';
+import { turnout } from '../../../../domain/stats/turnout';
 import { BandStrip, bandStripModel, StripPlace } from '../charts/band-strip.model';
 import { hourLabel } from '../parts/rhythm.model';
-export const natTurnout = (national: National): number | null =>
-  !national.unread.includes('registered') && national.registered > 0 ? national.turnout : null;
+
 export interface GlanceRow {
   id: number;
   name: string;
@@ -16,6 +15,7 @@ export interface Glance {
   low: StripPlace<number> | null;
   peak: { h: string; v: number } | null;
 }
+
 export function glanceModel(rows: readonly GlanceRow[], hours: readonly Hour[]): Glance {
   const places = rows
       .filter((r) => r.reg > 0)

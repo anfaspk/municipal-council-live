@@ -10,7 +10,9 @@ import { checkInterimWilayat } from '../domain/validate/answers';
 import { IssueLog } from './issue-log';
 import { TurnoutStore } from './turnout.store';
 
-const RETRY = 10 * 1000;
+const RETRY = 30 * 1000;
+const SERVER_KEEP = 5 * 1000;
+const NO_RETRY = /No Active IntermediateResult$|HTTP 404$/;
 
 @Injectable({ providedIn: 'root' })
 export class InterimStore {
@@ -46,8 +48,15 @@ export class InterimStore {
   private ctrl: AbortController | null = null;
   private readonly busy = new Set<number>();
   private wanted: number | null = null;
+  private changedAt = -Infinity;
+  private seen: string | null = null;
 
   constructor() {
+    effect(() => {
+      const key = this.clock.interimFrom() + '/' + this.clock.interimTo();
+      if (this.seen !== null && key !== this.seen) this.changedAt = performance.now();
+      this.seen = key;
+    });
     effect(() => {
       const open = this.phase() === 'open';
       untracked(() =>
@@ -77,6 +86,12 @@ export class InterimStore {
     this.enter();
     this.wanted = id;
     if (this._results().has(id) || this.busy.has(id)) return;
+    clearTimeout(this.retryTimer);
+    const wait = this.changedAt + SERVER_KEEP - performance.now();
+    if (wait > 0) {
+      this.retryTimer = setTimeout(() => this.wanted === id && this.want(id), wait);
+      return;
+    }
     this.ctrl ??= new AbortController();
     this.busy.add(id);
     void this.fetch(id, this.ctrl);
@@ -123,9 +138,13 @@ export class InterimStore {
       if (ctrl !== this.ctrl || ctrl.signal.aborted) return;
       log.warn('intermediate/result failed', id, e);
       clearTimeout(this.retryTimer);
-      this.retryTimer = setTimeout(() => {
-        if (this.wanted === id) this.want(id);
-      }, RETRY);
+      if (NO_RETRY.test(e instanceof Error ? e.message : '')) return;
+      this.retryTimer = setTimeout(
+        () => {
+          if (this.wanted === id) this.want(id);
+        },
+        Math.max(RETRY, this.clock.detailEvery()),
+      );
     } finally {
       if (ctrl === this.ctrl) this.busy.delete(id);
     }

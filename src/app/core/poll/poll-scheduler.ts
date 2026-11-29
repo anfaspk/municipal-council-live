@@ -98,8 +98,7 @@ export class Poll {
     }
     this.due = false;
     this.ctl?.abort();
-    const ctl = (this.ctl = new AbortController()),
-      t0 = performance.now();
+    const ctl = (this.ctl = new AbortController());
     let ok = true;
     let run: Promise<unknown>;
     try {
@@ -117,10 +116,7 @@ export class Poll {
           this.runs++ === 0 && ok && this.opts.phase
             ? this.host.random() * this.opts.every()
             : this.wait();
-        this.timer = setTimeout(
-          () => this.fire(),
-          Math.max(MIN_GAP, wait - (performance.now() - t0)),
-        );
+        this.timer = setTimeout(() => this.fire(), Math.max(MIN_GAP, wait));
       });
   }
 

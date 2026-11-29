@@ -95,9 +95,6 @@
       </p>
     }
     <div class="fl-chips">
-      @if (v.rank(); as r) {
-        <span class="fl-chip">{{ r }}</span>
-      }
       @if (v.band(); as b) {
         <span class="fl-chip band" [class]="b"
           ><i aria-hidden="true"></i>{{ 'flBand-' + b | fpT }}</span
@@ -181,14 +178,6 @@
           </div>
         } @else {
           <i class="fl-pg-skring" aria-hidden="true"></i>
-        }
-      </div>
-      <div class="fl-pg-cmp">
-        <p class="fl-micro">{{ 'flPgCmp' | fpT }}</p>
-        @for (c of v.cmp(); track c.label) {
-          <p class="fl-pg-cmpc" [class]="c.side">
-            <svg [flIcon]="c.side === 'down' ? 'down' : 'up'"></svg><span>{{ c.text }}</span>
-          </p>
         }
       </div>
     </section>
@@ -314,20 +303,6 @@
       @case ('gender') {
         @if (v.gender(); as g) {
           <div flPgGender [gender]="g"></div>
-        } @else {
-          <div class="fl-skel-rows" aria-hidden="true"><i></i><i></i></div>
-        }
-      }
-      @case ('cmp') {
-        @if (v.villages()?.length && v.wil()) {
-          <div
-            flPgCols
-            [villages]="v.villages()!"
-            [current]="detail.at()?.vil ?? 0"
-            [wname]="v.wil()!.name"
-            [wturnout]="v.upT()"
-            (pick)="siblingVil($event)"
-          ></div>
         } @else {
           <div class="fl-skel-rows" aria-hidden="true"><i></i><i></i></div>
         }

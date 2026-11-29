@@ -7,13 +7,13 @@ export class StaleClock {
   private at: { mono: number; wall: number } | null = null;
 
   constructor(
-    private readonly ms: number,
+    private readonly ms: () => number,
     running: () => boolean,
   ) {
     const doc = inject(DOCUMENT),
       win = doc.defaultView;
     const back = () => {
-      if (running() && this.at && this.age(this.at) > this.ms) this._on.set(true);
+      if (running() && this.at && this.age(this.at) > this.ms()) this._on.set(true);
     };
     win?.addEventListener('offline', () => {
       if (running()) this._on.set(true);
@@ -30,7 +30,7 @@ export class StaleClock {
     this._on.set(false);
     this.at = { mono: performance.now(), wall: Date.now() };
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this._on.set(true), this.ms);
+    this.timer = setTimeout(() => this._on.set(true), this.ms());
   }
   stop(): void {
     clearTimeout(this.timer);

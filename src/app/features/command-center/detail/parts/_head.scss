@@ -19,6 +19,12 @@
   inset-inline-end: $sp-20;
   translate: 0 -50%;
 }
+:is(.dt-wil, .dt-vil) .dt-top {
+  padding-inline-end: calc(var(--dt-gauge-w) + #{$sp-20} + #{$sp-16} + #{$sp-48});
+}
+:is(.dt-wil, .dt-vil) .dt-top > .dt-hgauge {
+  inset-inline-end: calc(#{$sp-20} + #{$sp-48});
+}
 .dt-page .dt-hgauge .big {
   font-size: $fs-38;
 }

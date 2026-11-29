@@ -15,8 +15,7 @@ import {
 import { checkConflictInfo } from '../domain/validate/conflict-answers';
 import { IssueLog } from './issue-log';
 
-const EVERY = 10 * 1000;
-const WAIT = 30 * 1000;
+const PENDING = new Set(['loading', 'unknown', 'open']);
 
 @Injectable({ providedIn: 'root' })
 export class AcceptStore {
@@ -46,11 +45,14 @@ export class AcceptStore {
     this.poll?.stop();
     this.poll = null;
     if (!link) return;
+    let first = true;
     this.poll = this.polls.create({
-      every: () => (this.state() === 'open' || this.state() === 'unknown' ? EVERY : WAIT),
-      maxBackoff: 2 * WAIT,
-      run: (signal) => this.pull(link, signal),
-      while: () => !acceptSettled(this.state()),
+      every: () => this.clock.countEvery('fast'),
+      run: (signal) => {
+        first = false;
+        return this.pull(link, signal);
+      },
+      while: () => first || PENDING.has(this.state()),
     });
     this.poll.start();
   }
@@ -71,8 +73,8 @@ export class AcceptStore {
   }
 
   retry(): void {
-    if (this.poll?.running) this.poll.refresh();
-    else if (this._link && !acceptSettled(this.state())) this.open(this._link);
+    const link = this._link;
+    if (link && (this.poll?.running || !acceptSettled(this.state()))) this.open(link);
   }
 
   private state() {

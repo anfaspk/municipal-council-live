@@ -5,9 +5,10 @@ import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { PollScheduler } from '../core/poll/poll-scheduler';
 import { clockStr } from '../domain/format';
-import { checkAges, checkStats, checkVillageAges, Issue } from '../domain/stats/check';
+import { checkStats, Issue } from '../domain/stats/check';
 import { diffStats, reached, toldKey } from '../domain/stats/diff';
 import { fillGovs, fillOverall, fillRegion } from '../domain/stats/fill';
+import { FocusAt, sameFocus } from '../domain/stats/focus-at';
 import { indexGovs } from '../domain/stats/gov-index';
 import {
   Base,
@@ -18,31 +19,23 @@ import {
   OverallResp,
   RegionResp,
   Village,
-  villagesOf,
 } from '../domain/stats/stats';
-import { VillageDetail, villageDetail, WilayatDetail, wilayatDetail } from '../domain/stats/place';
+import { VillageDetail, WilayatDetail } from '../domain/stats/place';
 import { nationalOf } from '../domain/stats/turnout';
-import {
-  checkOverall,
-  checkRegion,
-  checkRegions,
-  checkVillage,
-  checkWilayat,
-} from '../domain/validate/answers';
+import { checkOverall, checkRegion, checkRegions } from '../domain/validate/answers';
 import { log } from '../core/log/log';
 import { IssueLog } from './issue-log';
-import { PlaceSlots, type Slot } from './place-slots';
+import type { OwnFigures } from './own-figures';
 import { RegionLoad } from './region-load';
 import { RegionNeeds, withIds, type RegionNeed } from './region-needs';
 import { StaleClock } from './stale-clock';
 import type { TurnoutEvent } from './turnout-events';
+import { TurnoutPlaces } from './turnout-places';
 
 export type { TurnoutEvent, TurnoutEvents } from './turnout-events';
 
 const OMAN_MS = 4 * 60 * 60 * 1000;
-const POLL = 10 * 1000,
-  STALE_POLLS = 3,
-  SETTLE = 60 * 1000;
+const STALE_POLLS = 3;
 
 @Injectable({ providedIn: 'root' })
 export class TurnoutStore {
@@ -53,7 +46,9 @@ export class TurnoutStore {
     const s = this.clock.votingStart();
     return s === null ? '' : String(new Date(s + OMAN_MS).getUTCFullYear());
   });
-  readonly every = POLL;
+  every(): number {
+    return this.clock.statsEvery();
+  }
   readonly events = new Subject<TurnoutEvent>();
 
   private readonly _govs = signal<Gov[]>([]);
@@ -67,9 +62,16 @@ export class TurnoutStore {
   });
   private readonly _ready = signal(false);
   private readonly _updatedAt = signal(this.clock.now());
-  private readonly fresh = new StaleClock(STALE_POLLS * POLL, () => this.poll.running);
+  private readonly fresh = new StaleClock(
+    () => STALE_POLLS * this.every(),
+    () => this.poll.running,
+  );
   private shown: Gov[] = [];
-  readonly govs = computed(() => (this.shown = fillGovs(this._govs(), this.shown)));
+  private readonly own = signal<OwnFigures | null>(null);
+  readonly govs = computed(() => {
+    const govs = (this.shown = fillGovs(this._govs(), this.shown));
+    return this.own()?.lay(govs) ?? govs;
+  });
   readonly index = computed(() => indexGovs(this.govs()));
   readonly ranked = computed(() => this.index().ranked);
   readonly national = computed(() =>
@@ -86,17 +88,18 @@ export class TurnoutStore {
   readonly staleAt = computed(() => (this.stale() ? clockStr(this._updatedAt()) : null));
 
   private readonly poll = inject(PollScheduler).create({
-    every: () => POLL,
+    every: () => this.every(),
     run: (signal) => this.pull(signal),
+    spread: () => {
+      const s = this.clock.votingStart(),
+        every = this.every();
+      return s !== null && this.clock.now() - s < every ? every : 0;
+    },
   });
-  private wid: number | null = null;
-  private vid: number | null = null;
-  private readonly vil = new Map<number, Village[]>();
-  private readonly wd = new Map<number, WilayatDetail>();
-  private readonly vd = new Map<number, VillageDetail>();
-  private readonly slots = new PlaceSlots(() => this.settled());
-  private finished = false;
-  private readonly finalRegions = new Set<number>();
+  private readonly places = new TurnoutPlaces(this.api, this.events, (wid, d) =>
+    this.ownWilayat(wid, d),
+  );
+  private focusAt: FocusAt | null = null;
   private readonly told = new Set<string>();
   private readonly lastRegions = new Map<number, RegionResp>();
   private readonly regionAt = new Map<number, number>();
@@ -105,7 +108,6 @@ export class TurnoutStore {
   private lastOverall: OverallResp | null = null;
   private readonly _read = signal<ReadonlySet<number>>(new Set());
   private readonly regionLoad = new RegionLoad();
-  private readonly slotIssues = { w: new IssueLog('statistics'), v: new IssueLog('statistics') };
 
   constructor() {
     effect(() => {
@@ -114,7 +116,7 @@ export class TurnoutStore {
   }
 
   start(): void {
-    if (this.poll.running || this.finished) return;
+    if (this.poll.running) return;
     this.fresh.arm();
     this.poll.start();
   }
@@ -127,7 +129,7 @@ export class TurnoutStore {
   needRegions(owner: object, ids: RegionNeed): void {
     const had = new Set(this.needs.wanted(this.listed()));
     this.needs.set(owner, ids);
-    if (!this._ready()) return;
+    if (!this._ready() || this.focusAt) return;
     const fresh = this.needs.wanted(this.listed()).filter((id) => !had.has(id));
     if (fresh.length) this.loadRegions(fresh);
   }
@@ -149,26 +151,28 @@ export class TurnoutStore {
     return this.index().rankOf(id);
   }
 
+  focus(at: FocusAt | null, own?: OwnFigures): void {
+    if (own && !this.own()) this.own.set(own);
+    if (sameFocus(this.focusAt, at)) return;
+    this.focusAt = at;
+    if (at) this.regionLoad.keep(() => false);
+    if (this.poll.running && this._ready()) this.poll.refresh();
+  }
+
   watchWilayat(wid: number | null): void {
-    if (wid === this.wid) return;
-    this.wid = wid;
-    if (wid === null) this.slots.cancel('w');
-    else void this.loadWilayat(wid);
+    this.places.watchWilayat(wid);
   }
   watchVillage(vid: number | null): void {
-    if (vid === this.vid) return;
-    this.vid = vid;
-    if (vid === null) this.slots.cancel('v');
-    else void this.loadVillage(vid);
+    this.places.watchVillage(vid);
   }
   villages(wid: number): Village[] | undefined {
-    return this.vil.get(wid);
+    return this.places.villages(wid);
   }
   wilayat(wid: number): WilayatDetail | undefined {
-    return this.wd.get(wid);
+    return this.places.wilayat(wid);
   }
   villageDetail(vid: number): VillageDetail | undefined {
-    return this.vd.get(vid);
+    return this.places.villageDetail(vid);
   }
 
   clockStr(): string {
@@ -186,11 +190,8 @@ export class TurnoutStore {
   }
 
   private async pull(signal: AbortSignal): Promise<void> {
-    const last = this.settled(),
-      extra = Promise.all([
-        this.wid !== null ? this.loadWilayat(this.wid) : null,
-        this.vid !== null ? this.loadVillage(this.vid) : null,
-      ]);
+    if (this.focusAt) return this.pullFocus(this.focusAt, signal);
+    const extra = this.places.beat();
     const want = this._ready() ? this.needs.wanted(this.listed()).length > 0 : this.needs.size > 0,
       [ov, rg] = await Promise.allSettled([
         this.api.get(endpoints.statsOverall, { signal }),
@@ -204,18 +205,6 @@ export class TurnoutStore {
     else log.warn('statistics/overall failed', ov.reason);
     await extra;
     if (ov.status === 'rejected') throw ov.reason;
-    if (last) regions.forEach((_, id) => this.finalRegions.add(id));
-    if (last && rg.status === 'fulfilled') this.finish();
-  }
-
-  private settled(): boolean {
-    const end = this.clock.votingEnd();
-    return this.clock.closed() && end !== null && this.clock.now() >= end + SETTLE;
-  }
-  private finish(): void {
-    this.finished = true;
-    this.poll.stop();
-    this.fresh.stop();
   }
 
   private publish(
@@ -227,6 +216,7 @@ export class TurnoutStore {
     const prev = this._govs(),
       first = !this._ready(),
       before = this.turnout();
+    this.own()?.clear();
     const ov = checkOverall(raw),
       o = fillOverall(ov.value, new Set(prev.map((g) => g.apiId)));
     this.lastOverall = raw;
@@ -276,10 +266,9 @@ export class TurnoutStore {
   }
   private loadRegions(ids: number[]): void {
     const from = this.clock.now(),
-      last = this.settled(),
       asked = (ids: readonly number[]) => this._read.update((r) => withIds(r, ids));
     void this.regionLoad.run(
-      ids.filter((id) => !this.finalRegions.has(id)),
+      ids,
       (signal) => this.api.get(endpoints.statsRegions, { signal }),
       (list, ids) => {
         const got = checkRegions(list).value,
@@ -298,7 +287,6 @@ export class TurnoutStore {
           fresh.forEach((id) => {
             this.lastRegions.set(id, got.get(id)!);
             this.regionAt.set(id, now);
-            if (last) this.finalRegions.add(id);
           });
         }
         asked(ids);
@@ -307,38 +295,24 @@ export class TurnoutStore {
     );
   }
 
-  private loadWilayat(wid: number): Promise<void> {
-    return this.slots.load('w', wid, 'statistics/wilayat', async (signal) => {
-      const r = checkWilayat(
-        wid,
-        await this.api.get(endpoints.statsWilayat(wid), { signal }),
-      ).value;
-      return () => {
-        this.vil.set(wid, villagesOf(r, this.vil.get(wid)));
-        this.wd.set(wid, wilayatDetail(wid, r, this.wd.get(wid)));
-        this.check('w', (out) =>
-          checkAges(out, 'statistics/wilayat/' + wid + ' hours', r.hPSL || []),
-        );
-        this.events.next({ type: 'villages', wid });
-      };
-    });
+  private async pullFocus(at: FocusAt, signal: AbortSignal): Promise<void> {
+    const ok =
+      at.vil !== undefined
+        ? await this.places.loadVillage(at.vil)
+        : at.wil !== undefined
+          ? await this.places.loadWilayat(at.wil)
+          : !!(await this.own()?.read(Number(at.gov), signal, () => this.govs()));
+    if (signal.aborted) return;
+    if (!ok) throw new Error("statistics: the page's place did not answer");
+    this._updatedAt.set(this.clock.now());
+    this.fresh.arm();
   }
-  private loadVillage(vid: number): Promise<void> {
-    return this.slots.load('v', vid, 'statistics/village', async (signal) => {
-      const r = checkVillage(
-        vid,
-        await this.api.get(endpoints.statsVillage(vid), { signal }),
-      ).value;
-      return () => {
-        this.vd.set(vid, villageDetail(vid, r, this.vd.get(vid)));
-        this.check('v', (out) => out.push(...checkVillageAges(vid, r)));
-        this.events.next({ type: 'village', vid });
-      };
-    });
-  }
-  private check(slot: Slot, run: (out: Issue[]) => void): void {
-    const out: Issue[] = [];
-    run(out);
-    this.slotIssues[slot].report(out);
+  private ownWilayat(wid: number, d: WilayatDetail): void {
+    const at = this.focusAt;
+    if (at?.wil !== wid) return;
+    const row = this.govs()
+      .find((g) => g.id === at.gov)
+      ?.wils.find((w) => w.id === wid);
+    if (row) this.own()?.wilayat(row, d);
   }
 }

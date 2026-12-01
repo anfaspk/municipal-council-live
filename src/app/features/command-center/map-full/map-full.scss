@@ -1,0 +1,64 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+// Full-screen map section. Starts as a copy of the dashboard `.cc-map` rules
+// (styles/screens/_command-center.scss, components/_laptop.scss,
+// screens/drawer/_villages.scss) so it can diverge independently.
+@layer app {
+  .cc-mapfull {
+    @include mixins.cover;
+    @include mixins.frame;
+    z-index: $z-mapfull;
+    display: grid;
+    padding: $sp-16;
+  }
+
+  .mf-map {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 312px minmax(0, 1fr) 296px;
+    gap: $sp-16;
+    padding: $sp-20;
+  }
+  .mf-map .map-focus {
+    align-self: stretch;
+  }
+
+  .mf-map .mf-tools {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    z-index: $z-5;
+    display: flex;
+    gap: $sp-8;
+  }
+
+  .mj-cc.cc-drill .mf-map {
+    box-shadow:
+      var(--shadow-panel),
+      0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent),
+      0 0 60px -20px var(--gold-glow);
+  }
+
+  :where(.cc-mapfull) {
+    @include mixins.tier(lg) {
+      .mf-map {
+        grid-template-columns: 284px minmax(0, 1fr) 244px;
+        gap: $sp-12;
+        padding: $sp-16;
+      }
+      .map-rail .cc-rail-heading {
+        font-size: $fs-18;
+        @include mixins.ellipsis;
+      }
+      .map-rail .mj-row {
+        grid-template-columns: 18px 10px minmax(0, 1fr) 68px 44px;
+        gap: $sp-6;
+        padding: 0 $sp-6;
+      }
+    }
+  }
+}

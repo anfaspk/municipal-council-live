@@ -9,8 +9,6 @@ import {
   geoRings,
   geoBox,
   geoPts,
-  layoutLabels,
-  LayoutItem,
   lifts,
   Lift,
   Ping,
@@ -19,6 +17,7 @@ import {
   Spot,
   TvBox,
 } from './tv-geometry-primitives';
+import { CalloutSpec, placeCallouts } from './tv-callout-layout';
 export interface WilayatStat {
   id: number;
   name: string;
@@ -122,7 +121,9 @@ export function regionShape(
   box: TvBox = REGION_STAGE,
 ): RegionShape {
   const by = new Map(wil.map((w) => [w.id, w] as const)),
-    { shape, points } = regionBase(id, new Set(by.keys()), box);
+    ids = new Set(by.keys()),
+    room = box.labels === false || !wil.length ? undefined : labelRoom(id, ids, box, by),
+    { shape, points } = regionBase(id, ids, box, room);
   return {
     ...shape,
     columns: points.length
@@ -134,15 +135,74 @@ export function regionShape(
   };
 }
 
-export function regionBase(
+function cardOf(r: WilayatStat, m: number): { w: number; count: string } {
+  const count = fmt(r.voted) + ' / ' + fmt(r.reg);
+  return {
+    count,
+    w: (Math.max(r.name.length * 7.5, 80, count.length * 6.9) + 24) * m,
+  };
+}
+
+function calloutSpec(box: TvBox, m: number, colHalf: number): CalloutSpec {
+  const edge = box.bleed / 2;
+  return {
+    left: -edge,
+    right: box.w + edge,
+    top: -edge,
+    cardH: 80 * m,
+    gap: 12 * m,
+    lift: 12 * m,
+    colHalf: colHalf + 4,
+    keep: box.keep ?? null,
+  };
+}
+const defaultRoom = (box: TvBox): number => {
+  const fit = fitOf(box);
+  return box.labels === false ? 0 : COLUMN_MAX * fit.s + (HEADROOM - COLUMN_MAX) * fit.m;
+};
+
+/**
+ * Headroom above the map. Normally the default; grows only when a crowded
+ * group of cards needs more room above its columns. Sized for 100% turnout so
+ * the map doesn't move when the numbers refresh.
+ */
+function labelRoom(
   id: string,
   ids: ReadonlySet<number>,
-  box: TvBox = REGION_STAGE,
-): { shape: RegionShape; points: RegionPoint[] } {
+  box: TvBox,
+  by: ReadonlyMap<number, WilayatStat>,
+): number {
+  const fit = fitOf(box),
+    colMax = COLUMN_MAX * fit.s,
+    spec = calloutSpec(box, fit.m, 17),
+    base = defaultRoom(box);
+  let room = base;
+  for (let it = 0; it < 10; it++) {
+    const f = regionFrame(id, ids, box, room),
+      pts = f.geo.map((g) => f.px(g.c));
+    if (!pts.length) break;
+    const { slack } = placeCallouts(
+      pts.map((p) => p[0]),
+      pts.map((p) => p[1] - colMax - 7),
+      pts.map((p) => p[1]),
+      f.geo.map((g) => cardOf(by.get(g.i)!, fit.m).w),
+      spec,
+    );
+    if (slack >= -0.5 && (room <= base || slack < 2)) break;
+    room = Math.max(base, room - slack);
+  }
+  return room;
+}
+
+/** Map projection for a region with `room` px of headroom above it. */
+function regionFrame(
+  id: string,
+  ids: ReadonlySet<number>,
+  box: TvBox,
+  room: number,
+): { geo: { i: number; c: Pt }[]; r0: Pt[][]; g0: { d: string; c: Pt }; px: (p: Pt) => Pt } {
   const W = box.w,
-    H = box.h,
-    fit = fitOf(box),
-    room = box.labels === false ? 0 : COLUMN_MAX * fit.s + (HEADROOM - COLUMN_MAX) * fit.m;
+    H = box.h;
   const geo = (GEO.wilPt[id] || []).filter((x) => ids.has(x.i));
   const g0 = GEO.g[id]!,
     r0 = geoRings(g0.d),
@@ -165,7 +225,23 @@ export function regionBase(
   const k = Math.min(W / vb[2], H / vb[3]),
     ex = (W - vb[2] * k) / 2 - vb[0] * k,
     ey = (H - vb[3] * k) / 2 - vb[1] * k;
-  const px = (p: Pt): Pt => [p[0] * k + ex, p[1] * k + ey];
+  return {
+    geo,
+    r0,
+    g0: g0 as { d: string; c: Pt },
+    px: (p: Pt): Pt => [p[0] * k + ex, p[1] * k + ey],
+  };
+}
+
+export function regionBase(
+  id: string,
+  ids: ReadonlySet<number>,
+  box: TvBox = REGION_STAGE,
+  room: number = defaultRoom(box),
+): { shape: RegionShape; points: RegionPoint[] } {
+  const W = box.w,
+    H = box.h;
+  const { geo, r0, g0, px } = regionFrame(id, ids, box, room);
   const d = r0
     .map(
       (r) =>
@@ -282,62 +358,37 @@ function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox): RegionCol
     }));
   if (box.labels === false)
     return { id: uid('tvk'), viewBox: '0 0 ' + box.w + ' ' + box.h, cols, labels: [] };
-  const lab = cl.map((o) => {
-    const count = fmt(o.r.voted) + ' / ' + fmt(o.r.reg),
-      w = (Math.max(o.r.name.length * 8, 84, count.length * 7.4) + 30) * m,
-      h = 80 * m;
-    return {
-      r: o.r,
-      X: o.X,
-      Y: o.T,
-      count,
-      w,
-      h,
-      x: o.X,
-      y: o.T - h / 2 - 18 * m,
-    } as LayoutItem & {
-      r: WilayatStat;
-      X: number;
-      Y: number;
-      count: string;
-    };
-  });
-  const obstacles: LayoutItem[] = cl.map((o) => ({
-    fixed: 1,
-    soft: 1,
-    x: o.X,
-    y: (o.T + o.Y) / 2,
-    w: cw * 2 + 6,
-    h: o.Y - o.T + ry * 2 + 6,
-  }));
-  if (box.keep) obstacles.push({ fixed: 1, ...box.keep });
-  layoutLabels([...lab, ...obstacles], box.w, box.h, box.bleed);
+  // Each card sits straight above its column; only crowded neighbours step
+  // aside, with a leader that bends up-across-up (see tv-callout-layout.ts).
+  const lab = cl.map((o) => ({ o, ...cardOf(o.r, m) }));
+  const { cards } = placeCallouts(
+    cl.map((o) => o.X),
+    cl.map((o) => o.T - ry),
+    cl.map((o) => o.Y),
+    lab.map((L) => L.w),
+    calloutSpec(box, m, cw),
+  );
   const labels = lab
-    .sort((a, o) => a.r.i - o.r.i)
-    .map((L): RegionLabel => {
-      const cx = L.px!,
-        cy = L.py!,
+    .map((L, k): RegionLabel => {
+      const { cx, cy, lead } = cards[k]!,
         hw = L.w / 2,
-        hh = L.h / 2;
-      const qx = Math.max(cx - hw, Math.min(L.X, cx + hw)),
-        qy = Math.max(cy - hh, Math.min(L.Y, cy + hh));
+        hh = cards[k]!.h / 2,
+        r = L.o.r;
       return {
-        i: L.r.i,
-        band: L.r.band,
-        name: L.r.name,
-        t: L.r.t,
+        i: r.i,
+        band: r.band,
+        name: r.name,
+        t: r.t,
         count: L.count,
-        lead:
-          Math.hypot(qx - L.X, qy - L.Y) > 4
-            ? 'M' + f2(L.X) + ' ' + f2(L.Y) + 'L' + f2(qx) + ' ' + f2(qy)
-            : null,
+        lead: lead.length > 1 ? 'M' + lead.map((p) => f2(p[0]) + ' ' + f2(p[1])).join('L') : null,
         bg: { x: f2(cx - hw), y: f2(cy - hh), w: f2(hw * 2), h: f2(hh * 2) },
         top: { x: f2(cx - hw + 14 * m), y: f2(cy - hh), w: f2(hw * 2 - 28 * m), h: '2' },
         nm: { cx: f2(cx), cy: f2(cy - hh + 22 * m) },
         pc: { cx: f2(cx), cy: f2(cy + 11 * m) },
         ct: { cx: f2(cx), cy: f2(cy + hh - 11 * m) },
       };
-    });
+    })
+    .sort((a, o) => a.i - o.i);
   return {
     id: uid('tvk'),
     viewBox: '0 0 ' + box.w + ' ' + box.h,

@@ -1,0 +1,30 @@
+<section class="mf-map mj-glass">
+  <span class="mj-crenel"></span>
+  <div class="map-rail mj-z"></div>
+  <div class="map-wrap mj-z">
+    <div class="map-stage" dir="ltr"></div>
+    <div class="mf-tools">
+      <button
+        class="mj-btn icon mf-play"
+        type="button"
+        [class.gold]="playing()"
+        [title]="(playing() ? 'mfPause' : 'mfPlay') | t"
+        [attr.aria-label]="(playing() ? 'mfPause' : 'mfPlay') | t"
+        [attr.aria-pressed]="playing()"
+        (click)="toggle()"
+      >
+        <svg [mjIcon]="playing() ? 'pause' : 'play'"></svg>
+      </button>
+      <button
+        class="mj-btn icon mf-close"
+        type="button"
+        [title]="('fullOff' | t) + ' (Esc)'"
+        [attr.aria-label]="'fullOff' | t"
+        (click)="closed.emit()"
+      >
+        <svg [mjIcon]="'shrink'"></svg>
+      </button>
+    </div>
+  </div>
+  <div class="map-focus mj-z"></div>
+</section>

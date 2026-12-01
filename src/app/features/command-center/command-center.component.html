@@ -28,7 +28,18 @@
   >
     <span class="mj-crenel"></span>
     <div class="map-rail mj-z"></div>
-    <div class="map-wrap mj-z"><div class="map-stage" dir="ltr"></div></div>
+    <div class="map-wrap mj-z">
+      <div class="map-stage" dir="ltr"></div>
+      <button
+        class="mj-btn icon cc-map-full"
+        type="button"
+        [title]="'full' | t"
+        [attr.aria-label]="'full' | t"
+        (click)="openMapFull()"
+      >
+        <svg [mjIcon]="'expand'"></svg>
+      </button>
+    </div>
     <div class="map-focus mj-z"></div>
   </section>
   <div class="cc-side" [inert]="covered">
@@ -47,6 +58,16 @@
     <div ccInterim [inert]="covered"></div>
   }
 </div>
+@if (mapFull() && !paged) {
+  <div
+    ccMapFull
+    (closed)="closeMapFull()"
+    (pointerenter)="tourEnter()"
+    (pointerleave)="tourLeave()"
+    (focusin)="tourFocus(true)"
+    (focusout)="tourFocus(false, $event)"
+  ></div>
+}
 @if (paged) {
   @defer (on immediate) {
     <div class="dt-page"></div>

@@ -227,6 +227,7 @@
   animation: tv-ping $t-2600 var(--ease-std) calc(var(--sp) + $t-2000 + var(--j) * $t-200) infinite;
 }
 .tv-wl .ld {
+  stroke-linejoin: round;
   fill: none;
   stroke: color-mix(in srgb, var(--band) 70%, var(--ink));
   stroke-dasharray: 1;

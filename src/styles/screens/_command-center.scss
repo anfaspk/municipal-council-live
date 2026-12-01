@@ -179,6 +179,17 @@ html.mj-fit.mj-zoomed body {
 .cc-map .map-focus {
   align-self: stretch;
 }
+.cc-map .cc-map-full {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: $z-5;
+}
+.cc-dash.cc-mapfull-on > .cc-grid > *,
+.cc-dash.cc-mapfull-on > :is(.mj-drawer, .mj-scrim) {
+  visibility: hidden;
+  content-visibility: hidden;
+}
 .map-stage {
   min-height: 0;
   position: relative;

@@ -44,6 +44,8 @@ import { cueFetchIn } from './interim/interim-cue.model';
 import { InsightsComponent } from './insights/insights.component';
 import { KpisComponent } from './kpis/kpis.component';
 import { MapFocusComponent } from './map/map-focus.component';
+import { MapFullComponent } from './map-full/map-full.component';
+import { IconComponent } from '../../shared/ui/icon.component';
 import { OmanMapComponent } from './map/oman-map.component';
 import { PodiumComponent } from './podium/podium.component';
 import { PulseComponent } from './pulse/pulse.component';
@@ -73,8 +75,11 @@ import { DetailRecoverDirective } from './detail/detail-recover.directive';
     InterimCueComponent,
     InterimCountComponent,
     ConfettiComponent,
+    IconComponent,
+    MapFullComponent,
   ],
   host: {
+    '[class.cc-mapfull-on]': 'mapFull()',
     '(document:keydown)': 'key($event)',
     '(window:resize)': 'resized()',
   },
@@ -94,6 +99,7 @@ export class CommandCenterComponent implements AfterViewInit {
   protected readonly star = starPoints(12, 12, 11);
   private readonly clock = inject(ServerClock);
   protected readonly cueNear = signal(false);
+  protected readonly mapFull = signal(false);
 
   private readonly root: HTMLElement = inject(ElementRef).nativeElement;
   private readonly frame = inject(SCREEN_FRAME);
@@ -130,6 +136,7 @@ export class CommandCenterComponent implements AfterViewInit {
       if (this.screen.is('dashboard')) untracked(() => this.tourSchedule(20000));
       else {
         clearTimeout(this.tour.timer);
+        untracked(() => this.mapFull.set(false));
         this.live().nativeElement.textContent = '';
         this.said = null;
         this.fx.toasts.set([]);
@@ -170,7 +177,7 @@ export class CommandCenterComponent implements AfterViewInit {
       if (!was) this.lastFocus = document.activeElement;
       this.scrimHole(true);
       scrim.classList.add('on');
-      if (!was) {
+      if (!was && !this.mapFull()) {
         afterNextRender(() => this.ghost(id), { injector: this.injector });
         setTimeout(
           () =>
@@ -280,6 +287,27 @@ export class CommandCenterComponent implements AfterViewInit {
     this.state.close();
   }
 
+  openMapFull(): void {
+    this.mapFull.set(true);
+  }
+  closeMapFull(): void {
+    this.mapFull.set(false);
+    // The full-screen layer is removed under the pointer/focus, so its
+    // pointerleave/focusout never fire — reset the tour flags by hand.
+    this.tour.paused = false;
+    this.tour.focused = false;
+    afterNextRender(
+      () => {
+        const back = this.state.pinned()
+          ? this.root.querySelector<HTMLElement>('.mj-drawer .dclose')
+          : this.root.querySelector<HTMLElement>('.cc-map .cc-map-full');
+        back?.focus({ preventScroll: true });
+        if (!this.tour.focused) this.tourSchedule(this.tour.idx < 0 ? 20000 : 3000);
+      },
+      { injector: this.injector },
+    );
+  }
+
   tourEnter(): void {
     this.tour.paused = true;
     clearTimeout(this.tour.timer);
@@ -307,7 +335,14 @@ export class CommandCenterComponent implements AfterViewInit {
   }
   private tourStep(): void {
     const t = this.tour;
-    if (t.paused || t.focused || this.state.held() || this.state.pinned() || reducedMotion()) {
+    if (
+      t.paused ||
+      t.focused ||
+      this.mapFull() ||
+      this.state.held() ||
+      this.state.pinned() ||
+      reducedMotion()
+    ) {
       this.tourSchedule(2000);
       return;
     }

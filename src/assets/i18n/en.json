@@ -202,5 +202,7 @@
   "summaryLess": "Hide the chart",
   "autoWall": "Vote counting has started · the screen moved to the live count",
   "autoWinners": "All results are announced · the screen moved to the winners",
-  "autoBack": "Back"
+  "autoBack": "Back",
+  "mfPlay": "Play through governorates",
+  "mfPause": "Pause"
 }

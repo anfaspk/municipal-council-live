@@ -21,3 +21,6 @@ Built only: `npx ng build` (the production configuration; the API base is `src/a
 `staging` or `perf` configuration here, so `ng serve` also calls that API. `.browserslistrc` keeps the build's floor at Chromium 111
 (the public TVs); run `npm run lint:apis` in the development repo before a release.
 
+## Candidate photos (branch `CandidateImageGuid`)
+
+The candidate photo handling was changed for the guid-named photos and the new API fields (`cIB` base url, `imu` / `ims` / `imm` / `iml`). What changed and why: [CANDIDATE_PHOTOS_CHANGES.md](CANDIDATE_PHOTOS_CHANGES.md).

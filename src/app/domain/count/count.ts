@@ -125,8 +125,6 @@ export function seedOf(s: string): number {
 
 export const SHOW_WINNERS = false;
 
-export const PHOTO_BASE = '';
-
 const norm = (s?: string | null): string => (s || '').toLowerCase().replace(/[\s_-]/g, '');
 export const CONFIRMED = {
   cS: ['notstarted', 'started', 'finished'],

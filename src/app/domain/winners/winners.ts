@@ -1,5 +1,6 @@
 import { candInitials, shareOf } from '../count/count';
 import { photoOf } from '../count/reduce';
+import { photoUrl } from '../photo-base';
 import { LARGE_PHOTOS } from '../photo-size';
 import { kept, keptList } from '../same';
 import { num, Ref } from '../stats/stats';
@@ -53,8 +54,8 @@ export interface WRegion {
 const PHOTO_SIZES = ['iml', 'imu', 'imm', 'ims'] as const;
 export function bigPhoto(c: WinnerCandRow['c'] | null | undefined): string | null {
   for (const k of PHOTO_SIZES) {
-    const u = typeof c?.[k] === 'string' ? c[k].trim() : '';
-    if (/^https?:\/\//i.test(u)) return u;
+    const u = photoUrl(c?.[k]);
+    if (u) return u;
   }
   return photoOf(c) ?? null;
 }
@@ -64,8 +65,8 @@ const THUMB_SIZES = LARGE_PHOTOS
   : (['ims', 'imm', 'imu', 'iml'] as const);
 export function smallPhoto(c: WinnerCandRow['c'] | null | undefined): string | null {
   for (const k of THUMB_SIZES) {
-    const u = typeof c?.[k] === 'string' ? c[k].trim() : '';
-    if (/^https?:\/\//i.test(u)) return u;
+    const u = photoUrl(c?.[k]);
+    if (u) return u;
   }
   return photoOf(c) ?? null;
 }

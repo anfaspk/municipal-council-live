@@ -31,6 +31,10 @@ export interface ElectionDetail {
   dRS?: number | null;
   sRS?: number | null;
   cRS?: number | null;
+  /** asset base url of the candidate photos: url of a path "<size>/<guid>.png" = cIB + '/' + path */
+  cIB?: string | null;
+  /** CDN base url of the candidate photos: url of a path "<guid>/<1|10|11>/photo-<size>.png" = cCB + '/' + path */
+  cCB?: string | null;
 }
 
 const at = <T>(path: string): Endpoint<T> => ({ path });

@@ -1,4 +1,5 @@
 import { GEO } from '../geo/geo.data';
+import { photoUrl } from '../photo-base';
 import { LARGE_PHOTOS } from '../photo-size';
 import { num, placeName, Ref } from '../stats/stats';
 import { cleanText } from '../validate/text';
@@ -15,7 +16,6 @@ import {
   CWil,
   CWilRow,
   hasConflict,
-  PHOTO_BASE,
   published,
   shareOf,
   SHOW_WINNERS,
@@ -26,14 +26,13 @@ const PHOTO_FIELDS = LARGE_PHOTOS
   ? (['iml', 'imm', 'imu'] as const)
   : (['imm', 'iml', 'imu'] as const);
 export const photoOf = (
-  c?: { im?: string; imu?: string; imm?: string; iml?: string } | null,
+  c?: { imu?: string; imm?: string; iml?: string } | null,
 ): string | undefined => {
   for (const k of PHOTO_FIELDS) {
-    const u = typeof c?.[k] === 'string' ? c[k].trim() : '';
-    if (/^https?:\/\//i.test(u)) return u;
+    const u = photoUrl(c?.[k]);
+    if (u) return u;
   }
-  const f = typeof c?.im === 'string' ? c.im.trim() : '';
-  return PHOTO_BASE && f ? PHOTO_BASE + f : undefined;
+  return undefined;
 };
 const place = (x: unknown): number | null => {
   const n = num(x);
@@ -182,7 +181,13 @@ function mergeCands(cands: CCand[], rows: CCandRow[]): CCand[] {
         v = num(r.v) ?? c?.v ?? 0,
         rank = place(r.p) ?? c?.rank ?? 0,
         vP = r.vP == null && c && c.v === v ? c.vP : shareOf(r.vP);
-      if (c) return c.v === v && c.rank === rank && c.vP === vP ? c : { ...c, v, rank, vP };
+      if (c) {
+        // latest photo of every answer (new base or size switch); a missing one keeps the last
+        const photo = photoOf(r.c) ?? c.photo;
+        return c.v === v && c.rank === rank && c.vP === vP && c.photo === photo
+          ? c
+          : { ...c, v, rank, vP, photo };
+      }
       const nm = cleanText(r.c.n);
       return {
         id,

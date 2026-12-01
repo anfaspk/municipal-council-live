@@ -12,6 +12,7 @@
     @include mixins.frame;
     z-index: $z-mapfull;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     padding: $sp-16;
   }
 
@@ -19,12 +20,20 @@
     min-width: 0;
     min-height: 0;
     display: grid;
+    grid-template-rows: minmax(0, 1fr);
     grid-template-columns: 312px minmax(0, 1fr) 296px;
     gap: $sp-16;
     padding: $sp-20;
   }
   .mf-map .map-focus {
     align-self: stretch;
+  }
+  // Centring offset + fit computed in MapFullComponent.centre(). Applied to the
+  // tilt and both label layers together so labels stay pinned to regions; the
+  // HUD corners stay on the stage edges.
+  .mf-map .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
+    translate: var(--mf-dx, 0) var(--mf-dy, 0);
+    scale: var(--mf-k, 1);
   }
 
   .mf-map .mf-tools {

@@ -27,110 +27,27 @@
     ),
     linear-gradient(125deg, var(--mv-card-1) 0%, var(--mv-card-2) 46%, var(--mv-card-3) 100%);
 }
-.mv-chd {
+.mv-cimg {
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  block-size: 9px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $sp-1-5;
-  padding-inline: $sp-2-5;
-  overflow: hidden;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.mv-cglint {
+  position: absolute;
+  inset-block: -$sp-8;
+  inset-inline-start: -$sp-16;
+  inline-size: 18px;
+  transform: rotate(18deg);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--mv-gold) 28%, transparent),
-    color-mix(in srgb, var(--mv-gold) 8%, transparent) 50%,
-    color-mix(in srgb, var(--mv-gold) 28%, transparent)
+    transparent,
+    color-mix(in srgb, var(--mv-white) 70%, transparent),
+    transparent
   );
-  border-block-end: 0.4px solid color-mix(in srgb, var(--mv-card-gold) 40%, transparent);
-}
-.mv-cen {
-  font: 700 #{$fs-2-2}/ 1 var(--font-sans);
-  letter-spacing: 0.03em;
-  color: var(--mv-card-head);
-  white-space: nowrap;
-}
-.mv-car {
-  font: 700 #{$fs-2-7}/ 1 var(--font-arabic);
-  color: var(--mv-card-head);
-  white-space: nowrap;
-}
-.mv-cem {
-  display: block;
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: $radius-round;
-  background: var(--mv-card-seal);
-}
-.mv-cbody {
-  position: absolute;
-  inset: $sp-11-5 $sp-3 $sp-3;
-  display: flex;
-  gap: $sp-3-5;
-}
-.mv-cph {
-  flex: none;
-  inline-size: 15px;
-  block-size: 21px;
-  border-radius: $r-1-5;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--mv-photo-hi), var(--mv-photo-lo));
-  box-shadow: inset 0 0 0 0.4px color-mix(in srgb, var(--mv-card-ink) 25%, transparent);
-
-  svg {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    fill: var(--mv-photo-ink);
-  }
-}
-.mv-cl {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: $sp-2-3;
-  padding-block-start: $sp-1;
-
-  b {
-    display: block;
-    block-size: 1.6px;
-    border-radius: $r-1;
-    background: color-mix(in srgb, var(--mv-card-ink) 42%, transparent);
-  }
-  b:nth-child(1) {
-    inline-size: 92%;
-  }
-  b:nth-child(2) {
-    inline-size: 68%;
-  }
-  b:nth-child(3) {
-    inline-size: 80%;
-  }
-  b:nth-child(4) {
-    inline-size: 52%;
-    background: color-mix(in srgb, var(--mv-card-gold) 55%, transparent);
-  }
-}
-.mv-ovd {
-  position: absolute;
-  inset-inline-end: $sp-3;
-  bottom: $sp-3;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: $radius-round;
-  opacity: 0.8;
-  mix-blend-mode: multiply;
-  background: conic-gradient(
-    var(--mv-ink-1),
-    var(--mv-ink-2),
-    var(--mv-ink-3),
-    var(--mv-ink-4),
-    var(--mv-ink-5),
-    var(--mv-ink-1)
-  );
+  opacity: 0;
 }
 .mv-cscan {
   position: absolute;
@@ -193,13 +110,12 @@
   .mv-cscan {
     animation: mv-cscan $t-1000 var(--mv-io) $t-850 both;
   }
-  .mv-ovd {
-    animation: mv-spin $t-4000 linear infinite;
+  .mv-cglint {
+    animation: mv-cglint $t-1000 var(--mv-io) $t-400 both;
   }
 }
 .mv-civil.ok {
-  .mv-nfc i,
-  .mv-ovd {
+  .mv-nfc i {
     animation: none;
   }
   .mv-cardw {
@@ -220,6 +136,20 @@
   from {
     opacity: 0;
     transform: translateY(20px) rotateX(36deg) scale(0.92);
+  }
+}
+@keyframes mv-cglint {
+  0% {
+    transform: translateX(0) rotate(18deg);
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(90px) rotate(18deg);
+    opacity: 0;
   }
 }
 @keyframes mv-cscan {

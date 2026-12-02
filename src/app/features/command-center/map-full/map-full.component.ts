@@ -13,7 +13,8 @@ import { t } from '../../../core/i18n/i18n';
 import { GEO } from '../../../domain/geo/geo.data';
 import { projector, Size } from '../../../domain/geo/projection';
 import { TurnoutStore } from '../../../data/turnout.store';
-import { turnout } from '../../../domain/stats/turnout';
+import { regionOrder } from '../../../domain/places/places';
+import { placeList } from '../../../domain/stats/place-list';
 import { keyOf } from '../../../shared/motion/screen-keys';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
@@ -23,23 +24,15 @@ import { mapViewBox0 } from '../map/oman-map.model';
 import { OmanMapComponent } from '../map/oman-map.component';
 import { GovRailComponent } from '../rail/gov-rail.component';
 
-/** How long each governorate stays selected while playing. */
 const STEP_MS = 15000;
-/** Share of the stage the tilted map may fill (room for the drop shadow and glow). */
 const FILL = 0.94;
 
 let outlinePts: number[] | undefined;
-/** Flat x,y pairs of the national outline path (absolute M/L commands only). */
 function outline(): number[] {
   return (outlinePts ??= (GEO.outline.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number));
 }
 
-/**
- * The map's CSS tilt uses a fixed perspective, so on the tall full-screen stage
- * the near (bottom) edge is magnified more and the projected map sits low,
- * spilling under the card. Project the outline exactly like the labels do and
- * return the offset + scale that centre it and keep it inside the stage.
- */
+
 function centring(size: Size): { dx: number; dy: number; k: number } {
   const project = projector(mapViewBox0(GEO.w, GEO.h), size),
     pts = outline();
@@ -63,11 +56,6 @@ function centring(size: Size): { dx: number; dy: number; k: number } {
   };
 }
 
-/**
- * Full-screen copy of the dashboard map section (`.cc-map`).
- * Kept as its own component (own template + styles) so the full-screen
- * layout can change without touching the dashboard section.
- */
 @Component({
   selector: '[ccMapFull]',
   imports: [GovRailComponent, OmanMapComponent, MapFocusComponent, IconComponent, TPipe],
@@ -92,7 +80,6 @@ export class MapFullComponent {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer?: ReturnType<typeof setTimeout>;
   private ro?: ResizeObserver;
-  /** Governorate the player highlighted last. */
   private last: string | null = null;
 
   constructor() {
@@ -111,7 +98,6 @@ export class MapFullComponent {
     });
   }
 
-  /** Offsets the map layers (not the HUD corners) so the tilted map sits centred. */
   private centre(stage: HTMLElement): void {
     const size = { width: stage.offsetWidth, height: stage.offsetHeight };
     if (!size.width || !size.height) return;
@@ -138,11 +124,7 @@ export class MapFullComponent {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.step(), STEP_MS);
   }
-  /**
-   * Hover-highlight the next governorate in the rail's current order (same as
-   * pointing at it — nothing is opened), looping at the end. While a
-   * governorate is drilled into, the player waits instead of advancing.
-   */
+ 
   private step(): void {
     if (this.state.pinned()) return this.schedule();
     const ids = this.order();
@@ -153,15 +135,10 @@ export class MapFullComponent {
     this.schedule();
   }
   private order(): string[] {
-    const govs = this.stats.govs().slice();
-    if (this.state.sort() === 'order') govs.sort((a, b) => a.apiId - b.apiId);
-    else govs.sort((a, b) => turnout(b) - turnout(a));
-    return govs.map((g) => g.id);
+    return placeList(this.stats.govs(), 'order', (g) => regionOrder(g.apiId)).map((g) => g.id);
   }
 
   key(e: KeyboardEvent): void {
-    // Esc first backs out of a drilled governorate (handled by the dashboard),
-    // and only closes full screen when nothing is pinned.
     if (keyOf(e) !== 'Escape' || e.defaultPrevented || this.state.pinned()) return;
     e.preventDefault();
     this.closed.emit();

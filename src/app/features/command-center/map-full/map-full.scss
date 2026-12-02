@@ -3,9 +3,7 @@
 
 @layer tokens, base, app, motion, states;
 
-// Full-screen map section. Starts as a copy of the dashboard `.cc-map` rules
-// (styles/screens/_command-center.scss, components/_laptop.scss,
-// screens/drawer/_villages.scss) so it can diverge independently.
+
 @layer app {
   .cc-mapfull {
     @include mixins.cover;
@@ -28,9 +26,7 @@
   .mf-map .map-focus {
     align-self: stretch;
   }
-  // Centring offset + fit computed in MapFullComponent.centre(). Applied to the
-  // tilt and both label layers together so labels stay pinned to regions; the
-  // HUD corners stay on the stage edges.
+ 
   .mf-map .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
     translate: var(--mf-dx, 0) var(--mf-dy, 0);
     scale: var(--mf-k, 1);

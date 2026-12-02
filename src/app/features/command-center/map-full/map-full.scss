@@ -19,11 +19,12 @@
     min-height: 0;
     display: grid;
     grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: 312px minmax(0, 1fr) 296px;
+    grid-template-columns: 312px 296px minmax(0, 1fr);
     gap: $sp-16;
     padding: $sp-20;
   }
   .mf-map .map-focus {
+    z-index: $z-4;
     align-self: stretch;
   }
  
@@ -51,7 +52,7 @@
   :where(.cc-mapfull) {
     @include mixins.tier(lg) {
       .mf-map {
-        grid-template-columns: 284px minmax(0, 1fr) 244px;
+        grid-template-columns: 284px 244px minmax(0, 1fr);
         gap: $sp-12;
         padding: $sp-16;
       }

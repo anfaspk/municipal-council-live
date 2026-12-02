@@ -5,6 +5,7 @@ import {
   inject,
   computed,
   input,
+  signal,
   viewChildren,
   ViewEncapsulation,
 } from '@angular/core';
@@ -44,10 +45,8 @@ export class GovernoratePanel {
   readonly governorate = input.required<CGov>();
   readonly results = input(false);
   private readonly rows = viewChildren(WilayatRow);
-  protected readonly summary = computed(() => countGov(this.governorate()));
-  protected readonly gender = computed(() =>
-    this.governorate().wil.reduce((a, w) => ({ m: a.m + w.m, f: a.f + w.f }), { m: 0, f: 0 }),
-  );
+  private readonly live = signal<CGov | null>(null);
+  protected readonly summary = computed(() => countGov(this.live() ?? this.governorate()));
   protected readonly result = computed(() => {
     let seats = 0,
       filled = 0,
@@ -72,9 +71,12 @@ export class GovernoratePanel {
   protected readonly decimal = (n: number) => n.toFixed(1);
   protected readonly status = STATUS_TEXT;
   protected readonly ceil = Math.ceil;
-  update(w: CWil): void {
-    this.rows()
-      .find((row) => row.wilayat().id === w.id)
-      ?.update(w);
+  update(gv: CGov, one?: CWil): void {
+    this.live.set(gv);
+    for (const row of this.rows()) {
+      const id = row.wilayat().id,
+        w = one ?? gv.wil.find((x) => x.id === id);
+      if (w?.id === id) row.update(w, !!one);
+    }
   }
 }

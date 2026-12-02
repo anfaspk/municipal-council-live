@@ -50,7 +50,7 @@ import { CfTPipe } from './cf-t.pipe';
 import { CfWalk } from './cf-walk';
 import { CfWilComponent } from './cf-wil.component';
 import { CfWideComponent } from './cf-wide.component';
-import { NAT, type Place, placeKey, siblingOf, upOf } from './count-flow.model';
+import { NAT, type Place, placeKey, placeOf, siblingOf, upOf } from './count-flow.model';
 import { CountView } from './count.view';
 
 const KEEP = 30;
@@ -146,6 +146,7 @@ export class CountFlowComponent {
   private readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
   private lineN = 0;
   private stopNav: (() => void) | null = null;
+  private base: Place = NAT;
   protected readonly pacer = new EventPacer(
     () => this.store.every(),
     (e) => ({ ...e, gov: this.store.gov(e.gov.id) ?? e.gov, w: this.store.wilById(e.w.id) ?? e.w }),
@@ -162,11 +163,11 @@ export class CountFlowComponent {
       if (e.type === 'poll' && this.isOpen()) this.pacer.deliver(e.events, e.complete);
     });
     effect(() => {
-      const p = this.place();
+      const [p, alone] = [this.place(), this.comp() !== 'tab'];
       if (this.isOpen())
         untracked(() => {
           this.store.focus(p.k === 'nat' ? null : p.gid);
-          this.store.want(p.k === 'wil' ? p.wid : null);
+          this.store.want(p.k === 'wil' ? p.wid : null, alone);
         });
     });
     signageWalk({
@@ -208,6 +209,7 @@ export class CountFlowComponent {
             ? { k: 'gov', gid: r }
             : NAT,
     );
+    this.base = this.nav.top === 'level' ? NAT : this.place();
     afterNextRender(() => this.host.focus({ preventScroll: true }), { injector: this.injector });
   }
   private shut(): void {
@@ -226,9 +228,13 @@ export class CountFlowComponent {
   private go(p: Place, how: 'down' | 'side' | 'walk' | 'pop'): void {
     this.place.set(p);
     if (how === 'down') this.nav.push('level', { cf: placeKey(p) }, location.href);
-    else if (how === 'side') this.nav.replace({ cf: placeKey(p) }, location.href);
-    if (how !== 'walk' && how !== 'pop') this.screen.setRegion(p.k === 'nat' ? 'nat' : p.gid);
-    if (how !== 'walk') this.walk.stop();
+    else if (how === 'side' && this.nav.top === 'level')
+      this.nav.replace({ cf: placeKey(p) }, location.href);
+    else if (how === 'side') this.base = p;
+    if (how !== 'walk') {
+      this.screen.setRegion(p.k === 'nat' ? 'nat' : p.gid);
+      this.walk.stop();
+    }
     this.say.set(this.placeName(p));
     afterNextRender(
       () => {
@@ -255,7 +261,7 @@ export class CountFlowComponent {
   protected up(): void {
     const p = this.place();
     if (p.k === 'nat') return this.screen.leave('wall');
-    if (this.nav.state['cf'] === placeKey(p)) history.back();
+    if (this.nav.top === 'level' && this.nav.state['cf'] === placeKey(p)) history.back();
     else this.go(upOf(p), 'side');
   }
   protected sibling(step: 1 | -1): void {
@@ -263,13 +269,8 @@ export class CountFlowComponent {
     if (s) this.go(s, 'side');
   }
   private popped(): void {
-    const k = this.nav.state['cf'];
-    this.go(typeof k === 'string' ? this.fromKey(k) : NAT, 'pop');
-  }
-  private fromKey(k: string): Place {
-    if (k.startsWith('g') && this.store.gov(k.slice(1))) return { k: 'gov', gid: k.slice(1) };
-    const w = k.startsWith('w') ? this.store.wilById(+k.slice(1)) : null;
-    return w ? { k: 'wil', gid: w.gid, wid: w.id } : NAT;
+    const level = this.nav.top === 'level';
+    this.go(level ? placeOf(this.nav.state['cf'], this.store) : this.base, 'pop');
   }
   private placeName(p: Place): string {
     if (p.k === 'nat') return cf('cfOman');

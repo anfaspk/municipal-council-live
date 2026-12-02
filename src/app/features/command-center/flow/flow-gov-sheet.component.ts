@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { fmt, name, pct, pctOf } from '../../../domain/format';
-import { band, turnout } from '../../../domain/stats/turnout';
+import { band, turnout, yetOf } from '../../../domain/stats/turnout';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { shareLink, type Shared } from '../../../shared/ui/share';
 import { TPipe } from '../../../shared/ui/t.pipe';
@@ -80,8 +80,8 @@ export class FlowGovSheetComponent {
       above: t >= this.stats.turnout(),
       voted: fmt(g.voted),
       reg: fmt(g.reg),
-      yet: fmt(g.reg - g.voted),
-      yetShare: pctOf(g.reg - g.voted, g.reg),
+      yet: fmt(yetOf(g.reg, g.voted)),
+      yetShare: pctOf(yetOf(g.reg, g.voted), g.reg),
       m: g.regM ? pctOf(g.votedM, g.regM) : '—',
       f: g.regF ? pctOf(g.votedF, g.regF) : '—',
     };

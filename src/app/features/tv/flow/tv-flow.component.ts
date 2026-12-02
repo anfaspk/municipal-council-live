@@ -90,9 +90,7 @@ export class TvFlowComponent extends TvfPlayer {
   protected readonly osReduced = signal(false);
   protected readonly sheet = signal<TvfSheet | null>(null);
   protected readonly segs = computed(() => {
-    const g = this.view.gov(),
-      walk = this.walking() && g ? { n: g.wilayat.length, lit: this.view.spot() } : null,
-      s = storySegs(this.keys().length, this.k(), walk);
+    const s = storySegs(this.keys().length, this.k(), this.walkAt());
     return Array.from({ length: s.n }, (_, i) => segState(i, s.at));
   });
   protected readonly sheetLabel = computed(() => {
@@ -148,10 +146,8 @@ export class TvFlowComponent extends TvfPlayer {
       });
     });
     effect(() => {
-      const g = this.view.gov();
-      if (!g || !this.inter()) return;
-      const w = g.wilayat[Math.max(0, this.view.spot())];
-      if (w) untracked(() => this.interim.want(w.id));
+      const id = this.view.featuredId();
+      if (id !== null && this.inter()) untracked(() => this.interim.want(id));
     });
     effect(() => {
       const keys = this.keys(),
@@ -211,10 +207,9 @@ export class TvFlowComponent extends TvfPlayer {
     this.keys.set([]);
     this.isOpen.set(true);
     this.placed = this.screen.region() + '|' + this.pinned();
-    const from = this.memo.key,
-      lit = this.memo.lit;
+    const { key: from, lit, order } = this.memo;
     this.show(this.keyIndex(from ?? this.screen.region()));
-    if (from !== null && lit >= 0 && this.walking()) this.light(lit, false);
+    if (from !== null && lit !== null && this.walking()) this.light(lit, order, false);
     this.wake();
     afterNextRender(() => this.host.focus({ preventScroll: true }), { injector: this.injector });
   }

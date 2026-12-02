@@ -50,6 +50,10 @@
   --rg: var(--gold);
   --rg-deep: color-mix(in oklab, var(--rg) 62%, var(--gov-shade));
   --rg-lite: color-mix(in oklab, var(--rg) 58%, var(--paper));
+  --rg-ink: var(--rg-lite);
+  --rg-end: var(--rg);
+  --rg-halo: var(--rg);
+  --rg-chip: linear-gradient(180deg, var(--rg-lite), var(--rg));
   @include mixins.cover;
   display: flex;
   flex-direction: column;
@@ -249,10 +253,10 @@
     );
 }
 .tv-own .tv-kick {
-  color: var(--rg-lite);
+  color: var(--rg-ink);
 }
 .tv-own .tv-name {
-  text-shadow: 0 0 48px color-mix(in srgb, var(--rg) 45%, transparent);
+  text-shadow: 0 0 48px color-mix(in srgb, var(--rg-halo) 45%, transparent);
 }
 .tv-big {
   display: flex;
@@ -264,11 +268,11 @@
   background: linear-gradient(
     180deg,
     var(--ink) 22%,
-    color-mix(in srgb, var(--rg) 85%, var(--ink))
+    color-mix(in srgb, var(--rg-end) 85%, var(--ink))
   );
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--rg) 30%, transparent));
+  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--rg-halo) 30%, transparent));
 }
 .tv-delta {
   font-size: $fs-17;

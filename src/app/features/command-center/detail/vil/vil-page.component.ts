@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
 import { VillageDetail } from '../../../../domain/stats/place';
+import { registered } from '../../../../domain/stats/registered';
 import { DetailHold } from '../detail-hold';
 import { DetailState } from '../detail.state';
 import { DtTPipe } from '../dt-t.pipe';
@@ -15,9 +16,11 @@ import { AgeBarsComponent } from '../parts/age-bars.component';
 import { FlowComponent } from '../parts/flow.component';
 import { GenderComponent } from '../parts/gender.component';
 import { flowModel } from '../parts/place.model';
-import { RateComponent } from '../parts/rate.component';
 import { LocatorCardComponent } from '../wil/locator-card.component';
-import { NO_AGES, vilAges, vilTurnout } from './vil.model';
+import { VillagesComponent } from '../wil/villages.component';
+import { VilFactsComponent } from './vil-facts.component';
+import { vilList } from './vil.model';
+import { YetComponent } from './yet.component';
 import { NamePipe } from '../../../../shared/ui/format.pipes';
 
 type Shown = VillageDetail | undefined;
@@ -35,7 +38,9 @@ const SKEL = [0, 1, 2, 3, 4, 5],
     FlowComponent,
     GenderComponent,
     LocatorCardComponent,
-    RateComponent,
+    VilFactsComponent,
+    VillagesComponent,
+    YetComponent,
   ],
   host: { '[class.dt-busy]': 'busy()' },
   templateUrl: './vil-page.component.html',
@@ -57,9 +62,9 @@ export class VilPageComponent {
   protected readonly gov = computed(() => this.stats.gov(this.gid()));
   protected readonly villages = computed(() => {
     this.hold.tick();
-    return this.stats.villages(this.wid());
+    const list = this.stats.villages(this.wid());
+    return list && vilList(list, this.vid(), (id) => this.stats.villageDetail(id));
   });
-  protected readonly row = computed(() => this.villages()?.find((v) => v.id === this.vid()));
   private last: Shown;
   protected readonly data = computed((): Shown => {
     this.hold.tick();
@@ -69,22 +74,16 @@ export class VilPageComponent {
     const d = this.data();
     return !!d && d.id !== this.vid();
   });
-  private readonly own = computed(() => {
-    const d = this.data();
-    return d?.id === this.vid() ? d : undefined;
-  });
-
-  protected readonly turnoutNow = computed(() => vilTurnout(this.own(), this.row()));
   protected readonly flow = computed(() => {
     const d = this.data();
-    return d ? flowModel(d.pop, d.reg, d.voted, d.notVoted) : null;
+    return d ? flowModel(d.pop, registered(d.reg, d), d.voted, d.notVoted) : null;
   });
-  protected readonly ages = computed(() => {
-    const d = this.data();
-    return d ? vilAges(d) : NO_AGES;
-  });
+  protected readonly registered = registered;
   protected readonly none = computed(() => this.data()?.voted.t === 0);
   protected openWil(wil: number): void {
     this.detail.open({ gov: this.gid(), wil });
+  }
+  protected sibling(vil: number): void {
+    this.detail.sibling({ gov: this.gid(), wil: this.wid(), vil });
   }
 }

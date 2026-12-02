@@ -32,6 +32,14 @@ export interface CWil {
   drawn: boolean;
   published: boolean;
   detail: boolean;
+  behind: boolean;
+  unread?: boolean | undefined;
+}
+export interface CFigs {
+  cast: number;
+  counted: number;
+  m: number;
+  f: number;
 }
 export interface CGov {
   id: string;
@@ -39,6 +47,8 @@ export interface CGov {
   ar: string;
   en?: string | undefined;
   wil: CWil[];
+  sum?: CFigs | undefined;
+  unread?: boolean | undefined;
 }
 export interface CRace {
   sorted: CCand[];
@@ -48,9 +58,8 @@ export interface CRace {
   gap: number;
   p: number;
 }
-export interface CGovSum {
-  cast: number;
-  counted: number;
+export interface CGovSum extends CFigs {
+  known: boolean;
   await: number;
   count: number;
   pend: number;
@@ -65,8 +74,6 @@ export interface CNat extends Omit<CGovSum, 'n'> {
   govsCounting: number;
   turnout: number;
   leadN: number;
-  m: number;
-  f: number;
 }
 export interface CEvent {
   gov: CGov;
@@ -167,7 +174,8 @@ export function statusOf(
   return counted > 0 ? 'count' : 'await';
 }
 export const shareOf = (x: unknown): number | null =>
-  num(typeof x === 'string' && x.trim() !== '' ? Number(x) : x);
+  noShare(x) ? null : num(typeof x === 'string' ? Number(x) : x);
+export const noShare = (x: unknown): boolean => x == null || (typeof x === 'string' && !x.trim());
 export function candInitials(n: string): string {
   const p = n
       .trim()
@@ -180,6 +188,7 @@ export function candInitials(n: string): string {
 export const countDone = (w: CWil): boolean =>
   w.st === 'decl' || (!SHOW_WINNERS && w.st === 'pend' && !w.conflict);
 
+export const inDrawnOrder = (w: CWil): boolean => w.drawn && !w.behind;
 export function countRace(w: CWil): CRace {
   const decl = w.st === 'decl' && w.cands.some((x) => x.win),
     s = Math.max(0, w.seats);
@@ -204,7 +213,7 @@ export function countRace(w: CWil): CRace {
     return { sorted: c, top, tied: [], chaser: null, gap: 0, p };
   }
   const below = c[s] ? c[s].v : 0;
-  if (c[s] && below === line && !w.drawn)
+  if (c[s] ? below === line && !inDrawnOrder(w) : !w.detail && w.conflict)
     return {
       sorted: c,
       top: c.filter((x) => x.v > line),
@@ -215,10 +224,24 @@ export function countRace(w: CWil): CRace {
     };
   return { sorted: c, top: c.slice(0, s), tied: [], chaser: c[s] || null, gap: line - below, p };
 }
-export function countGov(gv: CGov): CGovSum {
+export function figsOf(r: { v?: CCounts; c?: CCounts } | null | undefined): CFigs | null {
+  const cast = num(r?.v?.t),
+    counted = num(r?.c?.t),
+    m = num(r?.v?.m),
+    f = num(r?.v?.f);
+  return cast === null || counted === null || m === null || f === null
+    ? null
+    : { cast, counted, m, f };
+}
+export const leftOf = (f: Pick<CFigs, 'cast' | 'counted'>): number =>
+  Math.max(0, f.cast - f.counted);
+export function countGov(gv: CGov, oman = false): CGovSum {
   const s: CGovSum = {
     cast: 0,
     counted: 0,
+    m: 0,
+    f: 0,
+    known: !gv.unread,
     await: 0,
     count: 0,
     pend: 0,
@@ -227,18 +250,30 @@ export function countGov(gv: CGov): CGovSum {
     p: 0,
   };
   gv.wil.forEach((w) => {
+    if (w.unread) return;
     s.cast += w.cast;
     s.counted += w.counted;
+    s.m += w.m;
+    s.f += w.f;
     s[w.st]++;
   });
+  if (gv.sum && (oman || gv.unread)) Object.assign(s, gv.sum, { known: true });
   s.p = s.cast ? (s.counted / s.cast) * 100 : 0;
   return s;
 }
 export const govTied = (gv: CGov): boolean => gv.wil.some((w) => !!w.conflict);
-export function countNat(govs: CGov[], registered: number, leadN: number): CNat {
+export function countNat(
+  govs: readonly CGov[],
+  registered: number,
+  leadN: number,
+  total: CFigs | null = null,
+): CNat {
   const n: CNat = {
     cast: 0,
     counted: 0,
+    m: 0,
+    f: 0,
+    known: true,
     await: 0,
     count: 0,
     pend: 0,
@@ -250,24 +285,24 @@ export function countNat(govs: CGov[], registered: number, leadN: number): CNat 
     govsCounting: 0,
     turnout: 0,
     leadN,
-    m: 0,
-    f: 0,
   };
   govs.forEach((g) => {
-    let any = false;
+    const s = countGov(g, true);
+    n.cast += s.cast;
+    n.counted += s.counted;
+    n.m += s.m;
+    n.f += s.f;
+    if (!s.known) n.known = false;
     g.wil.forEach((w) => {
-      n.cast += w.cast;
-      n.counted += w.counted;
-      n.m += w.m;
-      n.f += w.f;
-      n[w.st]++;
       n.wil++;
+      if (w.unread) return;
+      n[w.st]++;
       n.seats += w.seats;
-      if (w.st === 'count') any = true;
       if (w.st === 'decl') n.seatsDecl += w.seats;
     });
-    if (any) n.govsCounting++;
+    if (s.count) n.govsCounting++;
   });
+  if (total) Object.assign(n, total, { known: true });
   n.p = n.cast ? (n.counted / n.cast) * 100 : 0;
   n.turnout = registered ? (n.cast / registered) * 100 : 0;
   return n;

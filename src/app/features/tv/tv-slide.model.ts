@@ -23,9 +23,10 @@ export const SPLIT_NATIONAL = 5.6,
 export interface Gender {
   votedM: number;
   votedF: number;
-  turnoutM: number;
-  turnoutF: number;
-  shareM: number;
+  turnoutM: number | null;
+  turnoutF: number | null;
+  shareM: number | null;
+  shareF: number | null;
   widthM: string;
   widthF: string;
 }
@@ -76,23 +77,25 @@ export const slideKeys = (index: GovIndex<Gov>): string[] => [
   ...index.ranked.map((g) => g.id),
 ];
 
-export function genderOf(d: {
-  regM: number;
-  regF: number;
-  votedM: number;
-  votedF: number;
-}): Gender {
-  const { regF, votedM, votedF } = d,
+export function genderOf(
+  d: { regM: number; regF: number; votedM: number; votedF: number },
+  regKnown = true,
+): Gender {
+  const { regM, regF, votedM, votedF } = d,
     both = votedM + votedF,
-    shareM = both ? (votedM / both) * 100 : 50;
+    shareM = both ? (votedM / both) * 100 : null,
+    shareF = shareM === null ? null : 100 - shareM,
+    by = (v: number, reg: number) => (regKnown ? (reg ? (v / reg) * 100 : 0) : null),
+    width = (p: number | null) => (p === null ? '0%' : p.toFixed(1) + '%');
   return {
     votedM,
     votedF,
-    turnoutM: d.regM ? (votedM / d.regM) * 100 : 0,
-    turnoutF: regF ? (votedF / regF) * 100 : 0,
+    turnoutM: by(votedM, regM),
+    turnoutF: by(votedF, regF),
     shareM,
-    widthM: shareM.toFixed(1) + '%',
-    widthF: (100 - shareM).toFixed(1) + '%',
+    shareF,
+    widthM: width(shareM),
+    widthF: width(shareF),
   };
 }
 
@@ -131,7 +134,7 @@ export function buildSlide(
       turnout: t,
       voted: nat.voted,
       reg: nat.registered,
-      gender: genderOf(nat),
+      gender: genderOf(nat, !nat.unread.includes('regM') && !nat.unread.includes('regF')),
       leaders: index.ranked.slice(0, 3).map((g) => {
         const tg = turnout(g);
         return { id: g.id, rank: index.rankOf(g.id), name: name(g), t: tg, band: band(tg) };
@@ -151,7 +154,7 @@ export function buildSlide(
     turnout: t,
     voted: g.voted,
     reg: g.reg,
-    gender: genderOf(g),
+    gender: genderOf(g, !g.sexUnread),
     name: name(g),
     rank: index.rankOf(key),
     delta: t - nat.turnout,

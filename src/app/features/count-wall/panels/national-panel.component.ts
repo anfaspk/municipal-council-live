@@ -5,7 +5,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { CGov, CNat, countGov, govTied } from '../../../domain/count/count';
+import { CGov, CNat, countGov, govTied, leftOf } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
@@ -25,11 +25,11 @@ export class NationalPanel {
   protected readonly rows = computed(() =>
     this.governors().map((gov) => ({
       gov,
-      sum: countGov(gov),
+      sum: countGov(gov, true),
       tie: govTied(gov),
-      gender: gov.wil.reduce((a, w) => ({ m: a.m + w.m, f: a.f + w.f }), { m: 0, f: 0 }),
     })),
   );
+  protected readonly left = leftOf;
   protected readonly text = ct;
   protected readonly number = fmt;
   protected readonly percent = pct;

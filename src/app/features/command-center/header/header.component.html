@@ -80,6 +80,16 @@
 >
   <svg [mjIcon]="'medal'"></svg>
 </button>
+<button
+  class="mj-btn icon cmpb"
+  type="button"
+  [inert]="covered()"
+  [title]="'compare' | t"
+  [attr.aria-label]="'compare' | t"
+  (click)="screen.show('compare')"
+>
+  <svg [mjIcon]="'trend'"></svg>
+</button>
 @if (full.offered()) {
   <button
     class="mj-btn icon full"

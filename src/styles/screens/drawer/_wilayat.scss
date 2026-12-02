@@ -140,6 +140,11 @@
   text-align: end;
   letter-spacing: -0.01em;
 }
+.dw-wr.by-share,
+.dw-vr.by-share {
+  --band: var(--gold);
+  --band-ink: var(--gold-ink);
+}
 .dw-wr .go {
   display: grid;
   place-items: center;

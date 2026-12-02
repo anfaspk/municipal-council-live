@@ -30,6 +30,7 @@ export const FLOW_READY: Ready = new Map([
   ['wall', 'all'],
   ['draw', 'all'],
   ['winners', 'all'],
+  ['compare', 'all'],
 ]);
 export type ScreenComp = 'phone' | 'tab' | 'sign';
 export function screenComp(vw: number, vh: number, anyCoarse: boolean): ScreenComp {

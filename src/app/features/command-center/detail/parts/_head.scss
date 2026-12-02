@@ -12,18 +12,13 @@
   overflow: hidden;
   animation: dt-in $t-500 var(--ease-expo) both;
   --dt-gauge-w: 176px;
+  @include mixins.box;
 }
 .dt-page .dt-top > .dt-hgauge {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-end: $sp-20;
   translate: 0 -50%;
-}
-:is(.dt-wil, .dt-vil) .dt-top {
-  padding-inline-end: calc(var(--dt-gauge-w) + #{$sp-20} + #{$sp-16} + #{$sp-48});
-}
-:is(.dt-wil, .dt-vil) .dt-top > .dt-hgauge {
-  inset-inline-end: calc(#{$sp-20} + #{$sp-48});
 }
 .dt-page .dt-hgauge .big {
   font-size: $fs-38;
@@ -100,8 +95,11 @@
 }
 .dt-page .dt-kind {
   flex: none;
-  font-size: $fs-30;
+  font-size: min(#{$fs-30}, 7cqi);
   line-height: 1.2;
+  @include mixins.lang(en) {
+    font-size: min(#{$fs-30}, 4.2cqi);
+  }
 }
 .dt-page .dt-title {
   margin: 0;
@@ -109,6 +107,10 @@
   font: 800 #{$fs-52}/ 1.15 var(--font-sans);
   @include mixins.arabic;
   @include mixins.ellipsis;
+  font-size: min(#{$fs-52}, 12cqi, 170cqi / var(--n, 1));
+  @include mixins.lang(en) {
+    font-size: min(#{$fs-52}, 7cqi, 150cqi / var(--n, 1));
+  }
 }
 .dt-page .dt-title:focus {
   outline: none;
@@ -118,6 +120,7 @@
   color: var(--ink-muted);
   font: 500 #{$fs-17}/ 1.4 var(--font-sans);
   @include mixins.arabic;
+  font-size: min(#{$fs-17}, 4.2cqi);
 }
 .dt-page .dt-sum b {
   color: var(--ink);

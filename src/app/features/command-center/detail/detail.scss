@@ -33,27 +33,48 @@
   }
   .dt-gov {
     grid-template-areas:
-      'h h h h h h h h h glance glance glance'
+      'h h h h h facts facts facts facts glance glance glance'
+      'flow flow flow flow flow flow flow flow flow flow flow flow'
+      'region region region wilayat wilayat wilayat rhythm rhythm rhythm rhythm rhythm rhythm'
+      'region region region wilayat wilayat wilayat ages ages ages gender gender gender';
+  }
+  .mj-cc.cc-beside .dt-gov {
+    grid-template-areas:
+      'h h h h h h facts facts facts glance glance glance'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
       'region region region wilayat wilayat wilayat rhythm rhythm rhythm rhythm rhythm rhythm'
       'region region region wilayat wilayat wilayat ages ages ages gender gender gender';
   }
   .dt-wil {
     grid-template-areas:
-      'h h h h h h h h h h h h'
+      'h h h h h facts facts facts facts bands bands bands'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
       'locator locator locator villages villages villages rhythm rhythm rhythm rhythm rhythm rhythm'
-      'bands bands bands villages villages villages ages ages ages gender gender gender';
+      'locator locator locator villages villages villages ages ages ages gender gender gender';
+  }
+  .mj-cc.cc-beside .dt-wil {
+    grid-template-areas:
+      'h h h h h h facts facts facts bands bands bands'
+      'flow flow flow flow flow flow flow flow flow flow flow flow'
+      'locator locator locator villages villages villages rhythm rhythm rhythm rhythm rhythm rhythm'
+      'locator locator locator villages villages villages ages ages ages gender gender gender';
   }
   .dt-vil {
     grid-template-areas:
-      'h h h h h h h h h h h h'
+      'h h h h h facts facts facts facts yet yet yet'
       'flow flow flow flow flow flow flow flow flow flow flow flow'
-      'place place place place ages ages ages ages rate rate rate rate'
-      'place place place place gender gender gender gender rate rate rate rate';
+      'place place place place ages ages ages ages villages villages villages villages'
+      'place place place place gender gender gender gender villages villages villages villages';
   }
-  @each $c in glance, flow, region, wilayat, rhythm, ages, gender, locator, villages, bands, place,
-    rate
+  .mj-cc.cc-beside .dt-vil {
+    grid-template-areas:
+      'h h h h h h facts facts facts yet yet yet'
+      'flow flow flow flow flow flow flow flow flow flow flow flow'
+      'place place place place ages ages ages ages villages villages villages villages'
+      'place place place place gender gender gender gender villages villages villages villages';
+  }
+  @each $c in facts, glance, flow, region, wilayat, rhythm, ages, gender, locator, villages, bands,
+    place, yet
   {
     .dt-page .dt-c-#{$c} {
       grid-area: $c;
@@ -168,16 +189,17 @@
   @include meta.load-css('parts/ages');
   @include meta.load-css('parts/rhythm');
   @include meta.load-css('gov/region');
+  @include meta.load-css('gov/facts');
   @include meta.load-css('gov/glance');
   @include meta.load-css('wil/wil');
   @include meta.load-css('vil/vil');
   @media (forced-colors: active) {
     .dt-page :is(.dt-svg, .dt-fill, .dt-seg, .dt-sw, .mj-sw),
     .dt-page
-      :is(.dt-gn-seg, .dt-step-bar, .dt-gnd-split, .dt-gnd-track, .dt-ageb-bar, .dt-rate-tr) {
+      :is(.dt-gn-seg, .dt-step-bar, .dt-gnd-split, .dt-gnd-track, .dt-ageb-bar, .dt-yet-bars i) {
       forced-color-adjust: none;
     }
-    .dt-page :is(.dt-track, .dt-gnd-track, .dt-rate-tr, .dt-step-bar) {
+    .dt-page :is(.dt-track, .dt-gnd-track, .dt-step-bar) {
       outline: 1px solid graytext;
     }
     .dt-page .dt-tip {
@@ -217,8 +239,9 @@
     .dt-page .dt-rise,
     .dt-page .dt-rows > li,
     .dt-page .dt-ageb-row,
-    .dt-page .dt-rate-row,
+    .dt-page .dt-yet-col,
     .dt-page .dt-rhy-bar,
+    .dt-page .dt-c-facts,
     .dt-page .dt-c-glance,
     .dt-page .dt-rg-halo,
     .dt-page .dt-rg-ext use,

@@ -2,12 +2,10 @@
 <div class="cx-nh" style="--i: 1">
   <h2 class="ctv-name">{{ text('cTvNat') }}</h2>
   <div class="cx-np">
-    <b class="mj-num cx-xpp" [attr.data-pct]="n.p" data-fig="count.nat.p">{{ percent(n.p) }}</b
-    ><span
-      >{{ text('cBallotsCounted') }}<br /><em class="mj-num cx-nd">{{
-        text('cxDeclN', { d: n.decl, t: n.wil })
-      }}</em></span
-    >
+    <b class="mj-num cx-xpp" [attr.data-pct]="n.known ? n.p : null" data-fig="count.nat.p">{{
+      n.known ? percent(n.p) : '—'
+    }}</b
+    ><span>{{ text('cBallotsCounted') }}</span>
   </div>
 </div>
 <div
@@ -17,6 +15,7 @@
   [counted]="n.counted"
   [cast]="n.cast"
   [gender]="n"
+  [known]="n.known"
   prefix="x"
   fig="count.nat"
 ></div>
@@ -39,15 +38,15 @@
           ><span class="t"
             ><b>{{ row.gov | name }}</b
             ><em class="pc mj-num" [attr.data-fig]="'count.gov.' + row.gov.id + '.p'">{{
-              percent(s.p)
+              s.known ? percent(s.p) : '—'
             }}</em></span
           ><span class="pg"><i [style.width]="decimal(s.p) + '%'"></i></span></span
         ><b class="n c mj-num" [attr.data-fig]="'count.gov.' + row.gov.id + '.counted'">{{
-          number(s.counted)
+          s.known ? number(s.counted) : '—'
         }}</b
-        ><b class="n l mj-num">{{ number(s.cast - s.counted) }}</b
-        ><b class="n m mj-num">{{ number(row.gender.m) }}</b
-        ><b class="n f mj-num">{{ number(row.gender.f) }}</b
+        ><b class="n l mj-num">{{ s.known ? number(left(s)) : '—' }}</b
+        ><b class="n m mj-num">{{ s.known ? number(s.m) : '—' }}</b
+        ><b class="n f mj-num">{{ s.known ? number(s.f) : '—' }}</b
         ><span class="go"><svg mjIcon="next"></svg></span>
       </button>
     }

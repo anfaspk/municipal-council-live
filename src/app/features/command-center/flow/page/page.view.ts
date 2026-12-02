@@ -2,6 +2,7 @@ import { computed, inject, Injectable } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
 import { fmt, pct } from '../../../../domain/format';
 import type { VillageDetail } from '../../../../domain/stats/place';
+import { type Registered, registered, registeredOf } from '../../../../domain/stats/registered';
 import type { Counts, Figures } from '../../../../domain/stats/stats';
 import { band, turnout } from '../../../../domain/stats/turnout';
 import { DetailHold } from '../../detail/detail-hold';
@@ -16,7 +17,7 @@ import { ringDash } from '../flow.model';
 import { phoneCrumbs } from './page.model';
 
 interface PlaceCounts {
-  reg: Counts;
+  reg: Registered;
   voted: Counts;
   pop: Figures | null | undefined;
   not?: Counts;
@@ -101,17 +102,18 @@ export class PageView {
       d = this.vdata();
     if (l === 'gov' && g)
       return {
-        reg: counts(g.reg, g.regM, g.regF),
+        reg: registeredOf(g),
         voted: counts(g.voted, g.votedM, g.votedF),
         pop: g.pop,
       };
     if (l === 'wil' && w)
       return {
-        reg: counts(w.reg, w.regM, w.regF),
+        reg: registeredOf(w),
         voted: counts(w.voted, w.votedM, w.votedF),
         pop: this.wilOwn()?.pop,
       };
-    if (l === 'vil' && d) return { reg: d.reg, voted: d.voted, pop: d.pop, not: d.notVoted };
+    if (l === 'vil' && d)
+      return { reg: registered(d.reg, d), voted: d.voted, pop: d.pop, not: d.notVoted };
     return null;
   });
   readonly t = computed((): number | null => {

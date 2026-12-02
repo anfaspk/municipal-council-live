@@ -3,7 +3,7 @@ import { t } from '../../../core/i18n/i18n';
 import { ServerClock } from '../../../core/clock/server-clock.service';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { clockStr, fmt, pct, pctOf } from '../../../domain/format';
-import { band } from '../../../domain/stats/turnout';
+import { band, yetOf } from '../../../domain/stats/turnout';
 import { pulseView } from '../pulse/pulse.model';
 import { fl } from './flow-strings';
 import { barOf, govRows, ringDash, sparkOf, type GovSort } from './flow.model';
@@ -22,7 +22,7 @@ export class DashboardView {
   readonly nat = computed(() => {
     const n = this.stats.national(),
       known = !n.unread.includes('registered'),
-      yet = n.registered - n.voted;
+      yet = yetOf(n.registered, n.voted);
     return {
       t: n.turnout,
       pct: pct(n.turnout),
@@ -57,8 +57,8 @@ export class DashboardView {
       {
         fig: 'kpi.yet',
         label: t('yetToVote'),
-        value: has('registered') ? fmt(n.registered - n.voted) : '—',
-        foot: share(n.registered - n.voted, has('registered')),
+        value: has('registered') ? fmt(yetOf(n.registered, n.voted)) : '—',
+        foot: share(yetOf(n.registered, n.voted), has('registered')),
       },
     ];
   });

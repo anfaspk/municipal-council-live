@@ -48,7 +48,7 @@ export function interimRow(w: { id: number; name: string; i: number }, r?: IWil)
       line: null,
     };
   const race = raceOfInterim(r),
-    seats = r.seats ?? 1,
+    seats = r.seats ?? 0,
     most = r.cands.reduce((m, c) => Math.max(m, c.v), 0),
     last = race.leaders[race.leaders.length - 1],
     held = new Set(race.leaders.map((c) => c.id));

@@ -84,6 +84,12 @@
 .tvf-gbar .f {
   background: var(--female);
 }
+.tvf-gbar.none {
+  background: var(--hairline);
+}
+.tvf-gbar.none i {
+  display: none;
+}
 .tvf-gl {
   display: flex;
   justify-content: space-between;

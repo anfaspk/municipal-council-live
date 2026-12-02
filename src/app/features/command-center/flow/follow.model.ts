@@ -79,7 +79,7 @@ const ORDER: readonly CSt[] = ['await', 'count', 'pend', 'decl'];
 export function followCount(f: Follow, govs: readonly CGov[]): FollowCount | null {
   const g = govs.find((x) => x.id === f.gov),
     ws = placeWils(f, govs);
-  if (!g || !ws) return null;
+  if (!g || !ws || ws.some((w) => w.unread)) return null;
   const cast = ws.reduce((s, w) => s + w.cast, 0),
     counted = ws.reduce((s, w) => s + w.counted, 0),
     one = f.wil === null ? null : ws[0]!;

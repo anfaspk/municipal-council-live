@@ -85,9 +85,7 @@ export class CountStage implements AfterViewInit {
   private get state(): CountWallState {
     return this.context();
   }
-  private still(): boolean {
-    return this.actions().still();
-  }
+  private readonly still = (): boolean => this.actions().still();
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stop());
   }
@@ -273,6 +271,10 @@ export class CountStage implements AfterViewInit {
   }
   natLive(id: string): void {
     this.nat.live(id);
+  }
+  settle(gv?: CGov): void {
+    if (gv) this.gov.settle(gv);
+    else this.nat.settle();
   }
   natHot(id: string | null): void {
     const state = this.state,

@@ -19,7 +19,10 @@ interface Node {
   dx: number;
   dy: number;
   under: boolean;
+  drawn: CWil;
 }
+
+const spoken = (w: CWil): string => w.n + (w.unread ? '' : listSep() + ct(STATUS_LABEL[w.st]));
 
 export class GovernorateOverlay {
   private nodes: Node[] = [];
@@ -51,7 +54,7 @@ export class GovernorateOverlay {
           'data-w': w.n,
           tabindex: '0',
           role: 'button',
-          'aria-label': w.n + listSep() + ct(STATUS_LABEL[w.st]),
+          'aria-label': spoken(w),
         },
         els.nodes,
       ) as SVGGElement;
@@ -63,7 +66,17 @@ export class GovernorateOverlay {
       lb.style.setProperty('--j', String(i));
       setMarkup(lb, labelInner(w));
       els.labels.appendChild(lb);
-      this.nodes.push({ wid: w.id, n: w.n, pt: w.pt, g, lb, dx: 0, dy: -46, under: false });
+      this.nodes.push({
+        wid: w.id,
+        n: w.n,
+        pt: w.pt,
+        g,
+        lb,
+        dx: 0,
+        dy: -46,
+        under: false,
+        drawn: w,
+      });
       const pick = () => {
         const cur = this.x.feed.wilById(w.id);
         if (cur) this.x.actions().selectWil(cur, true);
@@ -203,19 +216,31 @@ export class GovernorateOverlay {
       nd.lb.classList.toggle('sel', on);
     });
   }
-  update(w: CWil): void {
-    const nd = this.nodeOf(w.n);
-    if (!nd) return;
+  private draw(nd: Node, w: CWil): Element {
+    nd.drawn = w;
     const has = (e: Element, c: string) => (e.classList.contains(c) ? ' ' + c : '');
     nd.g.setAttribute(
       'class',
       'cx-n ' + w.st + (w.conflict ? ' tie' : '') + has(nd.g, 'sel') + has(nd.g, 'hov'),
     );
+    nd.g.setAttribute('aria-label', spoken(w));
     const inner = nd.g.querySelector('.in')!;
     setMarkup(inner, nodeInner(w));
     nd.lb.className = 'cx-lb ' + w.st + (w.conflict ? ' tie' : '') + has(nd.lb, 'sel');
     setMarkup(nd.lb, labelInner(w));
     this.x.relayout();
+    return inner;
+  }
+  settle(gv: CGov): void {
+    for (const nd of this.nodes) {
+      const w = gv.wil.find((x) => x.id === nd.wid);
+      if (w && w !== nd.drawn) this.draw(nd, w);
+    }
+  }
+  update(w: CWil): void {
+    const nd = this.nodeOf(w.n);
+    if (!nd) return;
+    const inner = this.draw(nd, w);
     if (this.x.still()) return;
     const rp = svgEl('circle', { class: 'cx-rip ' + w.st, r: '16' }, inner);
     rp.animate(

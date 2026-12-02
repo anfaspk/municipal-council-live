@@ -159,8 +159,8 @@ export class TurnoutStore {
     if (this.poll.running && this._ready()) this.poll.refresh();
   }
 
-  watchWilayat(wid: number | null): void {
-    this.places.watchWilayat(wid);
+  watchWilayat(wid: number | null, once = false): void {
+    this.places.watchWilayat(wid, once);
   }
   watchVillage(vid: number | null): void {
     this.places.watchVillage(vid);
@@ -296,6 +296,7 @@ export class TurnoutStore {
   }
 
   private async pullFocus(at: FocusAt, signal: AbortSignal): Promise<void> {
+    if (at.vil !== undefined) this.places.first();
     const ok =
       at.vil !== undefined
         ? await this.places.loadVillage(at.vil)

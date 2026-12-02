@@ -4,9 +4,8 @@
     @for (c of runs(); track c; let ci = $index) {
       <span class="tk-run">
         @for (it of items(); track it.tick) {
-          <span class="mj-tk" [class.new]="ci === 0 && fresh() && $index === 0"
-            ><span class="t">{{ it.tick.time }}</span
-            ><span>
+          <span class="mj-tk" [class.new]="ci === 0 && fresh() && $index === 0">
+            <span>
               @for (p of it.parts; track $index) {
                 @if (p.bold) {
                   <b>{{ p.text }}</b>

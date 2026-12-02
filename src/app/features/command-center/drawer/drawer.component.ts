@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TurnoutStore } from '../../../data/turnout.store';
+import { PlaceSort } from '../../../domain/stats/place-list';
 import { ScreenUpdates } from '../../screens/screen-updates';
 import { DetailState } from '../detail/detail.state';
 import { CountUpGroup } from '../../../shared/motion/count-up.directive';
@@ -26,7 +27,7 @@ import { CommandCenterState } from '../command-center.state';
 import { DrawerOverviewComponent } from './drawer-overview.component';
 import { DrawerVillagesComponent } from './drawer-villages.component';
 import { DrawerWilayatComponent } from './drawer-wilayat.component';
-import { Tab, tabDir, tabKey, TABS, WilSort } from './drawer.model';
+import { Tab, tabDir, tabKey, TABS } from './drawer.model';
 import { DrawerState } from './drawer.state';
 import { t } from '../../../core/i18n/i18n';
 import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
@@ -113,8 +114,7 @@ export class DrawerComponent {
     });
     this.state.wilPicked.pipe(takeUntilDestroyed()).subscribe((n) => this.selectWil(n));
     this.updates.now.pipe(takeUntilDestroyed()).subscribe((e) => {
-      if ((e.type === 'change' && this.gid === e.id) || (e.type === 'resume' && this.gid))
-        this.refresh();
+      if ((e.type === 'pull' || e.type === 'resume') && this.gid) this.refresh();
       if (e.type === 'villages' && e.wid === this.wid()) this.refresh();
       if (e.type === 'village' && e.vid === this.drawer.vOpen()) this.drawer.readDetail();
     });
@@ -355,7 +355,7 @@ export class DrawerComponent {
     this.drawer.q.set(q);
     this.drawer.take(this.gid);
   }
-  protected sortWil(v: WilSort): void {
+  protected sortWil(v: PlaceSort): void {
     if (!this.gid) return;
     this.drawer.wSort.set(v);
     this.drawer.take(this.gid);

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { FLOW_READY } from '../../core/screen/layout.model';
 import { SCREEN_FRAME, ScreenState } from '../../core/screen/screen.state';
+import { TvTheme } from '../../core/screen/tv-theme';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { browserWakeHost, WakeKeeper } from '../../core/screen/wake-lock';
 import { TurnoutStore } from '../../data/turnout.store';
@@ -18,6 +19,7 @@ import { FrameLoop } from '../../shared/motion/frame-loop.service';
 import { MagneticDirective, SpotlightDirective } from '../../shared/motion/pointer.directive';
 import { TPipe } from '../../shared/ui/t.pipe';
 import { CommandCenterComponent } from '../command-center/command-center.component';
+import { CompareComponent } from '../compare/compare.component';
 import { CommandCenterState } from '../command-center/command-center.state';
 import { DetailState } from '../command-center/detail/detail.state';
 import { FlowShellComponent } from '../command-center/flow/flow-shell.component';
@@ -48,6 +50,7 @@ import { dirOf, lang } from '../../domain/locale';
     WinnersFlowComponent,
     DrawComponent,
     DrawFlowComponent,
+    CompareComponent,
     RecoverDirective,
   ],
   hostDirectives: [FitDirective, SpotlightDirective, MagneticDirective],
@@ -70,7 +73,8 @@ import { dirOf, lang } from '../../domain/locale';
     @if (!stats()) {@if (waiting()) {<p class="mj-connecting" role="status">{{ 'connecting' | t }}</p>}} @else if (tvFlow()) {@defer (when screen.is('tv')) {<div tvFlow role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}} @else {@defer (when screen.is('tv')) {<div class="mj-tv" role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}}
     @if (wallFlow()) {@defer (when screen.is('wall')) {<div countFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}} @else {@defer (when screen.is('wall')) {<div class="ct-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}}
     @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
-    @if (drawFlow()) {@defer (when screen.is('draw')) {<div drawFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}} @else {@defer (when screen.is('draw')) {<div class="cxd-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}}`,
+    @if (drawFlow()) {@defer (when screen.is('draw')) {<div drawFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}} @else {@defer (when screen.is('draw')) {<div class="cxd-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}}
+    @defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -81,8 +85,13 @@ export class ScreensComponent {
   protected readonly screen = inject(ScreenState);
   protected readonly state = inject(CommandCenterState);
   protected readonly detail = inject(DetailState);
+  private readonly tvTheme = inject(TvTheme);
   protected readonly look = computed(() =>
-    this.screen.is('dashboard') ? this.state.theme() : 'night',
+    this.screen.is('dashboard') || this.screen.is('compare')
+      ? this.state.theme()
+      : this.screen.is('tv')
+        ? this.tvTheme.look()
+        : 'night',
   );
   private readonly viewport = inject(ViewportState);
   protected readonly stats = inject(TurnoutStore).ready;

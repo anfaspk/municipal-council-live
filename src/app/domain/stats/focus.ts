@@ -3,6 +3,7 @@ import { kept } from '../same';
 import { sumAges } from './age';
 import { fillRegion } from './fill';
 import { WilayatDetail } from './place';
+import { sexUnreadOf } from './registered';
 import { stampOf } from './stamp';
 import { countsOf, figuresOf, Gov, RegionResp, votesOf, WilRow, wilRowsOf } from './stats';
 
@@ -19,6 +20,7 @@ export function govFromRegion(g: Gov, r: RegionResp, prev?: Gov): Gov {
       reg: reg.t,
       regM: reg.m,
       regF: reg.f,
+      sexUnread: g.reg > 0 ? g.sexUnread : sexUnreadOf(r.r),
       ...votesOf(flat, old),
       ages: sumAges(flat, old.ages),
       pop: figuresOf(r.p, old.pop),
@@ -31,6 +33,7 @@ export function govFromRegion(g: Gov, r: RegionResp, prev?: Gov): Gov {
 }
 
 export function wilRowFrom(id: number, d: WilayatDetail, row?: WilRow): WilRow {
+  const told = d.sexUnread && row && row.reg > 0 && !row.sexUnread ? row : null;
   const ar = row?.ar ?? WILAYAT.find((w) => w.id === id)?.ar ?? '';
   return kept(
     {
@@ -39,8 +42,9 @@ export function wilRowFrom(id: number, d: WilayatDetail, row?: WilRow): WilRow {
       ar,
       en: row?.en ?? wilEn(id),
       reg: d.reg.t,
-      regM: d.reg.m,
-      regF: d.reg.f,
+      regM: told?.regM ?? d.reg.m,
+      regF: told?.regF ?? d.reg.f,
+      sexUnread: told ? undefined : d.sexUnread,
       voted: d.voted,
       votedM: d.votedM,
       votedF: d.votedF,

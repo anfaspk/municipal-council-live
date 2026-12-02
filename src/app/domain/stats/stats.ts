@@ -1,11 +1,12 @@
 import { ranksOf } from '../rank';
 import { kept, keptList } from '../same';
 import { Age, AgeFields, sumAges } from './age';
+import { sexUnreadOf } from './registered';
 import { stampOf } from './stamp';
 import { num } from '../validate/figure';
 import { cleanText } from '../validate/text';
 import { hourStr } from '../format';
-import { govEn, shownWil, wilEn } from '../places/places';
+import { govEn, regionOrder, shownWil, wilEn, wilOrder } from '../places/places';
 
 export interface Counts {
   t: number;
@@ -76,6 +77,7 @@ export interface WilRow {
   reg: number;
   regM: number;
   regF: number;
+  sexUnread?: true | undefined;
   voted: number;
   votedM: number;
   votedF: number;
@@ -91,6 +93,7 @@ export interface Gov extends GovMeta {
   reg: number;
   regM: number;
   regF: number;
+  sexUnread?: true | undefined;
   voted: number;
   votedM: number;
   votedF: number;
@@ -252,12 +255,14 @@ export function wilRowsOf(r: RegionResp, prev: readonly WilRow[] = []): WilRow[]
           reg: reg.t,
           regM: reg.m,
           regF: reg.f,
+          sexUnread: sexUnreadOf(x.r, old),
           ...votesOf(x.hPSL, old),
           ages: sumAges(x.hPSL, old?.ages),
         },
         old,
       );
-    });
+    })
+    .sort((a, b) => wilOrder(a.id) - wilOrder(b.id));
   return keptList(rows, prev);
 }
 
@@ -289,6 +294,7 @@ export function buildGovs(
           reg: reg.t,
           regM: reg.m,
           regF: reg.f,
+          sexUnread: sexUnreadOf(it.reg, old),
           ...votesOf(it.hPSL, old),
           ages: sumAges(it.hPSL, old?.ages),
           pop: rg ? figuresOf(rg.p, old?.pop) : (old?.pop ?? null),
@@ -298,7 +304,8 @@ export function buildGovs(
         },
         old,
       );
-    });
+    })
+    .sort((a, b) => regionOrder(a.apiId) - regionOrder(b.apiId));
   return keptList(govs, prev);
 }
 
@@ -320,7 +327,8 @@ export function villagesOf(r: WilayatResp, prev: readonly Village[] = []): Villa
         t: reg ? (voted / reg) * 100 : 0,
         rank: 0,
       };
-    });
+    })
+    .sort((a, b) => a.id - b.id);
   const rank = ranksOf(out, (v) => v.t);
   out.forEach((v, i) => {
     v.rank = rank[i]!;

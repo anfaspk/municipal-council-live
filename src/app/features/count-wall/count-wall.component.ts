@@ -129,10 +129,10 @@ export class CountWallComponent implements AfterViewInit {
     stage: () => this.stage()!,
     still: () => this.still(),
     instant: () => this.still() || this.settledNow,
-    govPanel: (f, w) =>
-      this.governoratePanels()
-        .find((p) => p.element.parentElement === f)
-        ?.update(w),
+    govPanel: (f, gv, w) => {
+      const p = this.governoratePanels().find((x) => x.element.parentElement === f);
+      p?.update(gv, w);
+    },
     wilPanel: (f) => this.wilayatPanels().find((p) => p.element.parentElement === f),
     detectChanges: () => this.changeDetector.detectChanges(),
     goGovUser: (id) => this.goGovUser(id),
@@ -290,7 +290,7 @@ export class CountWallComponent implements AfterViewInit {
   }
   private paced(ev: PacedEvent): void {
     if (ev.type === 'pull') {
-      if (this.state.mode === 'nat') this.screens.live.natNums();
+      if (this.tvOn()) this.screens.settle();
     } else if (ev.type === 'complete') {
       this.state.done = true;
       if (SHOW_WINNERS) {

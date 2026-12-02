@@ -2,6 +2,97 @@
 @use '../../../../../styles/mixins';
 
 
+.dt-page .dt-fact.m {
+  --band: var(--male);
+  --band-ink: var(--male-neon);
+}
+.dt-page .dt-fact.f {
+  --band: var(--female);
+  --band-ink: var(--female);
+}
+.dt-page .dt-fact-ic .mj-sex {
+  width: 24px;
+  height: 24px;
+}
+.dt-page .dt-c-yet {
+  padding-block: $sp-16;
+  gap: $sp-8;
+}
+.dt-page .dt-c-yet .dt-chd {
+  padding-inline-end: $sp-32;
+}
+.dt-page .dt-yet-key {
+  display: flex;
+  gap: $sp-14;
+}
+.dt-page .dt-yet-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.dt-yet {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: $sp-6;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dt-yet .dt-yet-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-5;
+  min-width: 0;
+  min-height: 0;
+  animation: dt-rise-in $t-500 var(--ease-expo) both;
+  animation-delay: calc(#{$t-300} + var(--j, 0) * #{$t-60});
+}
+.dt-yet b {
+  color: var(--ink);
+  font: 700 #{$fs-14}/ 1 var(--font-display);
+}
+.dt-yet .dt-yet-bars {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: $sp-3;
+  align-self: stretch;
+  min-height: 0;
+  border-block-end: 1px solid var(--hairline);
+}
+.dt-yet .dt-yet-bars i {
+  width: 14px;
+  border-start-start-radius: $r-4;
+  border-start-end-radius: $r-4;
+  transform: scaleY(var(--k, 0));
+  transform-origin: 50% 100%;
+  transition: transform $t-1200 var(--ease-expo);
+}
+.dt-yet .dt-yet-bars i.m {
+  background: var(--male);
+}
+.dt-yet .dt-yet-bars i.f {
+  background: var(--female);
+}
+.dt-yet .dt-yet-b {
+  padding: $sp-3 $sp-6;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  font: 700 #{$fs-12}/ 1 var(--font-display);
+  white-space: nowrap;
+}
+.dt-yet .dt-yet-col.top b {
+  color: var(--gold-ink);
+}
+.dt-yet .dt-yet-col.top .dt-yet-b {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
 .dt-vil .dt-place {
   display: grid;
   flex: 1;
@@ -30,7 +121,7 @@
   flex: 1;
 }
 
-.dt-busy > .dt-card > :not(.dt-chd, .mj-crenel) {
+.dt-busy > :is(.dt-card, .dt-c-facts):not(.dt-c-place, .dt-c-villages) > :not(.dt-chd, .mj-crenel) {
   opacity: 0.55;
   transition: opacity $t-300 var(--ease-std);
 }

@@ -1,8 +1,11 @@
 @if (gov(); as g) {
-  @let gl = glance();
+  <section class="dt-c-facts mj-glass">
+    <span class="mj-crenel"></span>
+    <div class="dt-facts" [model]="facts()" (pick)="open($event)"></div>
+  </section>
   <section class="dt-c-glance mj-glass">
     <span class="mj-crenel"></span>
-    <div class="dt-glance" [model]="gl" (pick)="open($event)"></div>
+    <div class="dt-glance" [model]="glance()"></div>
   </section>
   <section class="dt-card dt-c-flow mj-glass" [style.--j]="0" aria-labelledby="dt-h-flow">
     <h3 class="mj-sr" id="dt-h-flow">{{ 'dtFlowT' | dtT }}</h3>

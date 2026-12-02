@@ -1,7 +1,7 @@
 import { CGov, CountRegionResp, CountWilayatResp, CWil, SHOW_WINNERS } from './count';
 import { indexCount } from './count-index';
 import { CountEvent, diffCount } from './diff';
-import { blankWil, reduceCount } from './reduce';
+import { blankWil, KeepList, reduceCount } from './reduce';
 
 export interface CountStep {
   govs: CGov[];
@@ -12,6 +12,7 @@ export function regionStep(
   prev: CGov[],
   regions: ReadonlyMap<number, CountRegionResp>,
   winners = SHOW_WINNERS,
+  keep?: KeepList,
 ): CountStep & { wanted: number[] } {
   const rows = new Set<number>();
   prev.forEach((g) =>
@@ -19,7 +20,7 @@ export function regionStep(
       if (row && row.w) rows.add(row.w.i);
     }),
   );
-  const govs = reduceCount(prev, { regions }, winners),
+  const govs = reduceCount(prev, { regions }, winners, keep),
     before = indexCount(prev),
     after = indexCount(govs);
   const wanted = [...rows].filter((id) => {
@@ -47,6 +48,7 @@ function wantsDetail(prev: CWil, next: CWil): boolean {
     next.counted !== prev.counted ||
     next.st !== prev.st ||
     next.drawn !== prev.drawn ||
+    next.behind ||
     (!next.detail && (next.counted > 0 || next.st === 'decl'))
   );
 }

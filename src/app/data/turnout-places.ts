@@ -12,6 +12,8 @@ import type { TurnoutEvent } from './turnout-events';
 export class TurnoutPlaces {
   private wid: number | null = null;
   private vid: number | null = null;
+  private once = false;
+  private got = false;
   private readonly vil = new Map<number, Village[]>();
   private readonly wd = new Map<number, WilayatDetail>();
   private readonly vd = new Map<number, VillageDetail>();
@@ -24,9 +26,11 @@ export class TurnoutPlaces {
     private readonly onWilayat: (wid: number, d: WilayatDetail) => void,
   ) {}
 
-  watchWilayat(wid: number | null): void {
+  watchWilayat(wid: number | null, once = false): void {
+    this.once = once;
     if (wid === this.wid) return;
     this.wid = wid;
+    this.got = false;
     if (wid === null) this.slots.cancel('w');
     else void this.loadWilayat(wid);
   }
@@ -46,9 +50,13 @@ export class TurnoutPlaces {
     return this.vd.get(vid);
   }
 
+  first(): void {
+    if (this.wid !== null && !this.got) void this.loadWilayat(this.wid);
+  }
+
   beat(): Promise<unknown> {
     return Promise.all([
-      this.wid !== null ? this.loadWilayat(this.wid) : null,
+      this.wid !== null && !(this.once && this.got) ? this.loadWilayat(this.wid) : null,
       this.vid !== null ? this.loadVillage(this.vid) : null,
     ]);
   }
@@ -60,6 +68,7 @@ export class TurnoutPlaces {
         await this.api.get(endpoints.statsWilayat(wid), { signal }),
       ).value;
       return () => {
+        if (wid === this.wid) this.got = true;
         this.vil.set(wid, villagesOf(r, this.vil.get(wid)));
         const d = wilayatDetail(wid, r, this.wd.get(wid));
         this.wd.set(wid, d);

@@ -16,13 +16,13 @@ import { TurnoutStore } from '../../../data/turnout.store';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { flushStyle, restartAnimation } from '../../../shared/motion/restart-animation';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { SegComponent, SegItem } from '../../../shared/ui/seg.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { fmt, name, pct } from '../../../domain/format';
-import { ranksOf } from '../../../domain/rank';
+import { regionOrder, wilOrder } from '../../../domain/places/places';
 import { Gov } from '../../../domain/stats/stats';
 import { indexGovs } from '../../../domain/stats/gov-index';
+import { placeList } from '../../../domain/stats/place-list';
 import { Band, band, turnout } from '../../../domain/stats/turnout';
 import { govShade } from '../../../shared/ui/gov-shade';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
@@ -30,7 +30,7 @@ import { DigitsPipe } from '../../../shared/ui/format.pipes';
 interface RailRow {
   id: string;
   band: Band;
-  t: number;
+  p: number;
   rk: number;
   short: string;
   full: string;
@@ -40,14 +40,14 @@ interface WilRow {
   id: number;
   name: string;
   band: Band;
-  t: number;
+  p: number;
   rank: number;
   voted: number;
 }
 
 @Component({
   selector: '.map-rail',
-  imports: [IconComponent, SegComponent, TPipe, DigitsPipe],
+  imports: [IconComponent, TPipe, DigitsPipe],
   templateUrl: './gov-rail.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,31 +71,20 @@ export class GovRailComponent {
   private tIn?: ReturnType<typeof setTimeout>;
   readonly fmt = fmt;
   readonly pct = pct;
-  readonly sortItems = computed<SegItem[]>(() => [
-    { v: 'turnout', label: t('sTurnoutS') },
-    { v: 'order', label: t('sOrder') },
-  ]);
-
-  readonly rows = computed<RailRow[]>(() => {
-    const govs = this.govs(),
-      index = this.index(),
-      sort = this.state.sort();
-    const list = govs
-      .slice()
-      .sort((a, b) => (sort === 'order' ? a.apiId - b.apiId : turnout(b) - turnout(a)));
-    return list.map((g, i) => {
-      const t = turnout(g);
+  readonly rows = computed<RailRow[]>(() =>
+    placeList(this.govs(), 'order', (g) => regionOrder(g.apiId)).map((g) => {
+      const p = turnout(g);
       return {
         id: g.id,
-        band: band(t),
-        t,
-        rk: sort === 'order' ? i + 1 : index.rankOf(g.id),
+        band: band(p),
+        p,
+        rk: g.rank,
         short: name(g),
         full: name(g),
         voted: g.voted,
       };
-    });
-  });
+    }),
+  );
 
   readonly wgov = computed(() => {
     const id = this.wid();
@@ -104,31 +93,17 @@ export class GovRailComponent {
   readonly wrows = computed<WilRow[]>(() => {
     const g = this.wgov();
     if (!g) return [];
-    const sort = this.state.sort();
-    const rows = g.wils.map((r) => ({
-      id: r.id,
-      name: r.name,
-      voted: r.voted,
-      t: turnout(r),
-      rank: 0,
-      band: 'mid' as Band,
-    }));
-    const rank = ranksOf(rows, (r) => r.t);
-    rows.forEach((r, i) => {
-      r.rank = rank[i]!;
-      r.band = band(r.t);
+    return placeList(g.wils, 'order', (r) => wilOrder(r.id)).map((r) => {
+      const p = turnout(r);
+      return { id: r.id, name: r.name, band: band(p), p, rank: r.rank, voted: r.voted };
     });
-    if (sort !== 'order') return rows.sort((a, b) => b.t - a.t);
-    rows.sort((a, b) => a.id - b.id);
-    rows.forEach((r, i) => (r.rank = i + 1));
-    return rows;
   });
   readonly gt = computed(() => {
     const g = this.wgov();
     return g ? turnout(g) : 0;
   });
+  readonly gtBand = computed(() => band(this.gt()));
   readonly name = name;
-  readonly band = band;
   readonly shade = govShade;
 
   constructor() {

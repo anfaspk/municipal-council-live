@@ -1,0 +1,144 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+
+.dt-page :is(.dt-c-facts, .dt-c-glance) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: $sp-16 $sp-20;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  animation: dt-in $t-700 var(--ease-expo) $t-300 both;
+}
+.dt-page .dt-c-facts {
+  animation-delay: $t-200;
+  @include mixins.box;
+}
+.dt-facts {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: $sp-8;
+  min-height: 0;
+}
+.dt-page .dt-fact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'ic k v' 'ic n v';
+  align-content: center;
+  align-items: center;
+  column-gap: $sp-12;
+  min-width: 0;
+  margin: 0;
+  padding: $sp-6 $sp-14;
+  border: 0;
+  border-radius: $r-14;
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+}
+.dt-page button.dt-fact {
+  cursor: pointer;
+  transition: background-color $t-200 var(--ease-std);
+  @include mixins.stage-touch {
+    min-block-size: var(--hit);
+  }
+}
+@include mixins.hover {
+  .dt-page button.dt-fact:hover {
+    background: var(--glass-fill-strong);
+  }
+}
+.dt-page .dt-fact:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.dt-page .dt-fact-ic {
+  grid-area: ic;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $r-10;
+  background: color-mix(in srgb, var(--band, var(--gold)) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--band, var(--gold)) 35%, transparent);
+  color: var(--band-ink, var(--gold-ink));
+}
+.dt-page .dt-fact-ic svg {
+  width: 20px;
+  height: 20px;
+}
+.dt-page .dt-fact.low-t .dt-fact-ic svg {
+  transform: scaleY(-1);
+}
+.dt-page .dt-fact-k {
+  grid-area: k;
+  color: var(--ink-muted);
+  font: 600 #{$fs-12}/ 1.25 var(--font-sans);
+  @include mixins.arabic;
+  @include mixins.ellipsis;
+}
+.dt-page .dt-fact-n {
+  grid-area: n;
+  color: var(--ink);
+  font: 700 #{$fs-18}/ 1.25 var(--font-sans);
+  @include mixins.arabic;
+  @include mixins.ellipsis;
+}
+.dt-page .dt-fact-v {
+  grid-area: v;
+  color: var(--band-ink, var(--gold-ink));
+  font: 700 #{$fs-20}/ 1.2 var(--font-display);
+  white-space: nowrap;
+}
+.dt-page .dt-fact-v small {
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.2 var(--font-sans);
+  @include mixins.arabic;
+}
+.dt-facts .dt-fact {
+  @include mixins.box-w($bp-facts-narrow) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'k v' 'n v';
+  }
+}
+.dt-facts .dt-fact-ic {
+  @include mixins.box-w($bp-facts-narrow) {
+    display: none;
+  }
+}
+.dt-facts .dt-fact-n {
+  @include mixins.box-w($bp-facts-narrow) {
+    font-size: $fs-15;
+  }
+}
+.dt-facts .dt-fact-v {
+  @include mixins.box-w($bp-facts-narrow) {
+    font-size: $fs-16;
+    text-align: end;
+  }
+}
+.dt-facts .dt-fact-v small {
+  @include mixins.box-w($bp-facts-narrow) {
+    display: block;
+    font-size: $fs-11;
+  }
+}
+.dt-page .dt-fact.peak {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'k v' 'n v';
+}
+.dt-page .dt-fact.peak .dt-fact-n {
+  color: var(--gold-ink);
+  font-family: var(--font-display);
+}
+.dt-page .dt-fact.peak .dt-fact-v {
+  color: var(--ink-muted);
+  font: 600 #{$fs-14}/ 1.2 var(--font-sans);
+  @include mixins.arabic;
+}

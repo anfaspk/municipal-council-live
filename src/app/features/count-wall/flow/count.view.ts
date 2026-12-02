@@ -4,7 +4,7 @@ import { CountStore } from '../../../data/count.store';
 import { clockStr } from '../../../domain/format';
 import { raceView } from '../../../shared/ui/race-board.model';
 import { tieOf } from '../draw/draw.model';
-import { govRow, headOf, NAT, natView, type Place, wilRows } from './count-flow.model';
+import { govRow, govRows, headOf, NAT, natView, type Place, wilRows } from './count-flow.model';
 
 @Injectable()
 export class CountView {
@@ -12,8 +12,8 @@ export class CountView {
   private readonly conflicts = inject(ConflictStore);
 
   readonly place = signal<Place>(NAT);
-  readonly nat = computed(() => natView(this.store.govs, 0));
-  readonly rows = computed(() => this.store.govs.map(govRow));
+  readonly nat = computed(() => natView(this.store.national()));
+  readonly rows = computed(() => govRows(this.store.govs));
   readonly ready = this.store.ready;
   readonly stamp = computed(() => {
     const at = this.store.updatedAt();

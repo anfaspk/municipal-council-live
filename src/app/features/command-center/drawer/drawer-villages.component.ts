@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { t, tParts } from '../../../core/i18n/i18n';
 import { name, pctOf, pctSign } from '../../../domain/format';
-import { band } from '../../../domain/stats/turnout';
+import { band, yetOf } from '../../../domain/stats/turnout';
 import { CountUpDirective } from '../../../shared/motion/count-up.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { DigitsPipe, FmtPipe, NamePipe, PctPipe } from '../../../shared/ui/format.pipes';
@@ -39,6 +39,7 @@ import { DrawerState } from './drawer.state';
 })
 export class DrawerVillagesComponent {
   protected readonly pctSign = pctSign();
+  protected readonly yet = yetOf;
   readonly pick = output<string>();
   readonly query = output<string>();
   readonly openVil = output<number>();
@@ -65,7 +66,7 @@ export class DrawerVillagesComponent {
       delta: w.t - this.drawer.gt(),
       deltaText: deltaText(w.t - this.drawer.gt(), t('pts'), t('vsGov')),
       votedSub: pctOf(w.voted, Math.max(1, g.voted)) + ' ' + t('ofGov'),
-      yetSub: pctOf(w.reg - w.voted, w.reg) + ' ' + t('remainingWord'),
+      yetSub: pctOf(yetOf(w.reg, w.voted), w.reg) + ' ' + t('remainingWord'),
     };
   });
 

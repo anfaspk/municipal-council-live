@@ -7,7 +7,9 @@
             <span class="tv-ih-pin" aria-hidden="true"><svg [mjIcon]="'ballot'"></svg></span>
             <div class="tv-ih-w"><span class="mj-micro">{{ 'intWil' | t }}</span><b>{{ f.name }}</b></div>
             @if (f.wil; as w) {
-              <span class="mj-chip">{{ 'resSeatsN' | t: { n: f.seats } }}</span>
+              @if (f.seats) {
+                <span class="mj-chip">{{ 'resSeatsN' | t: { n: f.seats } }}</span>
+              }
               <span class="mj-chip">{{ 'resCands' | t: { n: w.candCount } }}</span>
             }
           </div>
@@ -28,7 +30,7 @@
                   </div>
                 }
               </div>
-            } @else {
+            } @else if (f.seats) {
               <div class="tv-ih-wait">{{ (f.tied ? 'intTied' : 'intNoVotes') | t }}</div>
             }
             <div class="tv-ih-head">

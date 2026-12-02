@@ -7,6 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../domain/format';
+import { yetOf } from '../../../domain/stats/turnout';
 import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TvView } from '../tv.view';
@@ -81,7 +82,7 @@ export class TvfNationalComponent {
   }
   protected readonly yet = computed(() => {
     const n = this.view.nat();
-    return n ? fmt(n.reg - n.voted) : '';
+    return n ? fmt(yetOf(n.reg, n.voted)) : '';
   });
   protected readonly say = computed(() => {
     const n = this.view.nat();

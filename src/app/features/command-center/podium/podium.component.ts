@@ -112,12 +112,14 @@ export class PodiumComponent {
     if (anim)
       afterNextRender(
         () =>
-          this.host.querySelectorAll('[data-pv]').forEach((e) =>
-            countUp(this.frames, e, +e.getAttribute('data-pv')!, {
-              dur: 1200,
-              format: (v) => pct(v),
-            }),
-          ),
+          this.host.querySelectorAll('[data-pv]').forEach((e) => {
+            const text = e.firstChild;
+            if (text)
+              countUp(this.frames, text, 1, {
+                dur: 1200,
+                format: (k) => pct(k * +e.getAttribute('data-pv')!),
+              });
+          }),
         { injector: this.injector },
       );
   }

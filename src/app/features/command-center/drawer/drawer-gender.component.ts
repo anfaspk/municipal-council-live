@@ -22,16 +22,16 @@ import { TPipe } from '../../../shared/ui/t.pipe';
     </div>
     <div class="bars">
       <div class="half m">
-        <i class="bar m" [style.width]="(share() * 100).toFixed(1) + '%'"></i>
+        <i class="bar m" [style.width.%]="share()?.m ?? 0"></i>
       </div>
       <span class="axis"></span>
       <div class="half">
-        <i class="bar f" [style.width]="(100 - share() * 100).toFixed(1) + '%'"></i>
+        <i class="bar f" [style.width.%]="share()?.f ?? 0"></i>
       </div>
     </div>
     <div class="dw-gl mj-num">
-      <span>{{ share() * 100 | pct }}</span
-      ><span>{{ 100 - share() * 100 | pct }}</span>
+      <span>{{ share()?.m ?? null | pct }}</span
+      ><span>{{ share()?.f ?? null | pct }}</span>
     </div>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,7 +41,8 @@ export class DrawerGenderComponent {
   readonly f = input.required<number>();
   protected readonly share = computed(() => {
     const m = this.m(),
-      f = this.f();
-    return m + f ? m / (m + f) : 0.5;
+      f = this.f(),
+      both = m + f;
+    return both ? { m: (m / both) * 100, f: (f / both) * 100 } : null;
   });
 }

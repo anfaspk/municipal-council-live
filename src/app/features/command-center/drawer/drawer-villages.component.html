@@ -76,7 +76,7 @@
     <div
       class="dw-k yet"
       [label]="'yetToVote' | t"
-      [value]="h.w.reg - h.w.voted"
+      [value]="yet(h.w.reg, h.w.voted)"
       [sub]="h.yetSub"
       [live]="true"
       [group]="'vil'"
@@ -130,8 +130,7 @@
       @for (v of list; track v.id; let i = $index) {
         @let open = v.id === drawer.vOpen();
         <div
-          class="dw-vr"
-          [class]="band(v.t)"
+          class="dw-vr by-share"
           [class.is-open]="open"
           role="listitem"
           [style.--j]="i"
@@ -147,8 +146,8 @@
             ><b lang="ar">{{ v | name }}</b
             ><span></span
           ></span>
-          <span class="dw-br" [style.--t]="bar(v.t)"><i></i></span>
-          <span class="pc mj-num">{{ v.t | pct }}</span
+          <span class="dw-br" [style.--t]="bar(v.share)"><i></i></span>
+          <span class="pc mj-num">{{ v.share | pct }}</span
           ><span class="ct mj-num">{{ v.voted | fmt }}<i>/</i>{{ v.reg | fmt }}</span>
         </div>
         @if (open) {

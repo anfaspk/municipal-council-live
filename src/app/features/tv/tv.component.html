@@ -112,6 +112,15 @@
       >
         <i class="tva-sw" aria-hidden="true"></i><span>{{ 'tvStill' | t }}</span>
       </button>
+      <button
+        type="button"
+        class="mj-btn icon tva-theme"
+        [attr.aria-label]="'theme' | t"
+        [title]="'theme' | t"
+        (click)="theme.toggle()"
+      >
+        <svg [mjIcon]="theme.look() === 'night' ? 'sun' : 'moon'"></svg>
+      </button>
       <button mjLang class="mj-btn tva-lang"></button>
       @if (full.offered()) {
         <button

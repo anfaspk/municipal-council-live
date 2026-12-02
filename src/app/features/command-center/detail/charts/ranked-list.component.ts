@@ -25,7 +25,7 @@ import { DigitsPipe } from '../../../../shared/ui/format.pipes';
 <ol class="dt-rows">
   @for (r of m.rows; track r.id; let i = $index) {
     <li [style.--j]="i" [attr.data-id]="r.id">
-      <button type="button" class="dt-row" [class]="r.band" [class.hot]="hot() === r.id" (click)="pick.emit(r.id)" (pointerenter)="hover.emit(r.id)" (pointerleave)="hover.emit(null)" (focus)="hover.emit(r.id)" (blur)="hover.emit(null)">
+      <button type="button" class="dt-row" [class]="r.band" [class.hot]="hot() === r.id" [class.sel]="sel() === r.id" [attr.aria-current]="sel() === r.id ? 'page' : null" (click)="pick.emit(r.id)" (pointerenter)="hover.emit(r.id)" (pointerleave)="hover.emit(null)" (focus)="hover.emit(r.id)" (blur)="hover.emit(null)">
         <span class="dt-rk mj-num">{{ r.rank | digits }}</span>
         <span class="dt-nm">{{ r.name }}</span>
         <span class="dt-track" aria-hidden="true"><i class="dt-fill" [style.--k]="r.k"></i></span>
@@ -44,6 +44,7 @@ export class RankedListComponent<K = number | string> {
   readonly sort = input<RankSort>('turnout');
   readonly ref = input<number | null>(null);
   readonly hot = input<K | null>(null);
+  readonly sel = input<K | null>(null);
   readonly pick = output<K>();
   readonly hover = output<K | null>();
   protected readonly fmt = fmt;
@@ -71,6 +72,24 @@ export class RankedListComponent<K = number | string> {
             );
         });
       this.places = now;
+    });
+    const listed = computed(() =>
+      this.model().rows.some((r) => r.id === this.sel()) ? this.sel() : null,
+    );
+    let shown = false;
+    afterRenderEffect(() => {
+      if (listed() === null) return;
+      const list = host.querySelector<HTMLElement>('.dt-rows'),
+        li = host.querySelector<HTMLElement>('.dt-row.sel')?.parentElement;
+      if (!list || !li) return;
+      const at = li.offsetTop - list.offsetTop,
+        h = list.clientHeight;
+      if (at < list.scrollTop || at + li.offsetHeight > list.scrollTop + h)
+        list.scrollTo({
+          top: at - (h - li.offsetHeight) / 2,
+          behavior: shown && !reducedMotion() ? 'smooth' : 'instant',
+        });
+      shown = true;
     });
   }
   protected key(e: KeyboardEvent): void {

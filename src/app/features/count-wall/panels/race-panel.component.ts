@@ -47,6 +47,7 @@ export class RacePanel {
   protected readonly wil = computed(() => this.live() ?? this.wilayat());
   protected readonly race = computed(() => raceView(this.wil(), this.store.history));
   protected readonly top = computed(() => Math.max(1, ...this.wil().cands.map((c) => c.v)));
+  protected readonly nota = computed(() => (this.wil().detail ? fmt(this.wil().nota) : '—'));
   protected readonly entering = signal(true);
   protected readonly text = ct;
   protected readonly number = fmt;

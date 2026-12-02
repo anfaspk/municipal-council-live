@@ -55,19 +55,24 @@ export class MapFocusComponent implements AfterViewInit {
   }
   ngAfterViewInit(): void {
     this.updates.map.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((e) => {
-      const cur = this.view()?.d.key;
-      if ((e.type === 'change' && (cur === 'nat' || cur === e.id)) || (e.type === 'resume' && cur))
-        this.show(cur === 'nat' ? null : cur!);
+      const cur = this.view()?.d;
+      if (!cur || (e.type !== 'pull' && e.type !== 'resume')) return;
+      const id = cur.key === 'nat' ? null : cur.key;
+      if (e.type === 'resume' || JSON.stringify(this.read(id)) !== JSON.stringify(cur))
+        this.show(id);
     });
   }
 
-  private show(id: string | null): void {
-    const d = focusView(
+  private read(id: string | null): FocusView {
+    return focusView(
       id ? this.stats.gov(id) : null,
       this.stats.national(),
       id ? this.stats.rankOf(id) : null,
     );
-    const animate = this.view()?.d.key !== d.key;
+  }
+  private show(id: string | null): void {
+    const d = this.read(id),
+      animate = this.view()?.d.key !== d.key;
     this.view.set({ n: ++this.n, d, animate });
     if (animate) {
       const from = this.last;

@@ -4,13 +4,20 @@ import { isDue } from '../domain/count/speed';
 export interface Read {
   key: string;
   get: (signal: AbortSignal) => Promise<unknown>;
-  apply: (answer: unknown, evs: CountEvent[]) => void;
+  apply: (answer: unknown, evs: CountEvent[], turn: number) => void;
   fail: string;
 }
 
 export class CountReads {
   private readonly asked = new Map<string, number>();
   private readonly flying = new Set<string>();
+  private turns = 0;
+  turn(): number {
+    return ++this.turns;
+  }
+  busy(key: string): boolean {
+    return this.flying.has(key);
+  }
 
   due(key: string, every: number, now: number): boolean {
     return !this.flying.has(key) && isDue(this.asked.get(key), every, now);

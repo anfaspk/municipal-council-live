@@ -28,7 +28,7 @@ import { CountView } from './count.view';
           <i class="cf-dot" aria-hidden="true"></i>
           <span class="cf-row-m"><b class="cf-row-n">{{ r.name }}@if (r.ties) {<span class="cf-tie" [attr.aria-label]="'cfTiesL' | cfT: { n: r.ties }"><svg cfIcon="star"></svg>{{ 'cfTies' | cfT: { n: r.ties } }}</span>}</b>
             <span class="cf-segbar thin" aria-hidden="true">@for (s of r.segs; track s.st) {<i [class]="'cf-st ' + s.st" [style.--k]="s.k"></i>}</span>
-            <small>{{ 'cfDoneOf' | cfT: { d: r.done, n: r.n } }} · {{ st[r.st] | cfT }}</small></span>
+            <small>@if (r.done !== null) {{{ 'cfDoneOf' | cfT: { d: r.done, n: r.n } }} · }{{ st[r.st] | cfT }}</small></span>
           <span class="cf-row-e"><b class="mj-num" [attr.data-fig]="'count.gov.' + r.id + '.p'">{{ r.p }}</b><small class="mj-num" [attr.data-fig]="'count.gov.' + r.id + '.counted'">{{ r.counted }}</small></span>
           <svg cfIcon="go" class="cf-go"></svg>
         </button></li>

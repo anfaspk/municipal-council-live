@@ -1,4 +1,4 @@
-export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw';
+export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare';
 export type Rotation = 'auto' | 'pinned';
 export const NAT = 'nat';
 export const SCREEN_KEY = 'majlis.screen';
@@ -14,12 +14,13 @@ export interface ScreenBoot {
 }
 export const SCREEN_DEFAULTS: ScreenPrefs = { region: NAT, rotation: 'auto' };
 
-const BOOT_SCREENS: readonly string[] = ['tv', 'wall', 'winners', 'draw'];
+const BOOT_SCREENS: readonly string[] = ['tv', 'wall', 'winners', 'draw', 'compare'];
 const URL_NAMES: Partial<Record<Screen, string>> = {
   tv: 'statistics',
   wall: 'counting',
   winners: 'winner',
   draw: 'draw',
+  compare: 'compare',
 };
 const ALL = 'all';
 function screenOfName(v: string | null): Screen | null {
@@ -27,7 +28,7 @@ function screenOfName(v: string | null): Screen | null {
   const s = (Object.keys(URL_NAMES) as Screen[]).find((k) => URL_NAMES[k] === v);
   return s ?? (BOOT_SCREENS.includes(v) ? (v as Screen) : null);
 }
-const WIL_SCREENS: readonly string[] = ['wall', 'winners'];
+const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare'];
 
 export function isRegion(v: unknown, govs: readonly string[]): v is string {
   return typeof v === 'string' && (v === NAT || govs.includes(v));
@@ -79,7 +80,12 @@ export function parseScreenBoot(
   return out;
 }
 
-export function screenSearch(search: string, screen: Screen, region: string | null): string {
+export function screenSearch(
+  search: string,
+  screen: Screen,
+  region: string | null,
+  wil: number | null = null,
+): string {
   const q = new URLSearchParams(search),
     name = URL_NAMES[screen];
   q.delete('screen');
@@ -88,6 +94,7 @@ export function screenSearch(search: string, screen: Screen, region: string | nu
     if (screen !== 'draw') q.delete('wil');
     q.set('screen', name);
     if (screen !== 'draw') q.set('region', region && region !== NAT ? region : ALL);
+    if (screen === 'compare' && wil !== null) q.set('wil', String(wil));
   }
   const out = q.toString();
   return out ? '?' + out : '';

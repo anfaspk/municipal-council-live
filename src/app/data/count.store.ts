@@ -16,19 +16,16 @@ import {
   CWil,
   CWilRow,
 } from '../domain/count/count';
-import { checkCount, checkCountRows } from '../domain/count/check';
 import { indexCount } from '../domain/count/count-index';
 import { CountEvent, countComplete } from '../domain/count/diff';
 import { fillCount } from '../domain/count/fill';
-import { reduceCount } from '../domain/count/reduce';
 import * as pace from '../domain/count/speed';
-import { detailStep, regionStep } from '../domain/count/steps';
 import { VoteHistory } from '../domain/count/leading';
-import { num } from '../domain/stats/stats';
-import { Issue } from '../domain/stats/check';
-import { checkCountOverall, checkCountRegion, checkCountWilayat } from '../domain/validate/answers';
 import { log } from '../core/log/log';
+import { CountAge } from './count-age';
+import { CountAnswers } from './count-answers';
 import { CountReads, Read } from './count-reads';
+import { CountRegistered } from './count-registered';
 import { IssueLog } from './issue-log';
 import { StaleClock } from './stale-clock';
 import { TurnoutStore } from './turnout.store';
@@ -47,10 +44,12 @@ export class CountStore {
   readonly events = new Subject<CountStoreEvent>();
   readonly history = new VoteHistory();
 
-  private readonly state = signal<CGov[]>([]);
-  private readonly index = computed(() => indexCount(this.state()));
+  private readonly reads = new CountReads();
+  private readonly got = new CountAnswers(this.reads, () => this.need);
   private filled: CGov[] = [];
-  private readonly shown = computed(() => (this.filled = fillCount(this.state(), this.filled)));
+  private readonly shown = computed(
+    () => (this.filled = fillCount(this.got.state(), this.filled, this._ready())),
+  );
   private readonly shownIndex = computed(() => indexCount(this.shown()));
   private readonly _ready = signal(false);
   private readonly _done = signal(false);
@@ -64,20 +63,17 @@ export class CountStore {
     () => this.poll.running,
   );
   readonly updatedAt = this._updatedAt.asReadonly();
-  readonly stale = this.fresh.on;
-  readonly staleAt = computed(() =>
-    this.stale() && this._updatedAt() ? clockStr(this._updatedAt()) : null,
-  );
+  private readonly age = new CountAge();
+  readonly stale = computed(() => this.fresh.on() || this.age.since() !== null);
+  readonly staleAt = computed(() => {
+    const at = this.age.since() ?? (this.fresh.on() ? this._updatedAt() : 0);
+    return at ? clockStr(at) : null;
+  });
   private leadN = 0;
-  private registered = 0;
-  private regAsked = false;
+  private readonly registered = new CountRegistered(this.turnout, this.api);
   private focusGov: string | null = null;
   private need: number | null = null;
-  private readonly reads = new CountReads();
-  private lastOverall: CountOverallResp | null = null;
-  private readonly lastRegion = new Map<number, CountRegionResp>();
-  private readonly rows = new Map<string, CWilRow>();
-  private readonly fixed = new Map<string, Issue[]>();
+  private alone = false;
   private readonly issues = new IssueLog('counting');
   private readonly poll = inject(PollScheduler).create({
     every: () => this.beat(),
@@ -100,9 +96,9 @@ export class CountStore {
     return this.shown();
   }
   every(): number {
-    const focus = this.focusGov ? this.state().find((g) => g.id === this.focusGov) : undefined;
+    const focus = this.focusGov ? this.got.state().find((g) => g.id === this.focusGov) : undefined;
     return Math.min(
-      this.clock.countEvery(pace.overallSpeed(this.lastOverall)),
+      this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)),
       focus ? this.regionEvery(focus.apiId, true) : Infinity,
       this.need !== null ? this.listEvery(this.need) : Infinity,
     );
@@ -116,10 +112,14 @@ export class CountStore {
   }
   stop(owner: object): void {
     this.owners.delete(owner);
-    this.screens.delete(owner);
+    const last = this.screens.delete(owner) && !this.screens.size;
     this.wanted.set(this.owners.size);
     this.screenN.set(this.screens.size);
     this.sync();
+    if (last) {
+      this.focusGov = null;
+      this.want(null);
+    }
   }
   private sync(): void {
     const on = this.owners.size > 0 && this.clock.counting();
@@ -153,16 +153,25 @@ export class CountStore {
   }
   focus(gid: string | null): void {
     this.focusGov = gid;
-    const g = gid ? this.state().find((x) => x.id === gid) : undefined;
+    this.look();
+    const g = gid ? this.got.state().find((x) => x.id === gid) : undefined;
     if (g) this.move(this.regionRead(g.apiId, true));
   }
-  want(id: number | null): void {
+  want(id: number | null, alone = false): void {
+    const old = this.need;
     this.need = id;
+    this.alone = alone;
+    this.look();
+    if (old !== null && old !== id) {
+      const evs: CountEvent[] = [];
+      this.collect(evs, this.got.letGo(old));
+      if (evs.length) this.events.next({ type: 'poll', events: evs, complete: false });
+    }
     this.move(this.listNow());
   }
 
   national(): CNat {
-    return countNat(this.shown(), this.registered, this.leadN);
+    return countNat(this.shown(), this.registered.n, this.leadN, this.got.total());
   }
   all(): CWil[] {
     return this.shown().flatMap((g) => g.wil);
@@ -179,20 +188,20 @@ export class CountStore {
   }
 
   private beat(): number {
-    const govs = this.state();
-    if (govs.some((g) => !this.lastRegion.has(g.apiId))) return pace.MIN_BEAT;
+    const govs = this.got.state();
+    if (govs.some((g) => !this.got.lastRegion.has(g.apiId))) return pace.MIN_BEAT;
     return Math.min(
       this.clock.countEvery('fast'),
       pace.spreadBeat(this.clock.countEvery('slow'), govs.length || 1),
     );
   }
   private regionEvery(id: number, focused = false): number {
-    const speed = pace.regionSpeed(this.lastRegion.get(id));
+    const speed = pace.regionSpeed(this.got.lastRegion.get(id));
     return this.clock.countEvery(focused || speed === 'final' ? speed : 'slow');
   }
   private listEvery(id: number): number {
     return this.clock.countEvery(
-      pace.wilayatSpeed(this.rows.get('w' + id) ?? this.rows.get('r' + id)),
+      pace.wilayatSpeed(this.got.rows.get('w' + id) ?? this.got.rows.get('r' + id)),
     );
   }
 
@@ -202,16 +211,17 @@ export class CountStore {
   }
 
   private async pull(signal: AbortSignal): Promise<void> {
-    this.askRegistered(signal);
+    this.registered.ask(signal);
     const now = this.clock.now(),
       fid = this.focusGov !== null && /^\d+$/.test(this.focusGov) ? Number(this.focusGov) : null,
-      other = this.state()
+      other = this.got
+        .state()
         .filter(
           (g) => g.apiId !== fid && this.reads.due('r' + g.apiId, this.regionEvery(g.apiId), now),
         )
         .sort((a, b) => this.reads.at('r' + a.apiId) - this.reads.at('r' + b.apiId))[0],
       due = [
-        this.reads.due('o', this.clock.countEvery(pace.overallSpeed(this.lastOverall)), now)
+        this.reads.due('o', this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)), now)
           ? this.overallRead()
           : null,
         fid !== null ? this.regionRead(fid, true) : null,
@@ -228,6 +238,7 @@ export class CountStore {
 
   private async run(reads: Read[], signal: AbortSignal): Promise<void> {
     const now = this.clock.now(),
+      turn = this.reads.turn(),
       answers = await Promise.allSettled(
         reads.map((r) => this.reads.ask(r.key, now, () => r.get(signal), signal)),
       );
@@ -237,22 +248,26 @@ export class CountStore {
     let ok = 0;
     answers.forEach((a, i) => {
       const r = reads[i]!;
-      if (a.status === 'rejected') return log.warn(r.fail, a.reason);
+      if (a.status === 'rejected') {
+        log.warn(r.fail, a.reason);
+        return this.age.missed(r.key);
+      }
       ok++;
+      this.age.answered(r.key, this.clock.now());
       if (r.key[0] === 'w' && [...this.holds].some((h) => h())) return this.reads.again(r.key);
-      r.apply(a.value, evs);
+      r.apply(a.value, evs, turn);
     });
-    this.issues.report([
-      ...[...this.fixed.values()].flat(),
-      ...checkCountRows(this.rows.values()),
-      ...checkCount(this.state()),
-    ]);
+    for (const r of reads)
+      if (r.key[0] === 'w' && this.reads.at(r.key) > -Infinity)
+        this.collect(evs, this.got.letGo(+r.key.slice(1)));
+    this.look();
+    this.issues.report(this.got.issues());
     if (!ok) throw new Error(reads.map((r) => r.key).join(',') + ': no answer');
-    if (first && !this.lastOverall) return;
+    if (first && !this.got.lastOverall) return;
     this._updatedAt.set(this.clock.now());
     this.fresh.arm();
     const was = this._done();
-    if (!was && countComplete(this.state())) this._done.set(true);
+    if (!was && countComplete(this.got.state())) this._done.set(true);
     if (first) {
       this._ready.set(true);
       this.events.next({ type: 'ready' });
@@ -261,79 +276,60 @@ export class CountStore {
     this.move(this.listNow());
   }
 
+  private look(): void {
+    const g = this.focusGov ? this.got.state().find((x) => x.id === this.focusGov) : undefined,
+      overall = this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)),
+      every = g ? this.regionEvery(g.apiId, true) : overall,
+      list = g && this.alone && this.need !== null ? 'w' + this.need : null;
+    this.age.look(g ? 'r' + g.apiId : 'o', list, STALE_POLLS * every, this.clock.now());
+  }
+
   private overallRead(): Read {
     return {
       key: 'o',
       fail: 'counting/overall failed',
       get: (signal) => this.api.get(endpoints.countOverall, { signal }),
-      apply: (a) => {
-        const o = this.checked('o', checkCountOverall(a as CountOverallResp));
-        this.lastOverall = a as CountOverallResp;
-        this.state.set(reduceCount(this.state(), { overall: o }));
-      },
+      apply: (a) => this.got.overall(a as CountOverallResp),
     };
   }
   private regionRead(id: number, focused = false): Read | null {
-    const key = 'r' + id;
+    const key = 'r' + id,
+      wils = this.got.state().find((g) => g.apiId === id)?.wil ?? [];
+    if (wils.some((w) => this.reads.busy('w' + w.id))) return null;
     if (!this.reads.due(key, this.regionEvery(id, focused), this.clock.now())) return null;
     return {
       key,
       fail: 'counting/region failed',
       get: (signal) => this.api.get(endpoints.countRegion(id), { signal }),
-      apply: (a, evs) => {
-        const r = this.checked(key, checkCountRegion(id, a as CountRegionResp)),
-          firstRead = !this.lastRegion.has(id),
-          step = regionStep(this.state(), new Map([[id, r]]));
-        this.lastRegion.set(id, a as CountRegionResp);
-        if (this.state().every((g) => this.lastRegion.has(g.apiId))) this._in.set(true);
-        this.state.set(step.govs);
-        (r.cIWL || []).forEach((row) => row?.w && this.rows.set('r' + row.w.i, row));
+      apply: (a, evs, turn) => {
+        const firstRead = !this.got.lastRegion.has(id),
+          step = this.got.region(id, a as CountRegionResp, turn),
+          govs = this.got.state();
+        if (govs.every((g) => this.got.lastRegion.has(g.apiId))) this._in.set(true);
         const w = 'w' + this.need;
         if (step.wanted.includes(this.need!) && this.reads.at(w) < this.reads.at(key))
           this.reads.again(w);
-        const told = !firstRead || this.state().find((g) => g.apiId === id)?.id === this.focusGov;
+        const told = !firstRead || govs.find((g) => g.apiId === id)?.id === this.focusGov;
         if (told) this.collect(evs, step.events);
       },
     };
   }
   private listRead(id: number): Read | null {
     const key = 'w' + id;
-    if (!this.index().wil(id) || !this.reads.due(key, this.listEvery(id), this.clock.now()))
+    if (!this.got.index().wil(id) || !this.reads.due(key, this.listEvery(id), this.clock.now()))
       return null;
     return {
       key,
       fail: 'counting/wilayat failed',
       get: (signal) => this.api.get(endpoints.countWilayat(id), { signal }),
-      apply: (a, evs) => {
-        const row = this.checked(key, checkCountWilayat(id, a as CWilRow));
-        this.rows.set(key, row);
-        if (!row.lCL?.length) return;
-        const listed = detailStep(this.state(), new Map([[id, row]]));
-        this.state.set(listed.govs);
-        this.history.record(listed.govs, this.clock.now());
-        this.collect(evs, listed.events);
+      apply: (a, evs, turn) => {
+        const found = this.got.list(id, a as CWilRow, turn);
+        if (!found) return;
+        const w = this.got.index().wil(id);
+        if (w) this.history.record(w, this.clock.now());
+        this.collect(evs, found);
       },
     };
-  }
-
-  private askRegistered(signal: AbortSignal): void {
-    const n = this.turnout.national();
-    if (!this.registered && this.turnout.ready() && !n.unread.includes('registered'))
-      this.registered = n.registered;
-    if (this.registered || this.regAsked) return;
-    this.api.get(endpoints.statsOverall, { signal }).then(
-      (o) => {
-        this.regAsked = true;
-        this.registered = num(o.r?.t) ?? 0;
-      },
-      () => {
-      },
-    );
-  }
-
-  private checked<T>(key: string, c: { value: T; issues: Issue[] }): T {
-    this.fixed.set(key, c.issues);
-    return c.value;
   }
 
   private collect(evs: CountEvent[], found: CountEvent[]): void {

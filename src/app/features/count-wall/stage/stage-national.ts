@@ -1,4 +1,4 @@
-import { countGov, govTied } from '../../../domain/count/count';
+import { CGov, countGov, govTied } from '../../../domain/count/count';
 import { GEO } from '../../../domain/geo/geo.data';
 import { CountLabelBox as Box, layoutCountLabels } from '../../../domain/geo/label-layout';
 import { Pt } from '../../../domain/geo/shapes';
@@ -13,6 +13,7 @@ interface NatLabel {
   c: Pt;
   dx: number;
   dy: number;
+  drawn: CGov;
 }
 
 export class NationalOverlay {
@@ -25,7 +26,7 @@ export class NationalOverlay {
   }
   tint(id: string): void {
     const p = this.x.els.el.querySelector<HTMLElement>('.cx-g[data-g="' + id + '"]'),
-      s = countGov(this.x.gov(id));
+      s = countGov(this.x.gov(id), true);
     if (!p) return;
     p.style.setProperty('--pp', C.f1(6 + s.p * 0.2) + '%');
     p.classList.toggle('tie', govTied(this.x.gov(id)));
@@ -47,7 +48,7 @@ export class NationalOverlay {
       lb.addEventListener('pointerenter', () => this.hover(id, true));
       lb.addEventListener('pointerleave', () => this.hover(id, false));
       els.labels.appendChild(lb);
-      this.labels.push({ id, lb, c, dx: 0, dy: 0 });
+      this.labels.push({ id, lb, c, dx: 0, dy: 0, drawn: gv });
       this.tint(id);
     });
   }
@@ -120,18 +121,25 @@ export class NationalOverlay {
         b.classList.toggle('hov', on),
       );
   }
+  private draw(n: NatLabel, gv: CGov): void {
+    const s = countGov(gv);
+    n.drawn = gv;
+    this.tint(n.id);
+    setMarkup(n.lb, natLabelInner(gv));
+    n.lb.classList.toggle('full', s.decl === s.n);
+    n.lb.classList.toggle('tie', govTied(gv));
+  }
   live(id: string): void {
-    this.tint(id);
-    this.labels.forEach((n) => {
-      if (n.id !== id) return;
-      const gv = this.x.gov(id),
-        s = countGov(gv);
-      setMarkup(n.lb, natLabelInner(gv));
-      n.lb.classList.toggle('full', s.decl === s.n);
-      n.lb.classList.toggle('tie', govTied(gv));
-    });
+    const n = this.labels.find((x) => x.id === id);
+    if (n) this.draw(n, this.x.gov(id));
+    else this.tint(id);
     this.x.relayout();
     this.ping(id, false);
+  }
+  settle(): void {
+    const moved = this.labels.filter((n) => this.x.gov(n.id) !== n.drawn);
+    moved.forEach((n) => this.draw(n, this.x.gov(n.id)));
+    if (moved.length) this.x.relayout();
   }
   hot(id: string | null): void {
     this.x.els.el

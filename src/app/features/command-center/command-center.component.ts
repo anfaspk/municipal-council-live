@@ -160,7 +160,7 @@ export class CommandCenterComponent implements AfterViewInit {
         this.fx.confetti(this.root, { x: 290, y: 260 });
         this.fx.toast({
           icon: 'star',
-          title: t('milestone', { p: e.p + '%' }),
+          title: t('milestone', { p: pct(e.p) }),
           sub: t('milestoneSub'),
         });
       }
@@ -371,8 +371,8 @@ export class CommandCenterComponent implements AfterViewInit {
           s.type === 'complete'
             ? t('finalCount') + ': ' + pct(this.stats.national().turnout)
             : s.type === 'milestone'
-              ? t('milestone', { p: s.p + '%' })
-              : t('passes', { g: name(s.gov), p: s.p + '%' });
+              ? t('milestone', { p: pct(s.p) })
+              : t('passes', { g: name(s.gov), p: pct(s.p) });
       });
   }
 }

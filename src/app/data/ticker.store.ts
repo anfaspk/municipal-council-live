@@ -30,6 +30,7 @@ export class TickerStore {
       } else if (e.type === 'pull') {
         if (rise) this.add({ kind: 'counted', time, gov: name(rise.gov), votes: rise.gov.voted });
         rise = null;
+        this.keepFinal(time);
       } else if (e.type === 'complete') {
         this.add({ kind: 'final', time, turnout: this.turnout.turnout() });
       }
@@ -48,6 +49,14 @@ export class TickerStore {
     );
   }
 
+  private keepFinal(time: string): void {
+    const turnout = this.turnout.turnout(),
+      old = this._ticks().find((x) => x.kind === 'final');
+    if (!old || old.turnout === turnout) return;
+    const tick: Tick = { kind: 'final', time, turnout };
+    this._ticks.update((a) => a.map((x) => (x === old ? tick : x)));
+    if (this._latest() === old) this._latest.set(tick);
+  }
   private add(tick: Tick): void {
     this._ticks.update((a) => [tick, ...a].slice(0, KEEP));
     this._latest.set(tick);

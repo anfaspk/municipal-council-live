@@ -1,0 +1,127 @@
+
+[data-theme='daylight'] .tv-sl {
+  --rg-deep: color-mix(in oklab, var(--rg) 82%, var(--gov-shade));
+  --rg-ink: color-mix(in oklab, var(--rg) 60%, var(--gov-shade));
+  --rg-end: color-mix(in oklab, var(--rg) 80%, var(--gov-shade));
+  --rg-halo: transparent;
+  --rg-chip: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--rg) 66%, var(--gov-shade)),
+    var(--rg-ink)
+  );
+}
+[data-theme='daylight'] .tv-nat {
+  --rg-ink: var(--gold-ink);
+  --rg-end: var(--gold-ink);
+}
+
+[data-theme='daylight'] .tv-own::before {
+  background:
+    radial-gradient(
+      48% 64% at 26% 55%,
+      color-mix(in srgb, var(--rg) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      40% 46% at 96% 4%,
+      color-mix(in srgb, var(--rg) 12%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 40% at 50% 104%,
+      color-mix(in srgb, var(--rg) 14%, transparent),
+      transparent 72%
+    );
+}
+[data-theme='daylight'] .tv-stats .ts b {
+  text-shadow: none;
+}
+
+[data-theme='daylight'] .tv-card {
+  background: linear-gradient(160deg, var(--glass-fill-strong), var(--glass-fill));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rg) 26%, var(--hairline)),
+    0 18px 40px -24px var(--map-shadow);
+}
+[data-theme='daylight'] .tv-locw {
+  background: var(--glass-fill);
+}
+[data-theme='daylight'] .tv-lead :is(.r, b) {
+  color: color-mix(in oklab, var(--rg) 60%, var(--gov-shade));
+}
+
+[data-theme='daylight'] .tv-sh-comet {
+  stroke: var(--rg-ink);
+}
+[data-theme='daylight'] .tv-own .tv-sh-halo {
+  --halo: 0.28;
+}
+[data-theme='daylight'] .tv-own .tv-sh-trace {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--rg) 45%, transparent));
+}
+[data-theme='daylight'] .tv-rg {
+  --rg-deep: var(--rg);
+}
+[data-theme='daylight'] .tv-rg .tv-bs {
+  stop-opacity: 0.4;
+}
+[data-theme='daylight'] .tv-rg .tv-bs.dp {
+  stop-opacity: 0.26;
+}
+[data-theme='daylight'] .tv-rg .tv-bs:last-child {
+  stop-opacity: 0.62;
+}
+[data-theme='daylight'] .tv-rg .tv-pt .core {
+  fill: var(--rg);
+}
+
+[data-theme='daylight'] .tv-own {
+  --tv-band-low: color-mix(in oklab, var(--rg) 55%, var(--paper));
+  --tv-band-high: color-mix(in oklab, var(--rg) 70%, var(--gov-shade));
+  --tv-ink-low: color-mix(in oklab, var(--rg-ink) 55%, var(--ink-muted));
+  --tv-ink-mid: var(--rg-ink);
+  --tv-ink-high: color-mix(in oklab, var(--rg) 50%, var(--gov-shade));
+}
+[data-theme='daylight'] .tv-col :is(.bd, .cp) {
+  stroke: color-mix(in srgb, var(--band) 72%, var(--ink));
+}
+[data-theme='daylight'] .tv-col.hi :is(.bd, .cp) {
+  filter: drop-shadow(0 0 8px var(--band));
+}
+[data-theme='daylight'] .tv-wl .bg {
+  fill: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+
+[data-theme='daylight'] .tv-int-cd svg {
+  color: var(--on-gold);
+}
+[data-theme='daylight'] .tv-ih {
+  background:
+    radial-gradient(
+      70% 80% at 100% 0%,
+      color-mix(in srgb, var(--rg) 12%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(160deg, var(--glass-fill-strong), var(--glass-fill));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rg) 30%, var(--hairline)),
+    0 30px 70px -36px var(--map-shadow);
+}
+[data-theme='daylight'] .tv-ih-walk i.on {
+  background: var(--rg);
+}
+[data-theme='daylight'] .tv-seat {
+  background: linear-gradient(
+    200deg,
+    color-mix(in srgb, var(--rg) 20%, var(--paper)),
+    color-mix(in srgb, var(--rg) 4%, var(--paper)) 62%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rg) 45%, transparent),
+    0 18px 40px -24px var(--map-shadow);
+}
+[data-theme='daylight'] .tv-seat .tv-iav {
+  box-shadow:
+    0 0 0 2px var(--rg),
+    0 0 0 5px color-mix(in srgb, var(--rg) 22%, transparent);
+}

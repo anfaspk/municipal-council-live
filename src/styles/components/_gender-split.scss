@@ -29,7 +29,6 @@
   align-items: center;
   gap: $sp-3;
   height: 14px;
-  direction: rtl;
 }
 .mj-gender .half {
   flex: 1;
@@ -48,7 +47,7 @@
   transition: width $t-1400 var(--ease-expo);
 }
 .mj-gender .bar.m {
-  background: linear-gradient(var(--to-end-deg), var(--male-neon), var(--male));
+  background: linear-gradient(var(--to-end-deg), var(--male), var(--male-deep));
   box-shadow: 0 0 12px color-mix(in srgb, var(--male) 50%, transparent);
 }
 .mj-gender .bar.f {

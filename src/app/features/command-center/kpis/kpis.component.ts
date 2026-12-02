@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
 import { TurnoutStore } from '../../../data/turnout.store';
+import { yetOf } from '../../../domain/stats/turnout';
 import { pctOf } from '../../../domain/format';
 import { BaseField } from '../../../domain/stats/stats';
 import { BootFlag } from '../../../shared/motion/boot';
@@ -32,7 +33,7 @@ export class KpisComponent {
       return [
         known('population', n.population),
         known('registered', n.registered),
-        known('registered', n.registered - n.voted),
+        known('registered', yetOf(n.registered, n.voted)),
         n.voted,
       ];
     },
@@ -65,9 +66,10 @@ export class KpisComponent {
       {
         label: t('yetToVote'),
         icon: 'people',
-        ring: share(n.registered - n.voted, n.registered),
+        ring: share(yetOf(n.registered, n.voted), n.registered),
         ringColor: 'var(--gold)',
-        foot: of(null, 'registered', n.registered - n.voted, n.registered) + ' ' + t('ofRegd'),
+        foot:
+          of(null, 'registered', yetOf(n.registered, n.voted), n.registered) + ' ' + t('ofRegd'),
         spark: zero,
         sparkColor: 'var(--gold)',
         instant,

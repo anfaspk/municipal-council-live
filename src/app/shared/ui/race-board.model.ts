@@ -38,7 +38,7 @@ export interface ResNext extends ResCand {
   tight: boolean;
   ofSeat: number;
   ofSeatW: string;
-  need: number;
+  need: number | null;
   trend: { n: number; min: number; closing: boolean } | null;
 }
 export interface ResRow extends ResCand {
@@ -119,7 +119,7 @@ export function raceView(w: CWil, hist: VoteHistory): RaceView | null {
       cut = last.v,
       gb = hist.gain(w, out),
       ga = hist.gain(w, last),
-      cl = gb && ga ? gb.n - ga.n : 0,
+      cl = gb && ga && gb.pts[0]![0] === ga.pts[0]![0] ? gb.n - ga.n : 0,
       of = (out.v / (cut || 1)) * 100;
     next = {
       ...raceCand(out, top),
@@ -127,7 +127,7 @@ export function raceView(w: CWil, hist: VoteHistory): RaceView | null {
       tight: r.tight,
       ofSeat: of,
       ofSeatW: Math.min(1, of / 100).toFixed(3),
-      need: cut - out.v + 1,
+      need: out.v === cut ? null : cut - out.v + 1,
       trend: cl && gb ? { n: Math.abs(cl), min: gb.min, closing: cl > 0 } : null,
     };
   }

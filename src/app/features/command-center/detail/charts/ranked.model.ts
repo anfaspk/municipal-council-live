@@ -49,7 +49,7 @@ export function rankedModel<K>(
       ? compareText(a.r.name, b.r.name) || a.i - b.i
       : sort === 'votes'
         ? b.r.voted - a.r.voted || a.i - b.i
-        : b.r.t - a.r.t || a.i - b.i,
+        : a.r.rank - b.r.rank || a.i - b.i,
   );
   return {
     rows: order.map((x) => x.r),

@@ -18,7 +18,6 @@ import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
 import { interimGov, InterimRow, seatCols } from '../tv-interim.model';
 import { TvSlide } from '../tv-slide.model';
-import { TvSlideState } from './tv-slide-state';
 
 @Component({
   selector: 'div[appTvInterim]',
@@ -30,9 +29,9 @@ import { TvSlideState } from './tv-slide-state';
 })
 export class TvInterimComponent {
   readonly slide = input.required<TvSlide>();
+  readonly wilayat = input.required<number | null>();
 
   private readonly store = inject(InterimStore);
-  private readonly spot = inject(TvSlideState).spot;
   private readonly hero = viewChild<ElementRef<HTMLElement>>('hero');
 
   protected readonly gov = computed(() => {
@@ -44,8 +43,7 @@ export class TvInterimComponent {
   protected readonly featured = computed((): InterimRow | null => {
     const g = this.gov();
     if (!g) return null;
-    const sp = this.spot();
-    return g.rows.find((r) => r.i === sp) ?? g.rows[0] ?? null;
+    return g.rows.find((r) => r.id === this.wilayat()) ?? g.rows[0] ?? null;
   });
   protected readonly lit = computed(() => this.featured()?.id ?? null);
 

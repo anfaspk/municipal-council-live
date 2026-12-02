@@ -20,7 +20,7 @@ import { IconComponent } from '../../../shared/ui/icon.component';
 import { DetailAt, sameAt, upOf } from './detail-url';
 import { fmt } from '../../../domain/format';
 import { forwardArrow } from '../../../domain/locale';
-import { turnout } from '../../../domain/stats/turnout';
+import { band, turnout } from '../../../domain/stats/turnout';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { dt, dtParts } from './detail-strings';
 import { detailHead } from './detail.model';
@@ -131,6 +131,10 @@ export class DetailPageComponent {
     }
     const x = at.wil === undefined ? g : g?.wils.find((w) => w.id === at.wil);
     return x ? turnout(x) : null;
+  });
+  protected readonly bandNow = computed(() => {
+    const t = this.gaugeT();
+    return t === null ? null : band(t);
   });
   protected readonly label = computed(() => dt('dtPageL', { p: this.head()?.title ?? '…' }));
   constructor() {

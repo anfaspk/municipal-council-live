@@ -25,7 +25,6 @@ export class CommandCenterState {
   readonly theme = linkedSignal<Theme>(() =>
     themeOf(this.savedTheme(), this.viewport.form(), this.viewport.scheme()),
   );
-  readonly sort = signal('turnout');
   readonly hot = signal<string | null>(null);
   readonly pinned = signal<string | null>(null);
   readonly focus = computed(() => this.hot() ?? this.pinned());

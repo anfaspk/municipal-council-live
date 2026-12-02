@@ -180,7 +180,7 @@
   }
   .gp-tr.m .gp-fill {
     transform-origin: var(--end-x);
-    background: linear-gradient(var(--to-end-deg), var(--male), var(--male-neon));
+    background: linear-gradient(var(--to-end-deg), var(--male-deep), var(--male));
     box-shadow: 0 0 12px color-mix(in srgb, var(--male) 50%, transparent);
   }
   .gp-tr.f .gp-fill {

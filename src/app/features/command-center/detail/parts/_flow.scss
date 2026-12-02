@@ -43,7 +43,7 @@
   border-block-start: 2px solid var(--gold);
   border-inline-end: 2px solid var(--gold);
   background: var(--canvas-1);
-  transform: translateY(-50%) rotate(-45deg);
+  transform: translateY(-50%) rotate(calc(var(--flip) * 45deg));
   opacity: 0.9;
 }
 .dt-flow .dt-step.not {

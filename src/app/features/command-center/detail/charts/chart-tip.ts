@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   DestroyRef,
   Directive,
   ElementRef,
@@ -6,6 +7,7 @@ import {
   Injectable,
   input,
   signal,
+  untracked,
 } from '@angular/core';
 import { isRtl } from '../../../../domain/locale';
 import { FrameHandle, FrameLoop } from '../../../../shared/motion/frame-loop.service';
@@ -93,6 +95,20 @@ export class ChartDirective {
   readonly active = signal<number | null>(null);
   private readonly tip = inject(ChartTip);
   private readonly host: Element = inject(ElementRef).nativeElement;
+
+  constructor() {
+    afterRenderEffect({
+      write: () => {
+        const n = this.dtTips().length;
+        untracked(() => {
+          const i = this.active();
+          if (i === null) return;
+          if (i < n) this.to(i);
+          else this.leave();
+        });
+      },
+    });
+  }
 
   protected over(e: PointerEvent): void {
     const t = (e.target as Element | null)?.closest?.('[data-i]');

@@ -1,6 +1,7 @@
 import { kept } from '../same';
 import { num } from '../validate/figure';
 import { Age, ageOf, shareAges, sumAges } from './age';
+import { sexUnreadOf } from './registered';
 import { stampOf } from './stamp';
 import {
   Counts,
@@ -20,6 +21,7 @@ export interface WilayatDetail {
   id: number;
   pop: Figures;
   reg: Counts;
+  sexUnread?: true | undefined;
   voted: number;
   votedM: number;
   votedF: number;
@@ -37,6 +39,7 @@ export function wilayatDetail(id: number, r: WilayatResp, prev?: WilayatDetail):
       id,
       pop: figuresOf(r.p, prev?.pop),
       reg: kept(countsOf(r.r, prev?.reg), prev?.reg),
+      sexUnread: sexUnreadOf(r.r, prev),
       voted: keep ? prev.voted : (t?.v ?? 0),
       votedM: keep ? prev.votedM : (t?.m ?? 0),
       votedF: keep ? prev.votedF : (t?.f ?? 0),
@@ -53,6 +56,7 @@ export interface VillageDetail {
   id: number;
   pop: Figures;
   reg: Counts;
+  sexUnread?: true | undefined;
   voted: Counts;
   notVoted: Counts;
   ages: { voted: Age; not: Age } | null;
@@ -74,6 +78,7 @@ export function villageDetail(id: number, r: VillageResp, prev?: VillageDetail):
       id,
       pop: figuresOf(r.p, prev?.pop),
       reg: kept(countsOf(r.r, prev?.reg), prev?.reg),
+      sexUnread: sexUnreadOf(r.r, prev),
       voted: kept(countsOf({ t: r.pS?.v, m: r.pS?.vM, f: r.pS?.vF }, prev?.voted), prev?.voted),
       notVoted: kept(
         countsOf({ t: r.nV?.v, m: r.nV?.vM, f: r.nV?.vF }, prev?.notVoted),

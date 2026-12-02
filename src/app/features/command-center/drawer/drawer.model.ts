@@ -1,14 +1,14 @@
 import { name, pts as ptsText } from '../../../domain/format';
-import { backArrow, compareText, forwardArrow } from '../../../domain/locale';
+import { backArrow, forwardArrow } from '../../../domain/locale';
+import { wilOrder } from '../../../domain/places/places';
 import { ranksOf } from '../../../domain/rank';
+import { placeList, PlaceSort, voteShare } from '../../../domain/stats/place-list';
 import { Gov, Village } from '../../../domain/stats/stats';
 import { Band, BANDS, band, turnout } from '../../../domain/stats/turnout';
 
 
 export type Tab = 'ov' | 'wil' | 'vil';
 export const TABS: readonly Tab[] = ['ov', 'wil', 'vil'];
-export type SortKey = 'turnout' | 'votes' | 'name';
-export type WilSort = 'turnout' | 'order';
 
 export interface DRow {
   id: number;
@@ -16,13 +16,19 @@ export interface DRow {
   reg: number;
   voted: number;
   t: number;
+  share: number;
   rank: number;
   vil: Village[] | null;
+  vilOf: number;
+}
+export interface VilRow extends Village {
+  share: number;
 }
 
 export function dRows(
   g: Gov,
   vil: (wid: number) => Village[] | undefined = () => undefined,
+  vilOf: (wid: number) => number | undefined = () => undefined,
 ): DRow[] {
   const rows = g.wils.map((r) => ({
     id: r.id,
@@ -30,8 +36,10 @@ export function dRows(
     reg: r.reg,
     voted: r.voted,
     t: turnout(r),
+    share: voteShare(r.voted, g.voted),
     rank: 0,
     vil: vil(r.id) ?? null,
+    vilOf: vilOf(r.id) || r.voted,
   }));
   const rank = ranksOf(rows, (r) => r.t);
   rows.forEach((r, i) => {
@@ -40,34 +48,17 @@ export function dRows(
   return rows;
 }
 
-export const dTop = (rows: readonly DRow[]): DRow | undefined =>
-  rows.slice().sort((a, b) => b.t - a.t)[0];
+export const byTurnout = (rows: readonly DRow[]): DRow[] => rows.slice().sort((a, b) => b.t - a.t);
+export const dTop = (rows: readonly DRow[]): DRow | undefined => byTurnout(rows)[0];
 
-export function dSort<X extends { voted: number; t: number }>(
-  list: readonly X[],
-  how: SortKey,
-  nm: (x: X) => string,
-): X[] {
-  return list
-    .slice()
-    .sort((a, b) =>
-      how === 'votes' ? b.voted - a.voted : how === 'name' ? compareText(nm(a), nm(b)) : b.t - a.t,
-    );
-}
+export const wilList = (rows: readonly DRow[], how: PlaceSort): DRow[] =>
+  placeList(rows, how, (r) => wilOrder(r.id));
 
-export function wilList(rows: readonly DRow[], how: WilSort): DRow[] {
-  if (how !== 'order') return rows.slice().sort((a, b) => b.t - a.t);
-  return rows
-    .slice()
-    .sort((a, b) => a.id - b.id)
-    .map((r, i) => ({ ...r, rank: i + 1 }));
-}
-
-export function villageList(list: readonly Village[], how: SortKey, q: string): Village[] {
+export function villageList(list: readonly Village[], total: number, q: string): VilRow[] {
   const s = q.trim().toLowerCase();
-  return dSort(list, how, (v) => name(v)).filter(
-    (v) => !s || name(v).toLowerCase().indexOf(s) > -1,
-  );
+  return placeList(list, 'share', (v) => v.id)
+    .map((v) => ({ ...v, share: voteShare(v.voted, total) }))
+    .filter((v) => !s || name(v).toLowerCase().includes(s));
 }
 
 export function bandCounts(list: readonly Village[] | null): Record<Band, number> {

@@ -34,6 +34,7 @@ const SKELETON = [0, 1, 2, 3, 4, 5, 6, 7];
 export class VillagesComponent {
   readonly villages = input.required<readonly Village[] | undefined>();
   readonly ref = input<number | null>(null);
+  readonly sel = input<number | null>(null);
   readonly pick = output<number>();
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;

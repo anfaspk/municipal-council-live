@@ -1,17 +1,18 @@
 import { t, TextPart, tParts } from '../../../core/i18n/i18n';
 import { fmt, name, pct, pctNum, pts } from '../../../domain/format';
 import { Gov } from '../../../domain/stats/stats';
-import { Band, band, National, turnout } from '../../../domain/stats/turnout';
+import { Band, band, National, turnout, yetOf } from '../../../domain/stats/turnout';
 import { ringGeom } from '../../../shared/ui/marks';
 import { listSep } from '../../../domain/locale';
 
 export interface GenderRow {
   id: 'registered' | 'votesCast' | 'notVoted';
   label: string;
-  m: number;
-  f: number;
+  m: number | null;
+  f: number | null;
   total: number;
-  pm: number;
+  pm: number | null;
+  pf: number | null;
   cls: string;
   totCls: string;
   aria: string;
@@ -37,35 +38,34 @@ export interface FocusView {
 
 function genderRow(
   id: GenderRow['id'],
-  m: number,
-  f: number,
+  m: number | null,
+  f: number | null,
   total: number,
   cls = '',
   totCls = '',
 ): GenderRow {
   const label = t(id === 'votesCast' ? 'focusVoted' : id);
-  const pm = total ? (m / total) * 100 : 50;
+  const both = (m ?? 0) + (f ?? 0),
+    part = (n: number | null) => (n === null || !both ? null : (n / both) * 100),
+    pm = part(m),
+    pf = part(f),
+    says = (n: number | null, p: number | null) =>
+      (n === null ? '—' : fmt(n)) + ' (' + (p === null ? '—' : pct(p)) + ')';
   const aria =
     t(id === 'votesCast' ? 'gpVoted' : id) +
     ': ' +
     t('male') +
     ' ' +
-    fmt(m) +
-    ' (' +
-    pct(pm) +
-    ')' +
+    says(m, pm) +
     listSep() +
     t('female') +
     ' ' +
-    fmt(f) +
-    ' (' +
-    pct(100 - pm) +
-    ')' +
+    says(f, pf) +
     listSep() +
     t('total') +
     ' ' +
     fmt(total);
-  return { id, label, m, f, total, pm, cls, totCls, aria };
+  return { id, label, m, f, total, pm, pf, cls, totCls, aria };
 }
 
 export function focusView(g: Gov | null, nat: National, rank: number | null): FocusView {
@@ -77,8 +77,11 @@ export function focusView(g: Gov | null, nat: National, rank: number | null): Fo
         t: turnout(g),
         voted: g.voted,
         reg: g.reg,
+        sexes: !g.sexUnread,
         regM: g.regM,
+        regF: g.regF,
         votedM: g.votedM,
+        votedF: g.votedF,
         share: nat.voted ? (g.voted / nat.voted) * 100 : 0,
         rank,
       }
@@ -89,17 +92,18 @@ export function focusView(g: Gov | null, nat: National, rank: number | null): Fo
         t: nat.turnout,
         voted: nat.voted,
         reg: nat.registered,
+        sexes: !nat.unread.includes('regM') && !nat.unread.includes('regF'),
         regM: nat.regM,
+        regF: nat.regF,
         votedM: nat.votedM,
+        votedF: nat.votedF,
         share: 100,
         rank: null,
       };
-  const regF = s.reg - s.regM,
-    vF = s.voted - s.votedM;
-  const tM = s.regM ? (s.votedM / s.regM) * 100 : 0,
-    tF = regF ? (vF / regF) * 100 : 0;
+  const known = (n: number) => (s.sexes ? n : null),
+    by = (voted: number, reg: number) => (s.sexes ? pct(reg ? (voted / reg) * 100 : 0) : '—');
   const delta = s.t - nat.turnout,
-    gap = s.voted ? ((s.votedM - vF) / s.voted) * 100 : 0;
+    gap = s.voted ? ((s.votedM - s.votedF) / s.voted) * 100 : 0;
   return {
     key: s.key,
     name: s.name,
@@ -121,10 +125,19 @@ export function focusView(g: Gov | null, nat: National, rank: number | null): Fo
     nat: nat.turnout,
     gap: { text: pts(gap), who: gap >= 0 ? 'male' : 'female' },
     rows: [
-      genderRow('registered', s.regM, regF, s.reg),
-      genderRow('votesCast', s.votedM, vF, s.voted, '', 'v1'),
-      genderRow('notVoted', s.regM - s.votedM, regF - vF, s.reg - s.voted, 'nv'),
+      genderRow('registered', known(s.regM), known(s.regF), s.reg),
+      genderRow('votesCast', s.votedM, s.votedF, s.voted, '', 'v1'),
+      genderRow(
+        'notVoted',
+        known(yetOf(s.regM, s.votedM)),
+        known(yetOf(s.regF, s.votedF)),
+        yetOf(s.reg, s.voted),
+        'nv',
+      ),
     ],
-    turnoutBy: tParts('turnoutBy', { m: pct(tM), f: pct(tF) }, ['m', 'f']),
+    turnoutBy: tParts('turnoutBy', { m: by(s.votedM, s.regM), f: by(s.votedF, s.regF) }, [
+      'm',
+      'f',
+    ]),
   };
 }

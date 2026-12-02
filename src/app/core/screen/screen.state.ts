@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   computed,
+  DestroyRef,
   Injector,
   effect,
   Injectable,
@@ -87,10 +88,17 @@ export class ScreenState {
       if (atLoad && untracked(this._chosen)) return;
       untracked(() => this.autoShow('wall'));
     });
+    const popped = signal(0),
+      onPop = () => popped.update((n) => n + 1);
+    addEventListener('popstate', onPop);
+    inject(DestroyRef).onDestroy(() => removeEventListener('popstate', onPop));
     effect(() => {
+      popped();
       const s = this._screen(),
-        r = s === 'winners' ? this._winRegion() : this._region();
-      if (r !== undefined) untracked(() => this.address(screenSearch(location.search, s, r)));
+        cmp = s === 'compare' ? this._cmpAt() : null,
+        r = s === 'winners' ? this._winRegion() : s === 'compare' ? cmp?.region : this._region();
+      if (r !== undefined)
+        untracked(() => this.address(screenSearch(location.search, s, r, cmp?.wil ?? null)));
     });
   }
 
@@ -113,6 +121,7 @@ export class ScreenState {
   private apply(s: Screen): void {
     if (this._screen() === s) return;
     if (this._screen() === 'winners') this._winRegion.set(undefined);
+    if (this._screen() === 'compare') this._cmpAt.set(undefined);
     this._screen.set(s);
     if (s !== 'dashboard') return;
     this._built.set(true);
@@ -132,6 +141,12 @@ export class ScreenState {
   private readonly _winRegion = signal<string | null | undefined>(undefined);
   winnersAddress(region: string | null): void {
     if (this.is('winners')) this._winRegion.set(region);
+  }
+  private readonly _cmpAt = signal<{ region: string | null; wil: number | null } | undefined>(
+    undefined,
+  );
+  compareAddress(region: string | null, wil: number | null): void {
+    if (this.is('compare')) this._cmpAt.set({ region, wil });
   }
   private address(search: string): void {
     if (search === location.search) return;
@@ -175,7 +190,11 @@ export class ScreenState {
   private autoShow(to: Screen): void {
     this.autoGate(() => {
       const from = this._screen();
-      if (from === to || (to === 'wall' && (from === 'winners' || from === 'draw'))) return;
+      if (
+        from === to ||
+        (to === 'wall' && (from === 'winners' || from === 'draw' || from === 'compare'))
+      )
+        return;
       this.show(to);
       this._chosen.set(false);
       this._auto.set({ from, to, n: (this._auto()?.n ?? 0) + 1 });

@@ -132,7 +132,7 @@ export function rhythmModel(s: RhythmSeries, ref: RhythmSeries | null, box: Box)
     top,
     bottom: r2(bottom),
     yTicks: ticksOf(max, steps(max)).map((v) => ({ v: fmt(v), y: yAt(v) })),
-    pTicks: ticksOf(pmax, 2).map((v) => ({ v: v + '%', y: pAt(v) })),
+    pTicks: ticksOf(pmax, 2).map((v) => ({ v: pct(v), y: pAt(v) })),
     xLabels: bars
       .filter((_, i) => i % every === 0)
       .map((b) => ({ x: r2(b.x + b.w / 2), label: b.label })),

@@ -45,6 +45,9 @@ export class WilayatPanel {
       .sort()
       .join(' '),
   );
+  get shown(): CWil {
+    return this.head().wil;
+  }
   protected readonly text = ct;
   private readonly races = viewChildren(RacePanel);
   updateRace(wil: CWil): void {

@@ -58,7 +58,7 @@
   border: solid var(--ink-muted);
   border-block-width: 0 1.5px;
   border-inline-width: 1.5px 0;
-  transform: rotate(45deg);
+  transform: rotate(calc(var(--flip) * -45deg));
   pointer-events: none;
   @include mixins.stage-touch {
     top: calc(var(--hit) / 2 - #{$sp-4});

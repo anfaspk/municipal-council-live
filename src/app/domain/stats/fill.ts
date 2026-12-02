@@ -1,4 +1,4 @@
-import { REGIONS, regionWils } from '../places/places';
+import { regionOrder, REGIONS, regionWils } from '../places/places';
 import { GEO } from '../geo/geo.data';
 import { kept, keptList } from '../same';
 import { buildGovs, Counts, Gov, HourlyItem, OverallResp, RegionResp, wilRowsOf } from './stats';
@@ -52,7 +52,10 @@ export function fillGovs(govs: Gov[], prev: readonly Gov[] = []): Gov[] {
     new Map(missing.map((r) => [r.id, fillRegion(r.id, EMPTY_REGION)])),
     prev,
   );
-  return keptList([...withWils, ...added], prev);
+  return keptList(
+    [...withWils, ...added].sort((a, b) => regionOrder(a.apiId) - regionOrder(b.apiId)),
+    prev,
+  );
 }
 
 function localWils(g: Gov, old: Gov | undefined): Gov {

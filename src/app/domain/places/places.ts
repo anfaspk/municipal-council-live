@@ -33,6 +33,8 @@ export const govEn = (id: number): string | undefined => {
   return en && bareGov(en);
 };
 export const wilEn = (id: number): string | undefined => WIL_BY_ID.get(id)?.en;
+export const regionOrder = (id: number): number => REGION_BY_ID.get(id)?.order ?? 1000 + id;
+export const wilOrder = (id: number): number => WIL_BY_ID.get(id)?.order ?? 1000 + id;
 const WILS_BY_REGION = new Map<number, Wilayat[]>();
 for (const w of WILAYAT) WILS_BY_REGION.set(w.region, [...(WILS_BY_REGION.get(w.region) ?? []), w]);
 

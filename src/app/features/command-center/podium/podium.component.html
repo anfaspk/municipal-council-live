@@ -4,7 +4,7 @@
     @for (v of [view()]; track v.key) {
       @if (v.gov; as g) {
         <span class="mj-micro gold"
-          ><span class="pd-dot" [class]="g.band"></span>{{ g.name }} · {{ 'turnoutWord' | t }}</span
+          ><span class="pd-dot" [class]="g.band"></span>{{ 'turnoutIn' | t: { g: g.name } }}</span
         ><span class="mj-panel-title">{{ 'podiumW' | t }}</span>
       } @else {
         <span class="mj-micro gold">{{ 'shareAll' | t }}</span>
@@ -30,7 +30,7 @@
             </div>
             <div class="blk" [style.height.px]="heights[i]">
               <i class="pd-sh"></i><span class="r">{{ i + 1 | digits }}</span
-              ><span class="s mj-num" [attr.data-pv]="it.v.toFixed(2)">{{ pct(it.v) }}</span>
+              ><span class="s mj-num" [attr.data-pv]="it.v">{{ pct(it.v) }}</span>
             </div>
           </div>
         } @else {
@@ -41,7 +41,7 @@
     <div class="mj-runner">
       @for (it of v.items.slice(3, 5); track it.id) {
         <div class="rr" [attr.data-pod]="it.id" [class.pd-lat]="it.lat" [style.--j]="$index">
-          <span class="k">#{{ $index + 4 | digits }}</span>
+          <span class="k">{{ $index + 4 | digits }}</span>
           <div class="n">
             <b>{{ it.name }}</b
             ><span>{{ it.sub }}</span>

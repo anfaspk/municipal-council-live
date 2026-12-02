@@ -97,7 +97,13 @@
         </div>
         <h2 class="tv-int-gov">{{ g.name }}</h2>
       </div>
-      <div appTvInterim [slide]="s" [class.off]="tab() !== 'inter'" role="tabpanel"></div>
+      <div
+        appTvInterim
+        [slide]="s"
+        [wilayat]="featured()"
+        [class.off]="tab() !== 'inter'"
+        role="tabpanel"
+      ></div>
     }
     <div class="tv-info" [class.off]="inter() && tab() !== 'info'">
       <div class="tv-kick" style="--i: 0">

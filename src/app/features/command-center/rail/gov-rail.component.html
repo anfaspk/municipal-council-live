@@ -13,12 +13,6 @@
   }
 </div>
 <div class="mr-tools">
-  <div
-    class="sorts mj-seg"
-    [items]="sortItems()"
-    [value]="state.sort()"
-    (valueChange)="state.sort.set($event)"
-  ></div>
   <button
     class="mj-btn mr-back"
     type="button"
@@ -61,21 +55,21 @@
           ><span class="nm" [title]="r.name"
             ><b>{{ r.name }}</b></span
           ><span class="pb"
-            ><span class="mj-pill" [class]="r.band"
-              ><i class="mj-sw" [class]="r.band" [title]="r.band | t" aria-hidden="true"></i
-              >{{ pct(r.t) }}</span
-            ><span class="mb"><i [style.width.%]="r.t"></i></span></span
+            ><span class="mj-pill" [class]="r.band" [style.--k]="r.p / 100">
+              <i class="mj-sw" [class]="r.band" [title]="r.band | t" aria-hidden="true"></i>
+              {{ pct(r.p) }}</span
+            ><span class="mb"><i [style.width.%]="r.p"></i></span></span
           ><span class="vt">{{ fmt(r.voted) }}</span>
         </div>
       }
-      <div class="mj-row wl-tot" [class]="band(gt())" aria-hidden="true" [style.--j]="list.length">
-        <span class="rk"></span><i class="mj-sw" [class]="band(gt())" [title]="band(gt()) | t"></i
+      <div class="mj-row wl-tot" [class]="gtBand()" aria-hidden="true" [style.--j]="list.length">
+        <span class="rk"></span><i class="mj-sw" [class]="gtBand()" [title]="gtBand() | t"></i
         ><span class="nm"
           ><b>{{ 'govTotal' | t }}</b></span
         ><span class="pb"
-          ><span class="mj-pill" [class]="band(gt())"
-            ><i class="mj-sw" [class]="band(gt())" [title]="band(gt()) | t"></i
-            >{{ pct(gt()) }}</span
+          ><span class="mj-pill" [class]="gtBand()" [style.--k]="gt() / 100">
+            <i class="mj-sw" [class]="gtBand()" [title]="gtBand() | t"></i>
+            {{ pct(gt()) }}</span
           ></span
         ><span class="vt">{{ fmt(g.voted) }}</span>
       </div>
@@ -104,9 +98,9 @@
               class="mj-pill bare"
               [class]="r.band"
               [attr.data-fig]="'gov.' + r.id + '.turnout'"
-              [style.--k]="r.t / 100"
-              >{{ pct(r.t) }}</span
-            ><span class="mb"><i [style.width.%]="r.t"></i></span></span
+              [style.--k]="r.p / 100"
+              >{{ pct(r.p) }}</span
+            ><span class="mb"><i [style.width.%]="r.p"></i></span></span
           ><span class="vt" [attr.data-fig]="'gov.' + r.id + '.voted'">{{ fmt(r.voted) }}</span>
         </div>
       }

@@ -59,15 +59,15 @@ export class DetailHold {
       const at = this.detail.at();
       if (at)
         untracked(() => {
-          this.stats.watchWilayat(at.wil ?? null);
+          this.stats.watchWilayat(at.wil ?? null, at.vil !== undefined);
           this.stats.watchVillage(at.vil ?? null);
         });
     });
     const own = inject(OwnFigures);
     effect(() => {
       const at = this.detail.at(),
-        on = screen.is('dashboard');
-      untracked(() => this.stats.focus(on ? at : null, own));
+        only = screen.is('dashboard') && !this.detail.beside();
+      untracked(() => this.stats.focus(only ? at : null, own));
     });
     inject(DestroyRef).onDestroy(() => this.stats.focus(null));
     effect(() => {

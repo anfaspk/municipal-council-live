@@ -138,7 +138,7 @@
 }
 .tv-tab[aria-selected='true'] {
   color: var(--canvas-0);
-  background: linear-gradient(180deg, var(--rg-lite), var(--rg));
+  background: var(--rg-chip);
   box-shadow: 0 8px 24px -10px var(--rg);
 }
 .tv-tab:focus-visible {

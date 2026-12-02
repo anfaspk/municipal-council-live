@@ -41,7 +41,7 @@ import { TvfTPipe } from './tvf-t.pipe';
     @if (view.featured(); as f) {
       <section class="tvf-card" [attr.aria-label]="f.name">
         <div class="tvf-wh"><svg tvfIcon="ballot"></svg><div><span class="tvf-micro">{{ 'intWil' | tvfT }}</span><b>{{ f.name }}</b></div>
-          @if (f.wil; as w) {<span class="tvf-chip sm">{{ 'resSeatsN' | tvfT: { n: f.seats } }}</span><span class="tvf-chip sm">{{ 'resCands' | tvfT: { n: w.candCount } }}</span>}</div>
+          @if (f.wil; as w) {@if (f.seats) {<span class="tvf-chip sm">{{ 'resSeatsN' | tvfT: { n: f.seats } }}</span>}<span class="tvf-chip sm">{{ 'resCands' | tvfT: { n: w.candCount } }}</span>}</div>
         @if (!f.wil) {<p class="tvf-wait"><i></i>{{ 'intWait' | tvfT }}</p>} @else {
           @if (f.leaders.length) {
             <div class="tvf-seats">
@@ -53,7 +53,7 @@ import { TvfTPipe } from './tvf-t.pipe';
                 </article>
               }
             </div>
-          } @else {<p class="tvf-wait">{{ (f.tied ? 'intTied' : 'intNoVotes') | tvfT }}</p>}
+          } @else if (f.seats) {<p class="tvf-wait">{{ (f.tied ? 'intTied' : 'intNoVotes') | tvfT }}</p>}
           @if (f.tied) {<p class="tvf-line">{{ 'intTied' | tvfT }}</p>} @else if (f.margin !== null) {<p class="tvf-line"><i></i>{{ 'intLine' | tvfT: { n: num(f.margin) } }}</p>}
           @if (view.wide()) {
             @if (f.rest.length) {

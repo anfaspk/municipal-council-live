@@ -10,7 +10,15 @@ import { ScreenState } from '../../core/screen/screen.state';
 import { FrameLoop, FrameScope } from '../../shared/motion/frame-loop.service';
 
 const HOLD_AFTER = 1200;
-const SCOPES: readonly FrameScope[] = ['dashboard', 'tv', 'wall', 'winners', 'draw', 'detail'];
+const SCOPES: readonly FrameScope[] = [
+  'dashboard',
+  'tv',
+  'wall',
+  'winners',
+  'draw',
+  'compare',
+  'detail',
+];
 @Injectable()
 export class ScreenActivity {
   private readonly screen = inject(ScreenState);
@@ -31,7 +39,9 @@ export class ScreenActivity {
     });
     afterEveryRender(() => this.sync());
     const observer = new MutationObserver((records) => {
-      if (records.some((r) => (r.target as Element).matches('.mj-tv, .tvf, .cf, .wn-root')))
+      if (
+        records.some((r) => (r.target as Element).matches('.mj-tv, .tvf, .cf, .wn-root, .cmp-root'))
+      )
         this.sync();
     });
     observer.observe(this.root, {
@@ -80,9 +90,11 @@ export class ScreenActivity {
           ? ':scope > :is(.mj-tv, .tvf).on'
           : on === 'winners'
             ? ':scope > :is(.wn-root, .wf).on'
-            : on === 'draw'
-              ? ':is(.cxd-root .ct-tv, :scope > .cfd).on'
-              : ':is(.ct-root .ct-tv, :scope > .cf:not(.cfd)).on',
+            : on === 'compare'
+              ? ':scope > .cmp-root.on'
+              : on === 'draw'
+                ? ':is(.cxd-root .ct-tv, :scope > .cfd).on'
+                : ':is(.ct-root .ct-tv, :scope > .cf:not(.cfd)).on',
       )
     );
   }

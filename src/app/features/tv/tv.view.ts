@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, linkedSignal, signal, untracked } from '@angular/core';
 import { InterimStore } from '../../data/interim.store';
 import { TurnoutStore } from '../../data/turnout.store';
 import type { ScreenComp } from '../../core/screen/layout.model';
@@ -15,7 +15,7 @@ export class TvView {
   private readonly interim = inject(InterimStore);
 
   readonly slide = signal<TvSlide | null>(null);
-  readonly spot = signal(-1);
+  readonly litId = signal<number | null>(null);
   readonly comp = signal<ScreenComp>('phone');
   readonly wide = computed(() => this.comp() !== 'phone');
 
@@ -69,14 +69,22 @@ export class TvView {
   });
   readonly top = computed(() => this.gov()?.wilayat.slice(0, this.wide() ? undefined : 5) ?? []);
 
+  readonly early = signal(false);
+  private readonly first = linkedSignal({
+    source: () => (this.early() ? null : this.slide()?.uid),
+    computation: (uid) => (uid == null ? null : (untracked(this.gov)?.wilayat[0]?.id ?? null)),
+  });
+  readonly featuredId = computed(() => this.litId() ?? this.first());
   readonly results = computed(() => {
     const g = this.gov();
     return g && this.inter() ? interimGov(g.wilayat, this.interim.results()) : null;
   });
   readonly featured = computed((): InterimRow | null => {
-    const r = this.results(),
-      sp = this.spot();
-    return r ? (r.rows.find((x) => x.i === sp) ?? r.rows[0] ?? null) : null;
+    const id = this.featuredId();
+    return this.results()?.rows.find((x) => x.id === id) ?? null;
   });
-  readonly lit = computed(() => (this.inter() ? Math.max(0, this.spot()) : this.spot()));
+  readonly lit = computed(() => {
+    const id = this.inter() ? this.featuredId() : this.litId();
+    return this.gov()?.wilayat.findIndex((w) => w.id === id) ?? -1;
+  });
 }

@@ -13,6 +13,7 @@ import { TvView } from '../tv.view';
 import { TvWalk } from '../tv-walk';
 import { PHONE_COUNTRY, PHONE_REGION, storyStep } from './tv-flow.model';
 
+const idOf = (w: { id: number }): number => w.id;
 export const mod = (k: number, n: number): number => ((k % n) + n) % n;
 
 export abstract class TvfPlayer {
@@ -45,6 +46,13 @@ export abstract class TvfPlayer {
   protected placed = '';
   protected endJob: ClockJob | null = null;
   protected walkJobs: ClockJob[] = [];
+  private readonly order = signal<readonly number[]>([]);
+  protected readonly walkAt = computed(() => {
+    const n = this.order().length;
+    return this.walking() && n
+      ? { n, lit: this.order().indexOf(this.view.featuredId() ?? -1) }
+      : null;
+  });
   protected walkEnd: number | null = null;
 
   protected show(k: number, user = false): void {
@@ -60,17 +68,19 @@ export abstract class TvfPlayer {
     this.walkJobs = [];
     this.walkEnd = null;
     this.k.set(idx);
+    const walk = this.inter() && slide.kind === 'gov';
+    this.view.early.set(walk && !this.stats.regionRead(Number(slide.key)));
     this.view.slide.set(slide);
-    this.view.spot.set(-1);
+    this.view.litId.set(null);
     if (user && slide.key !== this.memo.key) this.follow(slide.key);
     this.memo.keep(slide.key);
     this.walker.onView.set(slide.uid);
     this.walker.shown.update((n) => n + 1);
-    const walk = this.inter() && slide.kind === 'gov';
     this.walking.set(walk);
     const dur = this.duration(slide);
     this.endJob = this.stays() ? null : this.clock.at(dur, () => this.show(this.k() + 1));
-    if (walk) this.walk(slide.wilayat.length, 0, INT_FROM);
+    this.order.set([]);
+    if (walk) this.walk(slide.wilayat.map(idOf), 0, INT_FROM);
     else this.fill(dur);
     this.say(this.slideLabel(idx, true), user);
     if (this.running()) this.clock.start();
@@ -89,31 +99,40 @@ export abstract class TvfPlayer {
     });
   }
 
-  protected walk(n: number, from: number, at: number): void {
+  private walk(order: readonly number[], from: number, at: number): void {
     this.walkJobs.forEach((j) => this.clock.cancel(j));
-    this.walkJobs = [];
-    for (let i = from; i < n; i++)
-      this.walkJobs.push(this.clock.at(at + (i - from) * INT_STEP, () => this.spotTo(i)));
+    this.order.set(order);
+    this.memo.order = order;
+    const n = order.length;
+    this.walkJobs = order
+      .slice(from)
+      .map((id, i) => this.clock.at(at + i * INT_STEP, () => this.spotTo(id)));
     const end = at + Math.max(1, n - from) * INT_STEP;
     this.walkEnd = end;
     if (this.endJob) this.clock.retime(this.endJob, end);
-    else if (this.stays()) this.walkJobs.push(this.clock.at(end, () => this.walk(n, 0, end)));
+    else if (this.stays())
+      this.walkJobs.push(
+        this.clock.at(end, () => this.walk(this.view.gov()?.wilayat.map(idOf) ?? order, 0, end)),
+      );
     const until = from === 0 ? (n > 1 ? at + INT_STEP : end) : from < n ? at : end;
     this.fill(Math.max(0, until - this.clock.now()));
   }
-  protected spotTo(i: number): void {
-    const was = Math.max(0, this.view.spot());
-    this.view.spot.set(i);
-    this.memo.lit = i;
-    if (i !== was) this.fill(INT_STEP);
+  private spotTo(id: number): void {
+    const was = this.view.featuredId();
+    this.view.litId.set(id);
+    this.memo.lit = id;
+    if (id !== was) this.fill(INT_STEP);
   }
-  protected light(i: number, say = true): void {
-    const g = this.view.gov(),
-      w = g?.wilayat[i];
-    if (!g || !w || !this.walking()) return;
-    this.view.spot.set(i);
-    this.memo.lit = i;
-    this.walk(g.wilayat.length, i + 1, this.clock.now() + INT_STEP);
+  protected pick(i: number): void {
+    const w = this.view.gov()?.wilayat[i];
+    if (w) this.light(w.id);
+  }
+  protected light(id: number, order = this.order(), say = true): void {
+    const w = this.view.gov()?.wilayat.find((x) => x.id === id);
+    if (!w || !this.walking()) return;
+    this.view.litId.set(id);
+    this.memo.lit = id;
+    this.walk(order, order.indexOf(id) + 1, this.clock.now() + INT_STEP);
     if (say) this.say(w.name, true);
   }
   protected fill(ms: number): void {
@@ -122,17 +141,14 @@ export abstract class TvfPlayer {
   }
 
   protected step(dir: 1 | -1): void {
-    const g = this.view.gov(),
-      walk = this.walking() && g ? { n: g.wilayat.length, lit: this.view.spot() } : null,
-      to = storyStep(this.k(), walk, dir);
-    if (to.to === 'wil') this.light(to.i);
+    const to = storyStep(this.k(), this.walkAt(), dir);
+    if (to.to === 'wil') this.light(this.order()[to.i]!);
     else this.show(to.k, true);
   }
   protected stepWil(dir: 1 | -1): boolean {
-    const g = this.view.gov(),
-      n = g?.wilayat.length ?? 0;
-    if (!this.walking() || !n) return false;
-    this.light((Math.max(0, this.view.spot()) + dir + n) % n);
+    const at = this.walkAt();
+    if (!at) return false;
+    this.light(this.order()[(Math.max(0, at.lit) + dir + at.n) % at.n]!);
     return true;
   }
 
@@ -141,10 +157,8 @@ export abstract class TvfPlayer {
     if (!this.isOpen() || !cur) return;
     const idx = this.keys().indexOf(cur.key);
     if (idx < 0) return;
-    const next = this.build(this.keys(), idx);
-    if (this.walking() && cur.kind === 'gov' && !cur.wilayat.length && next.kind === 'gov')
-      if (next.wilayat.length) return this.show(idx);
-    this.view.slide.set({ ...next, uid: cur.uid });
+    if (this.view.early() && this.stats.regionRead(Number(cur.key))) return this.show(idx);
+    this.view.slide.set({ ...this.build(this.keys(), idx), uid: cur.uid });
   }
 
   protected duration(slide: TvSlide): number {

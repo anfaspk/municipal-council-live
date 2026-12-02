@@ -5,6 +5,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
@@ -90,17 +91,21 @@ export class TvSlideComponent {
     const s = this.slide();
     return s.kind === 'gov' ? 'var(--gov-vivid-' + s.key + ')' : null;
   });
+  private readonly first = linkedSignal({
+    source: () => this.slide().uid,
+    computation: () => untracked(this.gov)?.wilayat[0]?.id ?? null,
+  });
+  protected readonly featured = computed(() => this.state.lit() ?? this.first());
   protected readonly logo = LOGO;
   protected readonly logoDark = LOGO_DARK;
   protected readonly moi = MOI_LOGO;
   protected readonly moiDark = MOI_LOGO_DARK;
 
   constructor() {
+    this.state.order = () => this.gov()?.wilayat ?? [];
     effect(() => {
-      const g = this.gov();
-      if (!g || !this.inter()) return;
-      const w = g.wilayat[Math.max(0, this.state.spot())];
-      if (w) untracked(() => this.interim.want(w.id));
+      const id = this.featured();
+      if (id !== null && this.inter()) untracked(() => this.interim.want(id));
     });
   }
 
@@ -113,10 +118,10 @@ export class TvSlideComponent {
   live(on: boolean): void {
     this.counters.live = on;
   }
-  spotlight(i: number): void {
-    this.state.spot.set(i);
+  spotlight(id: number | null): void {
+    this.state.lit.set(id);
   }
-  lit(): number {
-    return this.state.spot();
+  lit(): number | null {
+    return this.state.lit();
   }
 }

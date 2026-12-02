@@ -6,7 +6,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { CCand, CSt } from '../../../domain/count/count';
+import { CCand, CSt, leftOf } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pctOf } from '../../../domain/format';
 import { starPoints } from '../../../shared/ui/ornament';
@@ -89,25 +89,25 @@ export class CountStatus {
   selector: 'div[countStats]',
   template: `<div class="cx-st c">
       <span>{{ text(prefix() === 'w' ? 'cCountedW' : 'cCounted') }}</span
-      ><b [class]="'mj-num cx-' + prefix() + 'c'" [attr.data-fig]="key('counted')">{{ number(counted()) }}</b
+      ><b [class]="'mj-num cx-' + prefix() + 'c'" [attr.data-fig]="key('counted')">{{ num(counted()) }}</b
       ><em [class]="'mj-num cx-' + prefix() + 'p'" [attr.data-fig]="key('cP')">{{
-        percentOf(counted(), cast())
+        part(counted())
       }}</em>
     </div>
     <div class="cx-st l">
       <span>{{ text(prefix() === 'w' ? 'cxUncountedW' : 'cxUncounted') }}</span
-      ><b [class]="'mj-num cx-' + prefix() + 'l'" [attr.data-fig]="key('left')">{{ number(cast() - counted()) }}</b
-      ><em>{{ text('cOfCast', { v: number(cast()) }) }}</em>
+      ><b [class]="'mj-num cx-' + prefix() + 'l'" [attr.data-fig]="key('left')">{{ num(left()) }}</b
+      ><em>{{ text('cOfCast', { v: num(cast()) }) }}</em>
     </div>
     <div class="cx-st m">
       <span>{{ text('cxMaleV') }}</span
-      ><b class="mj-num" [attr.data-fig]="key('m')">{{ number(gender().m) }}</b
-      ><em>{{ percentOf(gender().m, cast()) }}</em>
+      ><b class="mj-num" [attr.data-fig]="key('m')">{{ num(gender().m) }}</b
+      ><em>{{ part(gender().m) }}</em>
     </div>
     <div class="cx-st f">
       <span>{{ text('cxFemaleV') }}</span
-      ><b class="mj-num" [attr.data-fig]="key('f')">{{ number(gender().f) }}</b
-      ><em>{{ percentOf(gender().f, cast()) }}</em>
+      ><b class="mj-num" [attr.data-fig]="key('f')">{{ num(gender().f) }}</b
+      ><em>{{ part(gender().f) }}</em>
     </div>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -116,11 +116,19 @@ export class CountStats {
   readonly counted = input.required<number>();
   readonly cast = input.required<number>();
   readonly gender = input.required<{ m: number; f: number }>();
+  readonly known = input(true);
   readonly prefix = input('x');
   readonly fig = input('');
   protected readonly text = ct;
-  protected readonly number = fmt;
-  protected readonly percentOf = pctOf;
+  protected left(): number {
+    return leftOf({ cast: this.cast(), counted: this.counted() });
+  }
+  protected num(n: number): string {
+    return this.known() ? fmt(n) : '—';
+  }
+  protected part(n: number): string {
+    return this.known() ? pctOf(n, this.cast()) : '—';
+  }
   protected key(k: string): string | null {
     return this.fig() ? this.fig() + '.' + k : null;
   }

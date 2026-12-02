@@ -246,15 +246,14 @@ export class WinnersFlowComponent {
     this.focusName();
   }
   protected back(): void {
-    const g = this.gov();
-    if (!g) return this.close();
+    if (!this.gov()) return this.close();
     this.sheet.set(null);
-    if (this.nav.state['wn'] === govKey(g)) history.back();
+    if (this.nav.top === 'level') history.back();
     else this.toGov(null);
   }
   private popped(): void {
     this.sheet.set(null);
-    const g = govOfKey(this.nav.state['wn']);
+    const g = this.nav.top === 'level' ? govOfKey(this.nav.state['wn']) : null;
     if (g !== this.gov()) this.toGov(g && Object.hasOwn(GEO.g, g) ? g : null);
   }
   protected close(): void {

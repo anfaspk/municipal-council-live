@@ -1,4 +1,13 @@
-import { CGov, CSt, countGov, countNat, countRace, CWil } from '../../../domain/count/count';
+import {
+  CFigs,
+  CGov,
+  CNat,
+  CSt,
+  countGov,
+  countRace,
+  CWil,
+  leftOf,
+} from '../../../domain/count/count';
 import { fmt, name, pctOf } from '../../../domain/format';
 import type { Geo } from '../../../domain/geo/geo.data';
 import { raceCand, ResCand } from '../../../shared/ui/race-board.model';
@@ -39,23 +48,24 @@ export interface NatView {
   counts: StatusCounts;
   segs: StatusSeg[];
 }
-export function natView(govs: CGov[], registered: number): NatView {
-  const n = countNat(govs, registered, 0);
-  const counts = { await: n.await, count: n.count, pend: n.pend, decl: n.decl };
+function figures(f: CFigs & { known: boolean }) {
+  const n = (v: number): string => (f.known ? fmt(v) : '—'),
+    p = (v: number): string => (f.known ? pctOf(v, f.cast) : '—');
   return {
-    p: pctOf(n.counted, n.cast),
-    k: n.cast ? Math.min(1, n.counted / n.cast) : 0,
-    counted: fmt(n.counted),
-    cast: fmt(n.cast),
-    left: fmt(n.cast - n.counted),
-    m: fmt(n.m),
-    f: fmt(n.f),
-    mP: pctOf(n.m, n.cast),
-    fP: pctOf(n.f, n.cast),
-    wil: n.wil,
-    counts,
-    segs: statusSegs(counts, n.wil),
+    p: p(f.counted),
+    k: f.cast ? Math.min(1, f.counted / f.cast) : 0,
+    counted: n(f.counted),
+    cast: n(f.cast),
+    left: n(leftOf(f)),
+    m: n(f.m),
+    f: n(f.f),
+    mP: p(f.m),
+    fP: p(f.f),
   };
+}
+export function natView(n: CNat): NatView {
+  const counts = { await: n.await, count: n.count, pend: n.pend, decl: n.decl };
+  return { ...figures(n), wil: n.wil, counts, segs: statusSegs(counts, n.wil) };
 }
 
 export function placeStatus(c: StatusCounts, n: number, counted: number): CSt {
@@ -69,6 +79,7 @@ export interface GovRow {
   name: string;
   st: CSt;
   p: string;
+  k: number;
   counted: string;
   cast: string;
   left: string;
@@ -77,36 +88,28 @@ export interface GovRow {
   mP: string;
   fP: string;
   n: number;
-  done: number;
+  done: number | null;
   counts: StatusCounts;
   segs: StatusSeg[];
   ties: number;
 }
-export function govRow(g: CGov): GovRow {
-  const s = countGov(g),
+export function govRow(g: CGov, oman = false): GovRow {
+  const s = countGov(g, oman),
     counts = { await: s.await, count: s.count, pend: s.pend, decl: s.decl },
-    m = g.wil.reduce((a, w) => a + w.m, 0),
-    f = g.wil.reduce((a, w) => a + w.f, 0);
+    whole: CSt = s.counted && s.counted >= s.cast ? 'pend' : s.counted ? 'count' : 'await';
   return {
     id: g.id,
     name: name(g),
-    st: placeStatus(counts, s.n, s.counted),
-    p: pctOf(s.counted, s.cast),
-    counted: fmt(s.counted),
-    cast: fmt(s.cast),
-    left: fmt(s.cast - s.counted),
-    m: fmt(m),
-    f: fmt(f),
-    mP: pctOf(m, s.cast),
-    fP: pctOf(f, s.cast),
+    st: g.unread ? whole : placeStatus(counts, s.n, s.counted),
+    ...figures(s),
     n: s.n,
-    done: s.decl + s.pend,
+    done: g.unread ? null : s.decl + s.pend,
     counts,
     segs: statusSegs(counts, s.n),
     ties: g.wil.filter((w) => w.st !== 'await' && (w.conflict || w.drawn)).length,
   };
 }
-export const govRows = (govs: readonly CGov[]): GovRow[] => govs.map(govRow);
+export const govRows = (govs: readonly CGov[]): GovRow[] => govs.map((g) => govRow(g, true));
 
 export type TieState = 'open' | 'drawn' | null;
 export const tieState = (w: CWil): TieState =>
@@ -116,6 +119,7 @@ export interface WilRow {
   id: number;
   name: string;
   st: CSt;
+  unread: boolean;
   seats: number;
   p: string;
   k: string;
@@ -131,10 +135,11 @@ export function wilRow(w: CWil): WilRow {
     id: w.id,
     name: name(w),
     st: w.st,
+    unread: !!w.unread,
     seats: w.seats,
-    p: pctOf(w.counted, w.cast),
+    p: w.unread ? '—' : pctOf(w.counted, w.cast),
     k: (w.cast ? Math.min(1, w.counted / w.cast) : 0).toFixed(4),
-    counted: fmt(w.counted),
+    counted: w.unread ? '—' : fmt(w.counted),
     leaders: w.st === 'await' ? [] : r.top.map((c) => raceCand(c, top)),
     tied: r.tied.length,
     tie: tieState(w),
@@ -144,6 +149,7 @@ export const wilRows = (g: CGov): WilRow[] => g.wil.map(wilRow);
 
 export interface WilHead {
   st: CSt;
+  unread: boolean;
   p: string;
   k: number;
   seats: number;
@@ -158,21 +164,14 @@ export interface WilHead {
   fP: string;
 }
 export function headOf(w: CWil): WilHead {
-  const k = w.st === 'await' ? 0 : w.st === 'count' ? (w.cast ? w.counted / w.cast : 0) : 1;
+  const figs = figures({ ...w, known: !w.unread });
   return {
+    ...figs,
     st: w.st,
-    p: pctOf(w.counted, w.cast),
-    k: Math.min(1, k),
+    unread: !!w.unread,
     seats: w.seats,
-    cands: w.cands.length,
-    counted: fmt(w.counted),
-    cast: fmt(w.cast),
-    left: fmt(w.cast - w.counted),
-    m: fmt(w.m),
-    f: fmt(w.f),
-    cP: pctOf(w.counted, w.cast),
-    mP: pctOf(w.m, w.cast),
-    fP: pctOf(w.f, w.cast),
+    cands: w.detail ? w.cands.length : 0,
+    cP: figs.p,
   };
 }
 
@@ -182,6 +181,15 @@ export type Place =
 export const NAT: Place = { k: 'nat' };
 export const placeKey = (p: Place): string =>
   p.k === 'nat' ? 'nat' : p.k === 'gov' ? 'g' + p.gid : 'w' + p.wid;
+export function placeOf(
+  key: unknown,
+  count: { gov(id: string): CGov | null; wilById(id: number): CWil | null },
+): Place {
+  const k = typeof key === 'string' ? key : '',
+    w = k.startsWith('w') ? count.wilById(+k.slice(1)) : null;
+  if (w) return { k: 'wil', gid: w.gid, wid: w.id };
+  return k.startsWith('g') && count.gov(k.slice(1)) ? { k: 'gov', gid: k.slice(1) } : NAT;
+}
 export const samePlace = (a: Place, b: Place): boolean => placeKey(a) === placeKey(b);
 export const upOf = (p: Place): Place => (p.k === 'wil' ? { k: 'gov', gid: p.gid } : NAT);
 
@@ -225,7 +233,7 @@ export interface MapGeom {
   k: number;
   r: number;
   shapes: { id: string; d: string }[];
-  pins: { id: number; x: number; y: number; st: CSt }[];
+  pins: { id: number; x: number; y: number; st: CSt | 'unread' }[];
 }
 export function mapGeom(
   geo: Geo,
@@ -234,8 +242,8 @@ export function mapGeom(
   width: number,
   height = 0,
 ): MapGeom {
-  const st = new Map<number, CSt>();
-  for (const g of govs) for (const w of g.wil) st.set(w.id, w.st);
+  const st = new Map<number, CSt | 'unread'>();
+  for (const g of govs) for (const w of g.wil) st.set(w.id, w.unread ? 'unread' : w.st);
   let x = 0,
     y = 0,
     w = geo.w,

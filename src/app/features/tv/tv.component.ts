@@ -85,6 +85,7 @@ export class TvComponent extends TvControls {
   private placed = '';
   private shownInter = false;
   private walkJobs: ClockJob[] = [];
+  private order: readonly number[] = [];
 
   constructor() {
     super();
@@ -145,14 +146,13 @@ export class TvComponent extends TvControls {
     this.still.set(os || this.prefs.still);
     this.isOpen.set(true);
     this.placed = this.region() + '|' + this.pinned();
-    const from = this.memo.key,
-      lit = this.memo.lit;
+    const { key: from, lit, order } = this.memo;
     this.show(this.keyIndex(from ?? this.region()));
     this.wake();
     afterNextRender(
       () => {
         this.afterOpen();
-        if (from !== null && lit >= 0) this.light(lit);
+        if (from !== null && lit !== null) this.light(lit, order);
       },
       { injector: this.injector },
     );
@@ -212,8 +212,10 @@ export class TvComponent extends TvControls {
     this.endJob = this.stays() ? null : this.clock.at(dur, () => this.show(this.k() + 1));
     if (walk) {
       if (settled)
-        afterNextRender(() => this.slideView(walk)?.spotlight(0), { injector: this.injector });
-      this.walk(walk, 0, INT_FROM);
+        afterNextRender(() => this.slideView(walk)?.spotlight(walk.wilayat[0]?.id ?? null), {
+          injector: this.injector,
+        });
+      this.walk(walk, walk.wilayat.map(idOf), 0, INT_FROM);
     }
     this.say(this.label(idx, true), user || settled);
     this.syncClock();
@@ -232,25 +234,25 @@ export class TvComponent extends TvControls {
       this.clock.at(sp + 300, () => view()?.countUp('table'));
       this.clock.at(sp + 1300, () => view()?.countUp('labels'));
     }
-    const n = slide.wilayat.length;
+    const n = slide.wilayat.length,
+      id = (i: number) => slide.wilayat[i]?.id ?? null;
     if (!spot || this.still() || reducedMotion() || !n) return;
     const every = Math.max(900, Math.min(1600, (dur - sp - 3400) / (n + 1)));
     for (let i = 0; i <= n; i++)
-      this.clock.at(sp + 2600 + i * every, () => view()?.spotlight(i < n ? i : -1));
+      this.clock.at(sp + 2600 + i * every, () => view()?.spotlight(id(i)));
   }
 
-  private walk(slide: GovSlide, from: number, at: number): void {
+  private walk(slide: GovSlide, order: readonly number[], from: number, at: number): void {
     this.walkJobs.forEach((j) => this.clock.cancel(j));
-    const n = slide.wilayat.length,
-      view = () => this.slideView(slide);
-    this.walkJobs = [];
-    for (let i = from; i < n; i++) {
-      const job = this.clock.at(at + (i - from) * INT_STEP, () => {
-        view()?.spotlight(i);
-        this.memo.lit = i;
-      });
-      this.walkJobs.push(job);
-    }
+    this.order = this.memo.order = order;
+    const n = order.length,
+      light = (id: number) => {
+        this.slideView(slide)?.spotlight(id);
+        this.memo.lit = id;
+      };
+    this.walkJobs = order
+      .slice(from)
+      .map((id, i) => this.clock.at(at + i * INT_STEP, () => light(id)));
     const end = at + Math.max(1, n - from) * INT_STEP;
     this.walkEnd = end;
     if (this.endJob) {
@@ -262,29 +264,31 @@ export class TvComponent extends TvControls {
       this.walkJobs.push(
         this.clock.at(end, () => {
           this.restartProgress(n * INT_STEP);
-          this.walk(slide, 0, end);
+          this.walk(slide, (this.walking()?.slide ?? slide).wilayat.map(idOf), 0, end);
         }),
       );
   }
 
   protected pick(e: MouseEvent): void {
     const el = e.target instanceof Element ? e.target.closest('[data-w]') : null;
-    if (el?.closest('.tv-face.on')) this.light(Number(el.getAttribute('data-w')));
+    const w = this.walking()?.slide.wilayat[Number(el?.getAttribute('data-w'))];
+    if (w && el?.closest('.tv-face.on')) this.light(w.id);
   }
   protected stepWil(step: 1 | -1): boolean {
     const cur = this.walking(),
-      n = cur?.slide.wilayat.length ?? 0;
+      n = this.order.length;
     if (!cur || !n) return false;
-    this.light((Math.max(0, cur.view.lit()) + step + n) % n);
+    const at = Math.max(0, this.order.indexOf(cur.view.lit() ?? -1));
+    this.light(this.order[(at + step + n) % n]!);
     return true;
   }
-  private light(i: number): void {
+  private light(id: number, order = this.order): void {
     const cur = this.walking(),
-      w = cur?.slide.wilayat[i];
+      w = cur?.slide.wilayat.find((x) => x.id === id);
     if (!cur || !w) return;
-    cur.view.spotlight(i);
-    this.memo.lit = i;
-    this.walk(cur.slide, i + 1, this.clock.now() + INT_STEP);
+    cur.view.spotlight(id);
+    this.memo.lit = id;
+    this.walk(cur.slide, order, order.indexOf(id) + 1, this.clock.now() + INT_STEP);
     this.say(w.name, true);
   }
   private walking(): { slide: GovSlide; view: TvSlideComponent } | null {
@@ -326,4 +330,5 @@ export class TvComponent extends TvControls {
     return this.slideViews().find((v) => v.slide().uid === slide.uid);
   }
 }
+const idOf = (w: { id: number }): number => w.id;
 const mod = (k: number, n: number): number => ((k % n) + n) % n;

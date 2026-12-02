@@ -98,6 +98,13 @@
           <svg cfIcon="menu"></svg>
         </button>
       </div>
+      @if (view.staleAt(); as at) {
+        <p class="cf-old">
+          <span class="cf-live stale"
+            ><i aria-hidden="true"></i>{{ 'figuresAt' | cfT: { t: at } }}</span
+          >
+        </p>
+      }
     }
     @if (fly()) {
       @defer (on immediate) {

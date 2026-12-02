@@ -132,7 +132,7 @@ export class FlowShellComponent {
     const updates = inject(ScreenUpdates);
     updates.now.pipe(takeUntilDestroyed()).subscribe((e) => {
       if (e.type === 'cross' || e.type === 'milestone' || e.type === 'complete') this.announce(e);
-      if (e.type === 'milestone') this.say(t('milestone', { p: e.p + '%' }), t('milestoneSub'));
+      if (e.type === 'milestone') this.say(t('milestone', { p: pct(e.p) }), t('milestoneSub'));
     });
     let at = 0,
       paged = !!this.detail.at();
@@ -224,8 +224,8 @@ export class FlowShellComponent {
           s.type === 'complete'
             ? t('finalCount') + ': ' + pct(this.view.nat().t)
             : s.type === 'milestone'
-              ? t('milestone', { p: s.p + '%' })
-              : t('passes', { g: name(s.gov), p: s.p + '%' });
+              ? t('milestone', { p: pct(s.p) })
+              : t('passes', { g: name(s.gov), p: pct(s.p) });
       });
   }
 }

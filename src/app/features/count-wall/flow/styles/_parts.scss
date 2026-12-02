@@ -356,6 +356,9 @@
   stroke: var(--canvas-0);
   pointer-events: none;
 }
+.cf-map-pin.unread {
+  opacity: 0.35;
+}
 .cf-map-hit {
   fill: transparent;
   cursor: pointer;

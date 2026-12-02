@@ -56,6 +56,6 @@ export function pulseView(n: National): PulseView {
     m,
     f,
     gap: d === null ? null : p === pctNum(0) ? t('gpEven') : t(d > 0 ? 'gpGapF' : 'gpGapM', { p }),
-    parity: n.votedM ? Math.floor((n.votedF / n.votedM) * 100) : null,
+    parity: n.votedM ? Math.floor((n.votedF * 100) / n.votedM) : null,
   };
 }

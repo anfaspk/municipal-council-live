@@ -6,8 +6,9 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../../domain/format';
+import { Registered } from '../../../../domain/stats/registered';
 import { Counts } from '../../../../domain/stats/stats';
-import { DASH } from '../charts/chart';
+import { DASH, orDash } from '../charts/chart';
 import { DtTPipe } from '../dt-t.pipe';
 import { genderModel } from './place.model';
 
@@ -32,7 +33,7 @@ import { genderModel } from './place.model';
       <span class="dt-gnd-nm">{{ (k === 'm' ? 'dtMen' : 'dtWomen') | dtT }}</span>
       <span class="dt-gnd-track" aria-hidden="true"><i [style.--k]="r.k"></i></span>
       <b class="mj-num">{{ r.txt ?? dash }}</b>
-      <small class="dt-gnd-of mj-num">{{ 'dtGRateOf' | dtT: { v: fmt(r.voted), r: fmt(r.reg) } }}</small>
+      <small class="dt-gnd-of mj-num">{{ 'dtGRateOf' | dtT: { v: fmt(r.voted), r: num(r.reg) } }}</small>
     </div>
   }
 </div>`,
@@ -40,10 +41,11 @@ import { genderModel } from './place.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GenderComponent {
-  readonly reg = input.required<Counts>();
+  readonly reg = input.required<Registered>();
   readonly voted = input.required<Counts>();
   protected readonly keys = ['m', 'f'] as const;
   protected readonly fmt = fmt;
+  protected readonly num = (n: number | null) => orDash(n, fmt);
   protected readonly dash = DASH;
   protected readonly model = computed(() => genderModel(this.reg(), this.voted()));
 }

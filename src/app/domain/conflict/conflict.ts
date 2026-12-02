@@ -1,4 +1,4 @@
-import { countRace, CWil } from '../count/count';
+import { countRace, CWil, inDrawnOrder } from '../count/count';
 import { num, Ref } from '../stats/stats';
 
 export interface ConflictCandRow {
@@ -64,7 +64,7 @@ export function drawOf(wid: number, r: ConflictInfoResp | null | undefined): CDr
 }
 
 export function drawFromCount(w: CWil): CDraw | null {
-  if (!w.drawn) return null;
+  if (!w.detail || !inDrawnOrder(w)) return null;
   const r = countRace(w),
     last = r.top[r.top.length - 1];
   if (!last) return null;

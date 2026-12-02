@@ -19,6 +19,7 @@ export interface National {
 }
 
 export const turnout = (g: Counted): number => (g.reg ? (g.voted / g.reg) * 100 : 0);
+export const yetOf = (reg: number, voted: number): number => Math.max(0, reg - voted);
 export const BANDS: readonly Band[] = ['low', 'mid', 'high'];
 export const band = (t: number): Band => (t < 50 ? 'low' : t < 70 ? 'mid' : 'high');
 const bandRange: Record<Band, [number, number]> = {

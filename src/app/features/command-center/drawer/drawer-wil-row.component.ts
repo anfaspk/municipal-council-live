@@ -18,7 +18,7 @@ import { DrawerState } from './drawer.state';
   selector: 'button.dw-wr',
   imports: [IconComponent, FmtPipe, PctPipe, TPipe, DigitsPipe],
   host: {
-    '[class]': 'band()',
+    '[class]': "share() ? 'by-share' : band()",
     '[class.is-sel]': 'row().name === drawer.wil()',
     '[class.is-hot]': 'row().name === state.wilHot()',
     '[attr.data-w]': 'row().name',
@@ -35,8 +35,8 @@ import { DrawerState } from './drawer.state';
         <span class="mj-num">{{ r.voted | fmt }} / {{ r.reg | fmt }}</span></span
       ></span
     >
-    <span class="dw-br" [style.--t]="bar(r.t)"><i></i></span>
-    <span class="pc mj-num">{{ r.t | pct }}</span>
+    <span class="dw-br" [style.--t]="bar(p())"><i></i></span>
+    <span class="pc mj-num">{{ p() | pct }}</span>
     <span class="go"><svg [mjIcon]="'next'"></svg></span>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,9 +44,11 @@ import { DrawerState } from './drawer.state';
 export class DrawerWilRowComponent {
   readonly row = input.required<DRow>();
   readonly index = input.required<number>();
+  readonly share = input(false);
   protected readonly state = inject(CommandCenterState);
   protected readonly drawer = inject(DrawerState);
   protected readonly band = computed(() => band(this.row().t));
+  protected readonly p = computed(() => (this.share() ? this.row().share : this.row().t));
   protected readonly bar = barPos;
 }
 

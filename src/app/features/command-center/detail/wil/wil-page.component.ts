@@ -7,12 +7,15 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
+import { Registered, registeredOf } from '../../../../domain/stats/registered';
 import { Counts } from '../../../../domain/stats/stats';
 import { turnout } from '../../../../domain/stats/turnout';
 import { BandStripComponent } from '../charts/band-strip.component';
 import { DetailHold } from '../detail-hold';
 import { DetailState } from '../detail.state';
 import { DtTPipe } from '../dt-t.pipe';
+import { FactsComponent } from '../gov/facts.component';
+import { factsModel } from '../gov/gov.model';
 import { AgeBarsComponent } from '../parts/age-bars.component';
 import { FlowComponent } from '../parts/flow.component';
 import { GenderComponent } from '../parts/gender.component';
@@ -30,6 +33,7 @@ import { name } from '../../../../domain/format';
     AgeBarsComponent,
     BandStripComponent,
     DtTPipe,
+    FactsComponent,
     FlowComponent,
     GenderComponent,
     LocatorCardComponent,
@@ -62,11 +66,10 @@ export class WilPageComponent {
     const w = this.wil();
     return w ? turnout(w) : 0;
   });
-  protected readonly reg = computed((): Counts => ({
-    t: this.wil()?.reg ?? 0,
-    m: this.wil()?.regM ?? 0,
-    f: this.wil()?.regF ?? 0,
-  }));
+  protected readonly reg = computed((): Registered => {
+    const w = this.wil();
+    return w ? registeredOf(w) : { t: 0, m: 0, f: 0 };
+  });
   protected readonly voted = computed((): Counts => ({
     t: this.wil()?.voted ?? 0,
     m: this.wil()?.votedM ?? 0,
@@ -77,6 +80,12 @@ export class WilPageComponent {
     const w = this.wil();
     return { hours: w?.hours ?? [], reg: w?.reg ?? 0 };
   });
+  protected readonly facts = computed(() =>
+    factsModel(
+      (this.villages() ?? []).map((v) => ({ id: v.id, name: name(v), reg: v.reg, voted: v.voted })),
+      this.wil()?.ages ?? null,
+    ),
+  );
   protected readonly strip = computed(() =>
     (this.villages() ?? []).map((v) => ({ id: v.id, name: name(v), t: v.t })),
   );

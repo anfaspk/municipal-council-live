@@ -76,14 +76,14 @@
               <span class="m-t"
                 ><b class="mj-num">{{ r.pm | pct }}</b> · {{ r.m | fmt }}</span
               ><span class="f-t"
-                >{{ r.f | fmt }} · <b class="mj-num">{{ 100 - r.pm | pct }}</b></span
+                >{{ r.f | fmt }} · <b class="mj-num">{{ r.pf | pct }}</b></span
               >
             </div>
             <div class="bars" role="img" [attr.aria-label]="r.aria">
-              <div class="half m"><i class="bar m" [style.width]="r.pm.toFixed(1) + '%'"></i></div>
+              <div class="half m"><i class="bar m" [style.width.%]="r.pm ?? 0"></i></div>
               <span class="axis"></span>
               <div class="half">
-                <i class="bar f" [style.width]="(100 - r.pm).toFixed(1) + '%'"></i>
+                <i class="bar f" [style.width.%]="r.pf ?? 0"></i>
               </div>
             </div>
           </div>

@@ -33,7 +33,7 @@ import { CardSize } from './winners-flow.model';
       <h3 class="wf-cname" lang="ar">{{ cand().name }}</h3>
       <p class="wf-fig">
         <span class="wf-votes" [attr.data-fig]="'win.' + cand().id + '.votes'">@if (cand().votes !== null) {<b [mjCountUp]="cand().votes ?? 0" countGroup="wf" [countDuration]="1400"></b>} @else {<b>—</b>}<small>{{ 'wnVotes' | wfT }}</small></span>
-        @if (share()) {<span class="wf-pct" [attr.data-fig]="'win.' + cand().id + '.share'"><b>{{ share() }}</b><small>{{ 'wnShare' | wfT }}</small></span>}
+        <span class="wf-pct" [attr.data-fig]="'win.' + cand().id + '.share'"><b>{{ share() }}</b><small>{{ 'wnShare' | wfT }}</small></span>
       </p>
       @if (part() !== null) {<i class="wf-part" aria-hidden="true" [style.--w]="part()"></i>}
       <button type="button" class="wf-cshare" [attr.aria-label]="'wfShareCand' | wfT: { name: cand().name }" (click)="shared.emit()"><svg wfIcon="share"></svg></button>

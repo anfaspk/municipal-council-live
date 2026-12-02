@@ -25,10 +25,10 @@ const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
   template: `@if (view.wil(); as w) {
     @let h = view.head()!;
     <header class="cf-ph"><p class="cf-kind">{{ 'cfKindWil' | cfT }}</p><h1 class="cf-name" tabindex="-1">{{ w | name }}</h1>
-      <div class="cf-chips"><span [class]="'cf-chip cf-st ' + h.st"><i class="cf-dot" aria-hidden="true"></i>{{ st[h.st] | cfT }}</span>@if (h.seats) {<span class="cf-chip">{{ 'cxSeatsN' | cfT: { s: h.seats } }}</span>}<span class="cf-chip">{{ 'cCandCount' | cfT: { n: h.cands } }}</span></div></header>
+      <div class="cf-chips">@if (!h.unread) {<span [class]="'cf-chip cf-st ' + h.st"><i class="cf-dot" aria-hidden="true"></i>{{ st[h.st] | cfT }}</span>}@if (h.seats) {<span class="cf-chip">{{ 'cxSeatsN' | cfT: { s: h.seats } }}</span>}@if (h.cands) {<span class="cf-chip">{{ 'cCandCount' | cfT: { n: h.cands } }}</span>}</div></header>
     <div class="cf-card cf-headcard">
       <div class="cf-ringrow"><div [cfRing]="h.k"><b class="cf-ring-fig">{{ h.p }}</b></div>
-        <div class="cf-ringtxt"><p class="cf-say">{{ 'cfSay' | cfT: { c: h.counted, t: h.cast } }}</p>@if (h.seats) {<small>{{ 'cfCandsOn' | cfT: { n: h.cands, s: h.seats } }}</small>}</div></div>
+        <div class="cf-ringtxt"><p class="cf-say">{{ 'cfSay' | cfT: { c: h.counted, t: h.cast } }}</p>@if (h.seats && h.cands) {<small>{{ 'cfCandsOn' | cfT: { n: h.cands, s: h.seats } }}</small>}</div></div>
       <div class="cf-figs two">
         <div class="cf-fig"><span>{{ 'cCountedW' | cfT }}</span><b class="mj-num" [attr.data-fig]="'count.wil.' + w.id + '.counted'">{{ h.counted }}</b><small class="mj-num" [attr.data-fig]="'count.wil.' + w.id + '.cP'">{{ h.cP }}</small></div>
         <div class="cf-fig left"><span>{{ 'cxUncountedW' | cfT }}</span><b class="mj-num" [attr.data-fig]="'count.wil.' + w.id + '.left'">{{ h.left }}</b><small class="mj-num">{{ 'cOfCast' | cfT: { v: h.cast } }}</small></div>
@@ -43,9 +43,9 @@ const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
       </div>
     }
     @if (view.board(); as b) {
-      <div [cfBoard]="b" [tied]="view.tiedIds()" [drawWins]="view.drawWins()" [nota]="w.counted > 0 ? { v: w.nota, p: w.notaP } : null"></div>
+      <div [cfBoard]="b" [tied]="view.tiedIds()" [drawWins]="view.drawWins()" [nota]="w.detail && w.counted > 0 ? { v: w.nota, p: w.notaP } : null"></div>
     } @else {
-      <p class="cf-wait">{{ (w.st === 'await' ? 'cAwaitBox' : 'cxdLoadingC') | cfT }}</p>
+      <p class="cf-wait">{{ (w.st === 'await' && !w.unread ? 'cAwaitBox' : 'cxdLoadingC') | cfT }}</p>
     }
   }`,
   encapsulation: ViewEncapsulation.None,

@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ScreenState } from '../../core/screen/screen.state';
 import { ct } from '../../core/i18n/count-strings';
 import { CEvent, CGov, CWil } from '../../domain/count/count';
@@ -20,6 +21,7 @@ export interface ScreensHost extends Omit<LiveHost, 'manualHold' | 'selectWil' |
   say(text: string, polite: boolean): void;
   sec(): number;
 }
+
 export class WallScreens {
   readonly live: WallLive;
   private readonly drawBack = inject(DrawFocus);
@@ -36,12 +38,15 @@ export class WallScreens {
       selectWil: (w, user, origin) => this.selectWil(w, user, origin),
       backToList: (user) => this.backToList(user),
     });
+    h.feed.events.pipe(takeUntilDestroyed()).subscribe(() => this.listIn());
   }
+
   fromDraw(): string | null {
     const b = this.drawBack.takeBack();
     this.h.state.pendWil = b?.n ?? null;
     return b?.gid ?? null;
   }
+
   fromLink(): string | null {
     const b = this.screen.takeBootWil();
     this.linkWil = b?.wil ?? null;
@@ -49,9 +54,14 @@ export class WallScreens {
   }
   regionOf(gid?: string | null): string {
     const g = this.link;
-    if (g && this.h.feed.gov(g)) this.link = null;
+    if (g && this.h.feed.ready()) this.link = null;
     return gid || g || this.screen.region();
   }
+
+  private leaveLink(id: string | null): void {
+    if (this.link && this.link !== id) this.link = this.linkWil = null;
+  }
+
   natHot(id: string | null): void {
     this.h.stage().natHot(id);
     this.h.faces
@@ -75,7 +85,7 @@ export class WallScreens {
     ) {
       const top = f.querySelector(RACE_SCROLL)?.scrollTop ?? 0;
       this.h.faces.render(this.h.faces.currentIndex(), this.h.faces.view('wilayat', gv, w));
-      f.classList.add('now');
+      if (!f._rv) f.classList.add('now');
       this.live.wireWil(f);
       const sc2 = f.querySelector(RACE_SCROLL);
       if (sc2) sc2.scrollTop = top;
@@ -87,7 +97,9 @@ export class WallScreens {
     panel?.updateRace(w);
     this.h.detectChanges();
   }
+
   goNat(instant?: boolean): void {
+    this.leaveLink(null);
     this.pager.stop();
     Object.assign(this.h.state, { mode: 'nat', gov: null, wil: null, natHot: null });
     this.h.feed.focus(null);
@@ -98,6 +110,7 @@ export class WallScreens {
     stage.showNational(instant);
   }
   goGov(id: string, instant?: boolean): void {
+    this.leaveLink(id);
     const governorate = this.h.feed.gov(id)!,
       state = this.h.state;
     this.pager.stop();
@@ -109,11 +122,10 @@ export class WallScreens {
     const face = this.h.faces.swap(this.h.faces.view('governorate', governorate), null, instant);
     this.live.wireGov(face, governorate);
     stage.showGovernorate(governorate, instant, () => {
-      if (state.pendWil || this.linkWil !== null) {
+      const link = this.h.feed.ready() ? this.linkWil : null;
+      if (state.pendWil || link !== null) {
         const wilayat =
-          this.linkWil !== null
-            ? this.h.feed.wilById(this.linkWil)
-            : this.h.feed.wil(id, state.pendWil!);
+          link !== null ? this.h.feed.wilById(link) : this.h.feed.wil(id, state.pendWil!);
         state.pendWil = null;
         this.linkWil = null;
         if (wilayat) this.selectWil(wilayat, true);
@@ -203,6 +215,29 @@ export class WallScreens {
       travel: !this.h.still(),
       wait: (ms) => clock.shift(clock.now(), ms),
     });
+  }
+  settle(): void {
+    const { mode, gov } = this.h.state;
+    if (mode === 'nat') {
+      this.live.natNums();
+      this.h.stage().settle();
+    } else if (mode === 'gov') {
+      const gv = this.h.feed.gov(gov!);
+      if (!gv) return;
+      this.live.govLive(gv);
+      this.h.stage().settle(gv);
+      const w = this.h.state.wil ? this.h.feed.wil(gv.id, this.h.state.wil) : null,
+        face = this.h.faces.current();
+      if (w && face && (this.h.wilPanel(face)?.shown ?? w) !== w) this.wilLive(gv, w);
+    }
+  }
+  private listIn(): void {
+    const { mode, gov, wil } = this.h.state,
+      gv = this.screen.is('wall') && mode === 'gov' && wil ? this.h.feed.gov(gov!) : null,
+      w = gv && this.h.feed.wil(gv.id, wil!),
+      face = this.h.faces.current();
+    if (gv && w?.detail && face && this.h.wilPanel(face)?.shown.detail === false)
+      this.wilLive(gv, w);
   }
   answer(e: CEvent): void {
     const state = this.h.state;

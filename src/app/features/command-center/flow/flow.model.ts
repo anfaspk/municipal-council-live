@@ -1,7 +1,8 @@
 import type { Screen } from '../../../core/screen/screen-prefs';
 import { fmt, hourStr, name, pct, pctNum } from '../../../domain/format';
 import { compareText } from '../../../domain/locale';
-import type { Gov, Hour } from '../../../domain/stats/stats';
+import { everyHour } from '../../../domain/stats/hours';
+import { type Gov, type Hour } from '../../../domain/stats/stats';
 import { band, turnout, type Band } from '../../../domain/stats/turnout';
 
 
@@ -49,7 +50,8 @@ export interface Spark {
   from: string;
 }
 export function sparkOf(hours: readonly Hour[], w = 320, h = 40): Spark {
-  const rows = hours.filter((x) => x.v > 0 || hours.length === 1);
+  const voted = everyHour(hours),
+    rows = voted.length || hours.length !== 1 ? voted : hours;
   if (!rows.length) return { points: '', from: '' };
   let acc = 0;
   const cum = rows.map((x) => (acc += x.v)),
@@ -71,9 +73,10 @@ export function ringDash(k: number): string {
 }
 
 export function cmpOf(t: number, nat: number): { key: string; p: string } {
-  const d = t - nat;
-  if (Math.abs(d) < 0.005) return { key: 'flCmpEven', p: '' };
-  return { key: d > 0 ? 'flCmpAbove' : 'flCmpBelow', p: pctNum(Math.abs(d)) };
+  const d = t - nat,
+    p = pctNum(Math.abs(d));
+  if (p === pctNum(0)) return { key: 'flCmpEven', p: '' };
+  return { key: d > 0 ? 'flCmpAbove' : 'flCmpBelow', p };
 }
 
 export interface BarItem {

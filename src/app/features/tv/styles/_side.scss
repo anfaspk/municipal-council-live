@@ -129,18 +129,19 @@
   width: 22px;
   height: 10px;
   overflow: hidden;
+  direction: ltr;
   transform: scaleX(var(--flip));
 }
 .tv-next i::before {
   content: '';
   position: absolute;
   top: 50%;
-  inset-inline-end: 0;
+  inset-inline-start: 0;
   width: 8px;
   height: 8px;
   margin-top: -$sp-4;
   border-top: 1.5px solid var(--gold);
-  border-inline-start: 1.5px solid var(--gold);
+  border-inline-end: 1.5px solid var(--gold);
   transform: rotate(45deg);
   animation: tv-nudge $t-1600 var(--ease-std) infinite;
 }
@@ -153,7 +154,7 @@
     opacity: 1;
   }
   100% {
-    transform: translateX(calc(var(--flip) * -12px)) rotate(45deg);
+    transform: translateX(12px) rotate(45deg);
     opacity: 0;
   }
 }

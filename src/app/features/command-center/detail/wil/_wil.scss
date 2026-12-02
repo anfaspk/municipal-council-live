@@ -98,6 +98,10 @@
   direction: rtl;
 }
 
+.dt-page .dt-c-bands .dt-chd {
+  padding-inline-end: $sp-32;
+}
+
 .dt-vils {
   display: flex;
   flex: 1;
@@ -208,8 +212,9 @@
   @include mixins.arabic;
 }
 .dt-vils .dt-rows > li {
+  flex: none;
   content-visibility: auto;
-  contain-intrinsic-size: auto 52px;
+  contain-intrinsic-size: auto 54px;
 }
 
 .dt-page .dt-skel {

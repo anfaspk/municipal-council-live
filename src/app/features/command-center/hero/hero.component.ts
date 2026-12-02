@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
+import { yetOf } from '../../../domain/stats/turnout';
 import { fmt } from '../../../domain/format';
 import { BootFlag } from '../../../shared/motion/boot';
 import { IncenseDirective } from '../../../shared/motion/incense.directive';
@@ -26,5 +27,9 @@ export class HeroComponent {
   protected readonly regKnown = computed(
     () => !this.stats.national().unread.includes('registered'),
   );
+  protected readonly yet = computed(() => {
+    const n = this.stats.national();
+    return yetOf(n.registered, n.voted);
+  });
   protected readonly introMs = inject(BootFlag).first ? 2200 : 0;
 }

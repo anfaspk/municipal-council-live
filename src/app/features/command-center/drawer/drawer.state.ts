@@ -2,10 +2,11 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { TurnoutStore } from '../../../data/turnout.store';
 import { DetailState } from '../detail/detail.state';
 import { VillageDetail } from '../../../domain/stats/place';
+import { PlaceSort } from '../../../domain/stats/place-list';
 import { Gov } from '../../../domain/stats/stats';
 import { band, National, turnout } from '../../../domain/stats/turnout';
 import { govShade } from '../../../shared/ui/gov-shade';
-import { bandCounts, dRows, DRow, dTop, Tab, villageList, WilSort } from './drawer.model';
+import { bandCounts, dRows, DRow, dTop, Tab, villageList } from './drawer.model';
 
 export interface DrawerSnap {
   g: Gov;
@@ -24,7 +25,7 @@ export class DrawerState {
   readonly snap = signal<DrawerSnap | null>(null);
   readonly tab = signal<Tab>('ov');
   readonly wil = signal<string | null>(null);
-  readonly wSort = signal<WilSort>('turnout');
+  readonly wSort = signal<PlaceSort>('order');
   readonly q = signal('');
   readonly vOpen = signal<number | null>(null);
   readonly detail = signal<VillageDetail | null>(null);
@@ -44,8 +45,8 @@ export class DrawerState {
     return (s && n && s.rows.find((r) => r.name === n)) || null;
   });
   readonly villages = computed(() => {
-    const vil = this.w()?.vil;
-    return vil ? villageList(vil, 'turnout', this.q()) : null;
+    const w = this.w();
+    return w?.vil ? villageList(w.vil, w.vilOf, this.q()) : null;
   });
   readonly bandCounts = computed(() => bandCounts(this.w()?.vil ?? null));
 
@@ -64,7 +65,11 @@ export class DrawerState {
     if (!g) return;
     this.snap.set({
       g,
-      rows: dRows(g, (id) => this.stats.villages(id)),
+      rows: dRows(
+        g,
+        (id) => this.stats.villages(id),
+        (id) => this.stats.wilayat(id)?.voted,
+      ),
       nat: this.stats.national(),
       rank: this.stats.rankOf(g.id),
       of: this.stats.govs().length,

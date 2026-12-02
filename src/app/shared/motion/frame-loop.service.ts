@@ -1,7 +1,7 @@
 import { Injectable, InjectionToken } from '@angular/core';
 import { log } from '../../core/log/log';
 
-export type FrameScope = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'detail';
+export type FrameScope = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare' | 'detail';
 export const FRAME_SCOPE = new InjectionToken<FrameScope>('screen motion scope', {
   providedIn: 'root',
   factory: () => 'dashboard',

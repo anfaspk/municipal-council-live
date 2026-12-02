@@ -86,9 +86,10 @@ export function genderSay(g: Gender): GenderSay | null {
   const m = g.rate.m.t,
     f = g.rate.f.t;
   if (m === null || f === null) return null;
-  const d = m - f;
-  if (Math.abs(d) < 0.005) return { key: 'flPgGenEven', n: '' };
-  return { key: d > 0 ? 'flPgGenM' : 'flPgGenF', n: pctNum(Math.abs(d)) };
+  const d = m - f,
+    n = pctNum(Math.abs(d));
+  if (n === pctNum(0)) return { key: 'flPgGenEven', n: '' };
+  return { key: d > 0 ? 'flPgGenM' : 'flPgGenF', n };
 }
 
 export type PageSort = 'turnout' | 'low' | 'votes' | 'name';

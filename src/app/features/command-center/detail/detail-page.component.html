@@ -1,5 +1,6 @@
 @if (head(); as h) {
-  <div class="dt-top mj-glass raised" [class]="h.band ?? ''">
+  @let tone = bandNow() ?? h.band;
+  <div class="dt-top mj-glass raised" [class]="tone ?? ''">
     <span class="mj-crenel"></span>
     <i class="dt-top-glow" aria-hidden="true"></i>
     <nav class="dt-crumbs" [attr.aria-label]="'dtCrumbsL' | dtT">
@@ -21,7 +22,9 @@
     </nav>
     <div class="dt-ttl">
       <span class="dt-kind mj-micro gold">{{ 'dtKind.' + h.level | dtT }}</span>
-      <h2 class="dt-title" tabindex="-1">{{ h.title ?? ('dtLoading' | dtT) }}</h2>
+      <h2 class="dt-title" tabindex="-1" [style.--n]="h.title?.length">
+        {{ h.title ?? ('dtLoading' | dtT) }}
+      </h2>
     </div>
     @if (figs(); as f) {
       <p class="dt-sum">
@@ -39,9 +42,9 @@
       </p>
     }
     <div class="dt-chips">
-      @if (h.band && h.t !== null) {
-        <span class="dt-chip dt-band" [class]="h.band"
-          ><i class="mj-sw" [class]="h.band"></i>{{ 'dtBand.' + h.band | dtT }}</span
+      @if (tone) {
+        <span class="dt-chip dt-band" [class]="tone"
+          ><i class="mj-sw" [class]="tone"></i>{{ 'dtBand.' + tone | dtT }}</span
         >
       }
       @if (stats.staleAt(); as s) {

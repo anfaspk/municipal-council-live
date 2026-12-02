@@ -96,7 +96,6 @@ export class InsightsComponent implements AfterViewInit {
   private readonly scopeEl = viewChild.required<ElementRef<HTMLElement>>('scope');
   private readonly srEl = viewChild.required<ElementRef<HTMLElement>>('sr');
   private readonly wilSlide = viewChild(InsightsWilayatComponent);
-  private base = this.stats.national().voted;
   private ready = false;
   private cur = 0;
   private busy = false;
@@ -162,7 +161,7 @@ export class InsightsComponent implements AfterViewInit {
     this.ro.observe(this.dock);
     this.ready = true;
     this.updates.side.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((e) => {
-      if (e.type === 'pull' || e.type === 'resume') this.update(this.stats.national().voted);
+      if (e.type === 'pull' || e.type === 'resume') this.update();
     });
     this.frames.once({
       write: () => {
@@ -196,10 +195,9 @@ export class InsightsComponent implements AfterViewInit {
       id = this.scopeId(),
       g = id !== 'all' ? this.stats.gov(id) : null;
     return g
-      ? { g, total: g.voted, m: g.votedM, f: g.votedF, hours: g.hours, ages: g.ages }
+      ? { g, m: g.votedM, f: g.votedF, hours: g.hours, ages: g.ages }
       : {
           g: null,
-          total: this.base,
           m: n.votedM,
           f: n.votedF,
           hours: n.hours,
@@ -356,8 +354,7 @@ export class InsightsComponent implements AfterViewInit {
     if (!reducedMotion()) restartAnimation(this.scopeEl().nativeElement, 'ix-pop');
     this.take(this.cur);
   }
-  private update(total: number): void {
-    this.base = total;
+  private update(): void {
     if (this.taken(this.cur)) this.take(this.cur);
   }
 }

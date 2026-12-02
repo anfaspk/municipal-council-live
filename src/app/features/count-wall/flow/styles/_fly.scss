@@ -33,6 +33,12 @@
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
+.cf-fly-n.unread .cf-fly-pin {
+  opacity: 0.35;
+}
+.cf-fly-n.unread .cf-fly-pg {
+  animation: none;
+}
 .cf-fly-n.sel .cf-fly-pin {
   stroke: var(--gold-ink);
   stroke-width: 2.5;

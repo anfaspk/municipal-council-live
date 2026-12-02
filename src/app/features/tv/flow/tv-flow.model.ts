@@ -1,5 +1,6 @@
 import { GEO } from '../../../domain/geo/geo.data';
 import { pad2, pctNum } from '../../../domain/format';
+import { everyHour } from '../../../domain/stats/hours';
 import { Band } from '../../../domain/stats/turnout';
 import { sparkGeom } from '../../../shared/ui/marks';
 import { f2, TvBox } from '../tv-geometry';
@@ -83,8 +84,9 @@ export function phoneRegion(slide: GovSlide, box: TvBox = PHONE_REGION): PhoneRe
 }
 
 export function againstNation(delta: number): { key: string; p: string; up: boolean } {
-  if (Math.abs(delta) < 0.005) return { key: 'tvfEven', p: '', up: true };
-  return { key: delta > 0 ? 'tvfAbove' : 'tvfBelow', p: pctNum(Math.abs(delta)), up: delta > 0 };
+  const p = pctNum(Math.abs(delta));
+  if (p === pctNum(0)) return { key: 'tvfEven', p: '', up: true };
+  return { key: delta > 0 ? 'tvfAbove' : 'tvfBelow', p, up: delta > 0 };
 }
 
 export interface StorySegs {
@@ -123,7 +125,7 @@ export function hoursSpark(
   w = 340,
   h = 64,
 ): { d: string; area: string; from: string } | null {
-  const rows = hours.filter((x) => x.v > 0).sort((a, b) => a.h - b.h);
+  const rows = everyHour(hours);
   if (!rows.length) return null;
   let acc = 0;
   const cum = rows.map((x) => (acc += x.v)),

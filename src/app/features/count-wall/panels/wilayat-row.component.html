@@ -1,18 +1,20 @@
-@let initial = wilayat(); @let w = current();
+@let w = current();
 <span class="nm"
   ><span class="t">
     @for (key of [revision()]; track key) {
       <svg [countStatus]="w.st" [size]="14"></svg>
     }
-    <b>{{ initial.n }}</b
-    ><em class="pc mj-num">{{ percent(share()) }}</em></span
+    <b>{{ w.n }}</b
+    ><em class="pc mj-num">{{ w.unread ? '—' : percent(share()) }}</em></span
   ><span class="pg"><i [style.width]="decimal(share()) + '%'"></i></span></span
-><b class="n c mj-num">{{ number(initial.counted) }}</b
-><b class="n l mj-num">{{ number(initial.cast - initial.counted) }}</b
-><b class="n m mj-num">{{ number(initial.m) }}</b
-><b class="n f mj-num">{{ number(initial.f) }}</b>
+><b class="n c mj-num">{{ num(w.counted) }}</b
+><b class="n l mj-num">{{ num(left(w)) }}</b
+><b class="n m mj-num">{{ num(w.m) }}</b
+><b class="n f mj-num">{{ num(w.f) }}</b>
 @for (key of [revision()]; track key) {
-  @if (w.st === 'await') {
+  @if (w.unread) {
+    <span class="ld aw">—</span>
+  } @else if (w.st === 'await') {
     <span class="ld aw">{{ text('cAwaitBox') }}</span>
   } @else if (w.conflict) {
     <span class="ld aw">{{ text('cxTieS') }}</span>

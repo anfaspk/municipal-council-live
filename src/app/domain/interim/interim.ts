@@ -86,7 +86,8 @@ export interface Race {
   tied: boolean;
 }
 export function raceOfInterim(w: IWil): Race {
-  const seats = w.seats ?? 1,
+  if (w.seats === null) return { leaders: [], next: null, margin: null, tied: false };
+  const seats = w.seats,
     top = w.cands.slice(0, seats).filter((c) => c.v > 0),
     next = w.cands[top.length] ?? null,
     last = top[top.length - 1];

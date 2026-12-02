@@ -37,9 +37,9 @@
           <section tvfNat (more)="openSheet('more')"></section>
         } @else if (view.gov()) {
           @if (view.inter() && tab() === 'inter') {
-            <section tvfRes (all)="openSheet('cands')" (picked)="light($event)"></section>
+            <section tvfRes (all)="openSheet('cands')" (picked)="pick($event)"></section>
           } @else {
-            <section tvfGov (all)="openSheet('wils')" (picked)="light($event)"></section>
+            <section tvfGov (all)="openSheet('wils')" (picked)="pick($event)"></section>
           }
         }
       </div>

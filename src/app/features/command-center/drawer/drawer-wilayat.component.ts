@@ -7,16 +7,17 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
+import { PlaceSort } from '../../../domain/stats/place-list';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { SegComponent, SegItem } from '../../../shared/ui/seg.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { DrawerWilRowComponent } from './drawer-wil-row.component';
-import { wilList, WilSort } from './drawer.model';
+import { wilList } from './drawer.model';
 import { DrawerState } from './drawer.state';
 
 const WIL_SORT_ITEMS: SegItem[] = [
-  { v: 'turnout', label: t('sTurnout') },
   { v: 'order', label: t('sOrder') },
+  { v: 'share', label: t('sShare') },
 ];
 
 @Component({
@@ -41,6 +42,7 @@ const WIL_SORT_ITEMS: SegItem[] = [
             class="dw-wr"
             [row]="r"
             [index]="i"
+            [share]="drawer.wSort() === 'share'"
             (click)="pick.emit(r.name)"
           ></button>
           <button
@@ -60,7 +62,7 @@ const WIL_SORT_ITEMS: SegItem[] = [
 })
 export class DrawerWilayatComponent {
   readonly pick = output<string>();
-  readonly sort = output<WilSort>();
+  readonly sort = output<PlaceSort>();
   readonly page = output<number>();
   protected readonly drawer = inject(DrawerState);
   protected readonly sortItems = WIL_SORT_ITEMS;

@@ -55,8 +55,6 @@ export class BallotComponent {
     face: bt('mvFace'),
     verify: bt('mvVerify'),
     faceOk: bt('mvFaceOk'),
-    pass: bt('mvPass'),
-    passSub: bt('mvPassSub'),
     app: bt('mvApp'),
     swipe: bt('mvSwipe'),
     dc: bt('mvDc'),

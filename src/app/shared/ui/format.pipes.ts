@@ -3,8 +3,8 @@ import { digits, fmt, name, Named, pad2, pct, shape, sharePct } from '../../doma
 
 @Pipe({ name: 'fmt' })
 export class FmtPipe implements PipeTransform {
-  transform(n: number): string {
-    return fmt(n);
+  transform(n: number | null): string {
+    return n === null ? '—' : fmt(n);
   }
 }
 
@@ -19,8 +19,8 @@ export class DigitsPipe implements PipeTransform {
 
 @Pipe({ name: 'pct' })
 export class PctPipe implements PipeTransform {
-  transform(x: number): string {
-    return pct(x);
+  transform(x: number | null): string {
+    return x === null ? '—' : pct(x);
   }
 }
 

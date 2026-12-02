@@ -14,11 +14,11 @@
 }
 @if (w.st === 'await') {
   <div class="cx-sealed aw">
-    <svg countStatus="await" [size]="56"></svg><b>{{ text('cAwaitBox') }}</b>
+    <svg countStatus="await" [size]="56"></svg><b>{{ text(w.unread ? 'cxdLoadingC' : 'cAwaitBox') }}</b>
   </div>
 } @else if (r) {
   <div class="cx-race" [mjRaceBoard]="r" [extraGridRows]="1" [drawWins]="drawWins()">
-    <div class="rs-row cx-nota" role="group" [attr.aria-label]="text('cxNotaL', { v: number(w.nota || 0) })" [style.--w]="min(1, (w.nota || 0) / top())">
+    <div class="rs-row cx-nota" role="group" [attr.aria-label]="text('cxNotaL', { v: nota() })" [style.--w]="min(1, (w.nota || 0) / top())">
       <i class="rs-fill"></i>
       <span class="rs-rk mj-num" aria-hidden="true">—</span>
       <span class="rs-av sm"
@@ -27,7 +27,7 @@
           <path d="M7.5 7.5l5 5M12.5 7.5l-5 5" /></svg
       ></span>
       <span class="rs-nm" [mjFitLine]="text('cxNota')">{{ text('cxNota') }}</span>
-      <span class="rs-fig"><b class="mj-num rs-val">{{ number(w.nota || 0) }}</b>@if (w.notaP !== null) {<span class="rs-sh mj-num"><bdi>{{ share(w.notaP) }}</bdi></span>}</span>
+      <span class="rs-fig"><b class="mj-num rs-val">{{ nota() }}</b><span class="rs-sh mj-num"><bdi>{{ share(w.notaP) }}</bdi></span></span>
     </div>
   </div>
 } @else {

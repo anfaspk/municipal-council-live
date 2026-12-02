@@ -1,6 +1,6 @@
 import { GEO } from '../geo/geo.data';
 import { LARGE_PHOTOS } from '../photo-size';
-import { num, placeName, Ref } from '../stats/stats';
+import { num, placeName } from '../stats/stats';
 import { cleanText } from '../validate/text';
 import { govEn, shownWil, wilEn } from '../places/places';
 import {
@@ -14,7 +14,9 @@ import {
   CountWilayatResp,
   CWil,
   CWilRow,
+  figsOf,
   hasConflict,
+  noShare,
   PHOTO_BASE,
   published,
   shareOf,
@@ -44,23 +46,33 @@ export interface CountAnswers {
   regions?: ReadonlyMap<number, CountRegionResp>;
   details?: ReadonlyMap<number, CountWilayatResp>;
 }
-export function reduceCount(prev: CGov[], answers: CountAnswers, winners = SHOW_WINNERS): CGov[] {
+
+export type KeepList = (wid: number) => boolean;
+const NONE: KeepList = () => false;
+
+export function reduceCount(
+  prev: CGov[],
+  answers: CountAnswers,
+  winners = SHOW_WINNERS,
+  keep = NONE,
+): CGov[] {
   let govs = prev;
   const { overall, regions, details } = answers;
   if (overall)
     govs = withGovs(
       govs,
-      (overall.cIRL || []).filter((x) => x && x.r).map((x) => x.r),
+      (overall.cIRL || []).filter((x) => x && x.r),
     );
   if (regions)
     govs = mapList(govs, (g) => {
       const r = regions.get(g.apiId);
       return r
         ? withRows(
-            g,
+            g.unread ? { ...g, unread: false } : g,
             (r.cIWL || []).filter((row) => row && row.w),
             false,
             winners,
+            keep,
           )
         : g;
     });
@@ -69,7 +81,7 @@ export function reduceCount(prev: CGov[], answers: CountAnswers, winners = SHOW_
       const rows = g.wil
         .map((w) => details.get(w.id))
         .filter((row): row is CountWilayatResp => !!row);
-      return rows.length ? withRows(g, rows, true, winners) : g;
+      return rows.length ? withRows(g, rows, true, winners, keep) : g;
     });
   return govs;
 }
@@ -95,25 +107,41 @@ export function blankWil(gid: string, id: number, n: string): CWil {
     drawn: false,
     published: false,
     detail: false,
+    behind: false,
   };
 }
-function withGovs(govs: CGov[], refs: Ref[]): CGov[] {
+
+function withGovs(govs: CGov[], rows: CountOverallResp['cIRL']): CGov[] {
   const out = govs.slice(),
     at = new Map<number, number>();
   out.forEach((g, i) => {
     if (!at.has(g.apiId)) at.set(g.apiId, i);
   });
-  refs.forEach((r) => {
-    const n = placeName(r.n),
-      i = at.get(r.i);
+  rows.forEach((row) => {
+    const r = row.r,
+      n = placeName(r.n),
+      i = at.get(r.i),
+      sum = figsOf(row) ?? undefined;
     if (i === undefined) {
       at.set(r.i, out.length);
-      out.push({ id: String(r.i), apiId: r.i, ar: n, en: govEn(r.i), wil: [] });
-    } else if (n && out[i]!.ar !== n) out[i] = { ...out[i]!, ar: n };
+      out.push({ id: String(r.i), apiId: r.i, ar: n, en: govEn(r.i), wil: [], sum, unread: true });
+      return;
+    }
+    const g = out[i]!,
+      ar = n || g.ar,
+      figs = sum && !(g.sum && sameFields(sum, g.sum)) ? sum : g.sum;
+    if (ar !== g.ar || figs !== g.sum) out[i] = { ...g, ar, sum: figs };
   });
   return sameList(out, govs) ? govs : out;
 }
-function withRows(g: CGov, rows: CWilRow[], detail: boolean, winners: boolean): CGov {
+
+function withRows(
+  g: CGov,
+  rows: CWilRow[],
+  detail: boolean,
+  winners: boolean,
+  keep: KeepList,
+): CGov {
   const wil = g.wil.slice(),
     at = new Map<number, number>();
   wil.forEach((w, i) => {
@@ -124,34 +152,61 @@ function withRows(g: CGov, rows: CWilRow[], detail: boolean, winners: boolean): 
       i = at.get(row.w.i);
     if (i === undefined) {
       at.set(row.w.i, wil.length);
-      wil.push(applyRow(blankWil(g.id, row.w.i, n), row, detail, winners));
+      wil.push(applyRow(blankWil(g.id, row.w.i, n), row, detail, winners, keep));
       return;
     }
     const old = wil[i]!,
       w = !detail && n && old.ar !== n ? { ...old, n: shownWil(old.id, n), ar: n } : old;
-    wil[i] = applyRow(w, row, detail, winners);
+    wil[i] = applyRow(w, row, detail, winners, keep);
   });
   return sameList(wil, g.wil) ? g : { ...g, wil };
 }
-function applyRow(w: CWil, r: CWilRow, detail: boolean, winners: boolean): CWil {
+
+export function sameCands(
+  r: Pick<CWilRow, 'lCL' | 'wCL'>,
+  list: readonly { id: string; v: number; rank: number }[],
+): boolean {
+  const by = new Map(list.map((c) => [c.id, c])),
+    elected = !r.lCL?.length;
+  return ((elected ? r.wCL : r.lCL) || [])
+    .filter((x) => x && x.c)
+    .every((x) => {
+      const c = by.get(String(x.c.i));
+      return c
+        ? (num(x.v) ?? c.v) === c.v && (place(x.p) ?? c.rank) === c.rank
+        : elected && list.length > 0;
+    });
+}
+
+function applyRow(w: CWil, r: CWilRow, detail: boolean, winners: boolean, keep: KeepList): CWil {
   const lcl = r.lCL || [],
-    wcl = r.wCL || [];
-  let cands = w.cands;
-  if (detail || (!w.detail && (lcl.length || wcl.length)))
-    cands = mergeCands(cands, lcl.length ? lcl : wcl);
+    wcl = r.wCL || [],
+    named = lcl.length ? lcl : wcl,
+    counted = num(r.c?.t) ?? w.counted;
+  const drawn = tieDrawn(r),
+    older =
+      !detail &&
+      w.detail &&
+      (w.behind ||
+        counted !== w.counted ||
+        !sameCands(r, w.cands) ||
+        (drawn && !w.drawn && !named.length)),
+    drop = older && (named.length ? !keep(w.id) : !counted),
+    whole = detail || (w.detail && !drop),
+    known = drop ? { nota: 0, notaP: null } : w;
+  let cands = drop ? [] : w.cands;
+  if (detail || (!whole && named.length)) cands = mergeCands(w.cands, named);
   cands = markWinners(cands, wcl, w.cands);
   if (sameList(cands, w.cands)) cands = w.cands;
   const text = (r.cFT || '').trim(),
     res = r.cFRS || '';
-  const drawn = tieDrawn(r),
-    conflict =
-      published(r) || !hasConflict(r) || drawn
-        ? null
-        : w.conflict && w.conflict.text === text && w.conflict.res === res
-          ? w.conflict
-          : { text, res };
-  const counted = num(r.c?.t) ?? w.counted,
-    nota = detail ? (num(r.nV?.v) ?? w.nota) : w.nota;
+  const conflict =
+    published(r) || !hasConflict(r) || drawn
+      ? null
+      : w.conflict && w.conflict.text === text && w.conflict.res === res
+        ? w.conflict
+        : { text, res };
+  const nota = detail ? (num(r.nV?.v) ?? w.nota) : known.nota;
   const next: CWil = {
     ...w,
     seats: place(r.m) ?? w.seats,
@@ -165,8 +220,13 @@ function applyRow(w: CWil, r: CWilRow, detail: boolean, winners: boolean): CWil 
     published: published(r),
     cands,
     nota,
-    notaP: detail ? (nota === w.nota && r.nV?.vP == null ? w.notaP : shareOf(r.nV?.vP)) : w.notaP,
-    detail: detail || w.detail,
+    notaP: detail
+      ? nota === w.nota && noShare(r.nV?.vP)
+        ? w.notaP
+        : shareOf(r.nV?.vP)
+      : known.notaP,
+    detail: whole,
+    behind: older && !drop,
   };
   const leaders = countRace(next).top.map((c) => c.id);
   next.leaders = sameList(leaders, w.leaders) ? w.leaders : leaders;
@@ -181,7 +241,7 @@ function mergeCands(cands: CCand[], rows: CCandRow[]): CCand[] {
         c = by.get(id),
         v = num(r.v) ?? c?.v ?? 0,
         rank = place(r.p) ?? c?.rank ?? 0,
-        vP = r.vP == null && c && c.v === v ? c.vP : shareOf(r.vP);
+        vP = noShare(r.vP) && c && c.v === v ? c.vP : shareOf(r.vP);
       if (c) return c.v === v && c.rank === rank && c.vP === vP ? c : { ...c, v, rank, vP };
       const nm = cleanText(r.c.n);
       return {

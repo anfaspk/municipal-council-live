@@ -111,7 +111,7 @@
   width: 40px;
   height: 40px;
   border-radius: $r-14;
-  color: var(--rg-lite);
+  color: var(--rg-ink);
   background: linear-gradient(
     150deg,
     color-mix(in srgb, var(--rg) 30%, transparent),
@@ -133,11 +133,11 @@
   margin-inline-end: auto;
 }
 .tv-ih-w .mj-micro {
-  color: var(--rg-lite);
+  color: var(--rg-ink);
 }
 .tv-ih-w b {
   font: 700 #{$fs-30}/ 1.1 var(--font-arabic);
-  text-shadow: 0 0 32px color-mix(in srgb, var(--rg) 40%, transparent);
+  text-shadow: 0 0 32px color-mix(in srgb, var(--rg-halo) 40%, transparent);
   @include mixins.ellipsis;
 }
 .tv-ih-top .mj-chip {
@@ -213,7 +213,7 @@
   background: linear-gradient(
     180deg,
     var(--ink) 30%,
-    color-mix(in srgb, var(--rg) 80%, var(--ink))
+    color-mix(in srgb, var(--rg-end) 80%, var(--ink))
   );
   background-clip: text;
   color: transparent;
@@ -222,7 +222,7 @@
   padding: $sp-3 $sp-8;
   border-radius: var(--radius-pill);
   font: 700 #{$fs-14}/ 1 var(--font-sans);
-  color: var(--rg-lite);
+  color: var(--rg-ink);
   background: color-mix(in srgb, var(--rg) 16%, transparent);
 }
 .tv-seats.dense .tv-seat {
@@ -266,7 +266,7 @@
   border-radius: var(--radius-pill);
   font: 700 #{$fs-12}/ 1 var(--font-sans);
   color: var(--canvas-0);
-  background: linear-gradient(180deg, var(--rg-lite), var(--rg));
+  background: var(--rg-chip);
   box-shadow: 0 4px 14px -4px var(--rg);
 }
 .tv-ih-badge svg {
@@ -294,7 +294,7 @@
   );
 }
 .tv-ih-head .mj-micro {
-  color: var(--rg-lite);
+  color: var(--rg-ink);
 }
 .tv-ih-wait {
   display: flex;

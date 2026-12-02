@@ -9,8 +9,7 @@
       <span class="rs-lead"><svg [mjIcon]="'crown'"></svg>{{ (c.seat <= 2 ? 'resSeat' + c.seat : 'resSeat') | t: { n: c.seat } }}@if
         (drawWins().includes(c.id)) {<em class="rs-drawn">{{ 'resDrawn' | t }}</em>}</span>
       <b class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
-      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="1400" countGroup="rs"></b>@if
-        (c.share !== null) {<span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span>}</div>
+      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="1400" countGroup="rs"></b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
       @if (c.mo; as m) {
       <div class="rs-mo">
         <svg class="rs-spark" viewBox="0 0 168 40" width="168" height="40" aria-hidden="true">
@@ -33,9 +32,8 @@
     <div class="rs-hi">
       <span class="rs-lead">{{ 'resSeat' | t: { n: nx.rank } }}</span>
       <b class="rs-nm" lang="ar" [mjFitLine]="nx.name">{{ nx.name }}</b>
-      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="nx.v" [countDuration]="1400" countGroup="rs"></b>@if
-        (nx.share !== null) {<span class="rs-sh mj-num"><bdi>{{ nx.share | share }}</bdi></span>}</div>
-      <span class="rs-need mj-num">{{ 'resNeed' | t: { n: (nx.need | fmt), s: r.seats } }}@if (nx.trend; as tr) {<em
+      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="nx.v" [countDuration]="1400" countGroup="rs"></b><span class="rs-sh mj-num"><bdi>{{ nx.share | share }}</bdi></span></div>
+      <span class="rs-need mj-num">@if (nx.need !== null) { {{ 'resNeed' | t: { n: (nx.need - 1 | fmt), s: r.seats } }} }@if (nx.trend; as tr) {<em
           [class]="tr.closing ? 'in' : 'out'">{{ (tr.closing ? 'resClosing' : 'resWidening') | t: { n: (tr.n | fmt), m:
           tr.min } }}</em>}</span>
     </div>
@@ -54,8 +52,7 @@
     <div class="rs-row" [attr.data-id]="c.id" [style.--d]="c.d" [style.--w]="c.w">
       <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span><span class="rs-av sm" mjRaceAv
         [cand]="c"></span>&ngsp;
-      <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span><span class="rs-fig"><b class="mj-num rs-val">{{ c.v | fmt }}</b>@if
-        (c.share !== null) {<span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span>}</span>
+      <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span><span class="rs-fig"><b class="mj-num rs-val">{{ c.v | fmt }}</b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></span>
     </div>
     }
     <ng-content />

@@ -54,6 +54,7 @@ export const LRM = '\u200E';
 const percent = (n: string): string => (lang() === 'ar' ? shape(n) + '٪' + ALM : n + '%');
 export const pctNum = (x: number): string => shape(two(cutOf(x)));
 export const pct = (x: number): string => percent(pctNum(x));
+export const pctWhole = (x: number): string => shape(String(Math.trunc(cutOf(x) / 100)));
 export const pctOf = (part: number, whole: number): string =>
   percent(two(hundredthsOf(part, whole)));
 export const pts = (x: number): string => {
@@ -61,9 +62,9 @@ export const pts = (x: number): string => {
   return shape((h < 0 ? '' : '+') + two(h));
 };
 export function sharePct(x: number | string | null | undefined): string {
-  if (x === null || x === undefined || x === '') return '';
+  if (x === null || x === undefined || x === '') return '—';
   const m = /^(\d+)(?:\.(\d+))?$/.exec(typeof x === 'number' ? String(x) : x.trim());
-  if (!m) return typeof x === 'number' ? pct(x) : '';
+  if (!m) return typeof x === 'number' && Number.isFinite(x) ? pct(x) : '—';
   const d = ((m[2] ?? '') + '00').slice(0, 2);
   return percent(String(+m[1]!) + (d === '00' ? '' : '.' + d));
 }

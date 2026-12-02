@@ -83,7 +83,7 @@
 }
 @keyframes wf-fx-in-name {
   from {
-    transform: translate3d(48px, 0, 0);
+    transform: translate3d(calc(var(--flip) * -48px), 0, 0);
     opacity: 0;
   }
 }

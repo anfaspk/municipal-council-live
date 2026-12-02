@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { ct } from '../../core/i18n/count-strings';
 import { CountStore } from '../../data/count.store';
-import { CEvent, CGov, countGov, CWil, govTied } from '../../domain/count/count';
+import { CEvent, CGov, countGov, CWil, govTied, leftOf } from '../../domain/count/count';
 import { fmt, pct, pctOf } from '../../domain/format';
 import { FrameLoop } from '../../shared/motion/frame-loop.service';
 import { restartAnimation } from '../../shared/motion/restart-animation';
@@ -22,7 +22,7 @@ export interface LiveHost {
   stage(): CountStage;
   still(): boolean;
   instant(): boolean;
-  govPanel(face: Face, w: CWil): void;
+  govPanel(face: Face, gv: CGov, w?: CWil): void;
   detectChanges(): void;
   manualHold(): void;
   goGovUser(id: string): void;
@@ -35,18 +35,16 @@ export class WallLive {
 
   countUps(face: Element): void {
     if (this.h.instant()) return;
-    face
-      .querySelectorAll('[data-cu]')
-      .forEach((e) =>
-        countUp(this.h.frames, e, +e.getAttribute('data-cu')!, { dur: 1500, scope: 'wall' }),
+    const up = (attr: string, dur: number, format: (v: number) => string) =>
+      face.querySelectorAll(`[${attr}]`).forEach((e) =>
+        countUp(this.h.frames, e, 1, {
+          dur,
+          format: (k) => format(k * Number(e.getAttribute(attr))),
+          scope: 'wall',
+        }),
       );
-    face.querySelectorAll('[data-pct]').forEach((e) =>
-      countUp(this.h.frames, e, +e.getAttribute('data-pct')!, {
-        dur: 1700,
-        format: (v) => pct(v),
-        scope: 'wall',
-      }),
-    );
+    up('data-cu', 1500, fmt);
+    up('data-pct', 1700, pct);
   }
   wireNat(face: Face): void {
     face.querySelectorAll('.cx-gr').forEach((b) => {
@@ -110,70 +108,57 @@ export class WallLive {
     const f = this.h.faces.current(),
       { feed, state } = this.h;
     if (!f || state.mode !== 'nat' || !f.querySelector('.cx-natp')) return;
-    const n = feed.national();
+    const n = feed.national(),
+      num = (known: boolean, v: string) => (known ? v : '—');
     const set = (s: string, v: string) => {
       const e = f.querySelector(s);
-      if (e) e.textContent = v;
+      if (e) e.textContent = num(n.known, v);
     };
     set('.cx-xc', fmt(n.counted));
-    set('.cx-xl', fmt(n.cast - n.counted));
-    set('.cx-xp', pct(n.p));
+    set('.cx-xl', fmt(leftOf(n)));
+    set('.cx-xp', pctOf(n.counted, n.cast));
+    f.querySelector('.cx-xpp')?.setAttribute('data-pct', String(n.p));
     set('.cx-xpp', pct(n.p));
-    set('.cx-nd', ct('cxDeclN', { d: n.decl, t: n.wil }));
-    set('.cx-gs .cx-st.l em', ct('cOfCast', { v: fmt(n.cast) }));
     set('.cx-gs .cx-st.m b', fmt(n.m));
     set('.cx-gs .cx-st.m em', pctOf(n.m, n.cast));
     set('.cx-gs .cx-st.f b', fmt(n.f));
     set('.cx-gs .cx-st.f em', pctOf(n.f, n.cast));
-    (gid ? [gid] : feed.govs.map((g) => g.id)).forEach((id) => {
-      const row = f.querySelector<HTMLElement>('.cx-gr[data-g="' + id + '"]'),
-        gv = feed.gov(id);
-      if (!row || !gv) return;
-      const s = countGov(gv);
+    const of = f.querySelector('.cx-gs .cx-st.l em');
+    if (of) of.textContent = ct('cOfCast', { v: num(n.known, fmt(n.cast)) });
+    feed.govs.forEach((gv) => {
+      const row = f.querySelector<HTMLElement>('.cx-gr[data-g="' + gv.id + '"]');
+      if (!row) return;
+      const s = countGov(gv, true),
+        cell = (q: string, v: string) => (row.querySelector(q)!.textContent = num(s.known, v)),
+        upd = gv.id === gid;
       row.className =
         'cx-w cx-gr ' +
         (s.decl === s.n ? 'decl' : s.counted ? 'count' : 'await') +
-        (state.natHot === id ? ' hot' : '') +
+        (state.natHot === gv.id ? ' hot' : '') +
         (govTied(gv) ? ' tie' : '') +
-        (gid ? ' upd' : '');
-      row.querySelector('.pc')!.textContent = pct(s.p);
+        (upd || row.classList.contains('upd') ? ' upd' : '');
+      cell('.pc', pct(s.p));
       row.querySelector<HTMLElement>('.pg i')!.style.width = f1(s.p) + '%';
-      row.querySelector('.n.c')!.textContent = fmt(s.counted);
-      row.querySelector('.n.l')!.textContent = fmt(s.cast - s.counted);
-      const g = gv.wil.reduce((a, w) => ({ m: a.m + w.m, f: a.f + w.f }), { m: 0, f: 0 });
-      row.querySelector('.n.m')!.textContent = fmt(g.m);
-      row.querySelector('.n.f')!.textContent = fmt(g.f);
-      if (gid) setTimeout(() => row.classList.remove('upd'), 1200);
+      cell('.n.c', fmt(s.counted));
+      cell('.n.l', fmt(leftOf(s)));
+      cell('.n.m', fmt(s.m));
+      cell('.n.f', fmt(s.f));
+      if (upd) setTimeout(() => row.classList.remove('upd'), 1200);
     });
   }
-  govLive(gv: CGov, w: CWil): void {
+  govLive(gv: CGov, w?: CWil): void {
     const f = this.h.faces.current();
     if (!f || !f.querySelector('.cx-gov')) return;
-    const row = f.querySelector<HTMLElement>('.cx-w[data-w="' + cssEscape(w.n) + '"]');
-    if (row) {
-      const p = w.cast ? (w.counted / w.cast) * 100 : 0;
+    this.h.govPanel(f, gv, w);
+    this.h.detectChanges();
+    (w ? [w] : gv.wil).forEach((x) => {
+      const row = f.querySelector<HTMLElement>('.cx-w[data-w="' + cssEscape(x.n) + '"]');
+      if (!row) return;
+      const has = (c: string) => (row.classList.contains(c) ? ' ' + c : '');
       row.className =
-        'cx-w ' +
-        w.st +
-        ' upd' +
-        (w.conflict ? ' tie' : '') +
-        (row.classList.contains('was') ? ' was' : '');
-      this.h.govPanel(f, w);
-      this.h.detectChanges();
-      row.querySelector('.pc')!.textContent = pct(p);
-      row.querySelector<HTMLElement>('.pg i')!.style.width = f1(p) + '%';
-      row.querySelector('.n.c')!.textContent = fmt(w.counted);
-      row.querySelector('.n.l')!.textContent = fmt(w.cast - w.counted);
-      setTimeout(() => row.classList.remove('upd'), 1200);
-    }
-    const s = countGov(gv),
-      set = (q2: string, v: string) => {
-        const e = f.querySelector(q2);
-        if (e) e.textContent = v;
-      };
-    set('.cx-gc', fmt(s.counted));
-    set('.cx-gl', fmt(s.cast - s.counted));
-    set('.cx-gp', pct(s.p));
+        'cx-w ' + x.st + (w ? ' upd' : has('upd')) + (x.conflict ? ' tie' : '') + has('was');
+      if (w) setTimeout(() => row.classList.remove('upd'), 1200);
+    });
   }
 }
 

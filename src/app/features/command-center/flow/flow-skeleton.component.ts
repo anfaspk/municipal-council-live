@@ -30,7 +30,7 @@ import { dirOf, lang } from '../../../domain/locale';
     <div class="fl-sk-in" inert>
       <div mjAppbar [heading]="heading" [sub]="sub" [theme]="theme()" [bare]="true"></div>
       <main class="fl-sk-feed">
-        <section class="fl-sk-card fl-sk-hero"><i class="fl-sk ring"></i><i class="fl-sk line"></i><i class="fl-sk chip"></i></section>
+        <section class="fl-sk-card fl-sk-hero"><i class="fl-sk ring"></i><p class="fl-sk-say"><span>{{ say }}</span></p><i class="fl-sk chip"></i></section>
         <div class="fl-sk-tiles"><i class="fl-sk tile"></i><i class="fl-sk tile"></i><i class="fl-sk tile"></i></div>
         <section class="fl-sk-card fl-sk-list">
           @for (r of rows; track r) {<div class="fl-sk-row"><i class="fl-sk dot"></i><i class="fl-sk bar"></i><i class="fl-sk val"></i></div>}
@@ -47,6 +47,7 @@ export class FlowSkeletonComponent {
   protected readonly heading = t('title').split(' · ')[0] ?? t('title');
   protected readonly sub = fl('flSub');
   protected readonly busy = fl('flLoading');
+  protected readonly say = fl('flSay', { v: '\u2007'.repeat(7), r: '\u2007'.repeat(7) });
   protected readonly rows = [0, 1, 2, 3, 4];
   protected readonly tabs = [0, 1, 2, 3];
 }

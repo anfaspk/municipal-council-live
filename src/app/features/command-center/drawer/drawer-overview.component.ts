@@ -9,7 +9,7 @@ import {
 import { t } from '../../../core/i18n/i18n';
 import { pctOf, pctSign } from '../../../domain/format';
 import { hourLabels, turnoutCurve } from '../../../domain/stats/stats';
-import { band } from '../../../domain/stats/turnout';
+import { band, yetOf } from '../../../domain/stats/turnout';
 import { CountUpDirective } from '../../../shared/motion/count-up.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { sparkGeom } from '../../../shared/ui/marks';
@@ -18,7 +18,7 @@ import { uid } from '../../../shared/ui/uid';
 import { DrawerGenderComponent } from './drawer-gender.component';
 import { DrawerKpiComponent } from './drawer-kpi.component';
 import { barPos, DrawerWilRowComponent } from './drawer-wil-row.component';
-import { deltaText, dSort } from './drawer.model';
+import { byTurnout, deltaText } from './drawer.model';
 import { DrawerState } from './drawer.state';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
@@ -45,6 +45,7 @@ export class DrawerOverviewComponent {
   readonly more = output<void>();
   protected readonly ring = RING;
   protected readonly bar = barPos;
+  protected readonly yet = yetOf;
   protected readonly sparkId = uid('sp');
   private readonly drawer = inject(DrawerState);
 
@@ -66,8 +67,8 @@ export class DrawerOverviewComponent {
       of: s.of,
       arc: ((RING.c * Math.min(100, tg)) / 100).toFixed(2) + ' ' + RING.c.toFixed(2),
       votedSub: pctOf(g.voted, n.voted) + ' ' + t('ofNat'),
-      yetSub: pctOf(g.reg - g.voted, g.reg) + ' ' + t('remainingWord'),
-      top: dSort(s.rows, 'turnout', (r) => r.name).slice(0, 3),
+      yetSub: pctOf(yetOf(g.reg, g.voted), g.reg) + ' ' + t('remainingWord'),
+      top: byTurnout(s.rows).slice(0, 3),
       count: s.rows.length,
       color: 'var(--rg)',
       spark: sparkGeom(curve.vals, 540, 92, { min: 0, max: Math.max(100, tg) }),

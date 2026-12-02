@@ -22,7 +22,7 @@ import { Gender } from '../tv-slide.model';
       </div>
     </div>
     <div class="tv-gbar"><i class="m" [style.--w]="g.widthM"></i><i class="f" [style.--w]="g.widthF"></i></div>
-    <div class="tv-gl"><span>{{ g.shareM | pct }}</span><span>{{ 100 - g.shareM | pct }}</span></div>
+    <div class="tv-gl"><span>{{ g.shareM | pct }}</span><span>{{ g.shareF | pct }}</span></div>
   `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

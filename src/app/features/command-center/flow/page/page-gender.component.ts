@@ -34,7 +34,7 @@ export class PageGenderComponent {
       return {
         sex,
         t: r.txt ?? '—',
-        of: fp('flPgOfN', { v: fmt(r.voted), r: r.reg > 0 ? fmt(r.reg) : '—' }),
+        of: fp('flPgOfN', { v: fmt(r.voted), r: r.reg ? fmt(r.reg) : '—' }),
       };
     }),
   );

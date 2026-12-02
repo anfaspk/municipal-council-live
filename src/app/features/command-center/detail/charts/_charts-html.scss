@@ -92,6 +92,17 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--band) 60%, transparent);
   }
 }
+.dt-ranked .dt-row.sel {
+  background: var(--row-lit);
+  box-shadow: inset 0 0 0 2px var(--gold);
+  cursor: default;
+}
+.dt-ranked .dt-row.sel .dt-nm {
+  color: var(--gold-ink);
+}
+.dt-ranked .dt-row.sel .dt-go {
+  visibility: hidden;
+}
 .dt-ranked .dt-row:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
@@ -184,11 +195,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  justify-content: center;
   gap: $sp-14;
   min-height: 0;
-  @include mixins.stage-touch {
-    overflow: hidden auto;
-  }
 }
 .dt-strip .dt-strip-bar {
   position: relative;
@@ -232,66 +241,4 @@
   color: var(--on-gold);
   font: 700 #{$fs-14}/ 34px var(--font-display);
   text-align: center;
-}
-.dt-strip .dt-strip-lists {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $sp-12;
-  min-height: 0;
-}
-.dt-strip .dt-sub {
-  margin: 0 0 $sp-6;
-  color: var(--ink-muted);
-  font: 600 #{$fs-12}/ 1.2 var(--font-sans);
-  @include mixins.arabic;
-}
-.dt-strip ol {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-4;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.dt-strip .dt-mini {
-  display: flex;
-  justify-content: space-between;
-  gap: $sp-8;
-  width: 100%;
-  padding: $sp-6 $sp-10;
-  border: 0;
-  border-radius: $r-10;
-  background: var(--glass-fill);
-  color: var(--ink);
-  font: 500 #{$fs-13}/ 1.3 var(--font-sans);
-  @include mixins.arabic;
-  text-align: start;
-  cursor: pointer;
-  @include mixins.hit-min;
-  @include mixins.stage-touch {
-    min-block-size: var(--hit);
-  }
-}
-.dt-strip .dt-mini span {
-  @include mixins.ellipsis;
-}
-@include mixins.hover {
-  .dt-strip .dt-mini:hover {
-    background: var(--glass-fill-strong);
-  }
-}
-.dt-strip .dt-mini:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-}
-.dt-strip .dt-mini b {
-  color: var(--gold-ink);
-  font-family: var(--font-display);
-}
-.dt-strip .best .dt-sub {
-  color: var(--stat-voted);
-}
-.dt-strip .worst .dt-sub {
-  color: var(--stat-pending);
 }

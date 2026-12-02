@@ -1,4 +1,5 @@
 import { AcceptLink } from '../../domain/conflict/accept';
+import { CmpRequest, CmpResp } from '../../domain/compare/compare';
 import { ConflictInfoResp } from '../../domain/conflict/conflict';
 import { CountOverallResp, CountRegionResp, CountWilayatResp } from '../../domain/count/count';
 import { InterimResp } from '../../domain/interim/interim';
@@ -55,5 +56,9 @@ export const endpoints = {
   winners: (regionId: number, wilayatId: number): Endpoint<WinnerResp> => ({
     path: 'result/get/winner',
     body: { regionId, wilayatId },
+  }),
+  statsComparison: (body: CmpRequest): Endpoint<CmpResp> => ({
+    path: 'statistics/comparison',
+    body,
   }),
 };

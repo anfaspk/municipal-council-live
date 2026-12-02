@@ -31,7 +31,7 @@
   }
   .ix-age:not(.ix-ain) .ix-aspot {
     opacity: 0;
-    transform: translateX(calc(var(--top) * -100%)) scaleY(0);
+    transform: translateX(calc(var(--flip) * var(--top) * 100%)) scaleY(0);
     transition: none;
   }
   .ix-age:not(.ix-ain) .ix-aspot i {

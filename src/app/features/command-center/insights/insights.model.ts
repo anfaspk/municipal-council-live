@@ -6,22 +6,24 @@ import { Band, band, turnout } from '../../../domain/stats/turnout';
 
 export interface Scope {
   g: Gov | null;
-  total: number;
   m: number;
   f: number;
   hours: Hour[];
-
   ages?: Age | null;
 }
 
 export const HOURS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-
+function hoursShown(hours: readonly Hour[]): number[] {
+  const voted = hours.filter((x) => x.m || x.f).map((x) => x.h),
+    from = Math.min(HOURS[0]!, ...voted),
+    to = Math.max(HOURS[HOURS.length - 1]!, ...voted);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+}
 export const WILAYAT_SHOWN = 6;
 const hourLabel = (h: number) => hourStr(h);
 const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
-
-const perHour = (hours: Hour[], k: 'm' | 'f') =>
-  HOURS.map((h) => {
+const perHour = (rows: number[], hours: Hour[], k: 'm' | 'f') =>
+  rows.map((h) => {
     const x = hours.find((y) => y.h === h);
     return x ? x[k] : 0;
   });
@@ -38,38 +40,46 @@ export interface GenRow {
 export interface GenView {
   m: number;
   f: number;
-
   mPeak: string;
   fPeak: string;
-
-  ms: number;
+  ms: number | null;
+  fs: number | null;
   gap: string;
   rows: GenRow[];
 }
 
 export function genView(s: Scope): GenView {
-  const mh = perHour(s.hours, 'm'),
-    fh = perHour(s.hours, 'f');
-
+  const shown = hoursShown(s.hours),
+    mh = perHour(shown, s.hours, 'm'),
+    fh = perHour(shown, s.hours, 'f');
   const mx = Math.max(1, Math.max(...mh), Math.max(...fh)),
-    pm = mh.indexOf(Math.max(...mh)),
-    pf = fh.indexOf(Math.max(...fh));
-  const ms = s.total ? (s.m / s.total) * 100 : 50,
-    gap = ms - (100 - ms);
+    at = (a: number[]) => (Math.max(...a) > 0 ? a.indexOf(Math.max(...a)) : -1),
+    pm = at(mh),
+    pf = at(fh),
+    peak = (i: number) => t('peak') + ' ' + (i < 0 ? '—' : hourLabel(shown[i]!));
+  const both = s.m + s.f,
+    ms = both ? (s.m / both) * 100 : null,
+    gap = ms === null ? null : ms - (100 - ms),
+    gapText = gap === null ? null : pctNum(Math.abs(gap));
   return {
     m: s.m,
     f: s.f,
-    mPeak: t('peak') + ' ' + hourLabel(HOURS[pm]!),
-    fPeak: t('peak') + ' ' + hourLabel(HOURS[pf]!),
+    mPeak: peak(pm),
+    fPeak: peak(pf),
     ms,
+    fs: ms === null ? null : 100 - ms,
     gap:
-      t('gap') +
-      ' ' +
-      (gap >= 0 ? '+' : '−') +
-      pctNum(Math.abs(gap)) +
-      ' ' +
-      t(gap >= 0 ? 'male' : 'female'),
-    rows: HOURS.map((h, i) => {
+      gap === null || gapText === null
+        ? '—'
+        : gapText === pctNum(0)
+          ? t('gap') + ' ' + gapText
+          : t('gap') +
+            ' ' +
+            (gap >= 0 ? '+' : '−') +
+            gapText +
+            ' ' +
+            t(gap >= 0 ? 'male' : 'female'),
+    rows: shown.map((h, i) => {
       const m = mh[i]!,
         f = fh[i]!;
       return {
@@ -97,7 +107,6 @@ export interface WilRank {
 export interface WilView {
   ref: number;
   refLabel: string;
-
   rows: (WilRank | null)[];
 }
 
@@ -144,12 +153,10 @@ export function agesOf(govs: readonly Gov[]): Age | null {
 
 export interface AgeCol {
   label: string;
-
   m: string;
   f: string;
   km: number;
   kf: number;
-
   share: string;
   ks: number;
   top: boolean;
@@ -157,9 +164,7 @@ export interface AgeCol {
 }
 export interface AgeView {
   cols: AgeCol[];
-
   ticks: string[];
-
   top: number;
   head: string;
 }
@@ -180,7 +185,6 @@ export function ageView(s: Scope): AgeView {
     max = peak > 0 ? axisTop(peak) : 1,
     k = (x: number | null) => (x === null ? 0 : Math.min(1, x / max)),
     dash = (n: number | null) => (n === null ? '—' : fmt(n));
-
   let top = -1;
   if (all > 0) rows.forEach((r, i) => (top < 0 || vOf(r)! > vOf(rows[top]!)! ? (top = i) : 0));
   const topV = top < 0 ? 0 : vOf(rows[top]!)!;

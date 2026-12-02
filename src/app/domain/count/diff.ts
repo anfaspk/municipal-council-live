@@ -43,7 +43,7 @@ export function diffCount(
       const top = countRace(w).top,
         inC = top.find((c) => p.leaders.indexOf(c.id) < 0),
         outId = p.leaders.find((x) => w.leaders.indexOf(x) < 0);
-      const outC = w.cands.find((c) => c.id === outId);
+      const outC = [...w.cands, ...p.cands].find((c) => c.id === outId);
       if (inC && outC) out.push({ type: 'lead', gov, w, inC, outC });
     }
     if (w.st === 'decl' && p.st !== 'decl') {

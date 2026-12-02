@@ -27,12 +27,12 @@ import { GenView } from './insights.model';
       </div>
       <div class="ix-gmid">
         <div class="ix-gmeter">
-          <i class="m" [style.flex-grow]="v.ms"></i><i class="f" [style.flex-grow]="100 - v.ms"></i>
+          <i class="m" [style.flex-grow]="v.ms ?? 0"></i><i class="f" [style.flex-grow]="v.fs ?? 0"></i>
         </div>
         <div class="ix-gpc">
           <span class="m mj-num">{{ v.ms | pct }}</span
           ><span class="mj-chip sm ix-gap">{{ v.gap }}</span
-          ><span class="f mj-num">{{ 100 - v.ms | pct }}</span>
+          ><span class="f mj-num">{{ v.fs | pct }}</span>
         </div>
       </div>
       <div class="ix-gs f">

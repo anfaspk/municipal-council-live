@@ -43,7 +43,7 @@
       </svg>
       <div class="dw-rr">
         <span class="mj-micro">{{ 'rank' | t }}</span
-        ><b class="mj-num">#{{ v.rank | digits }}</b
+        ><b class="mj-num">{{ v.rank | digits }}</b
         ><span class="of mj-num">/ {{ v.of | digits }}</span>
       </div>
     </div>
@@ -70,7 +70,7 @@
     <div
       class="dw-k yet"
       [label]="'yetToVote' | t"
-      [value]="v.g.reg - v.g.voted"
+      [value]="yet(v.g.reg, v.g.voted)"
       [sub]="v.yetSub"
       [live]="true"
       [group]="'ov'"

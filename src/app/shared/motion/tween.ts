@@ -45,7 +45,7 @@ export function tween(
 
 export function countUp(
   frames: FrameLoop,
-  el: Element,
+  el: Node,
   to: number,
   o: { from?: number; dur?: number; format?: (v: number) => string; scope?: FrameScope } = {},
 ): FrameHandle {

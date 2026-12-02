@@ -62,7 +62,7 @@ export function tieOf(
       acks: info?.acks ?? NO_ACKS,
       rounds: info ? { n: info.rounds, max: info.maxRounds, open: info.roundOpen } : null,
       kind: w.conflict?.text ? tieKind(w.conflict.text, w.seats) : null,
-      tied: r.tied.length >= 2 ? r.tied.map(rc) : [],
+      tied: w.detail && r.tied.length >= 2 ? r.tied.map(rc) : [],
       held: r.top.map((c, k) => ({ cand: rc(c), seat: k + 1 })),
       votes: r.tied[0]?.v ?? null,
       draw: null,
@@ -71,10 +71,11 @@ export function tieOf(
   }
   const api = draws.get(w.id),
     d = api ?? drawFromCount(w),
-    ids = d?.tied ?? [],
+    ids = d?.tied ?? (w.detail ? r.tied.map((c) => c.id) : []),
     tied = ids.flatMap((id) => w.cands.filter((c) => c.id === id)).map(rc),
     shown = tied.map((c) => c.id),
-    ok = !!d && tied.length >= 2 && d.wins.length > 0 && d.wins.every((x) => shown.includes(x.id));
+    ok = !!d && tied.length >= 2 && d.wins.length > 0 && d.wins.every((x) => shown.includes(x.id)),
+    line = d || w.detail ? -1 : (r.top[r.top.length - 1]?.v ?? -1);
   return {
     ...base,
     state: 'drawn',
@@ -82,7 +83,7 @@ export function tieOf(
     tied: tied.length >= 2 ? tied : [],
     held: r.top
       .map((c, k) => ({ c, seat: k + 1 }))
-      .filter((x) => !ids.includes(x.c.id))
+      .filter((x) => !ids.includes(x.c.id) && x.c.v > line)
       .map((x) => ({ cand: rc(x.c), seat: x.seat })),
     votes: d?.votes ?? null,
     draw: ok ? d : null,

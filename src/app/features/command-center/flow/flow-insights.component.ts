@@ -53,7 +53,7 @@ export class FlowInsightsComponent {
   private readonly wilCard = viewChild.required<ElementRef<HTMLElement>>('wilCard');
   private readonly scope = computed((): Scope => {
     const n = this.stats.national();
-    return { g: null, total: n.voted, m: n.votedM, f: n.votedF, hours: n.hours };
+    return { g: null, m: n.votedM, f: n.votedF, hours: n.hours };
   });
   protected readonly gen = computed(() => genView(this.scope()));
   protected readonly genRows = computed(() => {

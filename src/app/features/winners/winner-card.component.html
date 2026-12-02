@@ -47,12 +47,10 @@
         }
         <small>{{ 'wnVotes' | wnT }}</small></span
       >
-      @if (share()) {
-        <span class="wn-share" [attr.data-fig]="'win.' + cand().id + '.share'"
-          ><b>{{ share() }}</b
-          ><small>{{ 'wnShare' | wnT }}</small></span
-        >
-      }
+      <span class="wn-share" [attr.data-fig]="'win.' + cand().id + '.share'"
+        ><b>{{ share() }}</b
+        ><small>{{ 'wnShare' | wnT }}</small></span
+      >
     </p>
     @if (part() !== null) {
       <i class="wn-part" aria-hidden="true" [style.--w]="part()"></i>

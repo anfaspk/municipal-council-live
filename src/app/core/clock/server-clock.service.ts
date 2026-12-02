@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { ApiClient } from '../api/api-client';
 import { endpoints } from '../api/endpoints';
+import { setPhotoBases } from '../../domain/photo-base';
 import { log } from '../log/log';
 import { PollScheduler } from '../poll/poll-scheduler';
 import { parseOman } from './oman-time';
@@ -105,6 +106,7 @@ export class ServerClock {
       this.dRS.set(refreshMs(d.dRS));
       this.sRS.set(refreshMs(d.sRS));
       this.cRS.set(refreshMs(d.cRS));
+      setPhotoBases(d.cIB, d.cCB);
       this.clock.set(performance.now());
       this.start.set(start);
       this.end.set(opt(d.gVF));

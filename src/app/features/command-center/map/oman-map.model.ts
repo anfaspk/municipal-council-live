@@ -3,8 +3,6 @@ import { Box, Pt } from '../../../domain/geo/shapes';
 import { Gov } from '../../../domain/stats/stats';
 import { Band } from '../../../domain/stats/turnout';
 
-
-export const SIDE_LAYERS = 7;
 export const LABEL_OFFSET: Readonly<Record<string, readonly [number, number]>> = {
   3: [84, 0],
   2: [-96, -56],
@@ -33,8 +31,11 @@ export const wilPoints = (g: Gov): WilPoint[] =>
   g.wils.map((r) => ({ id: r.id, name: r.name, t: r.reg ? (r.voted / r.reg) * 100 : 0 }));
 
 export const regionFill = (id: string): string => 'var(--gov-' + id + ')';
-export const sideFill = (fill: string, last: boolean): string =>
-  'color-mix(in oklab, ' + fill + ' ' + (last ? 70 : 52) + '%, #02040c)';
+/* The walls' colours, shade 0 (facing the light) to 5 (facing away): the region's own
+   colour toward the night ink. */
+const WALL_MIX = [76, 68, 60, 52, 44, 36] as const;
+export const wallFill = (fill: string, shade: number): string =>
+  'color-mix(in oklab, ' + fill + ' ' + (WALL_MIX[shade] ?? 47) + '%, #02040c)';
 
 const state = (hot: boolean, pinned: boolean): string =>
   (hot ? ' is-hot' : '') + (pinned ? ' is-pinned' : '');

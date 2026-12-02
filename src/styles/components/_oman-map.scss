@@ -72,6 +72,12 @@ html.mj-remote .mj-omap :focus-visible {
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
 }
+/* the side walls: a hairline in each wall's own colour closes the seams between quads */
+.mj-omap .rg .wall {
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
 .mj-omap .om-tex {
   pointer-events: none;
 }

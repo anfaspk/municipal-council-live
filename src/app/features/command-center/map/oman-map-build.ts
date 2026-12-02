@@ -4,14 +4,21 @@ import { pathRings, Pt } from '../../../domain/geo/shapes';
 import { Gov } from '../../../domain/stats/stats';
 import { setMarkup, svgEl as el } from '../../../shared/ui/markup';
 import { mapDefs } from './oman-map-defs';
-import { LABEL_OFFSET, regionFill, sideFill, SIDE_LAYERS } from './oman-map.model';
+import { LABEL_OFFSET, regionFill, wallFill } from './oman-map.model';
+import { wallRuns } from './oman-map-walls';
 
+/** One path of side walls and its quads' base edges (see oman-map-walls.ts). */
+export interface MapWall {
+  el: SVGElement;
+  e: number[];
+}
 export interface MapNode {
   h?: number;
   ax: number;
   ay: number;
   g: SVGElement;
-  sides: SVGElement[];
+  walls: SVGElement;
+  wall: MapWall[];
   top: SVGElement;
   act: SVGElement;
   edge: SVGElement;
@@ -65,8 +72,14 @@ export function buildMap(
   order.forEach((g) => {
     const grp = el('g', { class: 'rg', tabindex: 0, role: 'button', 'data-id': g.id }, gReg);
     const shape = { href: ref(g.id) };
-    const sides: SVGElement[] = [];
-    for (let s = 0; s < SIDE_LAYERS; s++) sides.push(el('use', { ...shape, class: 'side' }, grp));
+    const rs = pathRings(GEO.g[g.id]!.d);
+    const fill = regionFill(g.id);
+    const walls = el('g', { class: 'walls' }, grp);
+    const wall = wallRuns(rs).map((r): MapWall => {
+      const w = el('path', { class: 'wall' }, walls);
+      w.style.fill = w.style.stroke = wallFill(fill, r.shade);
+      return { el: w, e: r.e };
+    });
     const top = el('use', { ...shape, class: 'top' }, grp);
     const act = el('g', { class: 'act', 'clip-path': url('c-' + g.id) }, grp);
     const edge = el('use', { ...shape, class: 'edge' }, grp);
@@ -80,21 +93,17 @@ export function buildMap(
     nm.className = 'nm';
     lab.append(nm, pc);
     labels.appendChild(lab);
-    const fill = regionFill(g.id);
-    sides.forEach((s, i) => {
-      s.style.fill = sideFill(fill, i === SIDE_LAYERS - 1);
-    });
     top.style.fill = fill;
     top.style.fillOpacity = '1.00';
     grp.style.setProperty('--rg', fill);
     lab.style.setProperty('--rg', fill);
-    const rs = pathRings(GEO.g[g.id]!.d);
     const raised = [top, edge, act, hit];
     nodes[g.id] = {
       ax: 0,
       ay: 0,
       g: grp,
-      sides,
+      walls,
+      wall,
       top,
       act,
       edge,

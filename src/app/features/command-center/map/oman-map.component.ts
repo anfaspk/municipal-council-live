@@ -30,6 +30,7 @@ import { MapSparks } from './oman-map-sparks';
 import { MapWilayat } from './oman-map-wilayat';
 import { buildMap, MapDom, MapNode } from './oman-map-build';
 import { MapExtrusion } from './oman-map-motion';
+import { wallPath } from './oman-map-walls';
 import { MapLabels } from './oman-map-labels';
 import { arrange, hoverWiring } from './oman-map-dom';
 import * as M from './oman-map.model';
@@ -208,13 +209,9 @@ export class OmanMapComponent implements AfterViewInit {
       n.ay = c[1] + off[1] - h;
       if (h === n.h) return;
       if (n.h === undefined || h > 0.4 !== n.h > 0.4)
-        n.sides.forEach((s) => {
-          s.style.opacity = h > 0.4 ? '1' : '0';
-        });
+        n.walls.style.display = h > 0.4 ? '' : 'none';
       n.h = h;
-      n.sides.forEach((s, i) =>
-        s.setAttribute('transform', 'translate(0 ' + ((-h * i) / M.SIDE_LAYERS).toFixed(2) + ')'),
-      );
+      if (h > 0.4) for (const w of n.wall) w.el.setAttribute('d', wallPath(w.e, h));
       const top = 'translate(0 ' + (-h).toFixed(2) + ')';
       for (const e of n.raised) e.setAttribute('transform', top);
       if (n.lead) n.lead.setAttribute('d', M.leadPath(c, h, n.ax, n.ay));

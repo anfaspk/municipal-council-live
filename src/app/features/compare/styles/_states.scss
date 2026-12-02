@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: reduce) {
+  .cmp-root
+    :is(
+      .cmp-el-card,
+      .cmp-card,
+      .cmp-table tbody tr,
+      .cmp-line,
+      .cmp-area,
+      .cmp-acol i,
+      .cmp-gt i,
+      .cmp-vbar .reg
+    ),
+  .cmp-split i,
+  .cmp-skel i {
+    animation: none;
+  }
+}
+:where([data-fx='lite']) .cmp-root :is(.cmp-el-card, .cmp-card, .cmp-table tbody tr) {
+  animation: none;
+}
+:where([data-fx='lite']) .cmp-glow {
+  display: none;
+}

@@ -1,0 +1,180 @@
+<div class="cmp-sky" aria-hidden="true"><i class="cmp-glow a"></i><i class="cmp-glow b"></i></div>
+<header class="cmp-top">
+  <img
+    class="cmp-logo night"
+    [src]="logos.moiDark"
+    [alt]="'moiLogoAlt' | cmpT"
+    decoding="async"
+    width="790"
+    height="875"
+  />
+  <img
+    class="cmp-logo day"
+    [src]="logos.moi"
+    [alt]="'moiLogoAlt' | cmpT"
+    decoding="async"
+    width="790"
+    height="875"
+  />
+  <i class="cmp-sep"></i>
+  <img
+    class="cmp-logo night"
+    [src]="logos.elDark"
+    [alt]="'elecLogoAlt' | cmpT"
+    decoding="async"
+    width="1000"
+    height="1082"
+  />
+  <img
+    class="cmp-logo day"
+    [src]="logos.el"
+    [alt]="'elecLogoAlt' | cmpT"
+    decoding="async"
+    width="1000"
+    height="1082"
+  />
+  <div class="cmp-ttl">
+    <h1>{{ 'cmpTitle' | cmpT }}</h1>
+    <span>{{ 'cmpSub' | cmpT }}</span>
+  </div>
+  <span class="cmp-gap"></span>
+  @if (store.stale() && store.updatedAt(); as at) {
+    <span class="cmp-chip stale" role="status"><i></i>{{ 'cmpStale' | cmpT: { t: at } }}</span>
+  }
+  <button mjLang class="mj-btn cmp-lang"></button>
+  @if (full.offered()) {
+    <button
+      type="button"
+      class="mj-btn icon cmp-btn"
+      [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | cmpT"
+      [title]="((full.on() ? 'fullOff' : 'full') | cmpT) + ' (F)'"
+      (click)="full.toggle()"
+    >
+      <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
+    </button>
+  }
+  <button
+    type="button"
+    class="mj-btn icon cmp-btn"
+    [attr.aria-label]="'close' | cmpT"
+    [title]="('close' | cmpT) + ' (Esc)'"
+    (click)="close()"
+  >
+    <svg [mjIcon]="'close'"></svg>
+  </button>
+</header>
+<div class="cmp-page">
+  <div class="cmp-bar">
+    <nav class="cmp-crumbs" [attr.aria-label]="'cmpPlace' | cmpT">
+      @if (gov() !== null) {
+        <button
+          type="button"
+          class="cmp-up"
+          [title]="('cmpBack' | cmpT) + ' (Esc)'"
+          [attr.aria-label]="'cmpBack' | cmpT"
+          (click)="up()"
+        >
+          <svg class="mj-turn" [mjIcon]="'next'"></svg>
+        </button>
+      }
+      <h2 class="cmp-place">{{ placeName() }}</h2>
+    </nav>
+    <label class="cmp-sel">
+      <span>{{ 'cmpGovPick' | cmpT }}</span>
+      <select (change)="pickGov(value($event))">
+        <option value="" [selected]="gov() === null">{{ 'cmpOman' | cmpT }}</option>
+        @for (g of govs; track g.id) {
+          <option [value]="g.id" [selected]="g.id === gov()">{{ g.name }}</option>
+        }
+      </select>
+    </label>
+    @if (gov() !== null) {
+      <label class="cmp-sel">
+        <span>{{ 'cmpWilPick' | cmpT }}</span>
+        <select (change)="pickWil(value($event))">
+          <option value="" [selected]="wil() === null">{{ 'cmpAllWils' | cmpT }}</option>
+          @for (w of wils(); track w.id) {
+            <option [value]="w.id" [selected]="w.id === wil()">{{ w.name }}</option>
+          }
+        </select>
+      </label>
+    }
+    <span class="cmp-gap"></span>
+    @if (all().length) {
+      <div class="cmp-els" role="group" [attr.aria-label]="'cmpElections' | cmpT">
+        @for (e of all(); track e.code) {
+          <button
+            type="button"
+            class="cmp-el"
+            [class.off]="hidden().has(e.code)"
+            [style.--c]="'var(--cmp-e' + e.code.slice(2) + ')'"
+            [attr.aria-pressed]="!hidden().has(e.code)"
+            [title]="'cmpTerm' | cmpT: { n: e.code.slice(2) }"
+            (click)="toggle(e.code)"
+          >
+            <i></i>{{ e.year | digits }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+  @switch (store.load()) {
+    @case ('failed') {
+      <div class="cmp-msg" role="alert">
+        <p>{{ 'cmpFailed' | cmpT }}</p>
+        <button type="button" class="mj-btn cmp-retry" (click)="store.retry()">
+          {{ 'cmpRetry' | cmpT }}
+        </button>
+      </div>
+    }
+    @case ('ready') {
+      @if (!all().length) {
+        <div class="cmp-msg" role="status">
+          <p>{{ 'cmpEmpty' | cmpT }}</p>
+        </div>
+      } @else {
+        <div class="cmp-head">
+          <p class="cmp-lead">{{ headText() }}</p>
+          @if (bestText(); as b) {
+            <span class="cmp-best">{{ b }}</span>
+          }
+          @if (waitMc4()) {
+            <span class="cmp-wait"><i></i>{{ 'cmpMc4Wait' | cmpT: { y: 2026 } }}</span>
+          }
+        </div>
+        <section class="cmp-cards" cmpCards [views]="views()"></section>
+        <div class="cmp-grid" [class.solo]="!unitKind()">
+          <section
+            class="mj-glass cmp-card cmp-c-hours"
+            cmpHours
+            [els]="els()"
+            [mode]="mode()"
+            (modeChange)="mode.set($event)"
+          ></section>
+          <section class="mj-glass cmp-card cmp-c-gender" cmpGender [els]="els()"></section>
+          <section class="mj-glass cmp-card cmp-c-ages" cmpAges [els]="els()"></section>
+          @if (unitKind(); as k) {
+            <section
+              class="mj-glass cmp-card cmp-c-units"
+              cmpUnits
+              [kind]="k"
+              [els]="els()"
+              [rows]="rows()"
+              [sort]="sort()"
+              (sortChange)="sort.set($event)"
+              (open)="openUnit($event)"
+            ></section>
+          } @else {
+            <section class="mj-glass cmp-card cmp-c-units" cmpVolume [els]="els()"></section>
+          }
+        </div>
+      }
+    }
+    @default {
+      <div class="cmp-skel" role="status" [attr.aria-label]="'cmpLoading' | cmpT" aria-busy="true">
+        <i></i><i></i><i></i><i></i><i class="wide"></i><i class="tall"></i>
+      </div>
+    }
+  }
+</div>
+<p class="mj-sr" aria-live="polite">{{ say() }}</p>

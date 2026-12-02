@@ -1,0 +1,162 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.cmp-key {
+  display: flex;
+  gap: $sp-12;
+  font: 600 #{$fs-13}/ 1 var(--font-sans);
+}
+.cmp-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-4;
+}
+.cmp-key .m,
+.cmp-gb.m {
+  color: var(--male);
+}
+.cmp-key .f,
+.cmp-gb.f {
+  color: var(--female);
+}
+.cmp-key .mj-sex {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.cmp-gnd {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: $sp-6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden auto;
+}
+.cmp-gnd li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: $sp-4 $sp-12;
+  align-items: center;
+}
+.cmp-gy {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  font: 700 #{$fs-16}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.cmp-gy i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+.cmp-gbars {
+  display: grid;
+  gap: $sp-2;
+}
+.cmp-gb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: $sp-8;
+}
+.cmp-gb b {
+  font: 700 #{$fs-12}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.cmp-gt {
+  display: block;
+  block-size: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--hairline);
+  overflow: hidden;
+}
+.cmp-gt i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: currentcolor;
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  animation: cmp-grow-x $t-1000 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-80} + #{$t-300});
+}
+.cmp-gmeta {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-12;
+  font: 500 #{$fs-12}/ 1.3 var(--font-sans);
+  color: var(--ink-muted);
+}
+.cmp-gap-pill {
+  color: var(--ink);
+}
+.cmp-gnd li.none .cmp-empty {
+  margin: 0;
+}
+
+.cmp-ages {
+  flex: 1;
+  min-block-size: 120px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $sp-10;
+}
+.cmp-ag {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: $sp-6;
+  min-block-size: 0;
+}
+.cmp-acols {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: $sp-3;
+  min-block-size: 0;
+  padding-block-end: $sp-2;
+  border-block-end: 1px solid var(--hairline);
+}
+.cmp-acol {
+  flex: 1;
+  max-inline-size: 22px;
+  block-size: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.cmp-acol i {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: $r-4 $r-4 $r-1 $r-1;
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 45%, transparent));
+  transform: scaleY(var(--k));
+  transform-origin: 50% 100%;
+  animation: cmp-grow-y $t-1000 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-60} + #{$t-300});
+}
+.cmp-al {
+  text-align: center;
+  font: 600 #{$fs-12}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+@keyframes cmp-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cmp-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}

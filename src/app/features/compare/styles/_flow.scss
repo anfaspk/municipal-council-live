@@ -1,0 +1,180 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.cmp-root {
+  @include mixins.form(flow) {
+    position: fixed;
+    --cmp-bar: 64px;
+    --cmp-x: max(#{$sp-16}, var(--safe-left), var(--safe-right));
+  }
+}
+.cmp-top {
+  @include mixins.form(flow) {
+    gap: $sp-10;
+    padding-block-start: var(--safe-top);
+    block-size: calc(var(--cmp-bar) + var(--safe-top));
+  }
+}
+.cmp-logo,
+.cmp-sep {
+  @include mixins.form(flow) {
+    display: none;
+  }
+}
+.cmp-ttl {
+  @include mixins.form(flow) {
+    padding-inline-start: 0;
+    border: 0;
+  }
+}
+.cmp-ttl h1 {
+  @include mixins.form(flow) {
+    font-size: $fs-18;
+    @include mixins.ellipsis;
+  }
+}
+.cmp-ttl span,
+.cmp-lang {
+  @include mixins.tier(xs) {
+    display: none;
+  }
+}
+.cmp-top .mj-btn {
+  @include mixins.form(flow) {
+    block-size: 40px;
+  }
+}
+.cmp-page {
+  @include mixins.form(flow) {
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding-block-end: calc(#{$sp-24} + var(--safe-bottom));
+  }
+}
+.cmp-place {
+  @include mixins.form(flow) {
+    font-size: $fs-22;
+  }
+}
+.cmp-sel {
+  @include mixins.tier(xs) {
+    flex: 1 1 100%;
+  }
+}
+.cmp-sel select {
+  @include mixins.tier(xs) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+}
+.cmp-lead {
+  @include mixins.form(flow) {
+    font-size: $fs-16;
+  }
+}
+.cmp-cards {
+  @include mixins.form(flow) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $sp-12;
+  }
+}
+.cmp-el-card {
+  @include mixins.form(flow) {
+    flex: 1 1 320px;
+  }
+}
+.cmp-el-card {
+  @include mixins.tier(xs) {
+    flex-basis: 100%;
+    padding-inline: $sp-14;
+  }
+}
+.cmp-ec-pct {
+  @include mixins.tier(xs) {
+    flex-direction: column;
+    gap: $sp-2;
+  }
+}
+.cmp-ec-pct.rest {
+  @include mixins.tier(xs) {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+.cmp-ec-row {
+  @include mixins.form(flow) {
+    grid-template-columns: minmax(0, 1fr) auto 80px;
+    gap: $sp-8;
+    padding-block: $sp-8;
+  }
+}
+.cmp-grid {
+  @include mixins.form(flow) {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+}
+.cmp-grid > .cmp-card {
+  @include mixins.form(flow) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+.cmp-grid {
+  @include mixins.tier(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cmp-grid > :is(.cmp-c-hours, .cmp-c-units) {
+  @include mixins.tier(md) {
+    grid-column: 1 / -1;
+  }
+}
+.cmp-plot {
+  @include mixins.form(flow) {
+    flex: none;
+    block-size: 240px;
+  }
+}
+.cmp-ch {
+  @include mixins.tier(xs) {
+    flex-direction: column;
+  }
+}
+.cmp-ages {
+  @include mixins.form(flow) {
+    flex: none;
+    block-size: 200px;
+  }
+}
+.cmp-tscroll {
+  @include mixins.form(flow) {
+    flex: none;
+    overflow: auto hidden;
+  }
+}
+.cmp-skel {
+  @include mixins.form(flow) {
+    flex: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 170px 170px 260px 320px;
+  }
+}
+.cmp-skel :is(.wide, .tall) {
+  @include mixins.form(flow) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+.cmp-xl.minor {
+  @include mixins.tier(xs) {
+    display: none;
+  }
+}
+.cmp-table {
+  @include mixins.tier(xs) {
+    font-size: $fs-12;
+  }
+}

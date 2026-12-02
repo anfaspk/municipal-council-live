@@ -15,7 +15,7 @@ import {
 import { Fullscreen } from '../../core/screen/fullscreen';
 import { ScreenState } from '../../core/screen/screen.state';
 import { CmpPlace, CompareStore } from '../../data/compare.store';
-import { CmpCode, sortRows, UnitSort, unitRows } from '../../domain/compare/compare';
+import { CmpCode, CmpElection, sortRows, UnitSort, unitRows } from '../../domain/compare/compare';
 import { name, pct, pctNum } from '../../domain/format';
 import { regionName, REGIONS, regionWils, WILAYAT } from '../../domain/places/places';
 import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
@@ -23,18 +23,18 @@ import { RemoteNav } from '../../shared/motion/remote-nav';
 import { keyOf } from '../../shared/motion/screen-keys';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { trapTab } from '../../shared/ui/focus-trap';
-import { DigitsPipe } from '../../shared/ui/format.pipes';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 import { CmpAgesComponent } from './cmp-ages.component';
 import { CmpCardsComponent } from './cmp-cards.component';
 import { CmpGenderComponent } from './cmp-gender.component';
 import { CmpHoursComponent } from './cmp-hours.component';
+import { CmpPyramidComponent } from './cmp-pyramid.component';
 import { CmpTPipe } from './cmp-t.pipe';
 import { CmpUnitsComponent } from './cmp-units.component';
 import { CmpVolumeComponent } from './cmp-volume.component';
 import { cmp } from './compare-strings';
-import { electionViews, headlineOf, HoursMode } from './compare.model';
+import { electionViews, headlineOf, HoursMode, labelOf } from './compare.model';
 
 const OMAN: CmpPlace = { scope: 'overall', id: 0 };
 
@@ -44,13 +44,13 @@ const OMAN: CmpPlace = { scope: 'overall', id: 0 };
     IconComponent,
     LangSwitchComponent,
     CmpTPipe,
-    DigitsPipe,
     CmpCardsComponent,
     CmpHoursComponent,
     CmpGenderComponent,
     CmpAgesComponent,
     CmpUnitsComponent,
     CmpVolumeComponent,
+    CmpPyramidComponent,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'compare' }],
   host: {
@@ -119,9 +119,12 @@ export class CompareComponent {
       p: h.key === 'cmpHeadOne' ? pct(h.turnout) : pctNum(h.pts),
     });
   });
+  protected elLabel(e: CmpElection): string {
+    return labelOf(e);
+  }
   protected readonly bestText = computed(() => {
     const b = this.head()?.best;
-    return b && b.turnout !== null ? cmp('cmpBest', { y: b.year, p: pct(b.turnout) }) : '';
+    return b && b.turnout !== null ? cmp('cmpBest', { y: b.label, p: pct(b.turnout) }) : '';
   });
   protected readonly waitMc4 = computed(
     () => this.store.load() === 'ready' && !this.all().some((e) => e.code === 'MC4'),

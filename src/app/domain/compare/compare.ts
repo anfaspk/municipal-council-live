@@ -33,7 +33,15 @@ export interface CmpUnitResp {
   hPSL?: unknown;
 }
 export interface CmpElectionResp {
-  e?: { i?: unknown; c?: unknown; n?: unknown; nE?: unknown; y?: unknown; d?: unknown };
+  e?: {
+    i?: unknown;
+    c?: unknown;
+    n?: unknown;
+    nE?: unknown;
+    y?: unknown;
+    d?: unknown;
+    t?: unknown;
+  };
   vDA?: unknown;
   r?: CmpRegResp;
   v?: CmpVotedResp;
@@ -78,6 +86,8 @@ export interface CmpElection extends CmpFigures {
   code: CmpCode;
   ar: string;
   en: string;
+  /* The term's Arabic name (`e.t`, «الفترة الأولى»); '' when not sent. */
+  term: string;
   year: number;
   day: string;
   lastVote: string;

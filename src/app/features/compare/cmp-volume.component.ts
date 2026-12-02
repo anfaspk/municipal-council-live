@@ -7,13 +7,12 @@ import {
 } from '@angular/core';
 import { CmpElection, turnoutOf } from '../../domain/compare/compare';
 import { fmt, pct } from '../../domain/format';
-import { DigitsPipe } from '../../shared/ui/format.pipes';
 import { CmpTPipe } from './cmp-t.pipe';
-import { colorOf } from './compare.model';
+import { colorOf, labelOf } from './compare.model';
 
 @Component({
   selector: 'section[cmpVolume]',
-  imports: [CmpTPipe, DigitsPipe],
+  imports: [CmpTPipe],
   template: `<header class="cmp-ch">
       <div>
         <h3 class="mj-micro gold">{{ 'cmpRegistered' | cmpT }} · {{ 'cmpVoted' | cmpT }}</h3>
@@ -23,7 +22,7 @@ import { colorOf } from './compare.model';
     <ol class="cmp-vol">
       @for (r of rows(); track r.code; let i = $index) {
         <li [style.--c]="r.color" [style.--i]="i">
-          <span class="cmp-gy"><i></i>{{ r.year | digits }}</span>
+          <span class="cmp-gy"><i></i>{{ r.label }}</span>
           <div class="cmp-vbar" role="img" [attr.aria-label]="r.say">
             <span class="reg" [style.--k]="r.regK"><i class="vot" [style.--k]="r.votK"></i></span>
           </div>
@@ -46,6 +45,7 @@ export class CmpVolumeComponent {
         code: e.code,
         color: colorOf(e.code),
         year: e.year,
+        label: labelOf(e),
         regK: e.reg.t / top,
         votK: e.has && e.reg.t ? Math.min(1, e.v.t / e.reg.t) : 0,
         votes: e.has ? fmt(e.v.t) : '—',

@@ -9,14 +9,13 @@ import {
 import { CmpElection, UnitRow, UnitSort } from '../../domain/compare/compare';
 import { name, pct, pts } from '../../domain/format';
 import { regionName, WILAYAT } from '../../domain/places/places';
-import { DigitsPipe } from '../../shared/ui/format.pipes';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CmpTPipe } from './cmp-t.pipe';
-import { colorOf } from './compare.model';
+import { colorOf, labelOf } from './compare.model';
 
 @Component({
   selector: 'section[cmpUnits]',
-  imports: [CmpTPipe, DigitsPipe, IconComponent],
+  imports: [CmpTPipe, IconComponent],
   template: `<header class="cmp-ch">
       <div>
         <h3 class="mj-micro gold">{{ (kind() === 'gov' ? 'cmpUnitsGov' : 'cmpUnitsWil') | cmpT }}</h3>
@@ -34,7 +33,7 @@ import { colorOf } from './compare.model';
           <tr>
             <th scope="col">{{ 'cmpPlaceCol' | cmpT }}</th>
             @for (e of els(); track e.code) {
-              <th scope="col" class="num" [style.--c]="color(e)"><i></i>{{ e.year | digits }}</th>
+              <th scope="col" class="num" [style.--c]="color(e)"><i></i>{{ elLabel(e) }}</th>
             }
             <th scope="col" class="num">{{ 'cmpChange' | cmpT }}</th>
           </tr>
@@ -78,6 +77,9 @@ export class CmpUnitsComponent {
   ];
   protected readonly pct = pct;
   protected readonly pts = pts;
+  protected elLabel(e: CmpElection): string {
+    return labelOf(e);
+  }
   protected color(e: CmpElection): string {
     return colorOf(e.code);
   }

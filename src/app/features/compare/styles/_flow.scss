@@ -116,7 +116,7 @@
     grid-template-rows: none;
   }
 }
-.cmp-grid > .cmp-card {
+.cmp-grid > :is(.cmp-card, .cmp-stack) {
   @include mixins.form(flow) {
     grid-column: auto;
     grid-row: auto;
@@ -134,19 +134,12 @@
 }
 .cmp-plot {
   @include mixins.form(flow) {
-    flex: none;
-    block-size: 240px;
+    flex: 1 0 240px;
   }
 }
 .cmp-ch {
   @include mixins.tier(xs) {
     flex-direction: column;
-  }
-}
-.cmp-ages {
-  @include mixins.form(flow) {
-    flex: none;
-    block-size: 200px;
   }
 }
 .cmp-tscroll {

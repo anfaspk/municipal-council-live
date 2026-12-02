@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { CmpElection } from '../../domain/compare/compare';
 import { hourStr, pct } from '../../domain/format';
-import { DigitsPipe } from '../../shared/ui/format.pipes';
 import { uid } from '../../shared/ui/uid';
 import { CmpTPipe } from './cmp-t.pipe';
 import { cmp } from './compare-strings';
@@ -17,7 +16,7 @@ import { HOURS_BOX, hoursChart, HoursMode, nearestHour } from './compare.model';
 
 @Component({
   selector: 'section[cmpHours]',
-  imports: [CmpTPipe, DigitsPipe],
+  imports: [CmpTPipe],
   template: `<header class="cmp-ch">
       <div>
         <h3 class="mj-micro gold">{{ 'cmpHoursT' | cmpT }}</h3>
@@ -83,7 +82,7 @@ import { HOURS_BOX, hoursChart, HoursMode, nearestHour } from './compare.model';
             <div class="cmp-tip" [style.--x]="tp.x" [class.end]="tp.x > 0.6" aria-hidden="true">
               <b>{{ tp.title }}</b>
               @for (r of tp.rows; track r.year) {
-                <span [style.--c]="r.color"><i></i>{{ r.year | digits }}<em>{{ r.text }}</em></span>
+                <span [style.--c]="r.color"><i></i>{{ r.label }}<em>{{ r.text }}</em></span>
               }
             </div>
           }
@@ -96,7 +95,7 @@ import { HOURS_BOX, hoursChart, HoursMode, nearestHour } from './compare.model';
       </div>
       <footer class="cmp-legend">
         @for (s of c.series; track s.code) {
-          <span [style.--c]="s.color"><i></i>{{ s.year | digits }}</span>
+          <span [style.--c]="s.color"><i></i>{{ s.label }}</span>
         }
         @if (c.hour8 !== null) {
           <span class="cmp-note">{{ 'cmpHour8' | cmpT: { h: h8 } }}</span>
@@ -132,7 +131,7 @@ export class CmpHoursComponent {
       title: cmp('cmpHourAt', { h: hourStr(c.axis[i]!) }),
       rows: c.series.map((s) => {
         const p = s.points[i];
-        return { year: s.year, color: s.color, text: p ? pct(p.v) : '—' };
+        return { year: s.year, label: s.label, color: s.color, text: p ? pct(p.v) : '—' };
       }),
     };
   });

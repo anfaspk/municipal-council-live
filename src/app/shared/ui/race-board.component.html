@@ -6,7 +6,7 @@
     <div class="rs-por"><span class="rs-av lg" mjRaceAv [cand]="c"></span><span class="rs-coin mj-num"
         aria-hidden="true">{{ c.seat | digits }}</span></div>
     <div class="rs-hi">
-      <span class="rs-lead"><svg [mjIcon]="'crown'"></svg>{{ (c.seat <= 2 ? 'resSeat' + c.seat : 'resSeat') | t: { n: c.seat } }}@if
+      <span class="rs-lead"><svg [mjIcon]="'medal'"></svg>{{ (c.seat <= 2 ? 'resSeat' + c.seat : 'resSeat') | t: { n: c.seat } }}@if
         (drawWins().includes(c.id)) {<em class="rs-drawn">{{ 'resDrawn' | t }}</em>}</span>
       <b class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
       <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="1400" countGroup="rs"></b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></div>

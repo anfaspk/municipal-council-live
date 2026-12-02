@@ -25,6 +25,21 @@
   grid-column: 8 / span 5;
   grid-row: 1 / span 2;
 }
+/* A wilayat has no smaller units: the volume card at its own height and voters by age and sex
+   under it, filling the column. */
+.cmp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.cmp-stack > .cmp-card {
+  flex: none;
+}
+.cmp-stack > .cmp-c-pyr {
+  flex: 1;
+}
 .cmp-card {
   display: flex;
   flex-direction: column;
@@ -35,7 +50,9 @@
   animation: cmp-rise $t-700 var(--ease-expo) both;
   animation-delay: $t-200;
 }
-.cmp-card > * {
+/* Not the live line: it must stay out of the flow (`.mj-sr` is absolute), or it adds a row and
+   a gap under every chart. */
+.cmp-card > :not(.mj-sr) {
   position: relative;
   z-index: $z-3;
 }

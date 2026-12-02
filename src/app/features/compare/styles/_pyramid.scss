@@ -1,0 +1,188 @@
+@use '../../../../styles/scales' as *;
+
+/* Voters by age and sex (the wilayat page's card under the volume card): election tabs, the
+   bands as rows with men's bars toward the start and women's toward the end from a middle spine,
+   each count at its bar's tip, and the detail strip under them. */
+.cmp-ptabs {
+  align-self: flex-start;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
+  border-radius: $r-16;
+}
+.cmp-ptabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.cmp-ptabs button i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+.cmp-ptabs button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cmp-pyr {
+  flex: 1;
+  min-block-size: 180px;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: $sp-6 $sp-4;
+  list-style: none;
+  border-radius: $r-10;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold) 7%, transparent),
+    color-mix(in srgb, var(--ink) 3%, transparent)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.cmp-pyr:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: $sp-4;
+}
+.cmp-prow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: stretch;
+  min-block-size: 0;
+  transition: opacity $t-200 var(--ease-expo);
+}
+.cmp-prow::before {
+  content: '';
+  position: absolute;
+  inset: $sp-1 0;
+  border-radius: $r-6;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  opacity: 0;
+  transition: opacity $t-200 var(--ease-expo);
+}
+.cmp-prow.on::before {
+  opacity: 1;
+}
+.cmp-pyr.hov .cmp-prow {
+  opacity: 0.45;
+}
+.cmp-pyr .cmp-prow.on {
+  opacity: 1;
+}
+.cmp-pside {
+  --lab: 64px;
+  position: relative;
+  min-inline-size: 0;
+}
+.cmp-pside.m {
+  --c: var(--male);
+}
+.cmp-pside.f {
+  --c: var(--female);
+}
+.cmp-pside i {
+  position: absolute;
+  inset-block: 22%;
+  inline-size: calc(100% - var(--lab));
+  border-radius: $r-4;
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 65%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 22%, transparent);
+  transform: scaleX(var(--k));
+  animation: cmp-grow-x $t-1000 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-60} + #{$t-300});
+}
+.cmp-pside.m i {
+  inset-inline-end: 0;
+  transform-origin: var(--end-x) 50%;
+}
+.cmp-pside.f i {
+  inset-inline-start: 0;
+  transform-origin: var(--start-x) 50%;
+}
+.cmp-pside.top i,
+.cmp-prow.on .cmp-pside i {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.cmp-pside b {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  font: 700 #{$fs-13}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cmp-pside.m b {
+  inset-inline-end: calc((100% - var(--lab)) * var(--k) + #{$sp-6});
+}
+.cmp-pside.f b {
+  inset-inline-start: calc((100% - var(--lab)) * var(--k) + #{$sp-6});
+}
+.cmp-pside.top b {
+  color: var(--gold-ink);
+}
+.cmp-pband {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-inline: 1px solid var(--hairline);
+  font: 600 #{$fs-13}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  text-align: center;
+  transition: color $t-200 var(--ease-expo);
+}
+.cmp-prow.on .cmp-pband {
+  color: var(--ink);
+}
+.cmp-pdet {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: $sp-6 $sp-16;
+  min-block-size: 96px;
+  padding: $sp-10 $sp-14;
+  border-radius: $r-10;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font: 500 #{$fs-13}/ 1.2 var(--font-sans);
+}
+.cmp-pdt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-pdet > :is(.m, .f) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: $sp-6;
+  min-inline-size: 0;
+}
+.cmp-pdet .m {
+  color: var(--male);
+}
+.cmp-pdet .f {
+  color: var(--female);
+}
+.cmp-pdet .mj-sex {
+  align-self: center;
+  inline-size: 16px;
+  block-size: 16px;
+}
+.cmp-pdet em {
+  font: 700 #{$fs-15}/ 1 var(--font-display);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.cmp-pdet small {
+  font: 500 #{$fs-12}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.cmp-pdet .cmp-pnote {
+  grid-column: 1 / -1;
+}

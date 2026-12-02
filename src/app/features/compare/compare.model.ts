@@ -20,6 +20,10 @@ import { lang } from '../../domain/locale';
 export const colorOf = (code: CmpCode): string => 'var(--cmp-e' + code.slice(2) + ')';
 export const termOf = (code: CmpCode): number => +code.slice(2);
 export const nameOf = (e: CmpElection): string => (lang() === 'en' && e.en) || e.ar || e.code;
+/* How an election is named on screen (user, 2026-12-02): Arabic «الفترة الأولى - ٢٠١٢» (the
+   term's name `t`, the year in Arabic digits), English «MC1 - 2012» (the code). */
+export const labelOf = (e: Pick<CmpElection, 'code' | 'term' | 'year'>): string =>
+  (lang() === 'ar' ? e.term || e.code : e.code) + ' - ' + digits(e.year);
 
 export interface ElRow {
   key: 'registered' | 'voted' | 'not';
@@ -35,6 +39,9 @@ export interface ElView {
   term: number;
   color: string;
   year: number;
+  label: string;
+  /* The label already names the term (Arabic with `t`): the card leaves «الفترة n» out. */
+  termShown: boolean;
   name: string;
   current: boolean;
   has: boolean;
@@ -45,7 +52,7 @@ export interface ElView {
   men: number | null;
   women: number | null;
   delta: number | null;
-  vs: number | null;
+  vs: string | null;
   peak: string | null;
   lastVote: string;
 }
@@ -74,6 +81,8 @@ export function electionViews(els: readonly CmpElection[]): ElView[] {
       term: termOf(e.code),
       color: colorOf(e.code),
       year: e.year,
+      label: labelOf(e),
+      termShown: lang() === 'ar' && !!e.term,
       name: nameOf(e),
       current: e.code === 'MC4',
       has: e.has,
@@ -84,7 +93,7 @@ export function electionViews(els: readonly CmpElection[]): ElView[] {
       men: turnoutOf(e, 'm'),
       women: turnoutOf(e, 'f'),
       delta: prev ? change(turnoutOf(prev), t) : null,
-      vs: prev ? prev.year : null,
+      vs: prev ? labelOf(prev) : null,
       peak: peak ? hourStr(peak.h) : null,
       lastVote: (e.has && stampOf(e.lastVote)) || '',
     };
@@ -93,8 +102,8 @@ export function electionViews(els: readonly CmpElection[]): ElView[] {
 
 export interface Headline {
   key: 'cmpHeadUp' | 'cmpHeadDown' | 'cmpHeadFlat' | 'cmpHeadOne';
-  a: number;
-  b: number;
+  a: string;
+  b: string;
   pts: number;
   turnout: number;
   best: ElView | null;
@@ -109,8 +118,8 @@ export function headlineOf(views: readonly ElView[]): Headline | null {
   if (known.length === 1)
     return {
       key: 'cmpHeadOne',
-      a: first.year,
-      b: first.year,
+      a: first.label,
+      b: first.label,
       pts: 0,
       turnout: first.turnout!,
       best: null,
@@ -118,8 +127,8 @@ export function headlineOf(views: readonly ElView[]): Headline | null {
   const pts = last.turnout! - first.turnout!;
   return {
     key: Math.abs(pts) < FLAT ? 'cmpHeadFlat' : pts > 0 ? 'cmpHeadUp' : 'cmpHeadDown',
-    a: first.year,
-    b: last.year,
+    a: first.label,
+    b: last.label,
     pts: Math.abs(pts),
     turnout: last.turnout!,
     best,
@@ -131,7 +140,20 @@ export function niceScale(x: number): { max: number; step: number } {
   const step = x <= 10 ? 2 : x <= 30 ? 5 : x <= 60 ? 10 : 20;
   return { max: Math.min(100, Math.ceil((x * 1.04) / step) * step), step };
 }
-export const niceMax = (x: number): number => niceScale(x).max;
+
+/* A column chart's value axis: its top and a tick per step, `f` measured down from the top. */
+export interface ColTick {
+  f: number;
+  text: string;
+}
+export function colAxis(x: number): { max: number; ticks: ColTick[] } {
+  const { max, step } = niceScale(x);
+  const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, i) => ({
+    f: 1 - (i * step) / max,
+    text: digits(i * step),
+  }));
+  return { max, ticks };
+}
 
 export const HOURS_BOX = { w: 1000, h: 300, pad: 14, top: 12 };
 export type HoursMode = 'cum' | 'hour';
@@ -144,6 +166,7 @@ export interface HoursSeries {
   code: CmpCode;
   color: string;
   year: number;
+  label: string;
   d: string;
   area: string;
   points: readonly (HoursPoint | null)[];
@@ -209,7 +232,7 @@ export function hoursChart(els: readonly CmpElection[], mode: HoursMode): HoursC
           B.h +
           'Z'
         : '';
-    return { code: e.code, color: colorOf(e.code), year: e.year, d, area, points };
+    return { code: e.code, color: colorOf(e.code), year: e.year, label: labelOf(e), d, area, points };
   });
   const i8 = axis.indexOf(8);
   return { axis, xs, labels, ticks, max, series, hour8: i8 < 0 ? null : xs[i8]! };
@@ -227,6 +250,7 @@ export interface GenderRow {
   code: CmpCode;
   color: string;
   year: number;
+  label: string;
   has: boolean;
   men: number | null;
   women: number | null;
@@ -235,13 +259,18 @@ export interface GenderRow {
   gap: number | null;
   womenShare: number | null;
 }
-export function genderRows(els: readonly CmpElection[]): { rows: GenderRow[]; max: number } {
+export function genderRows(els: readonly CmpElection[]): {
+  rows: GenderRow[];
+  max: number;
+  ticks: ColTick[];
+} {
   const raw = els.map((e) => ({ e, men: turnoutOf(e, 'm'), women: turnoutOf(e, 'f') }));
-  const max = niceMax(Math.max(0, ...raw.flatMap((r) => [r.men ?? 0, r.women ?? 0])));
+  const { max, ticks } = colAxis(Math.max(0, ...raw.flatMap((r) => [r.men ?? 0, r.women ?? 0])));
   const rows = raw.map(({ e, men, women }) => ({
     code: e.code,
     color: colorOf(e.code),
     year: e.year,
+    label: labelOf(e),
     has: e.has,
     men,
     women,
@@ -250,26 +279,46 @@ export function genderRows(els: readonly CmpElection[]): { rows: GenderRow[]; ma
     gap: men === null || women === null ? null : women - men,
     womenShare: share(e.v.f, e.v.t, e.has),
   }));
-  return { rows, max };
+  return { rows, max, ticks };
 }
 
 export interface AgeGroup {
   band: number;
   over: boolean;
   label: string;
-  bars: readonly { code: CmpCode; color: string; year: number; v: number | null; k: number }[];
+  bars: readonly {
+    code: CmpCode;
+    color: string;
+    year: number;
+    label: string;
+    v: number | null;
+    k: number;
+  }[];
 }
-export function ageGroups(els: readonly CmpElection[]): { groups: AgeGroup[]; max: number } {
+export function ageGroups(els: readonly CmpElection[]): {
+  groups: AgeGroup[];
+  max: number;
+  ticks: ColTick[];
+} {
   const parts = els.map((e) => AGE_BANDS.map((_, i) => agePart(e, i)));
-  const max = niceMax(Math.max(0, ...parts.flat().filter((v): v is number => v !== null)));
+  const { max, ticks } = colAxis(
+    Math.max(0, ...parts.flat().filter((v): v is number => v !== null)),
+  );
   const groups = AGE_BANDS.map((band, i) => ({
     band,
     over: band === 71,
     label: band === 71 ? digits(70) : digits(band) + '–' + digits(band + 9),
     bars: els.map((e, ei) => {
       const v = parts[ei]![i]!;
-      return { code: e.code, color: colorOf(e.code), year: e.year, v, k: v === null ? 0 : v / max };
+      return {
+        code: e.code,
+        color: colorOf(e.code),
+        year: e.year,
+        label: labelOf(e),
+        v,
+        k: v === null ? 0 : v / max,
+      };
     }),
   }));
-  return { groups, max };
+  return { groups, max, ticks };
 }

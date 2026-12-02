@@ -118,10 +118,11 @@
 
 .cmp-vol {
   flex: 1;
+  min-block-size: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: $sp-40;
+  justify-content: space-evenly;
+  gap: $sp-12;
   margin: 0;
   padding: 0;
   list-style: none;

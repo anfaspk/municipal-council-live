@@ -1,0 +1,138 @@
+@use '../../../../styles/scales' as *;
+
+/* The column charts (voters by age, turnout by sex): `.cmp-plot`'s axis grid with the groups as
+   columns of the plot box, a grid line per tick, the lit group shaded and its tip beside it. */
+.cmp-cplot {
+  --cmp-xh: 38px;
+}
+.cmp-cbox {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: $r-10 $r-10 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold) 7%, transparent),
+    color-mix(in srgb, var(--ink) 3%, transparent)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+  cursor: default;
+  touch-action: pan-y;
+}
+.cmp-cgl {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% * var(--y));
+  border-block-start: 1px solid var(--hairline);
+  pointer-events: none;
+}
+.cmp-cg {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: $sp-3;
+  min-inline-size: 0;
+  padding-inline: 10%;
+}
+.cmp-cg::before {
+  content: '';
+  position: absolute;
+  inset: 0 $sp-2;
+  border-radius: $r-6 $r-6 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold) 16%, transparent),
+    color-mix(in srgb, var(--ink) 6%, transparent)
+  );
+  opacity: 0;
+  transition: opacity $t-200 var(--ease-expo);
+}
+.cmp-cg.on::before {
+  opacity: 1;
+}
+.cmp-cb {
+  position: relative;
+  flex: 1;
+  max-inline-size: 36px;
+  block-size: 100%;
+  display: flex;
+  align-items: flex-end;
+  transition: opacity $t-200 var(--ease-expo);
+}
+.cmp-cb.m {
+  --c: var(--male);
+}
+.cmp-cb.f {
+  --c: var(--female);
+}
+.cmp-cb i {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: $r-4 $r-4 $r-1 $r-1;
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 55%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent);
+  transform: scaleY(var(--k));
+  transition: box-shadow $t-200 var(--ease-expo);
+  transform-origin: 50% 100%;
+  animation: cmp-grow-y $t-1000 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-60} + #{$t-300});
+}
+.cmp-cbox.hov .cmp-cb {
+  opacity: 0.4;
+}
+.cmp-cg.on .cmp-cb {
+  opacity: 1;
+}
+.cmp-cg.on .cmp-cb i {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.cmp-cxls {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+  min-inline-size: 0;
+}
+.cmp-cxl {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: $sp-4;
+  min-inline-size: 0;
+  padding: $sp-6 $sp-2 0;
+  text-align: center;
+  font: 600 #{$fs-12}/ 1.25 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  transition: color $t-200 var(--ease-expo);
+}
+.cmp-cxl.on {
+  color: var(--ink);
+}
+.cmp-cxl i {
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-block-start: $sp-3;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+.cmp-tip.cmp-ctip {
+  inset-inline-start: calc(100% * var(--a) + #{$sp-6});
+  max-inline-size: 240px;
+}
+.cmp-tip.cmp-ctip.before {
+  inset-inline: auto calc(100% - 100% * var(--a) + #{$sp-6});
+}
+.cmp-ctip .m {
+  --c: var(--male);
+}
+.cmp-ctip .f {
+  --c: var(--female);
+}
+.cmp-ctip small {
+  font: 500 #{$fs-12}/ 1.3 var(--font-sans);
+  color: var(--ink-muted);
+}

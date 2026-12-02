@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { fmt, pct, pctSign, pts } from '../../domain/format';
-import { DigitsPipe } from '../../shared/ui/format.pipes';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { CmpTPipe } from './cmp-t.pipe';
 import { ElRow, ElView } from './compare.model';
@@ -13,13 +12,15 @@ const LABEL: Record<ElRow['key'], string> = {
 
 @Component({
   selector: 'section[cmpCards]',
-  imports: [CmpTPipe, DigitsPipe, GlyphComponent],
+  imports: [CmpTPipe, GlyphComponent],
   host: { '[style.--n]': 'views().length' },
   template: `@for (v of views(); track v.code; let i = $index) {
     <article class="mj-glass cmp-el-card" [class.now]="v.current" [style.--c]="v.color" [style.--i]="i">
       <header class="cmp-ec-head">
-        <span class="cmp-ec-year" [attr.data-fig]="'cmp.' + v.code + '.year'">{{ v.year | digits }}</span>
-        <span class="cmp-ec-term">{{ 'cmpTerm' | cmpT: { n: v.term } }}</span>
+        <span class="cmp-ec-year" [attr.data-fig]="'cmp.' + v.code + '.year'">{{ v.label }}</span>
+        @if (!v.termShown) {
+          <span class="cmp-ec-term">{{ 'cmpTerm' | cmpT: { n: v.term } }}</span>
+        }
         @if (v.current) {
           <span class="cmp-ec-now">{{ 'cmpCurrent' | cmpT }}</span>
         }

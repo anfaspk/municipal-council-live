@@ -131,6 +131,7 @@ export function checkComparison(r: CmpResp): Checked<Comparison> {
       code,
       ar: cleanText(e.e?.n),
       en: cleanText(e.e?.nE),
+      term: cleanText(e.e?.t),
       year: year ?? (day ? +day.slice(0, 4) : 0),
       day,
       lastVote: typeof e.lV === 'string' ? cleanText(e.lV) : '',

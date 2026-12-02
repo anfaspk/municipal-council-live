@@ -112,7 +112,7 @@
             [title]="'cmpTerm' | cmpT: { n: e.code.slice(2) }"
             (click)="toggle(e.code)"
           >
-            <i></i>{{ e.year | digits }}
+            <i></i>{{ elLabel(e) }}
           </button>
         }
       </div>
@@ -133,7 +133,7 @@
           <p>{{ 'cmpEmpty' | cmpT }}</p>
         </div>
       } @else {
-        <div class="cmp-head">
+        <!-- <div class="cmp-head">
           <p class="cmp-lead">{{ headText() }}</p>
           @if (bestText(); as b) {
             <span class="cmp-best">{{ b }}</span>
@@ -141,7 +141,7 @@
           @if (waitMc4()) {
             <span class="cmp-wait"><i></i>{{ 'cmpMc4Wait' | cmpT: { y: 2026 } }}</span>
           }
-        </div>
+        </div> -->
         <section class="cmp-cards" cmpCards [views]="views()"></section>
         <div class="cmp-grid" [class.solo]="!unitKind()">
           <section
@@ -165,7 +165,10 @@
               (open)="openUnit($event)"
             ></section>
           } @else {
-            <section class="mj-glass cmp-card cmp-c-units" cmpVolume [els]="els()"></section>
+            <div class="cmp-c-units cmp-stack">
+              <section class="mj-glass cmp-card" cmpVolume [els]="els()"></section>
+              <section class="mj-glass cmp-card cmp-c-pyr" cmpPyramid [els]="els()"></section>
+            </div>
           }
         </div>
       }

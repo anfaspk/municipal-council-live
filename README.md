@@ -18,8 +18,15 @@ South Al Sharqiyah (جنوب الشرقية) http://localhost:4200/?screen=tv&re
 ## Build
 
 Built only: `npx ng build` (the production configuration; the API base is `src/app/core/api/api-base.ts`). There is no `local`,
-`staging` or `perf` configuration here, so `ng serve` also calls that API. `.browserslistrc` keeps the build's floor at Chromium 111
+`staging` or `perf` configuration here, so `ng serve` also calls that API (the one other configuration, `internal`, only
+switches the hosting mode, see below). `.browserslistrc` keeps the build's floor at Chromium 111
 (the public TVs); run `npm run lint:apis` in the development repo before a release.
+
+## Internal hosting mode and internal screens (branch `internal-hosting-mode`)
+
+One build switch for the internal result servers (`result-stg-int` / `result-int.elections.om`): the Angular configuration
+`internal` turns on the large candidate photos and the internal-only screens below `/internal`. The public build is unchanged.
+Develop with `npm run start:internal`. Everything about it: [INTERNAL_HOSTING_MODE.md](INTERNAL_HOSTING_MODE.md).
 
 ## Candidate photos (branch `CandidateImageGuid`)
 

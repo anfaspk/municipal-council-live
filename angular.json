@@ -51,6 +51,18 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "internal": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/domain/hosting.ts",
+                  "with": "src/app/domain/hosting.internal.ts"
+                },
+                {
+                  "replace": "src/app/internal-entry.ts",
+                  "with": "src/app/internal-entry.internal.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -63,6 +75,9 @@
             },
             "development": {
               "buildTarget": "municipal-council-live:build:development"
+            },
+            "internal": {
+              "buildTarget": "municipal-council-live:build:development,internal"
             }
           },
           "defaultConfiguration": "development"

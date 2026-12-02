@@ -9,6 +9,8 @@ import { isAcceptPath } from './app/domain/conflict/accept-path';
 import { isAppPath, leaveFor } from './app/core/screen/error-page';
 import { loadKit } from './app/kit-entry';
 import { openGate } from './app/features/lock/gate';
+import { internalRoute } from './app/domain/internal-path';
+import { loadInternal } from './app/internal-entry';
 
 async function root() {
   if (!(await openGate()))
@@ -16,6 +18,10 @@ async function root() {
   if (loadKit && new URLSearchParams(location.search).has('kit')) return loadKit();
   if (isAcceptPath(location.pathname))
     return (await import('./app/features/accept/accept.component')).AcceptComponent;
+  if (loadInternal) {
+    const route = internalRoute(location.pathname);
+    if (route !== null) return loadInternal(route);
+  }
   return isAppPath(location.pathname, new URL(document.baseURI).pathname) ? App : null;
 }
 

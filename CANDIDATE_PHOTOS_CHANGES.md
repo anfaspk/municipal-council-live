@@ -99,7 +99,7 @@ Nothing else changed: `photo-size.ts` (`LARGE_PHOTOS`), the components (`panel-p
 - **Don't** check for `http://` / `https://` in the photo fields: they are paths now.
 - **Don't** key photos by name, Citizen ID or list position. The guid in the path is the key (both formats).
 - **Keep** `setPhotoBases(d.cIB, d.cCB)` in `ServerClock.load`; without it no photo shows.
-- **Keep** `LARGE_PHOTOS = false` in the source. The internal build script (`Build-*InternalPackage.ps1` in the backend solution) sets it to `true` in its own copy for the internal result sites only.
+- **Keep** `largePhotos: false` in `src/app/domain/hosting.ts` (`LARGE_PHOTOS` in `photo-size.ts` reads it). The internal result sites are built with the Angular configuration `internal`, which uses `hosting.internal.ts` (`largePhotos: true`) instead: see [INTERNAL_HOSTING_MODE.md](INTERNAL_HOSTING_MODE.md).
 
 ---
 
@@ -137,4 +137,4 @@ Not checked here: the interim, winners and accept screens with live data (their 
 - Deploy this app together with the Public API of the same branch (`CandidateImageGuid`). An older API sends full urls, which this version ignores (no photos); this version of the API with an older app also shows no photos.
 - No change is needed in this app to switch between ASSET and CDN: the operators do it on the Admin UI.
 - The backend deployment kits refuse to build a package from a source of this app that has no `src/app/domain/photo-base.ts`.
-- No change to `angular.json`, `package.json`, routes, environment or `api-base.ts`.
+- No change to `angular.json`, `package.json`, routes, environment or `api-base.ts` in this photo change. (The later internal hosting mode adds the Angular configuration `internal` and two npm scripts: [INTERNAL_HOSTING_MODE.md](INTERNAL_HOSTING_MODE.md).)

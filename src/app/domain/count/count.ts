@@ -10,6 +10,7 @@ export interface CCand {
   rank: number;
   win: number;
   photo?: string | undefined;
+  thumb?: string | undefined;
 }
 export interface CWil {
   id: number;

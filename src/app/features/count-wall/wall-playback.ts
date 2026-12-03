@@ -97,6 +97,11 @@ export class WallPlayback {
       });
     tv.addEventListener('focusin', () => this.wake());
   }
+  dockRoom(): void {
+    const tv = this.h.tv(),
+      w = tv?.querySelector<HTMLElement>('.tva-opts')?.offsetWidth;
+    if (w) tv!.style.setProperty('--tva-ow', w + 'px');
+  }
   setSec(v: number): void {
     this.sec = v;
     saveTvPrefs({ ...this.pref, sec: this.sec }, COUNT_TV_PREFS);
@@ -108,6 +113,7 @@ export class WallPlayback {
     return true;
   }
   initStill(): void {
+    this.hold = {};
     this.still = reducedMotion() || !!this.pref.still;
   }
   reset(): void {

@@ -2,10 +2,6 @@
 @use '../../../../styles/scales' as *;
 
 @use 'status';
-
-.cx-panel {
-  --cx-wide: 280px;
-}
 .cx-pv:has(> .cx-wil) {
   inset-inline-end: calc(-1 * var(--cx-wide));
 }

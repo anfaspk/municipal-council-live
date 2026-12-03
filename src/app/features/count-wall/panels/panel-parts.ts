@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -20,9 +21,11 @@ import { markBroken, picLoaded, portraitOk, portraitReady } from '../../../share
 })
 export class CountAvatar {
   readonly candidate = input.required<CCand>({ alias: 'countAvatar' });
+  readonly big = input(false, { transform: booleanAttribute });
   private readonly bad = signal<string | null>(null);
   protected readonly photo = computed(() => {
-    const p = this.candidate().photo;
+    const c = this.candidate(),
+      p = (this.big() ? c.photo : c.thumb) ?? c.photo ?? c.thumb;
     return p !== this.bad() && portraitOk(p) ? p : null;
   });
   protected readonly now = computed(() => portraitReady(this.photo()));
@@ -140,12 +143,11 @@ export class CountStats {
     ><span>{{ text('cxUncounted') }}</span
     ><span class="m">{{ text('cxMale') }}</span
     ><span class="f">{{ text('cxFemale') }}</span
-    >@if (last()) {<span>{{ last() }}</span>}<span></span>`,
+    ><span></span>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountTableHead {
   readonly first = input.required<string>();
-  readonly last = input<string>('');
   protected readonly text = ct;
 }

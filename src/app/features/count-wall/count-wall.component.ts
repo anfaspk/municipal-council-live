@@ -4,6 +4,7 @@ import { CountWallShell, CountShellView, CountShellAction } from './count-wall-s
 import { NationalPanel } from './panels/national-panel.component';
 import { GovernoratePanel } from './panels/governorate-panel.component';
 import { WilayatPanel } from './panels/wilayat-panel.component';
+import { WilayatRail } from './panels/wilayat-rail.component';
 import { CountBanner } from './panels/count-banner.component';
 import {
   AfterViewInit,
@@ -29,7 +30,7 @@ import { EventPacer, PacedEvent } from './event-pacer';
 import { FRAME_SCOPE, FrameLoop } from '../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../shared/motion/reduced-motion';
 import { ct } from '../../core/i18n/count-strings';
-import { CEvent, CGov, SHOW_WINNERS } from '../../domain/count/count';
+import { CEvent, SHOW_WINNERS } from '../../domain/count/count';
 import { guard } from '../../core/log/log';
 import { WallFaces } from './wall-faces';
 import { WallBanners } from './wall-live';
@@ -45,7 +46,15 @@ import { name } from '../../domain/format';
   selector: 'div.ct-root',
   providers: [{ provide: FRAME_SCOPE, useValue: 'wall' }],
   templateUrl: './count-wall.component.html',
-  imports: [CountWallShell, CountStage, NationalPanel, GovernoratePanel, WilayatPanel, CountBanner],
+  imports: [
+    CountWallShell,
+    CountStage,
+    NationalPanel,
+    GovernoratePanel,
+    WilayatPanel,
+    WilayatRail,
+    CountBanner,
+  ],
   styleUrls: ['../tv/tv.scss', '../tv/tv-slides.scss', './count-wall.scss'],
   host: {
     class: 'mj-root mj-cc ctv-root',
@@ -116,11 +125,11 @@ export class CountWallComponent implements AfterViewInit {
     destroyed: () => this.destroyRef.destroyed,
   });
   protected readonly banners = this.bannerQ.list;
-  private readonly play = new WallPlayback({
+  protected readonly play = new WallPlayback({
     tv: () => this.tvEl(),
     render: () => this.renderChrome(),
   });
-  private readonly screens = new WallScreens({
+  protected readonly screens = new WallScreens({
     feed: this.feed,
     frames: this.frames,
     state: this.state,
@@ -234,9 +243,6 @@ export class CountWallComponent implements AfterViewInit {
   private still(): boolean {
     return this.play.still || reducedMotion();
   }
-  private gov(id: string): CGov {
-    return this.feed.gov(id)!;
-  }
   private regionK(gid?: string | null): number {
     return Math.max(0, ['nat'].concat(this.govOrder()).indexOf(this.screens.regionOf(gid)));
   }
@@ -283,7 +289,7 @@ export class CountWallComponent implements AfterViewInit {
     else this.screens.goGov(key, this.settledNow);
     this.settledNow = false;
     if (key === 'nat') this.screens.planNat();
-    else this.screens.planGov(this.gov(key));
+    else this.screens.planGov(this.feed.gov(key)!);
     this.tvSay(this.tvLabel(this.tvK), user || this.play.paused);
     if (user) this.screen.setRegion(key);
     this.play.sync();
@@ -320,18 +326,15 @@ export class CountWallComponent implements AfterViewInit {
     this.tvShow(this.tvK, true);
   }
   private mount(k: number): void {
-    const root = this.root,
-      state = this.state;
-    root.setAttribute('dir', dirOf());
-    root.setAttribute('lang', lang());
-    root.setAttribute('aria-label', ct('cLiveCount'));
+    this.root.setAttribute('dir', dirOf());
+    this.root.setAttribute('lang', lang());
+    this.root.setAttribute('aria-label', ct('cLiveCount'));
     this.play.reset();
     this.stage()?.stop();
     this.faces.reset();
     this.bannerQ.list.set([]);
-    Object.assign(state, { mode: null, gov: null, wil: null });
+    Object.assign(this.state, { mode: null, gov: null, wil: null });
     this.tvList = ['nat'].concat(this.govOrder());
-    this.play.hold = {};
     this.play.initStill();
     this.renderChrome();
     this.mounts.set([++this.mountNumber]);
@@ -344,15 +347,11 @@ export class CountWallComponent implements AfterViewInit {
     this.play.wake();
     tv.setAttribute('tabindex', '-1');
     tv.focus({ preventScroll: true });
-    const ow = () => {
-      const oo = tv.querySelector<HTMLElement>('.tva-opts');
-      if (oo && oo.offsetWidth) tv.style.setProperty('--tva-ow', oo.offsetWidth + 'px');
-    };
-    ow();
+    this.play.dockRoom();
     const stage = this.stage();
     document.fonts?.ready.then(() => {
       if (this.destroyRef.destroyed || stage !== this.stage()) return;
-      ow();
+      this.play.dockRoom();
       stage?.fontsReady();
     });
   }

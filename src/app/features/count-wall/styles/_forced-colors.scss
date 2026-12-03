@@ -7,6 +7,13 @@
   .cx-w:focus-visible {
     outline: 2px solid highlight;
   }
+  .cx-rail :is(.cx-rlr, .cx-rlb, .cx-rlm) {
+    forced-color-adjust: none;
+  }
+  .cx-rl.sel {
+    outline: 2px solid highlight;
+    outline-offset: -2px;
+  }
   .cx-race :is(.rs-fill, .rs-bar i, .rs-coin) {
     forced-color-adjust: none;
   }

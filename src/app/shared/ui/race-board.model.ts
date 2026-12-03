@@ -14,6 +14,7 @@ export interface ResCand {
   name: string;
   ini: string;
   photo: string | null;
+  thumb: string | null;
   v: number;
   share: number | null;
   w: string;
@@ -54,6 +55,7 @@ export function raceCand(c: CCand, top: number): ResCand {
     name: name(c),
     ini: c.ini,
     photo: c.photo ?? null,
+    thumb: c.thumb ?? null,
     v: c.v,
     share: c.vP,
     w: Math.min(1, c.v / (top || 1)).toFixed(3),

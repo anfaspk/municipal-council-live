@@ -18,7 +18,6 @@ interface Node {
   lb: HTMLElement;
   dx: number;
   dy: number;
-  under: boolean;
   drawn: CWil;
 }
 
@@ -74,7 +73,6 @@ export class GovernorateOverlay {
         lb,
         dx: 0,
         dy: -46,
-        under: false,
         drawn: w,
       });
       const pick = () => {
@@ -151,16 +149,8 @@ export class GovernorateOverlay {
   }
   place(): void {
     if (!this.centre) return;
-    const free = this.x.free();
     this.nodes.forEach((nd) => {
-      const p = this.x.proj(nd.pt),
-        under = !!free && (p[0] < free[0] || p[0] > free[1]);
-      if (under !== nd.under) {
-        nd.under = under;
-        nd.g.setAttribute('tabindex', under ? '-1' : '0');
-        if (under) nd.g.setAttribute('aria-hidden', 'true');
-        else nd.g.removeAttribute('aria-hidden');
-      }
+      const p = this.x.proj(nd.pt);
       nd.g.setAttribute('transform', 'translate(' + C.f1(p[0]) + ' ' + C.f1(p[1]) + ')');
       nd.lb.style.transform = C.labelAt(p[0] + nd.dx, p[1] + nd.dy);
       nd.g

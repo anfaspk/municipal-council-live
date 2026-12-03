@@ -54,7 +54,7 @@ import { DigitsPipe } from '../../../../shared/ui/format.pipes';
     <p class="cf-sr-only" aria-live="polite">{{ say() }}</p>
     @if (it.held.length) {
       <div class="cfd-held"><span>{{ 'cxdHeld' | cfT }}</span>
-        @for (h of it.held; track h.cand.id) {<b><span class="cfd-hav" mjRaceAv [cand]="h.cand"></span><span class="cfd-hn" lang="ar">{{ h.cand.name }}</span><em>{{ 'cxdSeatN' | cfT: { n: h.seat } }}</em></b>}</div>
+        @for (h of it.held; track h.cand.id) {<b><span class="cfd-hav" mjRaceAv small [cand]="h.cand"></span><span class="cfd-hn" lang="ar">{{ h.cand.name }}</span><em>{{ 'cxdSeatN' | cfT: { n: h.seat } }}</em></b>}</div>
     }
     @if (it.draw) {
       <button type="button" class="cf-btn cfd-go" (click)="ask.emit()"><svg cfIcon="play"></svg>{{ (seen() ? 'cxdAgain' : 'cxTossGo') | cfT }}</button>

@@ -2,6 +2,21 @@
 .tva-paused .cx-in .cx-w {
   animation-play-state: running;
 }
+.tva-paused .cx-rail .cx-rl {
+  animation-play-state: running;
+}
+.ct-tv:is(.tva-paused, .tva-hold) .cx-rl .cx-rlm,
+.cx-stage.has-sel * {
+  animation-play-state: paused;
+}
+.mj-tv.tva-still .cx-rl .cx-rlm {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-rl .cx-rlm {
+    animation: none;
+  }
+}
 .mj-tv.tva-still .cx-scan,
 .mj-tv.tva-still .cx-comet {
   animation: none;

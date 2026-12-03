@@ -34,6 +34,12 @@
       }
     </div>
     <div class="cx-stage" [context]="state" [actions]="stageActions"></div>
+    <nav
+      [countRail]="screens.rail()"
+      (pick)="screens.pick($event)"
+      (oman)="stageActions.backToNational()"
+      (held)="play.manualHold()"
+    ></nav>
     @for (banner of banners(); track banner.id) {
       <div class="ctv-banner" [class.out]="banner.out" [event]="banner.event" countBanner></div>
     }

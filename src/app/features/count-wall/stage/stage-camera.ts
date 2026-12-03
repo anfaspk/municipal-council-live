@@ -80,27 +80,6 @@ export function viewWil(v: FlatCamera, pt: Pt | null | undefined): FlatCamera {
   if (!pt) return v;
   return { cx: v.cx + (pt[0] - v.cx) * 0.3, cy: v.cy + (pt[1] - v.cy) * 0.3, s: v.s / 1.16 };
 }
-export function freeSpan(
-  face: readonly [number, number],
-  stage: readonly [number, number],
-  z: number,
-  width: number,
-  gap = 36,
-): [number, number] {
-  let x0 = 0,
-    x1 = width;
-  if (face[0] < stage[1] && face[1] > stage[1]) x1 = (face[0] - stage[0]) * z - gap;
-  else if (face[1] > stage[0] && face[0] < stage[0]) x0 = (face[1] - stage[0]) * z + gap;
-  return x1 - x0 < width / 3 || x1 > width || x0 < 0 ? [0, width] : [x0, x1];
-}
-export function inset(v: FlatCamera, stage: Size, span: readonly [number, number]): FlatCamera {
-  const w = span[1] - span[0];
-  if (w <= 0 || w >= stage.width) return v;
-  const s = (v.s * stage.width) / w,
-    k = stage.width / s;
-  return { cx: v.cx - ((span[0] + span[1]) / 2 - stage.width / 2) / k, cy: v.cy, s };
-}
-
 export const camMatrix = (t: FlatTransform): string =>
   'matrix(' + t.k.toFixed(5) + ' 0 0 ' + t.k.toFixed(5) + ' ' + f2(t.tx) + ' ' + f2(t.ty) + ')';
 export const screenPath = (rings: readonly Pt[][], t: FlatTransform): string =>

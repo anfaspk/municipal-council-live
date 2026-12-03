@@ -50,12 +50,6 @@
     color-mix(in srgb, var(--data-cyan) 22%, var(--paper-muted)) 78%
   );
 }
-.cx-w .ld i.ph {
-  --ring: var(--c);
-  width: 34px;
-  height: 34px;
-}
-.cx-w.decl .ld i.ph,
 .cx-lb.decl .ld i.ph,
 .cx-lb.sel .ld i.ph {
   --ring: var(--gold);

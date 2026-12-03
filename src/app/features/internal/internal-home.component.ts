@@ -1,13 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 import { HOSTING } from '../../domain/hosting';
-import { dirOf, isRtl, lang } from '../../domain/locale';
-
-/**
- * Placeholder of the internal screen at https://<internal result host>/internal.
- * The front-end team replaces this component (or adds screens in internal.routes.ts).
- * Selector app-root: main.ts bootstraps it as the root component of the page (like the accept page).
- * See INTERNAL_HOSTING_MODE.md.
- */
+import { t } from '../../core/i18n/i18n';
+import { dirOf, lang } from '../../domain/locale';
 @Component({
   selector: 'app-root',
   template: `<main class="int-home" [attr.dir]="dir" [attr.lang]="lang" [attr.data-hosting-mode]="mode">
@@ -44,8 +38,6 @@ export class InternalHomeComponent {
   protected readonly dir = dirOf();
   protected readonly lang = lang();
   protected readonly mode = HOSTING.mode;
-  protected readonly title = isRtl() ? 'الشاشة الداخلية' : 'Internal screen';
-  protected readonly text = isRtl()
-    ? 'هذه الشاشة متاحة على الخوادم الداخلية فقط، ومحتواها قيد التطوير.'
-    : 'This screen is available on the internal servers only; its content is under development.';
+  protected readonly title = t('intTitle');
+  protected readonly text = t('intText');
 }

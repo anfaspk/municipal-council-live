@@ -6,16 +6,14 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { CWil, countRace, leftOf } from '../../../domain/count/count';
-import { ct } from '../../../core/i18n/count-strings';
+import { CWil, leftOf } from '../../../domain/count/count';
 import { fmt, pct } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { CountAvatar, CountStatus } from './panel-parts';
-import { NamePipe } from '../../../shared/ui/format.pipes';
+import { CountStatus } from './panel-parts';
 @Component({
   selector: 'button[countWilayatRow]',
   templateUrl: './wilayat-row.component.html',
-  imports: [NamePipe, IconComponent, CountAvatar, CountStatus],
+  imports: [IconComponent, CountStatus],
   host: { '[class.tie]': '!!current().conflict' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,9 +23,7 @@ export class WilayatRow {
   readonly live = signal<CWil | null>(null);
   readonly revision = signal(0);
   protected readonly current = computed(() => this.live() ?? this.wilayat());
-  protected readonly lead = computed(() => countRace(this.current()).top[0]);
   protected readonly left = leftOf;
-  protected readonly text = ct;
   protected readonly percent = pct;
   protected readonly share = computed(() => {
     const w = this.current();

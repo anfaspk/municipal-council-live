@@ -1,4 +1,4 @@
-import { inject } from '@angular/core';
+import { inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ScreenState } from '../../core/screen/screen.state';
 import { ct } from '../../core/i18n/count-strings';
@@ -7,6 +7,7 @@ import { ListPager } from '../../shared/motion/list-pager';
 import { warmPortraits } from '../../shared/ui/portrait';
 import { govWalk, natWalk } from './count-wall.model';
 import { DrawFocus } from './draw/draw-focus';
+import { RailPick, RailView } from './panels/wilayat-rail.component';
 import { WilayatPanel } from './panels/wilayat-panel.component';
 import { STATUS_LABEL } from './stage/stage-markup';
 import { Face, Origin, WallFaces } from './wall-faces';
@@ -30,6 +31,7 @@ export class WallScreens {
   private linkWil: number | null = null;
   private readonly pager: ListPager;
   private walked = false;
+  readonly rail = signal<RailView | null>(null);
   constructor(private readonly h: ScreensHost) {
     this.pager = new ListPager(h.frames, h.play.clock, 'wall');
     this.live = new WallLive({
@@ -97,10 +99,23 @@ export class WallScreens {
     panel?.updateRace(w);
     this.h.detectChanges();
   }
-
+  pick({ wil, row }: RailPick): void {
+    const w = this.h.feed.wilById(wil.id),
+      face = this.h.faces.current();
+    if (!w || !face) return;
+    const [x, y] = WallFaces.origin(face, row);
+    this.selectWil(w, true, [Math.max(0, Math.min(face.offsetWidth, x)), y]);
+  }
+  private closeRail(): void {
+    this.rail.update((v) => v && { ...v, on: false });
+  }
+  private railLive(gov: CGov): void {
+    this.rail.update((v) => (v?.on && v.gov.id === gov.id ? { ...v, gov } : v));
+  }
   goNat(instant?: boolean): void {
     this.leaveLink(null);
     this.pager.stop();
+    this.closeRail();
     Object.assign(this.h.state, { mode: 'nat', gov: null, wil: null, natHot: null });
     this.h.feed.focus(null);
     this.h.feed.want(null);
@@ -114,6 +129,7 @@ export class WallScreens {
     const governorate = this.h.feed.gov(id)!,
       state = this.h.state;
     this.pager.stop();
+    this.closeRail();
     Object.assign(state, { mode: 'gov', gov: id, wil: null });
     this.h.feed.focus(id);
     this.h.feed.want(null);
@@ -149,7 +165,7 @@ export class WallScreens {
     this.h.stage().setSel(w.n);
     const view = this.h.faces.view('wilayat', gv, w);
     this.live.wireWil(this.h.faces.swap(view, origin || WallFaces.origin(face)));
-    this.h.stage().showWilayat(w);
+    this.rail.set({ gov: gv, wil: w.n, per: user ? 0 : this.h.sec() * 1000, on: true });
     this.page(user);
     this.h.say(w.n + listSep() + ct(STATUS_LABEL[w.st]), !!user);
   }
@@ -158,6 +174,7 @@ export class WallScreens {
     if (state.mode !== 'gov' || !state.wil) return;
     const gv = this.h.feed.gov(state.gov!)!;
     this.pager.stop();
+    this.closeRail();
     if (user) this.h.play.manualHold();
     const wn = cssEscape(state.wil);
     state.wil = null;
@@ -169,7 +186,6 @@ export class WallScreens {
     );
     this.live.wireGov(f, gv);
     f.querySelector('.cx-w[data-w="' + wn + '"],.cxr-c[data-w="' + wn + '"]')?.classList.add('was');
-    this.h.stage().returnToGovernorate();
   }
   planNat(): void {
     const ids = this.h.feed.govs.map((g) => g.id),
@@ -203,7 +219,12 @@ export class WallScreens {
   }
   private warm(w: CWil | undefined): void {
     const cur = w && this.h.feed.wilById(w.id);
-    if (cur) warmPortraits(cur.cands.map((c) => c.photo));
+    if (cur)
+      warmPortraits(
+        cur.cands.map((c) =>
+          c.rank >= 1 && c.rank <= cur.seats + 1 ? c.photo : (c.thumb ?? c.photo),
+        ),
+      );
   }
   private page(user?: boolean): void {
     this.pager.stop();
@@ -213,7 +234,10 @@ export class WallScreens {
     this.pager.run(() => this.h.faces.current()?.querySelector<HTMLElement>(RACE_SCROLL) ?? null, {
       time: this.h.sec() * 1000,
       travel: !this.h.still(),
-      wait: (ms) => clock.shift(clock.now(), ms),
+      wait: (ms) => {
+        clock.shift(clock.now(), ms);
+        this.rail.update((v) => v && { ...v, per: v.per + ms });
+      },
     });
   }
   settle(): void {
@@ -225,6 +249,7 @@ export class WallScreens {
       const gv = this.h.feed.gov(gov!);
       if (!gv) return;
       this.live.govLive(gv);
+      this.railLive(gv);
       this.h.stage().settle(gv);
       const w = this.h.state.wil ? this.h.feed.wil(gv.id, this.h.state.wil) : null,
         face = this.h.faces.current();
@@ -254,6 +279,7 @@ export class WallScreens {
     if (state.mode !== 'gov' || state.gov !== e.gov.id) return;
     this.h.stage().updNode(e.w);
     this.live.govLive(e.gov, e.w);
+    this.railLive(e.gov);
     if (state.wil === e.w.n) this.wilLive(e.gov, e.w);
   }
 }

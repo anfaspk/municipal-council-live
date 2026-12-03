@@ -11,22 +11,4 @@
 ><b class="n l mj-num">{{ num(left(w)) }}</b
 ><b class="n m mj-num">{{ num(w.m) }}</b
 ><b class="n f mj-num">{{ num(w.f) }}</b>
-@for (key of [revision()]; track key) {
-  @if (w.unread) {
-    <span class="ld aw">—</span>
-  } @else if (w.st === 'await') {
-    <span class="ld aw">{{ text('cAwaitBox') }}</span>
-  } @else if (w.conflict) {
-    <span class="ld aw">{{ text('cxTieS') }}</span>
-  } @else if (!w.counted || !lead()) {
-    <span class="ld aw">{{ text('cStarting') }}</span>
-  } @else {
-    <span class="ld"
-      ><i [countAvatar]="lead()!"></i><b dir="auto" lang="ar">{{ lead() | name }}</b>
-      @if (w.st === 'decl') {
-        <em class="ok">{{ text('cxWinner') }}</em>
-      }
-    </span>
-  }
-}
 <span class="go"><svg mjIcon="next"></svg></span>

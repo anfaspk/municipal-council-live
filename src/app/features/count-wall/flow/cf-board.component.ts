@@ -49,14 +49,14 @@ import { CfTPipe } from './cf-t.pipe';
       } @else {
         @if (nx.need !== null) {<p class="cf-line"><i aria-hidden="true"></i>{{ 'cfLine' | cfT: { n: (nx.need | fmt), s: r.seats } }}</p>}
         <p class="cf-micro">{{ 'cfNext' | cfT }}</p>
-        <ol class="cf-cands"><li class="cf-cr" [attr.data-id]="nx.id"><span class="cf-pos mj-num">{{ nx.rank | digits }}</span><span class="cf-av sm" mjRaceAv [cand]="nx"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ nx.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="nx.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ nx.v | fmt }}</b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></span></li></ol>
+        <ol class="cf-cands"><li class="cf-cr" [attr.data-id]="nx.id"><span class="cf-pos mj-num">{{ nx.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="nx"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ nx.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="nx.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ nx.v | fmt }}</b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></span></li></ol>
       }
     }
     @if (r.rest.length || nota() !== null) {
       <p class="cf-micro">{{ (holders().length || level().length ? 'cfRest' : 'cfAll') | cfT: { a: r.restFrom, b: r.restTo } }}</p>
       <ol class="cf-cands cf-rest">
         @for (c of r.rest; track c.id) {
-          <li class="cf-cr" [attr.data-id]="c.id"><span class="cf-pos mj-num">{{ c.rank | digits }}</span><span class="cf-av sm" mjRaceAv [cand]="c"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ c.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="c.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ c.v | fmt }}</b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></span></li>
+          <li class="cf-cr" [attr.data-id]="c.id"><span class="cf-pos mj-num">{{ c.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="c"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ c.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="c.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ c.v | fmt }}</b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></span></li>
         }
         @if (nota(); as n) {
           <li class="cf-cr other"><span class="cf-pos"></span><span class="cf-av sm none" aria-hidden="true"></span><span class="cf-cr-m"><b class="cf-nm">{{ 'cxNota' | cfT }}</b></span><span class="cf-vp sm"><b class="mj-num">{{ n.v | fmt }}</b><span class="mj-num"><bdi>{{ n.p | share }}</bdi></span></span></li>

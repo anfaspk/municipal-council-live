@@ -59,13 +59,13 @@ import { TvfTPipe } from './tvf-t.pipe';
             @if (f.rest.length) {
               <p class="tvf-micro tvf-rest-h">{{ 'intRest' | tvfT }}</p>
               <ol class="tvf-rest" [attr.tabindex]="view.comp() === 'sign' ? null : 0" [attr.aria-label]="'intRest' | tvfT">
-                @for (b of f.rest; track b.c.id) {<li class="tvf-cr"><span class="tvf-pos">{{ b.c.pos | digits }}</span><span class="tvf-av sm" mjRaceAv [cand]="b.c"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ b.c.name }}</b><span class="tvf-cbar"><i [style.--k]="b.w"></i></span></span><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + b.c.id + '.votes'">{{ b.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + b.c.id + '.share'">{{ b.c.vP | share }}</span></span></li>}
+                @for (b of f.rest; track b.c.id) {<li class="tvf-cr"><span class="tvf-pos">{{ b.c.pos | digits }}</span><span class="tvf-av sm" mjRaceAv small [cand]="b.c"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ b.c.name }}</b><span class="tvf-cbar"><i [style.--k]="b.w"></i></span></span><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + b.c.id + '.votes'">{{ b.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + b.c.id + '.share'">{{ b.c.vP | share }}</span></span></li>}
               </ol>
             }
           } @else {
             @if (f.leaders.length && f.rest[0]; as nx) {
               <div class="tvf-nx"><span class="tvf-micro">{{ 'resNextIn' | tvfT }}</span>
-                <div class="tvf-nrow"><span class="tvf-pos">{{ nx.c.pos | digits }}</span><span class="tvf-av sm" mjRaceAv [cand]="nx.c"></span><b class="tvf-nm" data-api lang="ar">{{ nx.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + nx.c.id + '.votes'">{{ nx.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + nx.c.id + '.share'">{{ nx.c.vP | share }}</span></span></div>
+                <div class="tvf-nrow"><span class="tvf-pos">{{ nx.c.pos | digits }}</span><span class="tvf-av sm" mjRaceAv small [cand]="nx.c"></span><b class="tvf-nm" data-api lang="ar">{{ nx.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + nx.c.id + '.votes'">{{ nx.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + nx.c.id + '.share'">{{ nx.c.vP | share }}</span></span></div>
               </div>
             }
           }

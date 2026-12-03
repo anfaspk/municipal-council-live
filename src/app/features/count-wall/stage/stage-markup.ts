@@ -1,5 +1,14 @@
 import { ct } from '../../../core/i18n/count-strings';
-import { CCand, CGov, countGov, countRace, CSt, CWil, seedOf } from '../../../domain/count/count';
+import {
+  CCand,
+  CGov,
+  countGov,
+  CRace,
+  countRace,
+  CSt,
+  CWil,
+  seedOf,
+} from '../../../domain/count/count';
 import { name, pct } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { Pt } from '../../../domain/geo/shapes';
@@ -13,8 +22,9 @@ export const STATUS_LABEL: Record<CSt, string> = {
   decl: 'stDecl',
 };
 export function avatar(c: CCand): Markup {
-  return portraitOk(c.photo)
-    ? html`<i class="cx-av ph "><b>${c.ini}</b><img class="${picClass(c.photo)}" src="${c.photo}" alt="" decoding="async"></i>`
+  const p = c.thumb ?? c.photo;
+  return portraitOk(p)
+    ? html`<i class="cx-av ph "><b>${c.ini}</b><img class="${picClass(p)}" src="${p}" alt="" decoding="async"></i>`
     : html`<i class="cx-av ">${c.ini}</i>`;
 }
 export function stageMarkup(u: string, govName: (id: string) => string | null): Markup {
@@ -27,32 +37,30 @@ export function stageMarkup(u: string, govName: (id: string) => string | null): 
 export function nodeInner(w: CWil): Markup {
   const r = countRace(w),
     lead = r.top[0],
+    pic = lead?.thumb ?? lead?.photo,
     st = w.st;
   const core =
     st === 'await' || !w.counted || !lead
       ? html`<circle class="dot" r="2.6"/>`
-      : portraitOk(lead.photo)
-        ? html`<text class="ini" y="4.2" aria-hidden="true">${lead.ini}</text><image class="ph ${picClass(lead.photo)}" href="${lead.photo}" x="-12" y="-12" width="24" height="24" preserveAspectRatio="xMidYMid slice"/><circle class="rim" r="12"/>`
+      : portraitOk(pic)
+        ? html`<text class="ini" y="4.2" aria-hidden="true">${lead.ini}</text><image class="ph ${picClass(pic)}" href="${pic}" x="-12" y="-12" width="24" height="24" preserveAspectRatio="xMidYMid slice"/><circle class="rim" r="12"/>`
         : html`<text class="ini" y="4.2" aria-hidden="true">${lead.ini}</text>`;
   return html`<circle class="hit" r="30"/><circle class="halo" r="24"/><g class="tk"><circle r="20.5" pathLength="120"/></g><circle class="trk" r="15"/><circle class="arc" r="15" pathLength="100" stroke-dasharray="${f2(Math.min(100, r.p))} 100" transform="rotate(-90)"/><circle class="core" r="10.5"/>${core}`;
 }
 export const nodeMarkup = (w: CWil): Markup =>
   html`<path class="ln"/><circle class="pg" r="10.5"/><g class="in">${nodeInner(w)}</g>`;
+export const seatHolders = (w: CWil, r: CRace): { open: boolean; held: CCand[] } => ({
+  open: !!w.conflict || r.tied.length > 0,
+  held: w.st === 'await' || !w.counted || (w.conflict && !r.tied.length) ? [] : r.top,
+});
 export function labelInner(w: CWil): Markup {
   const r = countRace(w),
-    lead = r.top[0],
-    st = w.st;
+    { open, held } = seatHolders(w, r);
   const head = html`<b>${w.n}</b><span class="pc mj-num">${w.unread ? '—' : pct(r.p)}</span>`;
   if (w.unread) return head;
-  if (st === 'decl' && w.counted && lead)
-    return html`${head}${r.top.map((c) => html`<span class="ld el">${avatar(c)}<span lang="ar">${name(c)}</span></span>`)}`;
   const sub =
-    st === 'await'
-      ? ct('stAwait')
-      : w.counted && lead
-        ? html`${avatar(lead)}${name(lead)}`
-        : ct(w.conflict ? 'cxTieS' : 'cStarting');
-  return html`${head}<span class="ld">${sub}</span>`;
+    w.st === 'await' ? ct('stAwait') : open ? ct('cxTieS') : held.length ? null : ct('cStarting');
+  return html`${head}${held.map((c) => html`<span class="ld el">${avatar(c)}<span lang="ar">${name(c)}</span></span>`)}${sub && html`<span class="ld">${sub}</span>`}`;
 }
 export function natLabelInner(gv: CGov): Markup {
   const s = countGov(gv, true);

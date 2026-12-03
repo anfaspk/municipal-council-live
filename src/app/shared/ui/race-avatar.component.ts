@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -19,10 +20,16 @@ import { markBroken, picLoaded, portraitOk, portraitReady } from './portrait';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RaceAvatarComponent {
-  readonly cand = input.required<{ ini: string; photo: string | null }>();
+  readonly cand = input.required<{
+    ini: string;
+    photo?: string | null | undefined;
+    thumb?: string | null | undefined;
+  }>();
+  readonly small = input(false, { transform: booleanAttribute });
   private readonly bad = signal<string | null>(null);
   protected readonly photo = computed(() => {
-    const p = this.cand().photo;
+    const c = this.cand(),
+      p = (this.small() ? c.thumb : null) ?? c.photo ?? null;
     return p !== this.bad() && portraitOk(p) ? p : null;
   });
   protected readonly now = computed(() => portraitReady(this.photo()));

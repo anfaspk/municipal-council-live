@@ -1,5 +1,5 @@
 import { candInitials, shareOf } from '../count/count';
-import { photoOf } from '../count/reduce';
+import { photoOf, thumbOf } from '../count/reduce';
 import { num, Ref } from '../stats/stats';
 import { digits, pad2 } from '../format';
 import { shownWil } from '../places/places';
@@ -26,6 +26,7 @@ export interface ICand {
   name: string;
   ini: string;
   photo: string | null;
+  thumb: string | null;
   pos: number;
   v: number;
   vP: number | null;
@@ -40,9 +41,6 @@ export interface IWil {
   nota: number | null;
   notaP: number | null;
 }
-
-const photoUrl = (c: InterimCandRow['c']): string | null => photoOf(c) ?? null;
-
 const whole = (x: unknown): number | null => {
   const n = num(x);
   return n !== null && Number.isInteger(n) && n >= 1 ? n : null;
@@ -59,7 +57,8 @@ export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
         id: x.c.i,
         name,
         ini: candInitials(name),
-        photo: photoUrl(x.c),
+        photo: photoOf(x.c) ?? null,
+        thumb: thumbOf(x.c) ?? null,
         pos: whole(x.p) ?? rows.length + k + 1,
         v,
         vP: shareOf(x.vP),

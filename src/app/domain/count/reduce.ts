@@ -1,5 +1,5 @@
 import { GEO } from '../geo/geo.data';
-import { photoUrl } from '../photo-base';
+import { photoSrc } from '../photo-src';
 import { LARGE_PHOTOS } from '../photo-size';
 import { num, placeName } from '../stats/stats';
 import { cleanText } from '../validate/text';
@@ -24,18 +24,25 @@ import {
   statusOf,
   tieDrawn,
 } from './count';
+type PhotoPaths = { imu?: string; ims?: string; imm?: string; iml?: string } | null | undefined;
 const PHOTO_FIELDS = LARGE_PHOTOS
   ? (['iml', 'imm', 'imu'] as const)
   : (['imm', 'iml', 'imu'] as const);
-export const photoOf = (
-  c?: { imu?: string; imm?: string; iml?: string } | null,
+const THUMB_FIELDS = LARGE_PHOTOS
+  ? (['iml', 'imm', 'imu', 'ims'] as const)
+  : (['ims', 'imm', 'imu', 'iml'] as const);
+const firstOf = (
+  c: PhotoPaths,
+  fields: readonly (keyof NonNullable<PhotoPaths>)[],
 ): string | undefined => {
-  for (const k of PHOTO_FIELDS) {
-    const u = photoUrl(c?.[k]);
+  for (const k of fields) {
+    const u = photoSrc(c?.[k]);
     if (u) return u;
   }
   return undefined;
 };
+export const photoOf = (c?: PhotoPaths): string | undefined => firstOf(c, PHOTO_FIELDS);
+export const thumbOf = (c?: PhotoPaths): string | undefined => firstOf(c, THUMB_FIELDS);
 const place = (x: unknown): number | null => {
   const n = num(x);
   return n !== null && n >= 1 && Number.isInteger(n) ? n : null;
@@ -242,11 +249,11 @@ function mergeCands(cands: CCand[], rows: CCandRow[]): CCand[] {
         rank = place(r.p) ?? c?.rank ?? 0,
         vP = noShare(r.vP) && c && c.v === v ? c.vP : shareOf(r.vP);
       if (c) {
-        // latest photo of every answer (new base or size switch); a missing one keeps the last
-        const photo = photoOf(r.c) ?? c.photo;
-        return c.v === v && c.rank === rank && c.vP === vP && c.photo === photo
+        const photo = photoOf(r.c) ?? c.photo,
+          thumb = thumbOf(r.c) ?? c.thumb;
+        return c.v === v && c.rank === rank && c.vP === vP && c.photo === photo && c.thumb === thumb
           ? c
-          : { ...c, v, rank, vP, photo };
+          : { ...c, v, rank, vP, photo, thumb };
       }
       const nm = cleanText(r.c.n);
       return {
@@ -258,6 +265,7 @@ function mergeCands(cands: CCand[], rows: CCandRow[]): CCand[] {
         rank,
         win: 0,
         photo: photoOf(r.c),
+        thumb: thumbOf(r.c),
       };
     });
   return sameList(out, cands) ? cands : out;

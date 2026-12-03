@@ -65,7 +65,6 @@ export class CountStage implements AfterViewInit {
   private flight: FrameHandle | null = null;
   private readonly rings: Record<string, Pt[][]> = {};
   private readonly bounds: Record<string, Box> = {};
-  private free: readonly [number, number] | null = null;
   private readonly x: StageContext = {
     els: this.els,
     feed: this.feed,
@@ -78,7 +77,6 @@ export class CountStage implements AfterViewInit {
     box: (id) => this.boxOf(id),
     gov: (id) => this.feed.gov(id)!,
     relayout: () => this.relayoutLabels(),
-    free: () => this.free,
   };
   private readonly gov = new GovernorateOverlay(this.x);
   private readonly nat = new NationalOverlay(this.x);
@@ -115,18 +113,7 @@ export class CountStage implements AfterViewInit {
     return { width: this.els.el.offsetWidth || 800, height: this.els.el.offsetHeight || 800 };
   }
   private viewGov(id: string): FlatCamera {
-    this.free = null;
     return C.viewGov(this.boxOf(id), this.size());
-  }
-  private viewWil(w: CWil): FlatCamera {
-    const size = this.size(),
-      fb = this.actions().face()?.getBoundingClientRect() ?? { left: 0, right: 0 },
-      sb = this.els.el.getBoundingClientRect(),
-      z = size.width / (sb.width || 1),
-      span = C.freeSpan([fb.left, fb.right], [sb.left, sb.right], z, size.width),
-      free = { width: span[1] - span[0], height: size.height };
-    this.free = span[1] - span[0] < size.width ? span : null;
-    return C.inset(C.viewWil(C.viewGov(this.boxOf(this.state.gov!), free), w.pt), size, span);
   }
   private screenPath(id: string): string {
     return C.screenPath(this.ringsOf(id), this.transform);
@@ -353,12 +340,6 @@ export class CountStage implements AfterViewInit {
   get landed(): boolean {
     return this.els.el.classList.contains('landed');
   }
-  showWilayat(wilayat: CWil): void {
-    this.flyTo(this.viewWil(wilayat), 1300);
-  }
-  returnToGovernorate(): void {
-    this.flyTo(this.viewGov(this.state.gov!), 1100);
-  }
   fontsReady(): void {
     if (this.state.mode === 'gov' && this.gov.length) {
       this.gov.layout();
@@ -372,8 +353,7 @@ export class CountStage implements AfterViewInit {
       this.nat.layout();
       this.nat.place();
     } else if (state.mode === 'gov') {
-      const w = state.wil ? this.feed.wil(state.gov!, state.wil) : null;
-      this.applyCam(w ? this.viewWil(w) : this.viewGov(state.gov!));
+      this.applyCam(this.viewGov(state.gov!));
       this.gov.layout();
       this.placeOverlay();
       this.gov.lockOn(this.feed.gov(state.gov!)!);

@@ -219,5 +219,7 @@
   "mfHint": "Click a governorate to drill in · Esc to exit",
   "mfHintIn": "Click a wilayat to highlight it · Esc for all governorates",
   "mfPlay": "Play through governorates",
-  "mfPause": "Pause"
+  "mfPause": "Pause",
+  "intTitle": "Internal screen",
+  "intText": "This screen is available on the internal servers only; its content is under development."
 }

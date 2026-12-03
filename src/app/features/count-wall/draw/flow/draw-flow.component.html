@@ -62,7 +62,7 @@
                   <span class="cfd-names">
                     @for (c of t.tied; track c.id) {
                       <span class="cfd-nrow"
-                        ><span class="cfd-hav" mjRaceAv [cand]="c"></span
+                        ><span class="cfd-hav" mjRaceAv small [cand]="c"></span
                         ><span class="cfd-hn" lang="ar">{{ c.name }}</span>
                         @if (seatOf(t, c.id); as s) {
                           <em class="cfd-won"
@@ -210,7 +210,7 @@
                   <span class="cfd-names">
                     @for (c of t.tied; track c.id) {
                       <span class="cfd-nrow"
-                        ><span class="cfd-hav" mjRaceAv [cand]="c"></span
+                        ><span class="cfd-hav" mjRaceAv small [cand]="c"></span
                         ><span class="cfd-hn" lang="ar">{{ c.name }}</span>
                         @if (seatOf(t, c.id); as s) {
                           <em class="cfd-won"

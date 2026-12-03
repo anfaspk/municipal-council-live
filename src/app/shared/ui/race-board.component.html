@@ -50,7 +50,7 @@
     [style.--rows]="g.rows" [style.--cols]="g.cols">
     @for (c of gridCandidates(); track c.id) {
     <div class="rs-row" [attr.data-id]="c.id" [style.--d]="c.d" [style.--w]="c.w">
-      <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span><span class="rs-av sm" mjRaceAv
+      <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span><span class="rs-av sm" mjRaceAv small
         [cand]="c"></span>&ngsp;
       <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span><span class="rs-fig"><b class="mj-num rs-val">{{ c.v | fmt }}</b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></span>
     </div>

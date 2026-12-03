@@ -115,9 +115,7 @@
   color: var(--ink-muted);
   @include mixins.ellipsis;
 }
-.cx-w .nm b,
-.cx-w .ld b,
-.cx-w .ld.aw {
+.cx-w .nm b {
   font-family: var(--font-arabic);
 }
 .cx-w .pg {
@@ -138,55 +136,6 @@
   font: 700 #{$fs-17}/ 1 var(--font-display);
   text-align: end;
   color: var(--c);
-}
-.cx-w .ld {
-  display: flex;
-  align-items: center;
-  gap: $sp-8;
-  min-width: 0;
-  font-size: $fs-14;
-}
-.cx-w .ld i {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: $radius-round;
-  display: grid;
-  place-items: center;
-  font: 700 #{$fs-10-5}/ 1 var(--font-sans);
-  font-style: normal;
-  color: var(--ink);
-}
-.cx-w .ld i:where(:not(.ph)) {
-  background: color-mix(in srgb, var(--c) 22%, var(--canvas-1));
-  box-shadow: inset 0 0 0 1px var(--c);
-}
-.cx-w.decl .ld i {
-  color: var(--on-gold);
-}
-.cx-w.decl .ld i:where(:not(.ph)) {
-  background: var(--gold);
-  box-shadow: none;
-}
-.cx-w .ld b {
-  font-weight: 600;
-  @include mixins.ellipsis;
-  min-width: 0;
-}
-.cx-w .ld em {
-  flex: none;
-  font: 700 #{$fs-10-5}/ 1 var(--font-sans);
-  font-style: normal;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  @include mixins.arabic;
-  font-size: $fs-12;
-}
-.cx-w .ld em.ok {
-  color: var(--declared);
-}
-.cx-w .ld.aw {
-  color: var(--ink-muted);
 }
 .cx-w .go {
   display: grid;
@@ -238,15 +187,12 @@
   font-size: $fs-12;
 }
 .cx-tbl {
-  --cols: minmax(0, 1.25fr) 90px 90px 82px 82px minmax(0, 1.15fr) 14px;
+  --cols: minmax(0, 1.3fr) 96px 96px 88px 88px 14px;
   display: flex;
   flex-direction: column;
   gap: $sp-6;
   min-height: 0;
   flex: 1;
-}
-.cx-natp .cx-tbl {
-  --cols: minmax(0, 1.3fr) 96px 96px 88px 88px 14px;
 }
 .cx-th {
   display: grid;

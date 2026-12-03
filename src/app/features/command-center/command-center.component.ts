@@ -45,6 +45,7 @@ import { InsightsComponent } from './insights/insights.component';
 import { KpisComponent } from './kpis/kpis.component';
 import { MapFocusComponent } from './map/map-focus.component';
 import { MapFullComponent } from './map-full/map-full.component';
+import { offIn } from './offset-in';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { OmanMapComponent } from './map/oman-map.component';
 import { PodiumComponent } from './podium/podium.component';
@@ -335,17 +336,9 @@ export class CommandCenterComponent implements AfterViewInit {
   }
   private tourStep(): void {
     const t = this.tour;
-    if (
-      t.paused ||
-      t.focused ||
-      this.mapFull() ||
-      this.state.held() ||
-      this.state.pinned() ||
-      reducedMotion()
-    ) {
-      this.tourSchedule(2000);
-      return;
-    }
+    if (t.paused || t.focused || this.mapFull() || this.state.held())
+      return this.tourSchedule(2000);
+    if (this.state.pinned() || reducedMotion()) return this.tourSchedule(2000);
     const order = this.stats.ranked().map((g) => g.id);
     this.tour.idx++;
     if (this.tour.idx >= order.length) {
@@ -375,14 +368,4 @@ export class CommandCenterComponent implements AfterViewInit {
               : t('passes', { g: name(s.gov), p: pct(s.p) });
       });
   }
-}
-function offIn(el: HTMLElement | null, anc: HTMLElement): [number, number] {
-  let x = 0,
-    y = 0;
-  while (el && el !== anc) {
-    x += el.offsetLeft;
-    y += el.offsetTop;
-    el = el.offsetParent as HTMLElement | null;
-  }
-  return [x, y];
 }

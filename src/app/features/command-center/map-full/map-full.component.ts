@@ -32,20 +32,14 @@ import { mapViewBox0 } from '../map/oman-map.model';
 import { OmanMapComponent } from '../map/oman-map.component';
 import { MapDeepComponent } from './map-deep.component';
 import { MapNavComponent } from './map-nav.component';
-
 const STEP_MS = 15000;
 const FILL = 0.94;
-/* the map may be drawn this much larger than its own fit, to use the tall stage */
 const GROW = 1.16;
-/* the closing movement, as long as its longest transition (styles/_motion.scss, .mf-out) */
 const LEAVE_MS = 420;
-
 let outlinePts: number[] | undefined;
 function outline(): number[] {
   return (outlinePts ??= (GEO.outline.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number));
 }
-
-
 function centring(size: Size): { dx: number; dy: number; k: number } {
   const project = projector(mapViewBox0(GEO.w, GEO.h), size),
     pts = outline();
@@ -68,7 +62,6 @@ function centring(size: Size): { dx: number; dy: number; k: number } {
     dy: -k * ((y0 + y1) / 2 - size.height / 2),
   };
 }
-
 @Component({
   selector: '[ccMapFull]',
   imports: [
@@ -117,15 +110,13 @@ export class MapFullComponent {
     return name(id ? this.stats.gov(id) : null);
   });
   protected readonly bandKeys = BANDS;
-  /** The map's colours: turnout bands, or each governorate's own. */
-  protected readonly bands = signal(true);
+  protected readonly bands = signal(false);
   protected readonly leaving = signal(false);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer?: ReturnType<typeof setTimeout>;
   private out?: ReturnType<typeof setTimeout>;
   private ro?: ResizeObserver;
   private last: string | null = null;
-
   constructor() {
     inject(CountUpGroup).live = true;
     afterNextRender(() => {
@@ -143,7 +134,6 @@ export class MapFullComponent {
       if (this.playing() && this.state.hot() === this.last) this.state.setHot(null);
     });
   }
-
   private centre(stage: HTMLElement): void {
     const size = { width: stage.offsetWidth, height: stage.offsetHeight };
     if (!size.width || !size.height) return;
@@ -152,7 +142,6 @@ export class MapFullComponent {
     stage.style.setProperty('--mf-dy', c.dy.toFixed(1) + 'px');
     stage.style.setProperty('--mf-k', c.k.toFixed(4));
   }
-
   toggle(): void {
     if (this.playing()) this.pause();
     else this.play();
@@ -170,7 +159,6 @@ export class MapFullComponent {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.step(), STEP_MS);
   }
- 
   private step(): void {
     if (this.state.pinned()) return this.schedule();
     const ids = this.order();
@@ -183,14 +171,11 @@ export class MapFullComponent {
   private order(): string[] {
     return placeList(this.stats.govs(), 'order', (g) => regionOrder(g.apiId)).map((g) => g.id);
   }
-
   key(e: KeyboardEvent): void {
     if (keyOf(e) !== 'Escape' || e.defaultPrevented || this.state.pinned()) return;
     e.preventDefault();
     this.leave();
   }
-
-  /** Plays the opening backwards, then hands the dashboard back. */
   protected leave(): void {
     if (this.leaving()) return;
     if (reducedMotion()) return this.closed.emit();

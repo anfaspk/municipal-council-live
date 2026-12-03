@@ -66,7 +66,6 @@
   "cmpRetry": "Try again",
   "cmpEmpty": "No elections to compare yet",
   "cmpStale": "Figures as of {t}",
-  "cmpMc4Wait": "The {y} election joins once the final results of every wilayat are published",
   "cmpBack": "Up a level",
   "cmpKeep": "At least one election stays shown",
   "cmpSay": "Comparing {p}",

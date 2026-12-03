@@ -20,6 +20,7 @@ import { MagneticDirective, SpotlightDirective } from '../../shared/motion/point
 import { TPipe } from '../../shared/ui/t.pipe';
 import { CommandCenterComponent } from '../command-center/command-center.component';
 import { CompareComponent } from '../compare/compare.component';
+import { VotersComponent } from '../voters/voters.component';
 import { CommandCenterState } from '../command-center/command-center.state';
 import { DetailState } from '../command-center/detail/detail.state';
 import { FlowShellComponent } from '../command-center/flow/flow-shell.component';
@@ -51,6 +52,7 @@ import { dirOf, lang } from '../../domain/locale';
     DrawComponent,
     DrawFlowComponent,
     CompareComponent,
+    VotersComponent,
     RecoverDirective,
   ],
   hostDirectives: [FitDirective, SpotlightDirective, MagneticDirective],
@@ -74,7 +76,8 @@ import { dirOf, lang } from '../../domain/locale';
     @if (wallFlow()) {@defer (when screen.is('wall')) {<div countFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}} @else {@defer (when screen.is('wall')) {<div class="ct-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}}
     @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
     @if (drawFlow()) {@defer (when screen.is('draw')) {<div drawFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}} @else {@defer (when screen.is('draw')) {<div class="cxd-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}}
-    @defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}`,
+    @defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}
+    @defer (when screen.is('voters')) {<div class="vc-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'voters'"></i>}`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -87,7 +90,7 @@ export class ScreensComponent {
   protected readonly detail = inject(DetailState);
   private readonly tvTheme = inject(TvTheme);
   protected readonly look = computed(() =>
-    this.screen.is('dashboard') || this.screen.is('compare')
+    this.screen.is('dashboard') || this.screen.is('compare') || this.screen.is('voters')
       ? this.state.theme()
       : this.screen.is('tv')
         ? this.tvTheme.look()

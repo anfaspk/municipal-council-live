@@ -1,5 +1,6 @@
 import { AcceptLink } from '../../domain/conflict/accept';
 import { CmpRequest, CmpResp } from '../../domain/compare/compare';
+import { VtRequest, VtResp } from '../../domain/voters/voters';
 import { ConflictInfoResp } from '../../domain/conflict/conflict';
 import { CountOverallResp, CountRegionResp, CountWilayatResp } from '../../domain/count/count';
 import { InterimResp } from '../../domain/interim/interim';
@@ -63,6 +64,10 @@ export const endpoints = {
   }),
   statsComparison: (body: CmpRequest): Endpoint<CmpResp> => ({
     path: 'statistics/comparison',
+    body,
+  }),
+  voterTypes: (body: VtRequest): Endpoint<VtResp> => ({
+    path: 'statistics/voter/type',
     body,
   }),
 };

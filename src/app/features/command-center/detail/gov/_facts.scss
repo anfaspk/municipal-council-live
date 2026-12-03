@@ -16,6 +16,9 @@
 .dt-page .dt-c-facts {
   animation-delay: $t-200;
   @include mixins.box;
+  @include mixins.tall {
+    padding-inline-end: $sp-56;
+  }
 }
 .dt-facts {
   display: grid;

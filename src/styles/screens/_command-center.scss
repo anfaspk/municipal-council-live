@@ -186,6 +186,7 @@ html.mj-fit.mj-zoomed body {
   z-index: $z-5;
 }
 .cc-dash.cc-mapfull-on > .cc-grid > *,
+.cc-dash.cc-mapfull-on .cc-side > *,
 .cc-dash.cc-mapfull-on > :is(.mj-drawer, .mj-scrim) {
   visibility: hidden;
   content-visibility: hidden;
@@ -243,6 +244,7 @@ html.mj-fit.mj-zoomed body {
   }
 }
 .mj-cc.cc-paged .cc-grid > :not(.cc-bar),
+.mj-cc.cc-paged .cc-side > *,
 .mj-cc.cc-paged .mj-drawer,
 .mj-cc.cc-paged .mj-scrim,
 .mj-cc.cc-beside .mj-drawer,

@@ -21,6 +21,8 @@ export interface Layout {
   aspect: number;
   short: boolean;
   tight: boolean;
+  tall: boolean;
+  ultra: boolean;
   scroll: boolean;
 }
 export type Ready = ReadonlyMap<Screen, 'phone' | 'all'>;
@@ -32,6 +34,11 @@ export const FLOW_READY: Ready = new Map([
   ['winners', 'all'],
   ['compare', 'all'],
 ]);
+export const PHONE_W = 600;
+export const PHONE_H = 500;
+export function isPhone(vw: number, vh: number, keep = false): boolean {
+  return vw < PHONE_W - (keep ? BAND_W : 0) || (vw > vh && vh < PHONE_H - (keep ? BAND_H : 0));
+}
 export type ScreenComp = 'phone' | 'tab' | 'sign';
 export function screenComp(vw: number, vh: number, anyCoarse: boolean): ScreenComp {
   if (vw < 600 || (vw > vh && vh < 500)) return 'phone';
@@ -44,17 +51,22 @@ export interface LayoutFlags {
 export const LAYOUT_FLAGS: LayoutFlags = { floor: true, ceiling: true };
 export const DESIGN_W = 1920;
 export const DESIGN_H = 1080;
-const STAGE_MIN = { w: 900, h: 500 };
-const DASH_MIN = { w: 1152, h: 648 };
-const LANDSCAPE = 1.2;
 export const BAND_W = 48;
 export const BAND_H = 32;
-const BAND_ASPECT = 0.05;
-const COARSE_UP_TO = 1366;
-const FLOOR = 0.8;
+interface StageMin {
+  floor: number;
+  wide: readonly [number, number];
+  tall: readonly [number, number];
+}
+const DASH: StageMin = { floor: 0.8, wide: [1440, 810], tall: [1000, 1420] };
+const SCREEN: StageMin = { floor: 0.66, wide: [1536, 1080], tall: [1080, 1440] };
+const TALL_WIDEST = 1.2;
+export const stageMin = (s: Screen): StageMin => (s === 'dashboard' ? DASH : SCREEN);
+const TALL_BELOW = 1.08;
 const CEILING = 1.2;
 const CEILING_BELOW = 3200;
-const MAX_ASPECT = 21 / 9;
+const MAX_ASPECT = 32 / 9;
+const ULTRA_ASPECT = 2.6;
 const TIGHT_H = 880;
 const STEPS = [
   0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1.1, 1.2, 1.25, 1.33, 1.5, 1.7, 1.75, 2, 2.4, 2.5, 3, 4, 5,
@@ -93,30 +105,28 @@ export function layoutOf(
   return formOf(env, ready, prev) === 'stage' ? stageOf(env, flags) : flowOf(env, ready);
 }
 export function formOf(env: LayoutEnv, ready: Ready = FLOW_READY, prev?: Form): Form {
-  const built = ready.get(env.screen),
-    keep = prev === 'stage';
-  if (!built) return 'stage';
-  const pinned = env.forced ?? env.held;
-  if (pinned) return pinned;
-  if (env.screen === 'dashboard' && env.coarse && env.vw <= COARSE_UP_TO) return 'flow';
-  const min = env.screen === 'dashboard' ? DASH_MIN : STAGE_MIN;
-  return env.vw >= min.w - (keep ? BAND_W : 0) &&
-    env.vh >= min.h - (keep ? BAND_H : 0) &&
-    env.vw / env.vh >= LANDSCAPE - (keep ? BAND_ASPECT : 0)
-    ? 'stage'
-    : 'flow';
+  if (!ready.get(env.screen)) return 'stage';
+  return env.forced ?? env.held ?? (isPhone(env.vw, env.vh, prev === 'stage') ? 'flow' : 'stage');
 }
 function stageOf(env: LayoutEnv, flags: LayoutFlags): Layout {
   const dash = env.screen === 'dashboard',
     browser = env.display === 'browser',
-    base = Math.min(env.vw / DESIGN_W, env.vh / DESIGN_H),
-    floor = dash && flags.floor && !env.forced && base < FLOOR;
+    zoom = dash ? env.zoom : 1,
+    vw = env.vw * zoom,
+    vh = env.vh * zoom,
+    base = Math.min(vw / DESIGN_W, vh / DESIGN_H),
+    min = stageMin(env.screen),
+    tall = flags.floor && !env.forced && env.vw / env.vh < TALL_BELOW,
+    [w, h] = tall ? min.tall : min.wide,
+    most = tall ? Math.max(CEILING * zoom, vw / (w * TALL_WIDEST)) : min.floor,
+    low = Math.min(most, vw / w, vh / h),
+    floor = flags.floor && !env.forced && base < low;
   let scale = base;
-  if (dash && flags.ceiling && browser && env.vw < CEILING_BELOW) scale = Math.min(scale, CEILING);
-  scale *= dash ? env.zoom : 1;
-  if (floor) scale = Math.max(scale, FLOOR);
-  const minW = floor ? env.vw / FLOOR : DESIGN_W,
-    minH = floor ? env.vh / FLOOR : DESIGN_H,
+  if (dash && flags.ceiling && browser && env.vw < CEILING_BELOW)
+    scale = Math.min(scale, CEILING * zoom);
+  if (floor) scale = Math.max(scale, low);
+  const minW = floor ? vw / low : DESIGN_W,
+    minH = floor ? vh / low : DESIGN_H,
     height = Math.max(minH, env.vh / scale);
   let width = Math.max(minW, env.vw / scale);
   if (flags.ceiling && browser) width = Math.min(width, Math.max(minW, height * MAX_ASPECT));
@@ -129,6 +139,8 @@ function stageOf(env: LayoutEnv, flags: LayoutFlags): Layout {
     aspect: env.vw / env.vh,
     short: height < DESIGN_H - 0.5,
     tight: height < TIGHT_H,
+    tall,
+    ultra: width / height >= ULTRA_ASPECT,
     scroll: width * scale > env.vw + 0.5 || height * scale > env.vh + 0.5,
   };
 }
@@ -144,6 +156,8 @@ function flowOf(env: LayoutEnv, ready: Ready): Layout {
     aspect: env.vw / env.vh,
     short: false,
     tight: false,
+    tall: false,
+    ultra: false,
     scroll: false,
   };
 }

@@ -6,6 +6,7 @@
   @include meta.load-css('styles/screen');
   @include meta.load-css('styles/stage');
   @include meta.load-css('styles/progress');
+  @include meta.load-css('styles/fit');
   @include meta.load-css('styles/forced-colors');
 }
 @layer states {

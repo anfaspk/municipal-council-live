@@ -78,6 +78,18 @@ html.mj-remote .mj-omap :focus-visible {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
+.mj-omap .rg .isle {
+  fill: var(--rg);
+  stroke: var(--rg);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: filter var(--dur-ui) var(--ease-std);
+}
+.mj-omap .rg.is-hot .isle {
+  filter: brightness(1.25);
+}
 .mj-omap .om-tex {
   pointer-events: none;
 }

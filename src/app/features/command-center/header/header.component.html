@@ -34,6 +34,16 @@
   [attr.aria-label]="'compare' | t" (click)="screen.show('compare')">
   <svg [mjIcon]="'trend'"></svg>
 </button>
+<button
+  class="mj-btn icon vcb"
+  type="button"
+  [inert]="covered()"
+  [title]="'voters' | t"
+  [attr.aria-label]="'voters' | t"
+  (click)="screen.show('voters')"
+>
+  <svg [mjIcon]="'layers'"></svg>
+</button>
 @if (full.offered()) {
 <button class="mj-btn icon full" type="button" [inert]="covered()" [title]="(full.on() ? 'fullOff' : 'full') | t"
   [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">

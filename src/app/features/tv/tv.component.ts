@@ -28,7 +28,9 @@ import { TvTPipe as TPipe } from '../../shared/ui/tv-t.pipe';
 import { TvSlideComponent } from './slide/tv-slide.component';
 
 import type { GovSlide, TvSlide } from './tv-slide.model';
+import { stageBoxes } from './tv-boxes';
 import { buildSlide, refreshSlide, slideKeys, SPLIT_GOV } from './tv-slide.model';
+import { ViewportState } from '../../core/screen/viewport.state';
 
 import { watchTvPointer } from './tv-pointer';
 
@@ -85,6 +87,10 @@ export class TvComponent extends TvControls {
   private placed = '';
   private shownInter = false;
   private walkJobs: ClockJob[] = [];
+  private readonly view = inject(ViewportState);
+  private readonly boxes = computed(() => stageBoxes(this.view.layout()), {
+    equal: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  });
   private order: readonly number[] = [];
 
   constructor() {
@@ -125,6 +131,10 @@ export class TvComponent extends TvControls {
         if (!this.isOpen() || !this.keys().length || now === this.shownInter) return;
         this.show(now && this.region() !== 'nat' ? this.keyIndex(this.region()) : this.k());
       });
+    });
+    effect(() => {
+      this.boxes();
+      untracked(() => this.isOpen() && this.keys().length && this.show(this.k()));
     });
     effect(() => {
       const on = this.screen.is('tv');
@@ -179,9 +189,7 @@ export class TvComponent extends TvControls {
     const seg = document.activeElement?.classList.contains('tva-seg') ?? false;
     const settled = this.paused(),
       face = this.active() === 0 ? 1 : 0;
-    const slide = this.unpinned(
-      buildSlide(keys, idx, index, this.stats.national(), this.stats.done()),
-    );
+    const slide = this.unpinned(this.build(keys, idx));
     this.shownInter = this.inter();
     const walk = this.shownInter && slide.kind === 'gov' ? slide : null;
     const dur = this.duration(slide);
@@ -298,6 +306,10 @@ export class TvComponent extends TvControls {
     return this.shownInter && slide?.kind === 'gov' && view ? { slide, view } : null;
   }
 
+  private build(keys: string[], idx: number): TvSlide {
+    const st = this.stats;
+    return buildSlide(keys, idx, st.index(), st.national(), st.done(), this.boxes());
+  }
   private unpinned<S extends TvSlide>(slide: S): S {
     return this.stays() ? { ...slide, next: null } : slide;
   }
@@ -314,8 +326,7 @@ export class TvComponent extends TvControls {
     const keys = this.keys(),
       idx = keys.indexOf(cur.key);
     if (idx < 0) return;
-    const st = this.stats,
-      next = buildSlide(keys, idx, st.index(), st.national(), st.done());
+    const next = this.build(keys, idx);
     this.slideView(cur)?.live(!face.settled && !this.still());
     this.faces[f].set({ ...face, slides: [this.unpinned(refreshSlide(cur, next))] });
   }

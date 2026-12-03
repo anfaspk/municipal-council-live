@@ -46,14 +46,18 @@ import { dirOf, lang } from './domain/locale';
         }
       }
       @case ('before') {
-        @defer (on immediate) {
-          <app-countdown />
-        } @error {
-          <i hidden [mjRecover]="'dashboard'"></i>
+        @if (screen.is('voters')) {
+          <app-screens />
+        } @else {
+          @defer (on immediate) {
+            <app-countdown />
+          } @error {
+            <i hidden [mjRecover]="'dashboard'"></i>
+          }
         }
       }
       @case ('live') {
-        @if (stats.ready() || clock.counting()) {
+        @if (stats.ready() || clock.counting() || screen.is('voters')) {
           <app-screens />
           @defer (when !!screen.auto()) {
             <div mjAutoToast [attr.dir]="pageDir" [attr.lang]="pageLang"></div>
@@ -100,6 +104,7 @@ export class App {
     effect((onCleanup) => {
       if (this.stats.ready()) return forgetDown();
       if (this.clock.counting() && !this.screen.is('dashboard') && !this.screen.is('tv')) return;
+      if (this.screen.is('voters')) return;
       if (this.clock.phase() === 'live')
         onCleanup(watchDown(API_BASE + '/' + endpoints.statsOverall.path));
     });

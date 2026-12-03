@@ -39,6 +39,8 @@ export class FitDirective {
         if (el.dataset['tier'] !== l.tier) el.dataset['tier'] = l.tier;
         el.toggleAttribute('data-short', l.short);
         el.toggleAttribute('data-tight', l.tight);
+        el.toggleAttribute('data-tall', l.tall);
+        el.toggleAttribute('data-ultra', l.ultra);
       }
       this.html.classList.toggle('mj-zoomed', l.scroll);
       const fx = this.viewport.fx();
@@ -78,8 +80,8 @@ export class FitDirective {
       clearInterval(tick);
       for (const ev of INPUTS) win?.removeEventListener(ev, input, { capture: true });
       this.html.classList.remove('mj-fit', 'mj-zoomed');
-      for (const a of ['data-form', 'data-tier', 'data-short', 'data-tight', 'data-fx'])
-        this.html.removeAttribute(a);
+      for (const a of ['form', 'tier', 'short', 'tight', 'tall', 'ultra', 'fx'])
+        this.html.removeAttribute('data-' + a);
       setLiteFx(false);
     });
   }

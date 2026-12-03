@@ -1,0 +1,148 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.wn-root {
+  @include mixins.tier(lg) {
+    --wn-rail-w: 400px;
+    --wn-rail-gap: 20px;
+  }
+  @include mixins.tall {
+    --wn-bar: 104px;
+    --wn-top: 128px;
+    --wn-rail-h: max(404px, 28%);
+  }
+  @include mixins.ultra {
+    --wn-pair: 540px;
+  }
+}
+
+.wn-top {
+  @include mixins.tall {
+    gap: $sp-10;
+  }
+}
+.wn-ttl {
+  @include mixins.tall {
+    padding-inline-start: $sp-14;
+  }
+}
+.wn-ttl b {
+  @include mixins.tall {
+    font-size: $fs-26;
+  }
+}
+.wn-ttl span {
+  @include mixins.tall {
+    display: none;
+  }
+}
+.wn-chip,
+.wn-top .wn-back {
+  white-space: nowrap;
+}
+
+.wn-pick {
+  @include mixins.tier(lg) {
+    grid-template-columns: minmax(0, 1fr) 540px;
+    gap: $sp-32;
+  }
+  @include mixins.tall {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: $sp-20;
+  }
+  @include mixins.ultra {
+    grid-template-columns: minmax(0, 1fr) 1080px;
+  }
+}
+.wn-om-box {
+  @include mixins.tier(lg) {
+    flex: 0 1 auto;
+    width: 100%;
+    margin-block: auto;
+  }
+  @include mixins.tall {
+    flex: 1;
+    width: auto;
+    margin-block: 0;
+  }
+}
+.wn-govs {
+  @include mixins.tall {
+    flex: none;
+    grid-auto-rows: 84px;
+    margin-block-start: $sp-24;
+  }
+  @include mixins.ultra {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.wn-gov {
+  @include mixins.tier(lg) {
+    gap: $sp-12;
+    padding-inline: $sp-16;
+  }
+}
+.wn-gov-t b {
+  @include mixins.tier(lg) {
+    font-size: $fs-20;
+    white-space: normal;
+  }
+}
+
+.wn-stage {
+  @include mixins.tall {
+    inset-block-end: calc(var(--wn-foot) + var(--wn-rail-h) + #{$sp-20});
+    inset-inline: var(--tv-action-x);
+  }
+}
+.wn-rail {
+  @include mixins.tall {
+    inset-block: auto var(--wn-foot);
+    inset-inline: var(--tv-action-x);
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 360px minmax(0, 1fr);
+    gap: $sp-12 $sp-24;
+    width: auto;
+    height: var(--wn-rail-h);
+    padding: $sp-20;
+  }
+}
+.wn-wils,
+.wn-none {
+  @include mixins.tall {
+    grid-area: 1 / 2 / -1 / auto;
+    margin-block-start: 0;
+  }
+}
+.wn-none {
+  @include mixins.tall {
+    align-self: center;
+  }
+}
+.wn-rail-foot {
+  @include mixins.tall {
+    grid-area: 2 / 1;
+    align-self: end;
+    margin-block-start: 0;
+    padding-block-start: $sp-12;
+  }
+}
+.wn-lbl {
+  @include mixins.tall {
+    display: none;
+  }
+}
+.wn-head {
+  @include mixins.tall {
+    inset-inline: $sp-32;
+  }
+  @include mixins.ultra {
+    inset-block-start: 26%;
+    inset-inline: $sp-64 calc(50% + var(--wn-pair));
+  }
+}
+.wn-cards {
+  @include mixins.tall {
+    gap: $sp-48;
+  }
+}

@@ -10,16 +10,20 @@
     z-index: $z-2;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 226px 124px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: var(--dt-head) 124px minmax(0, 1fr) minmax(0, 1fr);
     gap: $sp-14;
     min-height: 0;
+    --dt-head: 226px;
+    @include mixins.stage-touch {
+      --dt-head: 256px;
+    }
   }
   .dt-page {
     @include mixins.frame;
   }
   .dt-page {
     @include mixins.short {
-      grid-template-rows: 226px 124px minmax(280px, 1fr) minmax(280px, 1fr);
+      grid-template-rows: var(--dt-head) 124px minmax(280px, 1fr) minmax(280px, 1fr);
       overflow: hidden auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
@@ -72,6 +76,44 @@
       'flow flow flow flow flow flow flow flow flow flow flow flow'
       'place place place place ages ages ages ages villages villages villages villages'
       'place place place place gender gender gender gender villages villages villages villages';
+  }
+  .dt-page {
+    @include mixins.tall {
+      grid-template-rows: var(--dt-head) 124px minmax(380px, 1.3fr) 248px minmax(250px, 1fr);
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+  }
+  .dt-gov {
+    @include mixins.tall {
+      grid-template-areas:
+        'h h h h h h h facts facts facts facts facts'
+        'flow flow flow flow flow flow flow flow flow flow flow flow'
+        'region region region region region region wilayat wilayat wilayat wilayat wilayat wilayat'
+        'glance glance glance glance glance rhythm rhythm rhythm rhythm rhythm rhythm rhythm'
+        'ages ages ages ages ages ages gender gender gender gender gender gender';
+    }
+  }
+  .dt-wil {
+    @include mixins.tall {
+      grid-template-areas:
+        'h h h h h h h facts facts facts facts facts'
+        'flow flow flow flow flow flow flow flow flow flow flow flow'
+        'locator locator locator locator locator locator villages villages villages villages villages villages'
+        'bands bands bands bands bands rhythm rhythm rhythm rhythm rhythm rhythm rhythm'
+        'ages ages ages ages ages ages gender gender gender gender gender gender';
+    }
+  }
+  .dt-vil {
+    @include mixins.tall {
+      grid-template-areas:
+        'h h h h h h h facts facts facts facts facts'
+        'flow flow flow flow flow flow flow flow flow flow flow flow'
+        'place place place place place place villages villages villages villages villages villages'
+        'yet yet yet yet yet gender gender gender gender gender gender gender'
+        'ages ages ages ages ages ages ages ages ages ages ages ages';
+    }
   }
   @each $c in facts, glance, flow, region, wilayat, rhythm, ages, gender, locator, villages, bands,
     place, yet

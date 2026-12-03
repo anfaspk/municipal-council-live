@@ -1,0 +1,133 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.cx-body {
+  @include mixins.tier(lg) {
+    --cx-col: min(860px, 54cqi);
+    --cx-gap: #{$sp-28};
+    --cx-wide: calc(100cqi - 2 * var(--tv-title-x) - var(--cx-col) - var(--cx-gap) - 340px);
+
+    grid-template-columns: minmax(0, var(--cx-col)) minmax(0, 1fr);
+    gap: var(--cx-gap);
+  }
+  @include mixins.tall {
+    --cx-col: 100%;
+    --cx-wide: 0px;
+
+    grid-template: minmax(0, 764px) minmax(0, 1fr) / minmax(0, 1fr);
+    gap: $sp-14;
+    padding: $sp-14 0 $sp-22;
+  }
+}
+.cx-body {
+  @include mixins.ultra {
+    --cx-col: 1180px;
+
+    grid-template-columns: minmax(0, var(--cx-col)) minmax(0, 1fr);
+  }
+}
+.cx-body:has(.cx-pv.on > .cx-gov) {
+  @include mixins.tall {
+    grid-template-rows: minmax(0, 690px) minmax(0, 1fr);
+  }
+}
+.cx-body:has(.cx-pv.on > .cx-wil) {
+  @include mixins.tall {
+    grid-template-rows: minmax(0, 1fr) 330px;
+  }
+}
+.cx-tbl .cx-w {
+  @include mixins.tier(lg) {
+    @include mixins.coarse {
+      min-block-size: calc(var(--hit) * 0.7);
+    }
+  }
+}
+.cx-natp {
+  @include mixins.tier(lg) {
+    gap: $sp-20;
+  }
+}
+.cx-natp .ctv-name {
+  @include mixins.tall {
+    font-size: $fs-48;
+  }
+}
+.cx-np b {
+  @include mixins.tall {
+    font-size: $fs-60;
+  }
+}
+.cx-wil .cx-whw {
+  @include mixins.tall {
+    flex-wrap: wrap;
+    gap: $sp-14 $sp-24;
+  }
+}
+.cx-wil .cx-wk.four {
+  @include mixins.tall {
+    flex: 1 0 100%;
+  }
+}
+
+.cx-rail {
+  @include mixins.tier(lg) {
+    padding: $sp-16;
+  }
+  @include mixins.tall {
+    inset-block: auto $sp-22;
+    inset-inline: 0;
+    height: 330px;
+    gap: $sp-12;
+  }
+}
+.cx-rl {
+  @include mixins.tier(lg) {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    gap: $sp-10;
+    padding: 0 $sp-12;
+  }
+}
+.cx-rlc {
+  @include mixins.tier(lg) {
+    display: none;
+  }
+}
+.cx-rlf {
+  @include mixins.tier(lg) {
+    display: none;
+  }
+  @include mixins.tall {
+    display: flex;
+  }
+}
+.cx-rll {
+  @include mixins.tall {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: var(--row);
+  }
+}
+.cx-rl {
+  @include mixins.tall {
+    grid-area: auto;
+  }
+}
+.cx-rlg {
+  @include mixins.tall {
+    display: none;
+  }
+}
+.cx-rl.sel {
+  @include mixins.tall {
+    background: color-mix(in srgb, var(--gold) 16%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 80%, transparent);
+  }
+}
+.ctv-banner {
+  @include mixins.tall {
+    inset-inline-end: var(--tv-title-x);
+    bottom: calc(var(--tv-action-y) + var(--tv-dock-h) + $sp-44);
+    max-width: calc(100cqi - 2 * var(--tv-title-x));
+  }
+}

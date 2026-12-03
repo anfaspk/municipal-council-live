@@ -11,6 +11,7 @@
   @include meta.load-css('styles/pyramid');
   @include meta.load-css('styles/units');
   @include meta.load-css('styles/flow');
+  @include meta.load-css('styles/fit');
 }
 @layer states {
   @include meta.load-css('styles/states');

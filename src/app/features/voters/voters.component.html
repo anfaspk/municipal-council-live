@@ -1,0 +1,210 @@
+<div class="vc-sky" aria-hidden="true"><i class="vc-glow a"></i><i class="vc-glow b"></i></div>
+<header class="vc-top">
+  <img
+    class="vc-logo night"
+    [src]="logos.moiDark"
+    [alt]="'moiLogoAlt' | vcT"
+    decoding="async"
+    width="790"
+    height="875"
+  />
+  <img
+    class="vc-logo day"
+    [src]="logos.moi"
+    [alt]="'moiLogoAlt' | vcT"
+    decoding="async"
+    width="790"
+    height="875"
+  />
+  <i class="vc-sep"></i>
+  <img
+    class="vc-logo night"
+    [src]="logos.elDark"
+    [alt]="'elecLogoAlt' | vcT"
+    decoding="async"
+    width="1000"
+    height="1082"
+  />
+  <img
+    class="vc-logo day"
+    [src]="logos.el"
+    [alt]="'elecLogoAlt' | vcT"
+    decoding="async"
+    width="1000"
+    height="1082"
+  />
+  <div class="vc-ttl">
+    <h1><svg [mjIcon]="'layers'"></svg>{{ 'vcTitle' | vcT }}</h1>
+    <span>{{ 'vcSub' | vcT }}</span>
+  </div>
+  <span class="vc-gap"></span>
+  @if (store.updatedAt(); as at) {
+    @if (store.stale()) {
+      <span class="vc-live stale" role="status"><i></i>{{ 'vcStale' | vcT: { t: at } }}</span>
+    } @else if (store.load() === 'ready') {
+      <span class="vc-live"><i></i>{{ 'vcLive' | vcT: { t: at } }}</span>
+    }
+  }
+  <button mjLang class="mj-btn vc-lang"></button>
+  @if (full.offered()) {
+    <button
+      type="button"
+      class="mj-btn icon vc-btn"
+      [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | vcT"
+      [title]="((full.on() ? 'fullOff' : 'full') | vcT) + ' (F)'"
+      (click)="full.toggle()"
+    >
+      <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
+    </button>
+  }
+  <button
+    type="button"
+    class="mj-btn icon vc-btn"
+    [attr.aria-label]="'close' | vcT"
+    [title]="('close' | vcT) + ' (Esc)'"
+    (click)="close()"
+  >
+    <svg [mjIcon]="'close'"></svg>
+  </button>
+</header>
+<nav
+  vcFilters
+  [place]="place()"
+  [vilName]="data()?.vil?.ar ?? ''"
+  [filters]="f()"
+  [range]="range()"
+  (go)="go($event)"
+  (set)="set($event)"
+  (resetAll)="reset()"
+></nav>
+@switch (store.load()) {
+  @case ('wait') {
+    <section class="vc-wait mj-glass" role="status">
+      <div class="vc-wait-ic"><svg [mjIcon]="'layers'"></svg></div>
+      <h2>{{ 'vcWaitT' | vcT }}</h2>
+      <p>{{ 'vcWaitP' | vcT }}</p>
+      @if (startsAt(); as t) {
+        <span class="vc-chip on"
+          ><i class="vc-clock" aria-hidden="true"></i>{{ 'vcWaitAt' | vcT: { t } }}</span
+        >
+      }
+    </section>
+  }
+  @case ('failed') {
+    <div class="vc-msg mj-glass" role="alert">
+      <p>{{ 'vcFailed' | vcT }}</p>
+      <button type="button" class="mj-btn vc-retry" (click)="store.retry()">
+        {{ 'vcRetry' | vcT }}
+      </button>
+    </div>
+  }
+  @case ('ready') {
+    @if (kpis(); as k) {
+      <section
+        vcKpis
+        [k]="k"
+        [sex]="f().sex"
+        [range]="range()"
+        [lastVote]="data()?.lastVote ?? ''"
+      ></section>
+    }
+    @if (empty()) {
+      <div class="vc-msg below mj-glass" role="status">
+        <p>{{ 'vcNoVotes' | vcT }}</p>
+      </div>
+    } @else {
+      @if (work(); as w) {
+        <section class="mj-glass vc-c vc-work">
+          <header class="vc-ch">
+            <div>
+              <span class="vc-kick">{{ 'vcWork' | vcT }}</span>
+              <h3>{{ 'vcWorkT' | vcT }}</h3>
+            </div>
+          </header>
+          <div class="vc-work-b">
+            <div vcRing [view]="w" [lit]="f().lit"></div>
+            <ol
+              vcBars
+              list="work"
+              [view]="w"
+              [show]="f().show"
+              [lit]="f().lit"
+              (pick)="pick($event)"
+            ></ol>
+          </div>
+        </section>
+      }
+      @if (edu(); as e) {
+        <section class="mj-glass vc-c vc-edu">
+          <header class="vc-ch">
+            <div>
+              <span class="vc-kick">{{ 'vcEdu' | vcT }}</span>
+              <h3>{{ 'vcEduT' | vcT }}</h3>
+            </div>
+          </header>
+          <ol
+            vcBars
+            list="edu"
+            [view]="e"
+            [show]="f().show"
+            [lit]="f().lit"
+            (pick)="pick($event)"
+          ></ol>
+        </section>
+      }
+      @if (det(); as d) {
+        <section class="mj-glass vc-c vc-sex">
+          <header class="vc-ch">
+            <div>
+              <span class="vc-kick">{{ 'vcSexK' | vcT }}</span>
+              <h3>{{ 'vcSexT' | vcT: { c: byName() } }}</h3>
+            </div>
+          </header>
+          <div vcSplit [view]="d" [lit]="f().lit" (pick)="pick($event)"></div>
+        </section>
+      }
+      <section class="mj-glass vc-c vc-hrs">
+        <header class="vc-ch">
+          <div>
+            <span class="vc-kick">{{ 'vcHrsK' | vcT }}</span>
+            <h3>{{ 'vcHrsT' | vcT: { c: byName() } }}</h3>
+          </div>
+          <span class="vc-seg sm" role="group" [attr.aria-label]="'vcHrsMode' | vcT">
+            <button type="button" [attr.aria-pressed]="!f().cum" (click)="set({ cum: false })">
+              {{ 'vcEach' | vcT }}
+            </button>
+            <button type="button" [attr.aria-pressed]="f().cum" (click)="set({ cum: true })">
+              {{ 'vcCum' | vcT }}
+            </button>
+          </span>
+        </header>
+        <div
+          vcHours
+          [cols]="cols()"
+          [types]="detTypes()"
+          [by]="byName()"
+          [lit]="f().lit"
+          [range]="range()"
+          (pick)="pick($event)"
+          (rangeChange)="setHours($event)"
+        ></div>
+      </section>
+      <section class="mj-glass vc-c vc-heat">
+        <header class="vc-ch">
+          <div>
+            <span class="vc-kick">{{ 'vcHeatK' | vcT }}</span>
+            <h3>{{ 'vcHeatT' | vcT }}</h3>
+          </div>
+        </header>
+        <div vcHeat [rows]="heat()" [lit]="f().lit" [range]="range()" (pick)="pick($event)"></div>
+      </section>
+    }
+  }
+  @default {
+    <div class="vc-skel" role="status" [attr.aria-label]="'vcLoading' | vcT" aria-busy="true">
+      <i class="k"></i><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i
+      ><i class="e"></i>
+    </div>
+  }
+}
+<p class="mj-sr" aria-live="polite">{{ say() }}</p>

@@ -72,17 +72,66 @@
       gap: $sp-6;
       padding: 0 $sp-6;
     }
+    .map-rail .mj-rail {
+      @include mixins.coarse {
+        grid-template-rows: repeat(11, minmax(calc(var(--hit) * 0.64), 1fr));
+      }
+    }
     .cc-age .ix-gsum {
       gap: $sp-8;
     }
     .cc-age .ix-gt b {
       font-size: $fs-16;
     }
+    @include mixins.lang(en) {
+      .cc-kpis .mj-kpi .foot {
+        font-size: $fs-10;
+      }
+      .cc-pulse .gp-gap {
+        max-width: 64px;
+        line-height: 1.1;
+      }
+      .cc-pulse .gp-nums {
+        gap: $sp-4;
+      }
+      .cc-pulse .gp-n > span {
+        font-size: $fs-11;
+      }
+      .cc-pulse .gp-rl {
+        max-width: 56px;
+        white-space: normal;
+        text-align: center;
+      }
+      .cc-age .ix-gsum {
+        position: relative;
+        padding-block-end: $sp-20;
+      }
+      .cc-age .ix-gpc .ix-gap {
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline: 0;
+        inline-size: fit-content;
+        margin-inline: auto;
+      }
+      .map-focus .fg-vals {
+        font-size: $fs-9-5;
+      }
+      .map-focus .fg-vals b {
+        font-size: $fs-11;
+      }
+      .cc-podium .pd-head .mj-micro {
+        font-size: $fs-16;
+        white-space: nowrap;
+      }
+    }
     .cc-podium .mj-pods {
       gap: $sp-6;
     }
     .cc-podium .mj-pod {
       width: 86px;
+      @include mixins.lang(en) {
+        width: 72px;
+      }
     }
     .cc-podium .mj-runner .rr {
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -117,6 +166,33 @@
     .cc-side {
       @include mixins.box;
     }
+
+    .map-focus .fc-in {
+      display: flex;
+      flex-flow: column wrap;
+      align-content: flex-start;
+      column-gap: $sp-40;
+      height: 100%;
+    }
+    .map-focus .fc-in > * {
+      flex: none;
+      inline-size: 100%;
+    }
+    .map-focus :is(.fg-row.nv, .fg-turn) {
+      display: none;
+    }
+    .map-focus .fc-big {
+      margin-block: $sp-4;
+    }
+    .map-focus .fc-gt {
+      margin-top: $sp-8;
+    }
+    .map-focus .fg-row {
+      margin-top: $sp-5;
+    }
+  }
+
+  @include mixins.compact-side {
     .cc-side .cc-podium {
       height: auto;
       padding-block: $sp-10 $sp-12;
@@ -178,30 +254,6 @@
       .cc-podium .mj-pod .blk .r {
         display: none;
       }
-    }
-
-    .map-focus .fc-in {
-      display: flex;
-      flex-flow: column wrap;
-      align-content: flex-start;
-      column-gap: $sp-40;
-      height: 100%;
-    }
-    .map-focus .fc-in > * {
-      flex: none;
-      inline-size: 100%;
-    }
-    .map-focus :is(.fg-row.nv, .fg-turn) {
-      display: none;
-    }
-    .map-focus .fc-big {
-      margin-block: $sp-4;
-    }
-    .map-focus .fc-gt {
-      margin-top: $sp-8;
-    }
-    .map-focus .fg-row {
-      margin-top: $sp-5;
     }
   }
 

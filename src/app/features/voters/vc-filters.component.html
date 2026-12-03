@@ -1,0 +1,184 @@
+<div class="vc-place">
+  <svg class="vc-pin" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" />
+    <circle cx="12" cy="11" r="2.2" />
+  </svg>
+  @for (c of crumbs(); track $index; let last = $last) {
+    @if ($index) {
+      <i class="vc-crumb-sep" aria-hidden="true"></i>
+    }
+    @if (last && c.level) {
+      <button
+        type="button"
+        class="vc-crumb on"
+        aria-haspopup="listbox"
+        [attr.aria-expanded]="pop() === c.level"
+        (click)="open(c.level)"
+      >
+        <span [attr.lang]="c.level === 'vil' ? 'ar' : null">{{ c.label }}</span
+        ><i class="vc-caret" aria-hidden="true"></i>
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="vc-crumb"
+        [class.on]="last"
+        [attr.aria-current]="last ? 'page' : null"
+        (click)="go.emit(c.to)"
+      >
+        {{ c.label }}
+      </button>
+    }
+  }
+  @if (next(); as n) {
+    <button
+      type="button"
+      class="vc-crumb add"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="pop() === n"
+      (click)="open(n)"
+    >
+      <i class="vc-caret" aria-hidden="true"></i>{{ addKey() | vcT }}
+    </button>
+  }
+  @if (pop(); as l) {
+    <div class="vc-pop" role="dialog" [attr.aria-label]="title()" (keydown)="popKey($event)">
+      <p class="vc-pop-t">{{ title() }}</p>
+      @if (l === 'vil') {
+        <label class="vc-search">
+          <svg [mjIcon]="'search'"></svg>
+          <input
+            type="search"
+            enterkeyhint="search"
+            [attr.aria-label]="'vcFindVil' | vcT: { w: wilName() }"
+            [placeholder]="'vcFindVil' | vcT: { w: wilName() }"
+            [value]="q()"
+            (input)="search($event)"
+          />
+        </label>
+      }
+      <ol class="vc-pop-l" role="listbox" [attr.aria-label]="title()">
+        @for (o of choices(); track o.id) {
+          <li role="presentation">
+            <button
+              type="button"
+              role="option"
+              [class.on]="o.id === current()"
+              [attr.aria-selected]="o.id === current()"
+              (click)="choose(o.id)"
+            >
+              <span [attr.lang]="l === 'vil' ? 'ar' : null">{{ o.label }}</span>
+              @if (o.sub) {
+                <small>{{ o.sub }}</small>
+              }
+            </button>
+          </li>
+        } @empty {
+          <li class="vc-pop-none">
+            {{ (l === 'vil' && !villagesIn().length ? 'vcVilLoading' : 'vcNoMatch') | vcT }}
+          </li>
+        }
+      </ol>
+      @if (l === 'vil' && villagesIn().length) {
+        <p class="vc-pop-n">{{ 'vcVilCount' | vcT: { n: villagesIn().length } }}</p>
+      }
+    </div>
+  }
+</div>
+<span class="vc-fl" role="group" [attr.aria-label]="'vcSex' | vcT">
+  <em aria-hidden="true">{{ 'vcSex' | vcT }}</em>
+  <span class="vc-seg">
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().sex === 'all'"
+      (click)="set.emit({ sex: 'all' })"
+    >
+      {{ 'vcAll' | vcT }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().sex === 'm'"
+      (click)="set.emit({ sex: 'm' })"
+    >
+      {{ 'vcMen' | vcT }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().sex === 'f'"
+      (click)="set.emit({ sex: 'f' })"
+    >
+      {{ 'vcWomen' | vcT }}
+    </button>
+  </span>
+</span>
+<span class="vc-fl" role="group" [attr.aria-label]="'vcBy' | vcT">
+  <em aria-hidden="true">{{ 'vcBy' | vcT }}</em>
+  <span class="vc-seg">
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().by === 'work'"
+      (click)="set.emit({ by: 'work' })"
+    >
+      {{ 'vcWork' | vcT }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().by === 'edu'"
+      (click)="set.emit({ by: 'edu' })"
+    >
+      {{ 'vcEdu' | vcT }}
+    </button>
+  </span>
+</span>
+<span class="vc-fl" role="group" [attr.aria-label]="'vcShow' | vcT">
+  <em aria-hidden="true">{{ 'vcShow' | vcT }}</em>
+  <span class="vc-seg">
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().show === 'count'"
+      (click)="set.emit({ show: 'count' })"
+    >
+      {{ 'vcCount' | vcT }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().show === 'pct'"
+      (click)="set.emit({ show: 'pct' })"
+    >
+      {{ 'vcShare' | vcT }}
+    </button>
+  </span>
+</span>
+<span class="vc-fl" role="group" [attr.aria-label]="'vcSort' | vcT">
+  <em aria-hidden="true">{{ 'vcSort' | vcT }}</em>
+  <span class="vc-seg">
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().sort === 'api'"
+      (click)="set.emit({ sort: 'api' })"
+    >
+      {{ 'vcSortApi' | vcT }}
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="filters().sort === 'most'"
+      (click)="set.emit({ sort: 'most' })"
+    >
+      {{ 'vcSortMost' | vcT }}
+    </button>
+  </span>
+</span>
+@if (range()) {
+  <button
+    type="button"
+    class="vc-chip on"
+    [title]="'vcHoursClear' | vcT"
+    [attr.aria-label]="('vcHoursClear' | vcT) + ' ' + hoursText()"
+    (click)="set.emit({ hours: null })"
+  >
+    <i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}<svg [mjIcon]="'close'"></svg>
+  </button>
+} @else {
+  <span class="vc-chip"><i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}</span>
+}
+<button type="button" class="vc-reset" (click)="resetAll.emit()">{{ 'vcReset' | vcT }}</button>

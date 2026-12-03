@@ -11,6 +11,19 @@ export function clampLabelX(x: number, labelWidth: number, hostWidth: number): n
   return hostWidth > 2 * half ? Math.max(half, Math.min(hostWidth - half, x)) : x;
 }
 
+export function stepOff(labels: readonly (Tag & { held: boolean })[]): Tag[] {
+  const out = labels.map((l) => ({ ...l }));
+  for (let round = 0; round < 4; round++)
+    for (const a of out)
+      if (a.held && a.width)
+        for (const b of out) {
+          if (a === b || !b.width || Math.abs(a.x - b.x) >= (a.width + b.width) / 2) continue;
+          const over = (a.height + b.height) / 2 + 3 - Math.abs(a.y - b.y);
+          if (over > 0) a.y += a.y < b.y ? -over : over;
+        }
+  return out;
+}
+
 export function spreadTags(tags: readonly Tag[], hostWidth: number, hostHeight: number): Tag[] {
   const boxes = tags.map((t) => ({
     x: t.x,

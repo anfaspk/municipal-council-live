@@ -1,0 +1,14 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/shell');
+  @include meta.load-css('styles/filters');
+  @include meta.load-css('styles/kpis');
+  @include meta.load-css('styles/charts');
+  @include meta.load-css('styles/hours');
+}
+@layer states {
+  @include meta.load-css('styles/states');
+}

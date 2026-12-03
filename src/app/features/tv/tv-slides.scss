@@ -4,6 +4,7 @@
 
 @layer app {
   @include meta.load-css('styles/dock');
+  @include meta.load-css('styles/fit');
 }
 @layer states {
   @include meta.load-css('styles/dock-states');

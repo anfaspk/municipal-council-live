@@ -1,0 +1,80 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-kpis {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(2, 1fr) repeat(2, 1.35fr) 0.9fr;
+  gap: $sp-14;
+}
+.vc-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $sp-2;
+  min-inline-size: 0;
+  padding-block: $sp-12;
+  padding-inline: $sp-18;
+  border-radius: var(--radius-tile);
+  @include mixins.glass-fill;
+  overflow: hidden;
+  transition: opacity $t-300 ease;
+}
+.vc-kpi em {
+  font-style: normal;
+  font-size: $fs-13;
+  color: var(--ink-muted);
+  @include mixins.ellipsis;
+}
+.vc-kpi b {
+  font: 700 #{$fs-30}/ 1.15 var(--font-sans);
+}
+.vc-kpi b.txt {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  font-size: $fs-20;
+  @include mixins.ellipsis;
+}
+.vc-kpi b.txt i {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: $r-4;
+  background: var(--c);
+}
+.vc-kpi small {
+  font-size: $fs-13;
+  color: var(--ink-muted);
+  @include mixins.ellipsis;
+}
+.vc-kpi.main {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--gold) 18%, transparent),
+    var(--glass-fill) 70%
+  );
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.vc-kpi.main b {
+  font-size: $fs-38;
+  color: var(--gold-ink);
+}
+.vc-kg.mj-sex {
+  position: absolute;
+  inset-inline-end: $sp-14;
+  inset-block-start: 50%;
+  inline-size: 54px;
+  block-size: 54px;
+  translate: 0 -50%;
+  opacity: 0.9;
+}
+.vc-kg[data-sex='m'] {
+  color: var(--male);
+}
+.vc-kg[data-sex='f'] {
+  color: var(--female);
+}
+.vc-kpi.mute {
+  opacity: 0.42;
+}

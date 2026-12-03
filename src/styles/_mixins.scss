@@ -82,6 +82,24 @@
   }
 }
 
+@mixin tall {
+  :where([data-form='stage'][data-tall]) & {
+    @content;
+  }
+}
+
+@mixin compact-side {
+  :where([data-short], [data-form='stage'][data-tall]) & {
+    @content;
+  }
+}
+
+@mixin ultra {
+  :where([data-form='stage'][data-ultra]) & {
+    @content;
+  }
+}
+
 @mixin lite {
   :where([data-fx='lite']) & {
     @content;

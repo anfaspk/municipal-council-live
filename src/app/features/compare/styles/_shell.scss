@@ -88,9 +88,12 @@
   block-size: 56px;
   inline-size: auto;
 }
-:where([data-theme='night']) .cmp-logo.day,
+.cmp-logo.day,
 :where([data-theme='daylight']) .cmp-logo.night {
   display: none;
+}
+:where([data-theme='daylight']) .cmp-logo.day {
+  display: block;
 }
 .cmp-sep {
   flex: none;

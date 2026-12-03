@@ -1,4 +1,4 @@
-export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare';
+export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare' | 'voters';
 export type Rotation = 'auto' | 'pinned';
 export const NAT = 'nat';
 export const SCREEN_KEY = 'majlis.screen';
@@ -14,13 +14,14 @@ export interface ScreenBoot {
 }
 export const SCREEN_DEFAULTS: ScreenPrefs = { region: NAT, rotation: 'auto' };
 
-const BOOT_SCREENS: readonly string[] = ['tv', 'wall', 'winners', 'draw', 'compare'];
+const BOOT_SCREENS: readonly string[] = ['tv', 'wall', 'winners', 'draw', 'compare', 'voters'];
 const URL_NAMES: Partial<Record<Screen, string>> = {
   tv: 'statistics',
   wall: 'counting',
   winners: 'winner',
   draw: 'draw',
   compare: 'compare',
+  voters: 'voters',
 };
 const ALL = 'all';
 function screenOfName(v: string | null): Screen | null {
@@ -28,7 +29,8 @@ function screenOfName(v: string | null): Screen | null {
   const s = (Object.keys(URL_NAMES) as Screen[]).find((k) => URL_NAMES[k] === v);
   return s ?? (BOOT_SCREENS.includes(v) ? (v as Screen) : null);
 }
-const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare'];
+const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare', 'voters'];
+const VOTER_KEYS: readonly string[] = ['vil', 'g', 'by', 'show', 'sort', 'h', 'lit'];
 
 export function isRegion(v: unknown, govs: readonly string[]): v is string {
   return typeof v === 'string' && (v === NAT || govs.includes(v));
@@ -85,16 +87,21 @@ export function screenSearch(
   screen: Screen,
   region: string | null,
   wil: number | null = null,
+  own: Readonly<Record<string, string>> = {},
 ): string {
   const q = new URLSearchParams(search),
-    name = URL_NAMES[screen];
+    name = URL_NAMES[screen],
+    detail = !name && q.has('gov');
   q.delete('screen');
   q.delete('region');
+  for (const k of VOTER_KEYS) if (!(detail && k === 'vil')) q.delete(k);
+  if (!name && !detail) q.delete('wil');
   if (name) {
     if (screen !== 'draw') q.delete('wil');
     q.set('screen', name);
     if (screen !== 'draw') q.set('region', region && region !== NAT ? region : ALL);
-    if (screen === 'compare' && wil !== null) q.set('wil', String(wil));
+    if ((screen === 'compare' || screen === 'voters') && wil !== null) q.set('wil', String(wil));
+    if (screen === 'voters') for (const [k, v] of Object.entries(own)) q.set(k, v);
   }
   const out = q.toString();
   return out ? '?' + out : '';

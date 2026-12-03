@@ -37,6 +37,12 @@ export const SCREEN_SWAP = new InjectionToken<ScreenSwap>('screen swap', {
   factory: () => (apply) => apply(),
 });
 
+interface PlaceAt {
+  region: string | null;
+  wil: number | null;
+  own?: Record<string, string>;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ScreenState {
   private readonly clock = inject(ServerClock);
@@ -95,10 +101,12 @@ export class ScreenState {
     effect(() => {
       popped();
       const s = this._screen(),
-        cmp = s === 'compare' ? this._cmpAt() : null,
-        r = s === 'winners' ? this._winRegion() : s === 'compare' ? cmp?.region : this._region();
+        at = s === 'compare' ? this._cmpAt() : s === 'voters' ? this._vcAt() : null,
+        r = s === 'winners' ? this._winRegion() : at !== null ? at?.region : this._region();
       if (r !== undefined)
-        untracked(() => this.address(screenSearch(location.search, s, r, cmp?.wil ?? null)));
+        untracked(() =>
+          this.address(screenSearch(location.search, s, r, at?.wil ?? null, at?.own ?? {})),
+        );
     });
   }
 
@@ -122,6 +130,7 @@ export class ScreenState {
     if (this._screen() === s) return;
     if (this._screen() === 'winners') this._winRegion.set(undefined);
     if (this._screen() === 'compare') this._cmpAt.set(undefined);
+    if (this._screen() === 'voters') this._vcAt.set(undefined);
     this._screen.set(s);
     if (s !== 'dashboard') return;
     this._built.set(true);
@@ -142,11 +151,13 @@ export class ScreenState {
   winnersAddress(region: string | null): void {
     if (this.is('winners')) this._winRegion.set(region);
   }
-  private readonly _cmpAt = signal<{ region: string | null; wil: number | null } | undefined>(
-    undefined,
-  );
+  private readonly _cmpAt = signal<PlaceAt | undefined>(undefined);
   compareAddress(region: string | null, wil: number | null): void {
     if (this.is('compare')) this._cmpAt.set({ region, wil });
+  }
+  private readonly _vcAt = signal<PlaceAt | undefined>(undefined);
+  votersAddress(region: string | null, wil: number | null, own: Record<string, string>): void {
+    if (this.is('voters')) this._vcAt.set({ region, wil, own });
   }
   private address(search: string): void {
     if (search === location.search) return;
@@ -192,7 +203,8 @@ export class ScreenState {
       const from = this._screen();
       if (
         from === to ||
-        (to === 'wall' && (from === 'winners' || from === 'draw' || from === 'compare'))
+        (to === 'wall' &&
+          (from === 'winners' || from === 'draw' || from === 'compare' || from === 'voters'))
       )
         return;
       this.show(to);

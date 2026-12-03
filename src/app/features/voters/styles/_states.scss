@@ -1,0 +1,45 @@
+@use '../../../../styles/scales' as *;
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-root
+    :is(
+      .vc-bt i,
+      .vc-arc,
+      .vc-stack,
+      .vc-seg,
+      .vc-hc,
+      .vc-hm-c,
+      .vc-hm-r,
+      .vc-bar,
+      .vc-sp,
+      .vc-kpi,
+      .vc-legend button
+    ) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .vc-root
+    :is(
+      .vc-sw,
+      .vc-bt i,
+      .vc-sp-bar i,
+      .vc-seg,
+      .vc-hm-c,
+      .vc-legend i,
+      .vc-hm-n i,
+      .vc-sp-n i,
+      .vc-kpi b.txt i
+    ) {
+    forced-color-adjust: none;
+  }
+  .vc-root :is(.vc-kpi, .vc-c, .vc-filters, .vc-pop) {
+    border: 1px solid canvastext;
+  }
+  .vc-root :is(.vc-seg button[aria-pressed='true'], .vc-pop-l button.on, .vc-bar.lit .vc-bar-b) {
+    background: highlight;
+    color: highlighttext;
+    forced-color-adjust: none;
+  }
+}

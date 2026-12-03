@@ -1,0 +1,237 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-root {
+  @include mixins.cover;
+  @include mixins.arabic;
+  z-index: $z-screen;
+  display: none;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 72px 50px 104px minmax(0, 1fr) 318px;
+  gap: $sp-14;
+  padding-block: $sp-18 $sp-22;
+  padding-inline: $sp-28;
+  overflow: clip;
+  color: var(--ink);
+  font-size: $fs-15;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(120% 70% at 50% -10%, var(--canvas-1), var(--canvas-0) 70%), var(--canvas-0);
+}
+.vc-root {
+  --vc-1: var(--c-violet-300);
+  --vc-2: var(--c-gold-300);
+  --vc-3: var(--c-teal-400);
+  --vc-4: var(--c-red-400);
+  --vc-5: var(--c-steel-300);
+  --vc-6: var(--c-green-300);
+  --vc-0: var(--c-slate-500);
+}
+:where([data-theme='daylight']) .vc-root {
+  --vc-1: var(--c-violet-600);
+  --vc-2: var(--c-gold-700);
+  --vc-3: var(--c-teal-700);
+  --vc-4: var(--c-red-700);
+  --vc-5: var(--c-steel-500);
+  --vc-6: var(--c-emerald-700);
+}
+.vc-root.on {
+  display: grid;
+}
+.vc-root:focus {
+  outline: none;
+}
+.vc-root > * {
+  position: relative;
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+.vc-root button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.vc-root :is(h1, h2, h3, p, ol) {
+  margin: 0;
+  padding: 0;
+}
+.vc-root ol {
+  list-style: none;
+}
+
+.vc-root > .vc-sky {
+  @include mixins.cover;
+  z-index: $z-under;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vc-glow {
+  position: absolute;
+  inline-size: 47%;
+  aspect-ratio: 1;
+  border-radius: $radius-round;
+  filter: blur(120px);
+}
+.vc-glow.a {
+  inset-block-start: -57%;
+  inset-inline-start: 12%;
+  background: var(--gold);
+  opacity: 0.12;
+}
+.vc-glow.b {
+  inset-block-end: -65%;
+  inset-inline-end: -10%;
+  background: var(--vc-1);
+  opacity: 0.1;
+}
+
+.vc-top {
+  display: flex;
+  align-items: center;
+  gap: $sp-18;
+}
+.vc-logo {
+  display: block;
+  block-size: 52px;
+  inline-size: auto;
+}
+.vc-logo.day,
+:where([data-theme='daylight']) .vc-logo.night {
+  display: none;
+}
+:where([data-theme='daylight']) .vc-logo.day {
+  display: block;
+}
+.vc-sep {
+  inline-size: 1px;
+  block-size: 40px;
+  background: var(--hairline);
+}
+.vc-ttl {
+  min-inline-size: 0;
+}
+.vc-ttl h1 {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  font: 700 #{$fs-30}/ 1.2 var(--font-sans);
+  color: var(--gold-ink);
+}
+.vc-ttl h1 svg {
+  inline-size: 28px;
+  block-size: 28px;
+  color: var(--gold);
+}
+.vc-ttl span {
+  display: block;
+  font-size: $fs-14;
+  color: var(--ink-muted);
+  @include mixins.ellipsis;
+}
+.vc-gap {
+  flex: 1;
+}
+.vc-live {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  padding-block: $sp-6;
+  padding-inline: $sp-14;
+  border-radius: var(--radius-pill);
+  @include mixins.glass-fill;
+  font-size: $fs-14;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.vc-live i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--live);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 25%, transparent);
+}
+.vc-live.stale i {
+  background: var(--stat-pending);
+  box-shadow: none;
+}
+.vc-top .mj-btn {
+  block-size: 44px;
+}
+.vc-btn svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.vc-root > :is(.vc-wait, .vc-msg) {
+  grid-row: 3 / -1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: $sp-14;
+  text-align: center;
+}
+.vc-root > .vc-msg.below {
+  grid-row: 4 / -1;
+}
+.vc-wait-ic {
+  display: grid;
+  place-items: center;
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: $radius-round;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--gold) 6%, transparent);
+}
+.vc-wait-ic svg {
+  inline-size: 54px;
+  block-size: 54px;
+  color: var(--gold);
+}
+.vc-wait h2 {
+  font: 700 #{$fs-34}/ 1.3 var(--font-sans);
+  color: var(--gold-ink);
+}
+.vc-wait p,
+.vc-msg p {
+  max-inline-size: 640px;
+  font-size: $fs-18;
+  color: var(--ink-muted);
+}
+.vc-retry {
+  @include mixins.hit;
+}
+
+.vc-root > .vc-skel {
+  grid-row: 3 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 104px minmax(0, 1fr) 318px;
+  gap: $sp-14;
+}
+.vc-skel i {
+  border-radius: var(--radius-panel);
+  background: var(--glass-tint-faint);
+  border: 1px solid var(--glass-stroke);
+}
+.vc-skel .k {
+  grid-column: 1 / -1;
+}
+.vc-skel .a {
+  grid-column: span 4;
+}
+.vc-skel .b {
+  grid-column: span 5;
+}
+.vc-skel .c {
+  grid-column: span 3;
+}
+.vc-skel .d {
+  grid-column: span 7;
+}
+.vc-skel .e {
+  grid-column: span 5;
+}

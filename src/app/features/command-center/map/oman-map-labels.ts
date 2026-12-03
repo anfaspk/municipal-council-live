@@ -1,4 +1,4 @@
-import { clampLabelX, spreadTags } from '../../../domain/geo/label-layout';
+import { clampLabelX, spreadTags, stepOff } from '../../../domain/geo/label-layout';
 import { projector, Size, unitsPerPx, ViewBox } from '../../../domain/geo/projection';
 import { Gov } from '../../../domain/stats/stats';
 import { MapNode } from './oman-map-build';
@@ -39,13 +39,15 @@ export class MapLabels {
   ): void {
     const { width: W, height: H } = this.size,
       project = projector(vb, this.size);
-    govs.forEach((g) => {
+    const labs = govs.flatMap((g) => {
       const n = nodes[g.id];
-      if (!n) return;
+      if (!n) return [];
       const p = project(n.ax, n.ay),
-        w = this.labSize.get(n.lab)?.width ?? 0;
-      this.move(n.lab, clampLabelX(p.x, w, W), p.y);
+        { width, height } = this.labSize.get(n.lab) ?? { width: 0, height: 0 },
+        x = clampLabelX(p.x, width, W);
+      return [{ lab: n.lab, x, y: p.y, width, height, held: Math.abs(x - p.x) > 1 }];
     });
+    stepOff(labs).forEach((l, i) => this.move(labs[i]!.lab, l.x, l.y));
     if (COARSE?.matches)
       this.units(wil.length ? wil.units(project, dh) : this.govUnits(project, govs, nodes));
     if (!wil.length) return;

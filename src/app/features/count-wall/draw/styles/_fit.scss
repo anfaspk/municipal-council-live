@@ -1,0 +1,46 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.cxd-body {
+  @include mixins.tier(lg) {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: $sp-24;
+  }
+  @include mixins.tall {
+    grid-template: minmax(0, auto) minmax(0, 1fr) / minmax(0, 1fr);
+    gap: $sp-18;
+  }
+}
+.cxd-rows {
+  @include mixins.tall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 260px;
+  }
+}
+.cxd-tv .tv-top {
+  @include mixins.tall {
+    padding-inline-end: $sp-150;
+  }
+}
+.cxd-tv .tv-ttl {
+  @include mixins.tall {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.cxd-tv .tv-ttl b {
+  @include mixins.tall {
+    font-size: $fs-18;
+  }
+}
+.cxd-tv .cxd-pill {
+  @include mixins.tall {
+    display: none;
+  }
+}
+.cxd-tv .tv-dash.cxd-dash span {
+  @include mixins.tall {
+    display: none;
+  }
+}

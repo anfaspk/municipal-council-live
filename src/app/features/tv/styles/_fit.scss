@@ -1,0 +1,41 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.mj-tv {
+  @include mixins.tier(lg) {
+    --tv-title-x: 56px;
+    --tv-title-y: 40px;
+    --tv-action-x: 44px;
+    --tv-action-y: 28px;
+    --tv-foot: calc(var(--tv-action-y) + var(--tv-dock-h) + var(--space-2));
+  }
+  @include mixins.tall {
+    --tv-title-x: 48px;
+    --tv-dock-h: 92px;
+  }
+}
+.tva-dock {
+  @include mixins.tall {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: $sp-12 $sp-20;
+  }
+}
+.tva-dock > .tv-prog {
+  @include mixins.tall {
+    order: -1;
+    flex: 0 0 100%;
+    height: 24px;
+  }
+}
+.tv-next {
+  @include mixins.tall {
+    bottom: calc(var(--tv-action-y) + var(--tv-dock-h) + $sp-4);
+    inset-inline-end: var(--tv-title-x);
+  }
+}
+.tv-top-c .tv-ttl b {
+  @include mixins.tall {
+    font-size: $fs-22;
+  }
+}

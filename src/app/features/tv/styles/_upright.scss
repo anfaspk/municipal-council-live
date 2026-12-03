@@ -1,0 +1,198 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.tv-body {
+  @include mixins.tier(lg) {
+    grid-template-columns: minmax(0, min(880px, 46cqi)) minmax(0, 1fr);
+    gap: $sp-40;
+  }
+}
+.tv-body.tabbed:has(> .tv-int:not(.off)) {
+  @include mixins.tier(lg) {
+    grid-template-columns: minmax(0, min(1040px, 61cqi)) minmax(0, 1fr);
+  }
+}
+.tv-info .tv-cards {
+  @include mixins.tier(lg) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: $sp-12;
+  }
+}
+.tv-info .tv-pct {
+  @include mixins.tier(lg) {
+    font-size: min(#{$fs-176}, 10.5cqi);
+  }
+}
+
+.tv-body {
+  @include mixins.tall {
+    grid-template:
+      'kick big' auto 'name big' auto 'in in' auto 'map map' minmax(0, 1fr)
+      'stage stage' auto / minmax(0, 1fr) auto;
+    gap: $sp-14 $sp-20;
+    padding-block: $sp-16 $sp-24;
+  }
+}
+.tv-body:has(> .tv-info > .tv-cards) {
+  @include mixins.tall {
+    grid-template: 'kick kick big' 'name name big' 'in in in' 'cards map map';
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-columns: 400px minmax(0, 1fr) auto;
+  }
+}
+.tv-info {
+  @include mixins.tall {
+    display: contents;
+  }
+}
+.tv-info > .tv-kick {
+  @include mixins.tall {
+    grid-area: kick;
+    font-size: $fs-30;
+  }
+}
+.tv-info > .tv-name {
+  @include mixins.tall {
+    grid-area: name;
+    font-size: $fs-60;
+    overflow: hidden;
+  }
+}
+.tv-info > .tv-big {
+  @include mixins.tall {
+    grid-area: big;
+    align-self: center;
+  }
+}
+.tv-info .tv-pct {
+  @include mixins.tall {
+    font-size: $fs-112;
+  }
+}
+.tv-info > .tv-in {
+  @include mixins.tall {
+    grid-area: in;
+    padding-block-start: $sp-12;
+  }
+}
+.tv-info > .tv-stage {
+  @include mixins.tall {
+    grid-area: stage;
+  }
+}
+.tv-info > .tv-cards {
+  @include mixins.tall {
+    grid-area: cards;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: center;
+  }
+}
+.tv-body > .tv-map {
+  @include mixins.tall {
+    grid-area: map;
+    width: 100%;
+  }
+}
+.tv-map .tv-shape {
+  @include mixins.tall {
+    inset: 2%;
+    width: 96%;
+    height: 95%;
+  }
+}
+.tv-map > .tv-locw {
+  @include mixins.tall {
+    top: 2%;
+    inset-inline-end: 2%;
+  }
+}
+
+.tv-body:not(:has(> .tv-int:not(.off))) {
+  @include mixins.ultra {
+    grid-template: 'bar . map' '. stage map' 'kick stage map' 'name stage map' 'big stage map' 'in stage map' '. stage map';
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+    gap: $sp-22 $sp-96;
+  }
+}
+.tv-body:not(:has(> .tv-int:not(.off))) > .tv-map {
+  @include mixins.ultra {
+    grid-area: map;
+  }
+}
+.tv-body:not(:has(> .tv-int:not(.off))) > .tv-int-bar {
+  @include mixins.ultra {
+    grid-area: bar;
+  }
+}
+.tv-info {
+  @include mixins.ultra {
+    display: contents;
+  }
+}
+@each $part in kick, name, big, in, stage {
+  .tv-info > .tv-#{$part} {
+    @include mixins.ultra {
+      grid-area: $part;
+    }
+  }
+}
+.tv-info > :is(.tv-stage, .tv-cards) {
+  @include mixins.ultra {
+    grid-area: stage;
+    align-self: center;
+  }
+}
+.tv-info > .tv-cards {
+  @include mixins.ultra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tv-top-c:has(.tv-int-cd) {
+  @include mixins.tall {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: $sp-12;
+  }
+}
+.tv-int-cd {
+  @include mixins.tall {
+    gap: $sp-6;
+    font-size: $fs-12;
+    white-space: nowrap;
+  }
+}
+.tv-top-c:has(.tv-int-cd) .tv-ttl b {
+  @include mixins.tall {
+    font-size: $fs-18;
+  }
+}
+
+.tv-body.tabbed {
+  @include mixins.tall {
+    grid-template:
+      'bar bar' auto 'kick big' auto 'in big' auto 'map map' minmax(0, 1fr)
+      'stage stage' auto / minmax(0, 1fr) auto;
+  }
+}
+.tv-body.tabbed:has(> .tv-int:not(.off)) {
+  @include mixins.tall {
+    grid-template: 'bar' auto 'map' minmax(0, 2fr) 'pane' minmax(0, 3fr) / minmax(0, 1fr);
+  }
+}
+.tv-body.tabbed > .tv-int-bar {
+  @include mixins.tall {
+    grid-area: bar;
+  }
+}
+.tv-body.tabbed > .tv-map {
+  @include mixins.tall {
+    grid-area: map;
+  }
+}
+.tv-body.tabbed > .tv-int {
+  @include mixins.tall {
+    grid-area: pane;
+    align-self: stretch;
+  }
+}

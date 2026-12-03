@@ -1,11 +1,12 @@
 import { GEO } from '../../../domain/geo/geo.data';
 import { ViewBox } from '../../../domain/geo/projection';
-import { pathRings, Pt } from '../../../domain/geo/shapes';
+import { Pt } from '../../../domain/geo/shapes';
 import { Gov } from '../../../domain/stats/stats';
 import { setMarkup, svgEl as el } from '../../../shared/ui/markup';
 import { mapDefs } from './oman-map-defs';
 import { LABEL_OFFSET, regionFill, wallFill } from './oman-map.model';
 import { wallRuns } from './oman-map-walls';
+import { partsOf } from './oman-map-isles';
 
 /** One path of side walls and its quads' base edges (see oman-map-walls.ts). */
 export interface MapWall {
@@ -72,8 +73,9 @@ export function buildMap(
   order.forEach((g) => {
     const grp = el('g', { class: 'rg', tabindex: 0, role: 'button', 'data-id': g.id }, gReg);
     const shape = { href: ref(g.id) };
-    const rs = pathRings(GEO.g[g.id]!.d);
+    const { rs, isles } = partsOf(g.id);
     const fill = regionFill(g.id);
+    if (isles) el('path', { class: 'isle', d: isles }, grp);
     const walls = el('g', { class: 'walls' }, grp);
     const wall = wallRuns(rs).map((r): MapWall => {
       const w = el('path', { class: 'wall' }, walls);

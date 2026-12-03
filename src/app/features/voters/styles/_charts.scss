@@ -1,0 +1,275 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-c {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  padding-block: $sp-16;
+  padding-inline: $sp-20;
+}
+.vc-root > .vc-work {
+  grid-column: 1 / span 4;
+}
+.vc-root > .vc-edu {
+  grid-column: 5 / span 5;
+}
+.vc-root > .vc-sex {
+  grid-column: 10 / span 3;
+}
+.vc-root > .vc-hrs {
+  grid-column: 1 / span 7;
+}
+.vc-root > .vc-heat {
+  grid-column: 8 / span 5;
+}
+.vc-ch {
+  position: relative;
+  z-index: $z-1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin-block-end: $sp-12;
+}
+.vc-kick {
+  display: block;
+  font-size: $fs-12;
+  font-weight: 700;
+  color: var(--gold-ink);
+}
+.vc-ch h3 {
+  font: 600 #{$fs-17}/ 1.35 var(--font-sans);
+}
+.vc-c .dim {
+  opacity: 0.22;
+}
+.vc-c :is(.vc-bar, .vc-sp, .vc-seg, .vc-hm-r, .vc-legend button, .vc-arc) {
+  transition: opacity $t-250 ease;
+}
+
+.vc-work-b {
+  position: relative;
+  z-index: $z-1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-18;
+  min-block-size: 0;
+}
+.vc-ring {
+  position: relative;
+  inline-size: 210px;
+  block-size: 210px;
+}
+.vc-ring svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.vc-ring-trk {
+  fill: none;
+  stroke: var(--glass-tint-faint);
+  stroke-width: 12;
+}
+.vc-arc {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 12;
+  transition:
+    stroke-dasharray $t-600 ease,
+    stroke-dashoffset $t-600 ease,
+    opacity $t-250 ease;
+}
+.vc-ring-in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.vc-ring-in b {
+  font: 700 #{$fs-30}/ 1.2 var(--font-sans);
+  color: var(--gold-ink);
+}
+.vc-ring-in span {
+  font-size: $fs-13;
+  color: var(--ink-muted);
+}
+
+.vc-bars {
+  position: relative;
+  z-index: $z-1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $sp-2;
+  min-block-size: 0;
+}
+.vc-bar-b {
+  @include mixins.hit-min;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  grid-template-rows: auto 10px;
+  gap: $sp-4 $sp-10;
+  align-items: center;
+  inline-size: 100%;
+  padding-block: $sp-3;
+  padding-inline: $sp-8;
+  border-radius: $r-10;
+  text-align: start;
+}
+.vc-bar.lit .vc-bar-b {
+  background: var(--row-lit);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.lit-on .vc-bar:not(.lit) {
+  opacity: 0.22;
+}
+.vc-sw {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: $r-4;
+  background: var(--c);
+}
+.vc-bn {
+  @include mixins.ellipsis;
+}
+.vc-bv {
+  font-size: $fs-18;
+  font-weight: 700;
+}
+.vc-bs {
+  min-inline-size: 64px;
+  text-align: end;
+  font-size: $fs-13;
+  color: var(--ink-muted);
+}
+.vc-bt {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  block-size: 10px;
+  border-radius: $r-5;
+  background: var(--glass-tint-faint);
+  overflow: hidden;
+}
+.vc-bt i {
+  display: block;
+  block-size: 100%;
+  border-radius: $r-5;
+  transform-origin: var(--start-x) 50%;
+  transform: scaleX(var(--k));
+  background: linear-gradient(
+    var(--to-end),
+    var(--c),
+    color-mix(in srgb, var(--c) 55%, transparent)
+  );
+  transition: transform $t-600 ease;
+}
+.vc-bar.none .vc-bn {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+@include mixins.hover {
+  .vc-bar-b:hover {
+    background: var(--glass-tint-faint);
+  }
+}
+
+.vc-split-b {
+  position: relative;
+  z-index: $z-1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+.vc-sp-head {
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: $sp-4;
+  font-size: $fs-13;
+  color: var(--ink-muted);
+}
+.vc-sp-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.vc-sp-head .mj-sex {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.vc-sp-head .m .mj-sex {
+  color: var(--male);
+}
+.vc-sp-head .f .mj-sex {
+  color: var(--female);
+}
+.vc-split {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: $sp-4;
+}
+.vc-sp-btn {
+  @include mixins.hit-min;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 8px;
+  gap: $sp-3 $sp-8;
+  align-items: center;
+  inline-size: 100%;
+  text-align: start;
+}
+.vc-sp-n {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  font-size: $fs-13;
+  @include mixins.ellipsis;
+}
+.vc-sp-n i {
+  flex: none;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: $r-3;
+  background: var(--c);
+}
+.vc-sp-m,
+.vc-sp-f {
+  grid-row: 2;
+  font-size: $fs-12;
+  line-height: 1;
+}
+.vc-sp-m b {
+  color: var(--male-neon);
+}
+.vc-sp-f b {
+  color: var(--female);
+}
+.vc-sp-m small,
+.vc-sp-f small {
+  display: none;
+}
+.vc-sp-bar {
+  grid-row: 2;
+  display: flex;
+  gap: $sp-2;
+  block-size: 8px;
+}
+.vc-sp-bar i {
+  border-radius: $r-4;
+}
+.vc-sp-bar .m {
+  flex: var(--m) 0 0;
+  background: linear-gradient(var(--to-end), var(--male), var(--male-deep));
+}
+.vc-sp-bar .f {
+  flex: calc(1 - var(--m)) 0 0;
+  background: linear-gradient(var(--to-end), var(--female-deep), var(--female));
+}

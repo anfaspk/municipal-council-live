@@ -207,6 +207,17 @@
   "autoWall": "Vote counting has started · the screen moved to the live count",
   "autoWinners": "All results are announced · the screen moved to the winners",
   "autoBack": "Back",
+  "mfSub": "Municipal Committee",
+  "mfSort": "Sort governorates",
+  "mfByTurnout": "Turnout",
+  "mfAZ": "A–Z",
+  "mfLow": "Low turnout",
+  "mfMid": "Medium turnout",
+  "mfHigh": "High turnout",
+  "mfByBand": "Colour the map by turnout",
+  "mfByGov": "Colour the map by governorate",
+  "mfHint": "Click a governorate to drill in · Esc to exit",
+  "mfHintIn": "Click a wilayat to highlight it · Esc for all governorates",
   "mfPlay": "Play through governorates",
   "mfPause": "Pause"
 }

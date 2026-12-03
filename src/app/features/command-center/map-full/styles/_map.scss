@@ -1,0 +1,223 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-map {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: $sp-10;
+  padding: $sp-18 $sp-20 $sp-14;
+}
+.mf-map > :not(.mj-crenel) {
+  position: relative;
+  z-index: $z-3;
+}
+.mf-top {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-16;
+}
+.mf-kpis {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $sp-10;
+  margin: 0;
+}
+.mf-kpi {
+  --c: var(--gold);
+  position: relative;
+  min-width: 0;
+  padding: $sp-8 $sp-14 $sp-9;
+  border-radius: $r-14;
+  overflow: hidden;
+  @include mixins.glass-fill;
+}
+.mf-kpi::before {
+  content: '';
+  position: absolute;
+  inset-block: $sp-12;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: $r-3;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.mf-kpi.voted {
+  --c: var(--stat-voted);
+}
+.mf-kpi.reg {
+  --c: var(--data-cyan);
+}
+.mf-kpi.yet {
+  --c: var(--stat-pending);
+}
+.mf-kpi dt {
+  font: 600 #{$fs-12}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+  @include mixins.ellipsis;
+}
+.mf-kpi dd {
+  margin: 0;
+  font: 700 #{$fs-24}/ 1.25 var(--font-display);
+  white-space: nowrap;
+}
+.mf-kpi:first-child dd {
+  color: var(--gold-ink);
+}
+.mf-tools {
+  flex: none;
+  display: flex;
+  gap: $sp-8;
+}
+.mf-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16;
+  min-height: 30px;
+}
+.mf-crumbs {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  font: 600 #{$fs-15}/ 1.4 var(--font-arabic);
+}
+.mf-crumbs b {
+  font-size: $fs-18;
+  color: var(--gold-ink);
+  @include mixins.ellipsis;
+}
+.mf-crumbs .sep {
+  color: var(--ink-muted);
+}
+.mf-crumb {
+  padding: $sp-4 $sp-10;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  white-space: nowrap;
+  @include mixins.hit;
+}
+.mf-crumb:not(:disabled) {
+  color: var(--ink);
+  cursor: pointer;
+  @include mixins.glass-fill;
+}
+.mf-live {
+  --c: var(--live);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-9;
+  height: 28px;
+  padding: 0 $sp-14;
+  border-radius: var(--radius-pill);
+  font: 700 #{$fs-12}/ 1 var(--font-arabic);
+  color: var(--live-ink);
+  background: color-mix(in srgb, var(--live) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--live) 45%, transparent);
+}
+.mf-live.done {
+  color: var(--declared);
+  background: color-mix(in srgb, var(--declared) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--declared) 45%, transparent);
+}
+.mf-live.stale {
+  color: var(--ink-muted);
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* the map: placed and sized to the stage it has (centring in map-full.component.ts);
+   inside a governorate the drill frames itself */
+.mf-map .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
+  translate: var(--mf-dx, 0) var(--mf-dy, 0);
+  scale: var(--mf-k, 1);
+  transition:
+    translate $t-1100 var(--ease-expo),
+    scale $t-1100 var(--ease-expo);
+}
+.mf-drilled .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
+  translate: 0 0;
+  scale: 1;
+}
+/* coloured by turnout band: each region's own colour token is replaced on that region */
+.mf-map:not(.by-gov) :is(.rg, .om-lab) {
+  @for $i from 1 through 11 {
+    --gov-#{$i}: var(--bf);
+  }
+}
+.mf-map .om-lab {
+  padding: $sp-4 $sp-10 $sp-5;
+}
+.mf-map .om-lab .nm {
+  font-size: $fs-12;
+}
+.mf-map .om-lab b {
+  font-size: $fs-15;
+}
+/* --zk undoes the drill's zoom: outline and glow keep their size on every governorate */
+.mf-map .mj-omap .rg.is-hot {
+  --z: 1;
+}
+.mf-map .mj-omap .rg.is-pinned {
+  --z: var(--zk, 1);
+}
+.mf-map .mj-omap .rg:is(.is-hot, .is-pinned) .top {
+  filter: drop-shadow(0 0 calc(14px * var(--z)) var(--gold-glow)) brightness(1.08);
+}
+.mf-map .mj-omap .rg:is(.is-hot, .is-pinned) .edge {
+  stroke: var(--gold-glow);
+  stroke-width: calc(2.5px * var(--z));
+  animation: mf-glow $t-2400 ease-in-out infinite;
+}
+.mf-map .om-lab.is-hot {
+  box-shadow:
+    inset 0 0 0 1.5px var(--gold),
+    0 0 24px color-mix(in srgb, var(--gold-glow) 45%, transparent);
+}
+@keyframes mf-glow {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.mf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16;
+  min-height: 26px;
+  font: 600 #{$fs-12}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-key {
+  display: flex;
+  gap: $sp-18;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mf-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-7;
+  white-space: nowrap;
+}
+.mf-hint {
+  margin-inline-start: auto;
+  @include mixins.ellipsis;
+}
+
+.mj-cc.cc-drill .mf-map {
+  box-shadow:
+    var(--shadow-panel),
+    0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent),
+    0 0 60px -20px var(--gold-glow);
+}

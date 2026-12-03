@@ -1,0 +1,33 @@
+/* reduced motion: nothing waits for its turn, and no endless glow */
+@media (prefers-reduced-motion: reduce) {
+  .cc-mapfull > *,
+  .mf-deep > .mf-card,
+  .mf-kpi,
+  .mf-row,
+  .mf-ring .v,
+  .mf-swap,
+  .mf-w,
+  .mf-w .b i,
+  .mf-live .hs-live::after,
+  .mf-pods :is(.blk, .who),
+  .mf-map .mj-omap .rg .edge {
+    animation: none;
+  }
+}
+:where([data-fx='lite']) .mf-map .mj-omap .rg .edge {
+  animation-play-state: paused;
+}
+@media (forced-colors: active) {
+  .mf-ring .v,
+  .mf-kpi::before,
+  .mf-w .b i,
+  .mf-sbar i,
+  .mf-acol .t i {
+    forced-color-adjust: none;
+  }
+  .mf-row.is-on,
+  .mf-w.is-on {
+    outline: 2px solid highlight;
+    outline-offset: -2px;
+  }
+}

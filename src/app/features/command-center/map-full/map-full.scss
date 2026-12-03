@@ -1,8 +1,8 @@
+@use 'sass:meta';
 @use '../../../../styles/mixins';
 @use '../../../../styles/scales' as *;
 
 @layer tokens, base, app, motion, states;
-
 
 @layer app {
   .cc-mapfull {
@@ -10,61 +10,45 @@
     @include mixins.frame;
     z-index: $z-mapfull;
     display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    grid-template: 56px minmax(0, 1fr) / 400px minmax(0, 1fr) 440px;
+    gap: $sp-14;
     padding: $sp-16;
   }
-
-  .mf-map {
-    min-width: 0;
-    min-height: 0;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: 312px 296px minmax(0, 1fr);
-    gap: $sp-16;
-    padding: $sp-20;
-  }
-  .mf-map .map-focus {
+  .mf-bar {
     z-index: $z-4;
-    align-self: stretch;
   }
- 
-  .mf-map .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
-    translate: var(--mf-dx, 0) var(--mf-dy, 0);
-    scale: var(--mf-k, 1);
-  }
-
-  .mf-map .mf-tools {
+  .mf-bar .ttl {
     position: absolute;
-    top: 0;
-    inset-inline-end: 0;
-    z-index: $z-5;
-    display: flex;
-    gap: $sp-8;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    text-align: center;
+  }
+  .mf-logo {
+    position: absolute;
+    inset-block: 0;
+    height: 52px;
+    width: auto;
+    margin-block: auto;
+  }
+  .mf-logo.before {
+    inset-inline-end: 100%;
+    margin-inline-end: $sp-48;
+  }
+  .mf-logo.after {
+    inset-inline-start: 100%;
+    margin-inline-start: $sp-48;
   }
 
-  .mj-cc.cc-drill .mf-map {
-    box-shadow:
-      var(--shadow-panel),
-      0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent),
-      0 0 60px -20px var(--gold-glow);
-  }
+  /* what fills the three columns under the header */
+  @include meta.load-css('styles/map');
+  @include meta.load-css('styles/nav');
+  @include meta.load-css('styles/deep');
+  @include meta.load-css('styles/motion');
+  @include meta.load-css('styles/fit');
+}
 
-  :where(.cc-mapfull) {
-    @include mixins.tier(lg) {
-      .mf-map {
-        grid-template-columns: 284px 244px minmax(0, 1fr);
-        gap: $sp-12;
-        padding: $sp-16;
-      }
-      .map-rail .cc-rail-heading {
-        font-size: $fs-18;
-        @include mixins.ellipsis;
-      }
-      .map-rail .mj-row {
-        grid-template-columns: 18px 10px minmax(0, 1fr) 68px 44px;
-        gap: $sp-6;
-        padding: 0 $sp-6;
-      }
-    }
-  }
+@layer states {
+  @include meta.load-css('styles/states');
 }

@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -10,22 +11,34 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
+import { Fullscreen } from '../../../core/screen/fullscreen';
+import { ScreenState } from '../../../core/screen/screen.state';
+import { name } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { projector, Size } from '../../../domain/geo/projection';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { regionOrder } from '../../../domain/places/places';
 import { placeList } from '../../../domain/stats/place-list';
+import { BANDS, yetOf } from '../../../domain/stats/turnout';
+import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
+import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { keyOf } from '../../../shared/motion/screen-keys';
+import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../../shared/ui/brand';
 import { IconComponent } from '../../../shared/ui/icon.component';
+import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
-import { MapFocusComponent } from '../map/map-focus.component';
 import { mapViewBox0 } from '../map/oman-map.model';
 import { OmanMapComponent } from '../map/oman-map.component';
-import { GovRailComponent } from '../rail/gov-rail.component';
+import { MapDeepComponent } from './map-deep.component';
+import { MapNavComponent } from './map-nav.component';
 
 const STEP_MS = 15000;
 const FILL = 0.94;
+/* the map may be drawn this much larger than its own fit, to use the tall stage */
+const GROW = 1.16;
+/* the closing movement, as long as its longest transition (styles/_motion.scss, .mf-out) */
+const LEAVE_MS = 420;
 
 let outlinePts: number[] | undefined;
 function outline(): number[] {
@@ -48,7 +61,7 @@ function centring(size: Size): { dx: number; dy: number; k: number } {
     if (p.y > y1) y1 = p.y;
   }
   if (!(x1 > x0 && y1 > y0)) return { dx: 0, dy: 0, k: 1 };
-  const k = Math.min(1, (size.width * FILL) / (x1 - x0), (size.height * FILL) / (y1 - y0));
+  const k = Math.min(GROW, (size.width * FILL) / (x1 - x0), (size.height * FILL) / (y1 - y0));
   return {
     k,
     dx: -k * ((x0 + x1) / 2 - size.width / 2),
@@ -58,9 +71,20 @@ function centring(size: Size): { dx: number; dy: number; k: number } {
 
 @Component({
   selector: '[ccMapFull]',
-  imports: [GovRailComponent, OmanMapComponent, MapFocusComponent, IconComponent, TPipe],
+  imports: [
+    CountUpDirective,
+    MapNavComponent,
+    MapDeepComponent,
+    OmanMapComponent,
+    IconComponent,
+    LangSwitchComponent,
+    TPipe,
+  ],
+  providers: [CountUpGroup],
   host: {
     class: 'cc-mapfull',
+    '[class.mf-out]': 'leaving()',
+    '[class.mf-drilled]': 'state.drilled()',
     role: 'dialog',
     'aria-modal': 'true',
     '[attr.aria-label]': 'label',
@@ -75,14 +99,35 @@ export class MapFullComponent {
   readonly closed = output<void>();
   protected readonly label = t('railTitle');
   protected readonly playing = signal(false);
-  private readonly state = inject(CommandCenterState);
-  private readonly stats = inject(TurnoutStore);
+  protected readonly state = inject(CommandCenterState);
+  protected readonly screen = inject(ScreenState);
+  protected readonly full = inject(Fullscreen);
+  protected readonly liveCount = t('cLiveCount');
+  protected readonly night = computed(() => this.state.theme() === 'night');
+  protected readonly moi = MOI_LOGO;
+  protected readonly moiDark = MOI_LOGO_DARK;
+  protected readonly election = LOGO;
+  protected readonly electionDark = LOGO_DARK;
+  protected readonly stats = inject(TurnoutStore);
+  protected readonly nat = this.stats.national;
+  protected readonly regKnown = computed(() => !this.nat().unread.includes('registered'));
+  protected readonly yet = computed(() => yetOf(this.nat().registered, this.nat().voted));
+  protected readonly focused = computed(() => {
+    const id = this.state.focus();
+    return name(id ? this.stats.gov(id) : null);
+  });
+  protected readonly bandKeys = BANDS;
+  /** The map's colours: turnout bands, or each governorate's own. */
+  protected readonly bands = signal(true);
+  protected readonly leaving = signal(false);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private timer?: ReturnType<typeof setTimeout>;
+  private out?: ReturnType<typeof setTimeout>;
   private ro?: ResizeObserver;
   private last: string | null = null;
 
   constructor() {
+    inject(CountUpGroup).live = true;
     afterNextRender(() => {
       this.host.querySelector<HTMLElement>('.mf-close')?.focus({ preventScroll: true });
       const stage = this.host.querySelector<HTMLElement>('.map-stage');
@@ -94,6 +139,7 @@ export class MapFullComponent {
     inject(DestroyRef).onDestroy(() => {
       this.ro?.disconnect();
       clearTimeout(this.timer);
+      clearTimeout(this.out);
       if (this.playing() && this.state.hot() === this.last) this.state.setHot(null);
     });
   }
@@ -141,6 +187,14 @@ export class MapFullComponent {
   key(e: KeyboardEvent): void {
     if (keyOf(e) !== 'Escape' || e.defaultPrevented || this.state.pinned()) return;
     e.preventDefault();
-    this.closed.emit();
+    this.leave();
+  }
+
+  /** Plays the opening backwards, then hands the dashboard back. */
+  protected leave(): void {
+    if (this.leaving()) return;
+    if (reducedMotion()) return this.closed.emit();
+    this.leaving.set(true);
+    this.out = setTimeout(() => this.closed.emit(), LEAVE_MS);
   }
 }

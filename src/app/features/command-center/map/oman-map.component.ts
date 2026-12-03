@@ -22,7 +22,7 @@ import { uid } from '../../../shared/ui/uid';
 import { name, pct } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { Gov } from '../../../domain/stats/stats';
-import { band, turnout } from '../../../domain/stats/turnout';
+import { band, bandFill, turnout } from '../../../domain/stats/turnout';
 import { CommandCenterState } from '../command-center.state';
 import { guard } from '../../../core/log/log';
 import { easeExpo } from '../../../shared/motion/easing';
@@ -191,6 +191,10 @@ export class OmanMapComponent implements AfterViewInit {
       pinned = g.id === this.pin;
     n.g.setAttribute('class', M.regionClass(b, hot, pinned));
     n.lab.className = M.labelClass(b, hot, pinned, !!M.LABEL_OFFSET[g.id]);
+    /* the full-screen map paints by turnout band from this (map-full/styles/_map.scss) */
+    const fill = bandFill(p);
+    n.g.style.setProperty('--bf', fill);
+    n.lab.style.setProperty('--bf', fill);
     n.nm.textContent = name(g);
     n.pc.textContent = pct(p);
     n.g.setAttribute('aria-label', name(g) + listSep() + pct(p) + listSep() + t(b));
@@ -246,6 +250,8 @@ export class OmanMapComponent implements AfterViewInit {
     this.zs = Math.max(1, M.zoomOf(this.vb, this.VB0, this.tags.size));
     const k = (1 / this.zs).toFixed(4);
     this.grid.setAttribute('patternTransform', 'scale(' + k + ')');
+    /* the full-screen map's outline and glow keep their size through the zoom */
+    if (this.drillId) this.nodes[this.drillId]!.g.style.setProperty('--zk', k);
   }
   private wilEmit(n: string | null): void {
     if (n === this.wil.hot) return;

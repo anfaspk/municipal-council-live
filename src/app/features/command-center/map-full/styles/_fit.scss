@@ -1,0 +1,118 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+/* a narrower stage (a laptop): the same three columns, closer */
+.cc-mapfull {
+  @include mixins.tier(lg) {
+    grid-template-columns: 320px minmax(0, 1fr) 372px;
+    gap: $sp-12;
+  }
+  @include mixins.tier(xxl) {
+    grid-template-columns: 440px minmax(0, 1fr) 500px;
+  }
+}
+:where(.cc-mapfull) {
+  @include mixins.tier(lg) {
+    .mf-nav {
+      padding-inline: $sp-10;
+    }
+    .mf-ht {
+      font-size: $fs-18;
+    }
+    .mf-row {
+      gap: $sp-9;
+      padding-inline: $sp-6 $sp-9;
+    }
+    .mf-who b {
+      font-size: $fs-14;
+    }
+    .mf-pct {
+      font-size: $fs-16;
+    }
+    .mf-map {
+      padding-inline: $sp-14;
+    }
+    .mf-top,
+    .mf-kpis {
+      gap: $sp-8;
+    }
+    .mf-kpi {
+      padding-inline: $sp-10 $sp-6;
+    }
+    .mf-kpi dd {
+      font-size: $fs-18;
+    }
+    .mf-key {
+      gap: $sp-12;
+    }
+    .mf-card {
+      padding-inline: $sp-14;
+    }
+    .mf-sum {
+      gap: $sp-12;
+    }
+    .mf-facts dt,
+    .mf-ch > span {
+      font-size: $fs-11;
+    }
+    /* the band beside the small line, so the name has the whole width */
+    .mf-title {
+      position: relative;
+    }
+    .mf-kick {
+      line-height: 22px;
+    }
+    .mf-band {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      height: 22px;
+      padding-inline: $sp-8 $sp-10;
+      font-size: $fs-11;
+    }
+    .mf-w {
+      grid-template-columns: 18px minmax(0, 1fr) 72px 54px;
+      gap: $sp-8;
+      padding-inline: $sp-4;
+    }
+  }
+
+  /* a stage shorter than the design: the deep dive gives up air first, then the ages */
+  @include mixins.short {
+    .mf-deep {
+      gap: $sp-8;
+    }
+    .mf-card {
+      padding-block: $sp-9;
+    }
+    .mf-ch {
+      margin-bottom: $sp-6;
+    }
+    .mf-name {
+      font-size: $fs-22;
+    }
+    .mf-sum .gwrap {
+      zoom: 0.84;
+    }
+    .mf-facts > div {
+      padding-block: $sp-2;
+    }
+    .mf-pods {
+      --base: 70px;
+    }
+    .mf-pods .mj-pod .blk .r {
+      font-size: $fs-17;
+    }
+    .mf-rest {
+      margin-top: $sp-8;
+    }
+    .mf-acol .t {
+      height: 34px;
+    }
+  }
+  @include mixins.tight {
+    .mf-ages {
+      display: none;
+    }
+  }
+}

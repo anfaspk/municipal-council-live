@@ -1,0 +1,45 @@
+<span class="mj-crenel"></span>
+<header class="mf-h">
+  <h2 class="mf-ht">{{ 'govs' | t }}</h2>
+  <div
+    class="mj-seg"
+    [attr.aria-label]="'mfSort' | t"
+    [items]="sorts"
+    [value]="sort()"
+    (valueChange)="setSort($event)"
+  ></div>
+</header>
+<div class="mf-list" [style.--n]="rows().length">
+  <i class="mf-hl" aria-hidden="true" [class.on]="at() >= 0" [style.--i]="lastAt()"></i>
+  <div class="mf-rows" role="listbox" [attr.aria-label]="label" (pointerleave)="out()">
+    @for (r of rows(); track r.id; let i = $index) {
+      <div
+        class="mf-row"
+        role="option"
+        tabindex="0"
+        [class]="r.band"
+        [class.is-on]="r.id === state.focus()"
+        [attr.data-id]="r.id"
+        [attr.aria-selected]="r.id === state.pinned()"
+        [style.--j]="i"
+        (pointerenter)="over(r.id)"
+        (focus)="over(r.id)"
+        (click)="pick(r.id)"
+        (keydown)="key($event, r.id)"
+      >
+        <span class="mf-ring"
+          ><svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="mj-track" cx="22" cy="22" r="19" />
+            <circle class="v" cx="22" cy="22" r="19" pathLength="100" [style.--p]="r.p" /></svg
+          ><b>{{ r.rank | digits }}</b></span
+        ><span class="mf-who"
+          ><b [title]="r.name">{{ r.name }}</b
+          ><span class="mj-num"
+            ><bdi [attr.data-fig]="'gov.' + r.id + '.voted'">{{ r.voted | fmt }}</bdi> /
+            <bdi>{{ r.reg | fmt }}</bdi></span
+          ></span
+        ><b class="mf-pct mj-num" [attr.data-fig]="'gov.' + r.id + '.turnout'">{{ r.p | pct }}</b>
+      </div>
+    }
+  </div>
+</div>

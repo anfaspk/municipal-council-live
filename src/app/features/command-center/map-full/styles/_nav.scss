@@ -1,0 +1,136 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-nav {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+  padding: $sp-18 $sp-14 $sp-14;
+}
+.mf-nav > :not(.mj-crenel) {
+  position: relative;
+  z-index: $z-3;
+}
+.mf-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-12;
+  padding-inline: $sp-6;
+}
+.mf-ht {
+  margin: 0;
+  font: 600 #{$fs-22}/ 1.4 var(--font-arabic);
+  color: var(--gold-ink);
+}
+.mf-h .mj-seg {
+  flex: none;
+}
+.mf-list {
+  --gap: #{$sp-6};
+  --row: max(40px, var(--hit));
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.mf-rows {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(var(--n, 11), minmax(var(--row), 1fr));
+  gap: var(--gap);
+}
+.mf-row {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $sp-12;
+  padding-inline: $sp-10 $sp-14;
+  border-radius: $r-16;
+  cursor: pointer;
+  transition: background var(--dur-ui);
+}
+@include mixins.hover {
+  .mf-row:not(.is-on):hover {
+    background: var(--glass-fill);
+  }
+}
+.mf-row:focus-visible {
+  outline-offset: -2px;
+}
+/* one highlight for the whole list: it glides to the row chosen */
+.mf-hl {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: max(var(--row), calc((100% - (var(--n, 11) - 1) * var(--gap)) / var(--n, 11)));
+  border-radius: $r-16;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--gold) 26%, transparent),
+    color-mix(in srgb, var(--gold) 7%, transparent)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent),
+    0 0 26px -8px var(--gold-glow);
+  opacity: 0;
+  transform: translateY(calc(var(--i, 0) * (100% + var(--gap))));
+  transition:
+    transform $t-600 var(--ease-expo),
+    opacity var(--dur-ui);
+}
+.mf-hl.on {
+  opacity: 1;
+}
+.mf-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.mf-ring svg {
+  @include mixins.cover;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.mf-ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+.mf-ring .v {
+  stroke: var(--band);
+  stroke-linecap: round;
+  stroke-dasharray: var(--p) 100;
+  transition: stroke-dasharray $t-1000 var(--ease-expo);
+}
+.mf-ring b {
+  position: relative;
+  font: 700 #{$fs-15}/ 1 var(--font-display);
+}
+.mf-who {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mf-who b {
+  font: 600 #{$fs-16}/ 1.4 var(--font-arabic);
+  @include mixins.ellipsis;
+}
+.mf-who span {
+  font: 500 #{$fs-12}/ 1.4 var(--font-display);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.mf-pct {
+  font: 700 #{$fs-19}/ 1 var(--font-display);
+  color: var(--band-ink);
+}
+.mf-row.is-on .mf-who b {
+  color: var(--gold-ink);
+}

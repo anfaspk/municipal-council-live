@@ -1,0 +1,326 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-deep {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+}
+.mf-card {
+  flex: none;
+  padding: $sp-14 $sp-18;
+}
+.mf-ch {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin-bottom: $sp-10;
+}
+.mf-ch h3 {
+  flex: none;
+  margin: 0;
+  font: 600 #{$fs-15}/ 1.4 var(--font-arabic);
+  color: var(--gold-ink);
+}
+.mf-ch > span {
+  min-width: 0;
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+  @include mixins.ellipsis;
+}
+
+.mf-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-12;
+}
+.mf-title > div {
+  min-width: 0;
+}
+.mf-kick {
+  display: block;
+  font: 600 #{$fs-12}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-name {
+  margin: 0;
+  font: 700 #{$fs-26}/ 1.5 var(--font-arabic);
+  @include mixins.ellipsis;
+}
+.mf-band {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-7;
+  height: 28px;
+  padding-inline: $sp-10 $sp-14;
+  border-radius: var(--radius-pill);
+  font: 700 #{$fs-12}/ 1 var(--font-arabic);
+  color: var(--band-ink);
+  background: color-mix(in srgb, var(--band) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--band) 55%, transparent);
+}
+.mf-sum {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-18;
+  margin-top: $sp-4;
+}
+.mf-sum .mj-gauge .center > .mj-micro {
+  display: none;
+}
+.mf-sum .mj-gauge .big {
+  font-size: $fs-28;
+}
+.mf-facts {
+  margin: 0;
+}
+.mf-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp-10;
+  padding-block: $sp-4;
+  border-bottom: 1px solid var(--hairline);
+}
+.mf-facts > div:last-child {
+  border-bottom: 0;
+}
+.mf-facts dt {
+  font: 500 #{$fs-13}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-facts dd {
+  margin: 0;
+  font: 700 #{$fs-16}/ 1.4 var(--font-display);
+  white-space: nowrap;
+}
+
+/* the wilayats: the first three on the podium, the rest as bars; the card takes what is left */
+.mf-wils {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mf-pods {
+  flex: none;
+  height: auto;
+}
+.mf-pods .mj-pods {
+  width: 100%;
+  justify-content: center;
+}
+.mf-pods .mj-pod {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 130px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mf-pods .mj-pod .who {
+  padding-bottom: $sp-6;
+}
+.mf-pods .mj-pod .blk {
+  --top: calc(var(--base, 84px) + var(--free, 0) * 30px);
+  height: var(--top);
+}
+.mf-pods .p2 .blk {
+  height: calc(var(--top) * 0.8);
+}
+.mf-pods .p3 .blk {
+  height: calc(var(--top) * 0.66);
+}
+.mf-pods .mj-pod .who span {
+  display: block;
+  @include mixins.ellipsis;
+}
+.mf-pods .mj-pod.is-on .who b {
+  color: var(--gold-ink);
+}
+.mf-rest {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  margin-top: $sp-12;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.mf-w {
+  flex: 1 0 max(24px, var(--hit));
+  max-height: max(40px, var(--hit));
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 112px 58px;
+  align-items: center;
+  gap: $sp-10;
+  padding: 0 $sp-8;
+  border: 0;
+  border-radius: $r-9;
+  background: none;
+  color: var(--ink);
+  font: 600 #{$fs-13}/ 1.4 var(--font-arabic);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--dur-micro);
+}
+@include mixins.hover {
+  .mf-w:hover {
+    background: var(--glass-fill);
+  }
+}
+.mf-w:focus-visible {
+  outline-offset: -2px;
+}
+.mf-w.is-on {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.mf-w .k {
+  color: var(--ink-muted);
+  text-align: center;
+}
+.mf-w .n {
+  @include mixins.ellipsis;
+}
+.mf-w .n b {
+  font-weight: 600;
+}
+.mf-w .n span {
+  margin-inline-start: $sp-6;
+  font-size: $fs-11;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.mf-w .b {
+  height: 6px;
+  border-radius: $r-6;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.mf-w .b i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--band);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x);
+  transition: transform $t-1000 var(--ease-expo);
+}
+.mf-w .p {
+  text-align: end;
+  color: var(--band-ink);
+}
+
+.mf-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-12;
+}
+.mf-s {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  font: 500 #{$fs-13}/ 1.4 var(--font-display);
+  color: var(--ink-muted);
+}
+.mf-s b {
+  font-size: $fs-17;
+}
+.mf-s .mj-sex {
+  width: 26px;
+  height: 26px;
+}
+.mf-s.m :is(b, .mj-sex),
+.mf-ch .m-t {
+  color: var(--male-neon);
+}
+.mf-s.f :is(b, .mj-sex),
+.mf-ch .f-t {
+  color: var(--female);
+}
+.mf-sbar {
+  position: relative;
+  height: 10px;
+  margin-top: $sp-8;
+  border-radius: $r-10;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.mf-sbar i {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(max(0, var(--k) - 0.004));
+  transition: transform $t-1000 var(--ease-expo);
+}
+.mf-sbar .m {
+  --k: var(--m);
+  background: var(--male);
+  transform-origin: var(--start-x);
+}
+.mf-sbar .f {
+  --k: var(--f);
+  background: var(--female);
+  transform-origin: var(--end-x);
+}
+
+.mf-acols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $sp-8;
+}
+.mf-acol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-4;
+  font: 600 #{$fs-12}/ 1.3 var(--font-display);
+}
+.mf-acol b {
+  font-size: $fs-12-5;
+}
+.mf-acol .t {
+  width: 100%;
+  height: 56px;
+  border-radius: $r-8 $r-8 $r-3 $r-3;
+  background: var(--glass-tint-faint);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow: hidden;
+}
+.mf-acol .t i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--data-cyan),
+    color-mix(in srgb, var(--data-cyan) 35%, transparent)
+  );
+  transform: translateY(calc((1 - var(--k)) * 100%));
+  transition: transform $t-1000 var(--ease-expo);
+  transition-delay: calc(var(--j) * $t-40);
+}
+.mf-acol .l {
+  color: var(--ink-muted);
+}
+.mf-acol.top b {
+  color: var(--gold-ink);
+}
+.mf-acol.top .t i {
+  background: linear-gradient(
+    180deg,
+    var(--gold-glow),
+    color-mix(in srgb, var(--gold) 45%, transparent)
+  );
+}

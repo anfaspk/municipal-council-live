@@ -1,0 +1,158 @@
+@let v = view();
+<section class="mf-card mj-glass mf-head" [class]="v.band">
+  @for (k of [v.key]; track k) {
+    <div class="mf-title mf-swap">
+      <div>
+        <span class="mf-kick">{{ v.kicker }}</span>
+        <h2 class="mf-name" [title]="v.name">{{ v.name }}</h2>
+      </div>
+      <span class="mf-band"
+        ><i class="mj-sw" [class]="v.band" aria-hidden="true"></i>{{ bandKey[v.band] | t }}</span
+      >
+    </div>
+  }
+  <div class="mf-sum">
+    <div class="gwrap" gid="gmf" [size]="158" [value]="v.t" [introMs]="1400" [changeMs]="900"></div>
+    <dl class="mf-facts">
+      <div>
+        <dt>{{ 'registered' | t }}</dt>
+        <dd class="mj-num">
+          @if (v.reg !== null) {
+            <span [mjCountUp]="v.reg" [countDuration]="900"></span>
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>{{ 'focusVoted' | t }}</dt>
+        <dd class="mj-num"><span [mjCountUp]="v.voted" [countDuration]="900"></span></dd>
+      </div>
+      <div>
+        <dt>{{ 'yetToVote' | t }}</dt>
+        <dd class="mj-num">
+          @if (v.yet !== null) {
+            <span [mjCountUp]="v.yet" [countDuration]="900"></span>
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      @if (v.rank !== null) {
+        <div>
+          <dt>{{ 'rank' | t }}</dt>
+          <dd class="mj-num">{{ 'of11' | t: { n: v.rank } }}</dd>
+        </div>
+      }
+      @if (v.share !== null) {
+        <div>
+          <dt>{{ 'share' | t }}</dt>
+          <dd class="mj-num">{{ v.share | pct }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+<section class="mf-card mj-glass mf-wils">
+  @for (k of [v.key]; track k) {
+    <header class="mf-ch">
+      <h3>{{ v.wilTitle }}</h3>
+      <span>{{ 'wilCount' | t: { n: v.wilCount } }}</span>
+    </header>
+    <div class="mj-podium pd-in mf-pods" [style.--free]="free()">
+      <div class="mj-pods" dir="ltr">
+        @for (w of v.pods; track w?.key ?? 'empty-' + $index) {
+          @let i = [1, 0, 2][$index]!;
+          @if (w) {
+            <button
+              type="button"
+              class="mj-pod"
+              [class]="'p' + (i + 1)"
+              [class.is-on]="lit(w)"
+              (pointerenter)="over(w)"
+              (pointerleave)="over(null)"
+              (click)="pick(w)"
+            >
+              <span class="who"
+                ><b>{{ w.name }}</b
+                >@if (w.sub) {<span>{{ w.sub }}</span>}</span
+              ><span class="blk"
+                ><i class="pd-sh"></i><span class="r">{{ i + 1 | digits }}</span
+                ><span class="s mj-num">{{ w.t | pct }}</span></span
+              >
+            </button>
+          } @else {
+            <span class="mj-pod pd-empty"></span>
+          }
+        }
+      </div>
+    </div>
+    <div class="mf-rest">
+      @for (w of v.rest; track w.key; let i = $index) {
+        <button
+          type="button"
+          class="mf-w"
+          [class]="w.band"
+          [class.is-on]="lit(w)"
+          [style.--j]="i"
+          (pointerenter)="over(w)"
+          (pointerleave)="over(null)"
+          (click)="pick(w)"
+        >
+          <span class="k">{{ w.rank | digits }}</span
+          ><span class="n" [title]="w.sub ? w.name + ' · ' + w.sub : w.name"
+            ><b>{{ w.name }}</b
+            >@if (w.sub) {<span>{{ w.sub }}</span>}</span
+          ><span class="b" aria-hidden="true"><i [style.--k]="w.t / 100"></i></span
+          ><b class="p mj-num">{{ w.t | pct }}</b>
+        </button>
+      }
+    </div>
+  }
+</section>
+<section class="mf-card mj-glass mf-sex">
+  <header class="mf-ch">
+    <h3>{{ 'gender' | t }}</h3>
+    <span
+      >@for (p of v.turnoutBy; track $index) {@if (p.bold) {<b
+            class="mj-num"
+            [class]="p.key === 'm' ? 'm-t' : 'f-t'"
+            >{{ p.text }}</b
+          >} @else {<ng-container>{{ p.text }}</ng-container>}}</span
+    >
+  </header>
+  <div class="mf-split">
+    <span class="mf-s m"
+      ><span mjGlyph="m"></span><b class="mj-num">{{ v.votes.pm | pct }}</b
+      ><span class="mj-num">{{ v.votes.m | fmt }}</span></span
+    ><span class="mf-s f"
+      ><span class="mj-num">{{ v.votes.f | fmt }}</span
+      ><b class="mj-num">{{ v.votes.pf | pct }}</b
+      ><span mjGlyph="f"></span
+    ></span>
+  </div>
+  <div
+    class="mf-sbar"
+    role="img"
+    [attr.aria-label]="v.votes.aria"
+    [style.--m]="(v.votes.pm ?? 0) / 100"
+    [style.--f]="(v.votes.pf ?? 0) / 100"
+  >
+    <i class="m"></i><i class="f"></i>
+  </div>
+</section>
+<section class="mf-card mj-glass mf-ages">
+  <header class="mf-ch">
+    <h3>{{ 'ixAgeT' | t }}</h3>
+    <span>{{ v.ages.head }}</span>
+  </header>
+  <div class="mf-acols">
+    @for (c of v.ages.cols; track $index) {
+      <div class="mf-acol" role="img" [class.top]="c.top" [attr.aria-label]="c.aria">
+        <b class="mj-num">{{ c.share }}</b
+        ><span class="t"><i [style.--k]="c.ks" [style.--j]="$index"></i></span
+        ><span class="l mj-num">{{ c.label }}</span>
+      </div>
+    }
+  </div>
+</section>

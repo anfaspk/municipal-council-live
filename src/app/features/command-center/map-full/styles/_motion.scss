@@ -1,0 +1,120 @@
+@use '../../../../../styles/scales' as *;
+
+/* opening: the columns come in from their sides, the map rises between them */
+.cc-mapfull > .mf-bar {
+  animation: mf-drop $t-600 var(--ease-expo) backwards;
+}
+.cc-mapfull > .mf-nav,
+.mf-deep > .mf-card {
+  animation: mf-side $t-700 var(--ease-expo) backwards;
+}
+.cc-mapfull > .mf-nav {
+  --dx: calc(var(--flip) * -56px);
+  animation-delay: $t-60;
+}
+.mf-deep > .mf-card {
+  --dx: calc(var(--flip) * 56px);
+  animation-delay: $t-120;
+}
+.mf-deep > .mf-wils {
+  animation-delay: $t-180;
+}
+.mf-deep > .mf-sex {
+  animation-delay: $t-250;
+}
+.mf-deep > .mf-ages {
+  animation-delay: $t-320;
+}
+.cc-mapfull > .mf-map {
+  animation: mf-rise $t-900 var(--ease-expo) backwards;
+}
+@keyframes mf-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@keyframes mf-side {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx));
+  }
+}
+@keyframes mf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+/* only as it opens (.mf-set: a row that has moved would start over) */
+.mf-nav:not(.mf-set) .mf-row {
+  animation: mf-swap $t-600 var(--ease-expo) backwards;
+  animation-delay: calc($t-150 + var(--j) * $t-35);
+}
+.mf-nav:not(.mf-set) .mf-ring .v {
+  animation: mf-arc $t-1200 var(--ease-expo) backwards;
+  animation-delay: $t-300;
+}
+@keyframes mf-arc {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.mf-kpi {
+  animation: mf-drop $t-600 var(--ease-expo) backwards;
+}
+@for $i from 1 through 4 {
+  .mf-kpi:nth-child(#{$i}) {
+    animation-delay: calc($t-200 + #{$i} * $t-70);
+  }
+}
+
+/* another governorate: its name, its wilayats */
+.mf-swap {
+  animation: mf-swap $t-550 var(--ease-expo) backwards;
+}
+@keyframes mf-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.mf-w {
+  animation: mf-swap $t-500 var(--ease-expo) backwards;
+  animation-delay: calc($t-250 + var(--j) * $t-45);
+}
+.mf-w .b i {
+  animation: mf-grow $t-900 var(--ease-expo) backwards;
+  animation-delay: calc($t-350 + var(--j) * $t-45);
+}
+@keyframes mf-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* closing: the same way back (LEAVE_MS in map-full.component.ts) */
+.cc-mapfull > * {
+  transition:
+    opacity $t-340 var(--ease-std),
+    translate $t-400 var(--ease-std),
+    scale $t-400 var(--ease-std);
+}
+.cc-mapfull.mf-out {
+  pointer-events: none;
+}
+.cc-mapfull.mf-out > * {
+  opacity: 0;
+}
+.cc-mapfull.mf-out > .mf-bar {
+  translate: 0 -24px;
+}
+.cc-mapfull.mf-out > .mf-nav {
+  translate: calc(var(--flip) * -56px) 0;
+}
+.cc-mapfull.mf-out > .mf-deep {
+  translate: calc(var(--flip) * 56px) 0;
+}
+.cc-mapfull.mf-out > .mf-map {
+  scale: 0.94;
+}

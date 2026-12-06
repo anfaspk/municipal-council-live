@@ -5,7 +5,7 @@
   min-width: 0;
   min-height: 0;
   display: grid;
-  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
   gap: $sp-10;
   padding: $sp-18 $sp-20 $sp-14;
 }
@@ -64,7 +64,7 @@
   font: 700 #{$fs-24}/ 1.25 var(--font-display);
   white-space: nowrap;
 }
-.mf-kpi:first-child dd {
+.mf-kpi.turn dd {
   color: var(--gold-ink);
 }
 .mf-tools {
@@ -181,29 +181,6 @@
   50% {
     opacity: 0.5;
   }
-}
-
-.mf-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $sp-16;
-  min-height: 26px;
-  font: 600 #{$fs-12}/ 1.4 var(--font-arabic);
-  color: var(--ink-muted);
-}
-.mf-key {
-  display: flex;
-  gap: $sp-18;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.mf-key li {
-  display: inline-flex;
-  align-items: center;
-  gap: $sp-7;
-  white-space: nowrap;
 }
 
 .mj-cc.cc-drill .mf-map {

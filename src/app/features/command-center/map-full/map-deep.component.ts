@@ -6,7 +6,6 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
-import { Band } from '../../../domain/stats/turnout';
 import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
 import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
@@ -15,10 +14,6 @@ import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { DeepWil, deepView } from './map-full.model';
 
-/** Short band names: what the pill beside the name says. */
-const BAND_KEY: Record<Band, string> = { low: 'mfLow', mid: 'mfMid', high: 'mfHigh' };
-
-/** The full-screen map's deep dive: the chosen governorate, or all of Oman. */
 @Component({
   selector: 'aside[mfDeep]',
   imports: [CountUpDirective, DigitsPipe, FmtPipe, GaugeComponent, GlyphComponent, PctPipe, TPipe],
@@ -31,8 +26,6 @@ const BAND_KEY: Record<Band, string> = { low: 'mfLow', mid: 'mfMid', high: 'mfHi
 export class MapDeepComponent {
   private readonly state = inject(CommandCenterState);
   private readonly stats = inject(TurnoutStore);
-  protected readonly bandKey = BAND_KEY;
-  /* `side` follows the choice 140 ms later, so a sweep over the map does not rebuild it each time */
   protected readonly view = computed(() => {
     const id = this.state.side(),
       g = id ? this.stats.gov(id) : null;

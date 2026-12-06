@@ -2,8 +2,7 @@
   <div class="ttl">
     <img class="mf-logo before" [src]="night() ? moiDark : moi" width="790" height="875" decoding="async"
       [alt]="'moiLogoAlt' | t" />
-    <div class="t">{{ 'title' | t }}</div>
-    <div class="cc-subtitle">{{ 'mfSub' | t }}</div>
+    <div class="t">{{ 'mfTitle' | t }}</div>
     <img class="mf-logo after" [src]="night() ? electionDark : election" width="1000" height="1082" decoding="async"
       [alt]="'elecLogoAlt' | t" />
   </div>
@@ -41,18 +40,6 @@
   <span class="mj-crenel"></span>
   <div class="mf-top">
     <dl class="mf-kpis">
-      <div class="mf-kpi">
-        <dt>{{ 'natTurnout' | t }}</dt>
-        <dd class="mj-num" data-fig="nat.turnout">
-          <span [mjCountUp]="stats.turnout()" countFormat="pct" [countDuration]="1200"></span>
-        </dd>
-      </div>
-      <div class="mf-kpi voted">
-        <dt>{{ 'heroVotes' | t }}</dt>
-        <dd class="mj-num" data-fig="nat.voted">
-          <span [mjCountUp]="nat().voted" [countDuration]="1200"></span>
-        </dd>
-      </div>
       <div class="mf-kpi reg">
         <dt>{{ 'registered' | t }}</dt>
         <dd class="mj-num" data-fig="nat.registered">
@@ -63,6 +50,12 @@
           }
         </dd>
       </div>
+      <div class="mf-kpi voted">
+        <dt>{{ 'heroVotes' | t }}</dt>
+        <dd class="mj-num" data-fig="nat.voted">
+          <span [mjCountUp]="nat().voted" [countDuration]="1200"></span>
+        </dd>
+      </div>
       <div class="mf-kpi yet">
         <dt>{{ 'yetToVote' | t }}</dt>
         <dd class="mj-num">
@@ -71,6 +64,12 @@
           } @else {
           —
           }
+        </dd>
+      </div>
+      <div class="mf-kpi turn">
+        <dt>{{ 'natTurnout' | t }}</dt>
+        <dd class="mj-num" data-fig="nat.turnout">
+          <span [mjCountUp]="stats.turnout()" countFormat="pct" [countDuration]="1200"></span>
         </dd>
       </div>
     </dl>
@@ -113,15 +112,5 @@
   <div class="map-wrap">
     <div class="map-stage" dir="ltr"></div>
   </div>
-  <footer class="mf-foot">
-    @if (bands()) {
-    <ul class="mf-key">
-      @for (b of bandKeys; track b) {
-      <li><i class="mj-sw" [class]="b" aria-hidden="true"></i>{{ b | t }}</li>
-      }
-    </ul>
-    }
-    <span class="mf-hint">{{ (state.pinned() ? 'mfHintIn' : 'mfHint') | t }}</span>
-  </footer>
 </section>
 <aside mfDeep></aside>

@@ -81,9 +81,6 @@
     .mf-kpi dd {
       font-size: $fs-18;
     }
-    .mf-key {
-      gap: $sp-12;
-    }
     .mf-card {
       padding-inline: $sp-14;
     }
@@ -92,21 +89,6 @@
     }
     .mf-facts dt,
     .mf-ch > span {
-      font-size: $fs-11;
-    }
-    /* the band beside the small line, so the name has the whole width */
-    .mf-title {
-      position: relative;
-    }
-    .mf-kick {
-      line-height: 22px;
-    }
-    .mf-band {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline-end: 0;
-      height: 22px;
-      padding-inline: $sp-8 $sp-10;
       font-size: $fs-11;
     }
     .mf-w {

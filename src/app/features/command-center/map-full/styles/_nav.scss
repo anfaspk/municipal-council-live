@@ -25,9 +25,6 @@
   font: 600 #{$fs-22}/ 1.4 var(--font-arabic);
   color: var(--gold-ink);
 }
-.mf-h .mj-seg {
-  flex: none;
-}
 .mf-list {
   --gap: #{$sp-6};
   --row: max(40px, var(--hit));

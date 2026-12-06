@@ -51,19 +51,6 @@
   font: 700 #{$fs-26}/ 1.5 var(--font-arabic);
   @include mixins.ellipsis;
 }
-.mf-band {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: $sp-7;
-  height: 28px;
-  padding-inline: $sp-10 $sp-14;
-  border-radius: var(--radius-pill);
-  font: 700 #{$fs-12}/ 1 var(--font-arabic);
-  color: var(--band-ink);
-  background: color-mix(in srgb, var(--band) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--band) 55%, transparent);
-}
 .mf-sum {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

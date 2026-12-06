@@ -6,22 +6,20 @@ import {
   ElementRef,
   inject,
   linkedSignal,
-  signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
-import { SegComponent } from '../../../shared/ui/seg.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
-import { navRows, NavSort } from './map-full.model';
+import { navRows } from './map-full.model';
 
 /** The full-screen map's navigator: every governorate, ranked; a row drives the map's choice. */
 @Component({
   selector: 'aside[mfNav]',
-  imports: [DigitsPipe, FmtPipe, PctPipe, SegComponent, TPipe],
+  imports: [DigitsPipe, FmtPipe, PctPipe, TPipe],
   host: { class: 'mf-nav mj-glass', '[attr.aria-label]': 'label' },
   templateUrl: './map-nav.component.html',
   encapsulation: ViewEncapsulation.None,
@@ -32,13 +30,8 @@ export class MapNavComponent {
   private readonly stats = inject(TurnoutStore);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   protected readonly label = t('railTitle');
-  protected readonly sorts = [
-    { v: 'turnout', label: t('mfByTurnout') },
-    { v: 'name', label: t('mfAZ') },
-  ];
-  protected readonly sort = signal<NavSort>('turnout');
   protected readonly rows = computed(() =>
-    navRows(this.stats.ranked(), (id) => this.stats.rankOf(id), this.sort()),
+    navRows(this.stats.ranked(), (id) => this.stats.rankOf(id), 'turnout'),
   );
   protected readonly at = computed(() => {
     const id = this.state.focus();
@@ -81,10 +74,6 @@ export class MapNavComponent {
   private nodes(): HTMLElement[] {
     return Array.from(this.host.querySelectorAll<HTMLElement>('.mf-row'));
   }
-  protected setSort(v: string): void {
-    this.sort.set(v === 'name' ? 'name' : 'turnout');
-  }
-  /* while a governorate is open the map is inside it: pointing at another changes nothing */
   protected over(id: string): void {
     if (!this.state.pinned()) this.state.setHot(id);
   }

@@ -1,13 +1,6 @@
 <span class="mj-crenel"></span>
 <header class="mf-h">
   <h2 class="mf-ht">{{ 'govs' | t }}</h2>
-  <div
-    class="mj-seg"
-    [attr.aria-label]="'mfSort' | t"
-    [items]="sorts"
-    [value]="sort()"
-    (valueChange)="setSort($event)"
-  ></div>
 </header>
 <div class="mf-list" [style.--n]="rows().length">
   <i class="mf-hl" aria-hidden="true" [class.on]="at() >= 0" [style.--i]="lastAt()"></i>

@@ -19,7 +19,7 @@ import { projector, Size } from '../../../domain/geo/projection';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { regionOrder } from '../../../domain/places/places';
 import { placeList } from '../../../domain/stats/place-list';
-import { BANDS, yetOf } from '../../../domain/stats/turnout';
+import { yetOf } from '../../../domain/stats/turnout';
 import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { keyOf } from '../../../shared/motion/screen-keys';
@@ -109,7 +109,6 @@ export class MapFullComponent {
     const id = this.state.focus();
     return name(id ? this.stats.gov(id) : null);
   });
-  protected readonly bandKeys = BANDS;
   protected readonly bands = signal(false);
   protected readonly leaving = signal(false);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;

@@ -5,8 +5,8 @@
 .tv-ih-rest {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 68px;
-  gap: $sp-8 $sp-20;
+  grid-auto-rows: minmax(68px, 84px);
+  gap: $sp-10 $sp-28;
   min-height: 0;
   padding-inline-end: $sp-6;
   overflow-y: auto;
@@ -20,13 +20,16 @@
   outline-offset: 2px;
 }
 .tv-ih-rest .tv-iav.sm {
-  width: 52px;
-  height: 52px;
+  width: 66px;
+  height: 66px;
+}
+.tv-ih-rest .tv-iav.sm b {
+  font-size: $fs-19;
 }
 .tv-ir {
   display: flex;
   align-items: center;
-  gap: $sp-10;
+  gap: $sp-14;
   padding: 0 $sp-4;
   animation: tv-int-in $t-700 var(--ease-expo) calc($t-250 + var(--k) * $t-80) backwards;
 }
@@ -34,10 +37,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   border-radius: $radius-round;
-  font: 700 #{$fs-14}/ 1 var(--font-display);
+  font: 700 #{$fs-18}/ 1 var(--font-display);
   color: var(--rg-ink);
   background: color-mix(in srgb, var(--rg) 10%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg) 40%, transparent);
@@ -49,7 +52,7 @@
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding-inline: $sp-14;
+  padding-inline: $sp-20;
   border-radius: $r-12;
   background: color-mix(in srgb, var(--ink) 4%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg) 12%, var(--hairline));
@@ -72,7 +75,7 @@
 .tv-ir .nm {
   position: relative;
   min-width: 0;
-  font: 600 #{$fs-18}/ 1.3 var(--font-arabic);
+  font: 600 #{$fs-22}/ 1.25 var(--font-arabic);
   @include mixins.ellipsis;
 }
 .tv-ir.next .tv-ir-t {
@@ -97,14 +100,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: $sp-6;
-  min-width: 64px;
+  gap: $sp-8;
+  min-width: 76px;
 }
 .tv-ir .v {
-  font: 700 #{$fs-20}/ 1 var(--font-display);
+  font: 700 #{$fs-30}/ 1 var(--font-display);
 }
 .tv-ir .pc {
-  font: 600 #{$fs-14}/ 1 var(--font-sans);
+  font: 600 #{$fs-17}/ 1 var(--font-sans);
   color: var(--ink-muted);
 }
 @keyframes tv-int-rise {

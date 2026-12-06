@@ -1,5 +1,6 @@
 import { computed, signal } from '@angular/core';
 import { CGov } from '../../../domain/count/count';
+import { AHEAD } from '../../../domain/count/speed';
 import { type Place, walkFrom, walkSteps, type WalkStep } from './count-flow.model';
 
 export class CfWalk {
@@ -9,10 +10,14 @@ export class CfWalk {
   private readonly steps = signal<WalkStep[]>([]);
   private readonly i = signal(0);
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private soon: ReturnType<typeof setTimeout> | undefined;
   private left = 0;
   private started = 0;
 
-  constructor(private readonly show: (p: Place) => void) {}
+  constructor(
+    private readonly show: (p: Place) => void,
+    private readonly feed: { ahead(wid: number): void } | null = null,
+  ) {}
 
   readonly step = computed(() => this.steps()[this.i()] ?? null);
   readonly segs = computed(() => {
@@ -43,6 +48,7 @@ export class CfWalk {
   }
   stop(): void {
     clearTimeout(this.timer);
+    clearTimeout(this.soon);
     this.timer = undefined;
     this.on.set(false);
     this.paused.set(false);
@@ -79,6 +85,7 @@ export class CfWalk {
   }
   private sync(): void {
     clearTimeout(this.timer);
+    clearTimeout(this.soon);
     this.timer = undefined;
     if (!this.on()) return;
     if (this.paused() || this.held()) {
@@ -87,6 +94,12 @@ export class CfWalk {
       return;
     }
     this.started = performance.now();
+    const l = this.steps(),
+      next = l[(this.i() + 1) % Math.max(1, l.length)]?.place;
+    if (next?.k === 'wil') {
+      const wid = next.wid;
+      this.soon = setTimeout(() => this.feed?.ahead(wid), Math.max(0, this.left - AHEAD));
+    }
     this.timer = setTimeout(() => {
       this.started = 0;
       this.i.update((k) => (k + 1) % Math.max(1, this.steps().length));

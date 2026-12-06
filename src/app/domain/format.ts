@@ -33,38 +33,37 @@ export const signed = (n: number): string =>
   shape((n < 0 ? '' : '+') + WHOLE.format(Math.round(n)));
 export const fmt = (n: number): string => shape(WHOLE.format(Math.round(n)));
 
-const EPS = 1e-9;
 const two = (h: number): string => {
   const s = String(Math.abs(h)).padStart(3, '0'),
     d = s.slice(-2);
   return (h < 0 ? '-' : '') + s.slice(0, -2) + (d === '00' ? '' : '.' + d);
 };
+const roundOf = (x: number): number => {
+  if (!Number.isFinite(x)) return 0;
+  const h = +Math.abs(x).toFixed(2).replace('.', '');
+  return x < 0 && h ? -h : h;
+};
 const cutOf = (x: number): number =>
-  Number.isFinite(x) ? Math.sign(x) * Math.floor(Math.abs(x) * 100 + EPS) : 0;
+  Number.isFinite(x) ? Math.sign(x) * Math.floor(Math.abs(x) * 100 + 1e-9) : 0;
 export function hundredthsOf(part: number, whole: number): number {
-  const a = Math.round(part) * 10000,
-    b = Math.round(whole);
-  if (!(b > 0) || !Number.isFinite(a)) return 0;
-  let q = Math.floor(a / b);
-  if (q * b > a) q--;
-  else if ((q + 1) * b <= a) q++;
-  return q;
+  return whole > 0 ? roundOf((part / whole) * 100) : 0;
 }
 export const LRM = '\u200E';
 const percent = (n: string): string => (lang() === 'ar' ? shape(n) + '٪' + ALM : n + '%');
-export const pctNum = (x: number): string => shape(two(cutOf(x)));
+export const pctNum = (x: number): string => shape(two(roundOf(x)));
 export const pct = (x: number): string => percent(pctNum(x));
 export const pctWhole = (x: number): string => shape(String(Math.trunc(cutOf(x) / 100)));
 export const pctOf = (part: number, whole: number): string =>
   percent(two(hundredthsOf(part, whole)));
 export const pts = (x: number): string => {
-  const h = cutOf(x);
+  const h = roundOf(x);
   return shape((h < 0 ? '' : '+') + two(h));
 };
 export function sharePct(x: number | string | null | undefined): string {
   if (x === null || x === undefined || x === '') return '—';
   const m = /^(\d+)(?:\.(\d+))?$/.exec(typeof x === 'number' ? String(x) : x.trim());
   if (!m) return typeof x === 'number' && Number.isFinite(x) ? pct(x) : '—';
+  if ((m[2] ?? '').length > 2) return pct(+m[0]);
   const d = ((m[2] ?? '') + '00').slice(0, 2);
   return percent(String(+m[1]!) + (d === '00' ? '' : '.' + d));
 }

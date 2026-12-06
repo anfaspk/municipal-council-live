@@ -12,8 +12,8 @@ export interface TvPrefsConfig {
 const TV_PREFS: TvPrefsConfig = { key: 'majlis.tv', seconds: TV_SECS, defaultSeconds: 16 };
 export const COUNT_TV_PREFS: TvPrefsConfig = {
   key: 'majlis.ctv2',
-  seconds: [4, 6, 8],
-  defaultSeconds: 6,
+  seconds: [5, 10, 15],
+  defaultSeconds: 10,
 };
 
 export function loadTvPrefs(config: TvPrefsConfig = TV_PREFS): TvPrefs {

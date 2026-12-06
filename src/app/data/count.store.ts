@@ -66,6 +66,7 @@ export class CountStore {
   private focusGov: string | null = null;
   private need: number | null = null;
   private alone = false;
+  private solo = false;
   private readonly issues = new IssueLog('counting');
   private readonly poll = inject(PollScheduler).create({
     every: () => this.every(),
@@ -89,6 +90,7 @@ export class CountStore {
   }
   /* one counting/region/overall read per its pace (cRS while anything moves), and the open wilayat's list on its own */
   every(): number {
+    if (this.soloOn()) return this.listEvery(this.need!);
     return Math.min(this.allEvery(), this.need !== null ? this.listEvery(this.need) : Infinity);
   }
   start(owner: object, screen = false): void {
@@ -157,6 +159,20 @@ export class CountStore {
     }
     this.move(this.listNow());
   }
+  ahead(id: number): void {
+    if (this.solo || id === this.need || [...this.holds].some((h) => h())) return;
+    const r = this.listRead(id);
+    if (r) this.move({ ...r, miss: () => this.reads.again(r.key) });
+  }
+
+  pause(on: boolean): void {
+    if (this.solo === on) return;
+    this.solo = on;
+    if (!on) this.move(this.allRead());
+  }
+  private soloOn(): boolean {
+    return this.solo && this.need !== null;
+  }
 
   national(): CNat {
     return countNat(this.shown(), this.registered.n, this.leadN, this.got.total());
@@ -191,7 +207,9 @@ export class CountStore {
 
   private async pull(signal: AbortSignal): Promise<void> {
     this.registered.ask(signal);
-    const due = [this.allRead(), this.listNow()].filter((r): r is Read => !!r);
+    const due = [this.soloOn() ? null : this.allRead(), this.listNow()].filter(
+      (r): r is Read => !!r,
+    );
     if (due.length) await this.run(due, signal);
   }
   private listNow(): Read | null {

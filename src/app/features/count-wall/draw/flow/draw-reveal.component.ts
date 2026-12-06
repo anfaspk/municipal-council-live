@@ -44,7 +44,7 @@ import { DigitsPipe } from '../../../../shared/ui/format.pipes';
             @if (it.state === 'open') {
               @if (it.acks.get(c.id); as a) {<em class="cfd-ack" [class.ok]="a === 'accepted'" [class.off]="a === 'expired'"><i aria-hidden="true"></i>{{ ackText[a] | cfT }}</em>}
             }
-            @if (s !== undefined) {<em class="cfd-won"><svg cfIcon="crown"></svg>{{ 'cxTossWon' | cfT: { n: s } }}</em>}
+            @if (s !== undefined) {<em class="cfd-won"><svg cfIcon="medal"></svg>{{ 'cxTossWon' | cfT: { n: s } }}</em>}
           </li>
         }
       </ul>

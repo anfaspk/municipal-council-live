@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   input,
   output,
@@ -18,9 +19,11 @@ import { SegComponent } from '../../shared/ui/seg.component';
 import { COUNT_TV_PREFS } from '../../shared/ui/tv-prefs';
 import { uid } from '../../shared/ui/uid';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { RegionPick } from '../../shared/ui/region-pick.component';
 
 export interface CountShellView {
-  slides: string[];
+  names: string[];
+  ids: string[];
   index: number;
   results: boolean;
   theme: string;
@@ -38,7 +41,14 @@ export type CountShellAction =
 @Component({
   selector: 'div.ct-tv',
   templateUrl: './count-wall-shell.component.html',
-  imports: [HorizonComponent, IconComponent, LatticeComponent, SegComponent, LangSwitchComponent],
+  imports: [
+    HorizonComponent,
+    IconComponent,
+    LatticeComponent,
+    SegComponent,
+    LangSwitchComponent,
+    RegionPick,
+  ],
   host: { role: 'region', '[attr.aria-label]': "text('tv')" },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,10 +65,16 @@ export class CountWallShell {
   protected readonly moi = MOI_LOGO;
   protected readonly moiDark = MOI_LOGO_DARK;
   protected readonly timeId = uid('ctva');
+  protected readonly regions = computed(() =>
+    this.view().names.map((name, i) => ({ id: this.view().ids[i] ?? String(i), name })),
+  );
   protected readonly seconds = COUNT_TV_PREFS.seconds.map((n) => ({
     v: String(n),
     label: ct('tvSec', { n }),
   }));
+  protected pick(index: number): void {
+    this.action.emit({ type: 'slide', index });
+  }
   protected secondsChanged(value: string): void {
     this.action.emit({ type: 'seconds', value: +value });
   }

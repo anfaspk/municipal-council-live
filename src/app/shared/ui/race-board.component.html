@@ -1,61 +1,124 @@
 @let r = race(); @let g = grid(); @let duel = duelNext();
 @if (r.seatCards.length) {
-<div class="rs-two" [class.one]="r.seatCards.length === 1 && !duel" [class.many]="r.seatCards.length > 2">
-  @for (c of r.seatCards; track c.id; let k = $index) {
-  <div class="rs-hero rs-seat" [class.tight]="c.tight" [attr.data-id]="c.id" [style.--d]="0.08 + k * 0.09">
-    <div class="rs-por"><span class="rs-av lg" mjRaceAv [cand]="c"></span><span class="rs-coin mj-num"
-        aria-hidden="true">{{ c.seat | digits }}</span></div>
-    <div class="rs-hi">
-      <span class="rs-lead"><svg [mjIcon]="'medal'"></svg>{{ (c.seat <= 2 ? 'resSeat' + c.seat : 'resSeat') | t: { n: c.seat } }}@if
-        (drawWins().includes(c.id)) {<em class="rs-drawn">{{ 'resDrawn' | t }}</em>}</span>
-      <b class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
-      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="1400" countGroup="rs"></b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
-      @if (c.mo; as m) {
-      <div class="rs-mo">
-        <svg class="rs-spark" viewBox="0 0 168 40" width="168" height="40" aria-hidden="true">
-          <path class="a" [attr.d]="m.spark.area" />
-          <path class="l" [attr.d]="m.spark.line" />
-          <circle [attr.cx]="m.spark.head.cx" [attr.cy]="m.spark.head.cy" r="3.5" />
-        </svg>
-        <span class="up mj-num">▲ +{{ m.n | fmt }}</span><span class="mn">{{ 'resLastMin' | t: { n: m.min } }}</span>
+  <div
+    class="rs-two"
+    [class.one]="r.seatCards.length === 1 && !duel"
+    [class.many]="r.seatCards.length > 2"
+  >
+    @for (c of r.seatCards; track c.id; let k = $index) {
+      <div
+        class="rs-hero rs-seat"
+        [class.tight]="c.tight"
+        [attr.data-id]="c.id"
+        [attr.data-v]="c.v"
+        [style.--d]="0.08 + k * 0.09"
+      >
+        <div class="rs-por">
+          <span class="rs-av lg" mjRaceAv [cand]="c"></span
+          ><span class="rs-coin mj-num" aria-hidden="true">{{ c.seat | digits }}</span>
+        </div>
+        <div class="rs-hi">
+          <span class="rs-lead"
+            ><svg [mjIcon]="'medal'"></svg
+            >{{ (c.seat <= 2 ? 'resSeat' + c.seat : 'resSeat') | t: { n: c.seat } }}
+            @if (drawWins().includes(c.id)) {
+              <em class="rs-drawn">{{ 'resDrawn' | t }}</em>
+            }
+          </span>
+          <b class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
+          <div class="rs-v">
+            <b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="1400" countGroup="rs"></b
+            ><span class="rs-sh mj-num"
+              ><bdi>{{ c.share | share }}</bdi></span
+            >
+          </div>
+          @if (c.mo; as m) {
+            <div class="rs-mo">
+              <svg class="rs-spark" viewBox="0 0 168 40" width="168" height="40" aria-hidden="true">
+                <path class="a" [attr.d]="m.spark.area" />
+                <path class="l" [attr.d]="m.spark.line" />
+                <circle [attr.cx]="m.spark.head.cx" [attr.cy]="m.spark.head.cy" r="3.5" />
+              </svg>
+              <span class="up mj-num">▲ +{{ m.n | fmt }}</span
+              ><span class="mn">{{ 'resLastMin' | t: { n: m.min } }}</span>
+            </div>
+          }
+        </div>
+        <div class="rs-bar"><i [style.--w]="c.w"></i></div>
+        <i class="rs-sheen" aria-hidden="true"></i>
       </div>
-      }
-    </div>
-    <div class="rs-bar"><i [style.--w]="c.w"></i></div>
-    <i class="rs-sheen" aria-hidden="true"></i>
+    }
+    @if (duel; as nx) {
+      <div
+        class="rs-hero rs-chal"
+        [class.tight]="nx.tight"
+        [attr.data-id]="nx.id"
+        [attr.data-v]="nx.v"
+        style="--d: 0.17"
+      >
+        <div class="rs-por">
+          <span class="rs-av lg" mjRaceAv [cand]="nx"></span
+          ><span class="rs-coin mj-num" aria-hidden="true">{{ nx.rank | digits }}</span>
+        </div>
+        <div class="rs-hi">
+          <span class="rs-lead">{{ 'resSeat' | t: { n: nx.rank } }}</span>
+          <b class="rs-nm" lang="ar" [mjFitLine]="nx.name">{{ nx.name }}</b>
+          <div class="rs-v">
+            <b class="mj-num rs-val" [mjCountUp]="nx.v" [countDuration]="1400" countGroup="rs"></b
+            ><span class="rs-sh mj-num"
+              ><bdi>{{ nx.share | share }}</bdi></span
+            >
+          </div>
+          <span class="rs-need mj-num">
+            @if (nx.need !== null) {
+              {{ 'resNeed' | t: { n: (nx.need - 1 | fmt), s: r.seats } }}
+            }
+            @if (nx.trend; as tr) {
+              <em [class]="tr.closing ? 'in' : 'out'">{{
+                (tr.closing ? 'resClosing' : 'resWidening') | t: { n: (tr.n | fmt), m: tr.min }
+              }}</em>
+            }
+          </span>
+        </div>
+        <div class="rs-bar"><i [style.--w]="nx.w"></i></div>
+        <i class="rs-sheen" aria-hidden="true"></i>
+      </div>
+    }
   </div>
-  }
-  @if (duel; as nx) {
-  <div class="rs-hero rs-chal" [class.tight]="nx.tight" [attr.data-id]="nx.id" style="--d:.17">
-    <div class="rs-por"><span class="rs-av lg" mjRaceAv [cand]="nx"></span><span class="rs-coin mj-num"
-        aria-hidden="true">{{ nx.rank | digits }}</span></div>
-    <div class="rs-hi">
-      <span class="rs-lead">{{ 'resSeat' | t: { n: nx.rank } }}</span>
-      <b class="rs-nm" lang="ar" [mjFitLine]="nx.name">{{ nx.name }}</b>
-      <div class="rs-v"><b class="mj-num rs-val" [mjCountUp]="nx.v" [countDuration]="1400" countGroup="rs"></b><span class="rs-sh mj-num"><bdi>{{ nx.share | share }}</bdi></span></div>
-      <span class="rs-need mj-num">@if (nx.need !== null) { {{ 'resNeed' | t: { n: (nx.need - 1 | fmt), s: r.seats } }} }@if (nx.trend; as tr) {<em
-          [class]="tr.closing ? 'in' : 'out'">{{ (tr.closing ? 'resClosing' : 'resWidening') | t: { n: (tr.n | fmt), m:
-          tr.min } }}</em>}</span>
-    </div>
-    <div class="rs-bar"><i [style.--w]="nx.w"></i></div>
-    <i class="rs-sheen" aria-hidden="true"></i>
-  </div>
-  }
-</div>
 }
 @if (gridCandidates().length || extraGridRows()) {
-<div class="rs-rest" style="--d:.3">
-  @if (!r.seatCards.length) {<span class="mj-micro rs-all">{{ 'resAll' | t }}</span>}
-  <div class="rs-grid" data-pages tabindex="0" [attr.aria-label]="(r.seatCards.length ? 'resRest' : 'resAll') | t"
-    [style.--rows]="g.rows" [style.--cols]="g.cols">
-    @for (c of gridCandidates(); track c.id) {
-    <div class="rs-row" [attr.data-id]="c.id" [style.--d]="c.d" [style.--w]="c.w">
-      <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span><span class="rs-av sm" mjRaceAv small
-        [cand]="c"></span>&ngsp;
-      <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span><span class="rs-fig"><b class="mj-num rs-val">{{ c.v | fmt }}</b><span class="rs-sh mj-num"><bdi>{{ c.share | share }}</bdi></span></span>
-    </div>
+  <div class="rs-rest" style="--d: 0.3">
+    @if (!r.seatCards.length) {
+      <span class="mj-micro rs-all">{{ 'resAll' | t }}</span>
     }
-    <ng-content />
+    <div
+      class="rs-grid"
+      data-pages
+      tabindex="0"
+      [attr.aria-label]="(r.seatCards.length ? 'resRest' : 'resAll') | t"
+      [style.--rows]="g.rows"
+      [style.--cols]="g.cols"
+    >
+      @for (c of gridCandidates(); track c.id) {
+        <div
+          class="rs-row"
+          [attr.data-id]="c.id"
+          [attr.data-v]="c.v"
+          [style.--d]="c.d"
+          [style.--w]="c.w"
+        >
+          <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span
+          ><span class="rs-av sm" mjRaceAv small [cand]="c"></span>&ngsp;
+          <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span
+          ><span class="rs-fig"
+            ><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="900" countGroup="rr"></b
+            ><span class="rs-sh mj-num"
+              ><bdi>{{ c.share | share }}</bdi></span
+            ></span
+          >
+        </div>
+      }
+      <ng-content />
+    </div>
   </div>
-</div>
 }

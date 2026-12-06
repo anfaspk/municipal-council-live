@@ -107,9 +107,6 @@
     inset 0 0 0 1px color-mix(in srgb, var(--rg) 30%, var(--hairline)),
     0 30px 70px -36px var(--map-shadow);
 }
-[data-theme='daylight'] .tv-ih-walk i.on {
-  background: var(--rg);
-}
 [data-theme='daylight'] .tv-seat {
   background: linear-gradient(
     200deg,

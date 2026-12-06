@@ -7,7 +7,7 @@
   <div class="cxd-tags">
     <span class="cxd-tag">{{ text('cxdSeats', { n: it.seats }) }}</span>
     <span class="cxd-state" [class.drawn]="it.state === 'drawn'"
-      ><svg [mjIcon]="it.state === 'drawn' ? 'crown' : 'people'"></svg
+      ><svg [mjIcon]="it.state === 'drawn' ? 'medal' : 'people'"></svg
       >{{ text(it.state === 'drawn' ? 'cxDrawn' : 'cxdOpen') }}</span
     >
   </div>
@@ -33,42 +33,79 @@
     }
   </ol>
 }
-<div class="cxd-arena">
-  <div class="cxd-mid" aria-hidden="true">
-    <span class="cxd-coin"><i [style.--turn]="turns()"></i></span>
-    <b class="cxd-st">{{ status() }}</b>
-  </div>
-  @if (it.tied.length) {
-    <ul class="cxd-cands" [class.many]="it.tied.length > 3">
-      @for (c of it.tied; track c.id; let i = $index) {
-        @let s = w.get(c.id);
-        <li
-          class="cxd-c"
-          [class.lit]="at === i"
-          [class.won]="s !== undefined"
-          [class.lost]="ph === 'end' && s === undefined"
-          [style.--d]="i"
-        >
-          <span class="cxd-av" mjRaceAv [cand]="c"></span>
-          <b class="cxd-nm" lang="ar">{{ c.name }}</b>
-          <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
-          @if (it.state === 'open') {
-            @if (it.acks.get(c.id); as a) {
-              <em class="cxd-ack" [class.ok]="a === 'accepted'" [class.off]="a === 'expired'"
-                ><i></i>{{ text(ackText[a]) }}</em
-              >
-            }
+<div class="cxd-arena" [class.res]="result() !== null">
+  @if (result(); as r) {
+    <div class="cxd-resbox">
+      <ul class="cxd-win" [class.one]="r.win.length === 1">
+        @for (x of r.win; track x.c.id; let i = $index) {
+          <li class="cxd-c won cxd-wc" [style.--d]="i">
+            <span class="cxd-rib"><svg mjIcon="medal"></svg>{{ seatLabel(x.seat) }}</span>
+            <span class="cxd-av" mjRaceAv [cand]="x.c"></span>
+            <div class="cxd-wtx">
+              <b class="cxd-nm" lang="ar">{{ x.c.name }}</b>
+              <div class="cxd-meta">
+                <span class="cxd-v">{{ text('cxdVotes', { v: number(x.c.v) }) }}</span>
+                <em class="cxd-won">{{ text('cxdResWon') }}</em>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+      @if (r.out.length) {
+        <p class="cxd-res-o">
+          <span>{{ text('cxdResOut') }}</span>
+        </p>
+        <ul class="cxd-lose">
+          @for (c of r.out; track c.id; let i = $index) {
+            <li class="cxd-c lost cxd-lc" [style.--d]="r.win.length + i">
+              <span class="cxd-av" mjRaceAv small [cand]="c"></span>
+              <span class="cxd-ltx">
+                <b class="cxd-nm" lang="ar">{{ c.name }}</b>
+                <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
+              </span>
+              <em class="cxd-out">{{ text('cxdResLost') }}</em>
+            </li>
           }
-          @if (s !== undefined) {
-            <em class="cxd-won"><svg mjIcon="crown"></svg>{{ text('cxTossWon', { n: s }) }}</em>
-          }
-        </li>
+        </ul>
       }
-    </ul>
+    </div>
   } @else {
-    <p class="cxd-wait">{{ text('cxdLoading') }}</p>
+    <div class="cxd-mid" aria-hidden="true">
+      <span class="cxd-coin"><i [style.--turn]="turns()"></i></span>
+      <b class="cxd-st">{{ status() }}</b>
+    </div>
+    @if (it.tied.length) {
+      <ul class="cxd-cands" [class.many]="it.tied.length > 3">
+        @for (c of it.tied; track c.id; let i = $index) {
+          @let s = w.get(c.id);
+          <li
+            class="cxd-c"
+            [class.lit]="at === i"
+            [class.won]="s !== undefined"
+            [class.lost]="ph === 'end' && s === undefined"
+            [style.--d]="i"
+          >
+            <span class="cxd-av" mjRaceAv [cand]="c"></span>
+            <b class="cxd-nm" lang="ar">{{ c.name }}</b>
+            <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
+            @if (it.state === 'open') {
+              @if (it.acks.get(c.id); as a) {
+                <em class="cxd-ack" [class.ok]="a === 'accepted'" [class.off]="a === 'expired'"
+                  ><i></i>{{ text(ackText[a]) }}</em
+                >
+              }
+            }
+            @if (s !== undefined) {
+              <em class="cxd-won"><svg mjIcon="medal"></svg>{{ text('cxTossWon', { n: s }) }}</em>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="cxd-wait">{{ text('cxdLoading') }}</p>
+    }
   }
-  <p class="cxd-say" aria-live="polite">{{ say() }}</p>
+  <p class="cxd-say" [class.cxd-sr]="result() !== null" aria-live="polite">{{ say() }}</p>
 </div>
 <footer class="cxd-ft">
   @if (it.held.length) {
@@ -81,15 +118,5 @@
         >
       }
     </div>
-  }
-  @if (it.draw) {
-    <button type="button" class="mj-btn cxd-go" (click)="ask.emit()">
-      <svg mjIcon="play"></svg><span>{{ text(seen() ? 'cxdAgain' : 'cxTossGo') }}</span>
-    </button>
-  } @else if (it.state === 'open') {
-    @if (progress(); as p) {
-      <p class="cxd-prog">{{ p }}</p>
-    }
-    <p class="cxd-note">{{ text('cxdOpenNote') }}</p>
   }
 </footer>

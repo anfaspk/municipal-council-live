@@ -1,8 +1,6 @@
-.tva-paused .cx-in .cx-pin > *,
-.tva-paused .cx-in .cx-w {
-  animation-play-state: running;
-}
-.tva-paused .cx-rail .cx-rl {
+.ct-tv.tva-paused *,
+.ct-tv.tva-paused *::before,
+.ct-tv.tva-paused *::after {
   animation-play-state: running;
 }
 .ct-tv:is(.tva-paused, .tva-hold) .cx-rl .cx-rlm,

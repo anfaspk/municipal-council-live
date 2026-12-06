@@ -150,7 +150,15 @@
         <div class="tv-s-b tv-card tv-wt" appTvWilayatTable [rows]="g.wilayat"></div>
       </div>
     </div>
-    <div class="tv-map">
+    @if (inter()) {
+      <div
+        appTvInterimWils
+        [slide]="s"
+        [wilayat]="featured()"
+        [class.off]="tab() !== 'inter'"
+      ></div>
+    }
+    <div class="tv-map" [class.off]="inter() && tab() === 'inter'">
       <div class="tv-hud"></div>
       <svg class="tv-shape" appTvRegionShape [shape]="g.region"></svg>
       @if (g.region.columns; as c) {

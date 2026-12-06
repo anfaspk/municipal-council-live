@@ -19,7 +19,7 @@ export class DrawFocus {
   }
 
   open(w: CWil): void {
-    this.wish = { id: w.id, play: true };
+    this.wish = { id: w.id, play: !w.drawn };
     this.back = { gid: w.gid, n: w.n };
   }
   take(): DrawWish | null {

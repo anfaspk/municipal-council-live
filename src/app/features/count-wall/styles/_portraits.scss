@@ -1,5 +1,6 @@
 @use '../../../../styles/mixins';
 @use '../../../../styles/scales' as *;
+
 .cx-av {
   flex: none;
 }
@@ -64,19 +65,7 @@
   width: 34px;
   height: 34px;
 }
-.cx-n .rim {
-  fill: none;
-  stroke: var(--c);
-  stroke-width: 1.4;
-}
-.cx-n.decl .rim,
-.cx-n.sel .rim {
-  stroke: var(--gold-glow);
-  stroke-width: 1.8;
-}
-.cx-n image.ph {
-  clip-path: circle(12px at 50% 50%);
-}
+
 .cx-n .core {
   r: 12px;
 }

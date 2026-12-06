@@ -33,6 +33,8 @@ export function wilayatSpeed(w: CWilRow | null | undefined): CountSpeed {
    can move between two ticks, which would otherwise skip a whole beat */
 export const SLACK = 500;
 
+export const AHEAD = 2500;
+
 export function isDue(lastAsked: number | undefined, every: number, now: number): boolean {
   return lastAsked === undefined || now - lastAsked >= every;
 }

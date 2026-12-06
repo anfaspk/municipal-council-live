@@ -22,19 +22,19 @@
 .vc-root {
   --vc-1: var(--c-violet-300);
   --vc-2: var(--c-gold-300);
-  --vc-3: var(--c-teal-400);
+  --vc-3: var(--c-bronze-400);
   --vc-4: var(--c-red-400);
   --vc-5: var(--c-steel-300);
-  --vc-6: var(--c-green-300);
+  --vc-6: var(--c-pink-200);
   --vc-0: var(--c-slate-500);
 }
 :where([data-theme='daylight']) .vc-root {
   --vc-1: var(--c-violet-600);
   --vc-2: var(--c-gold-700);
-  --vc-3: var(--c-teal-700);
+  --vc-3: var(--c-bronze-500);
   --vc-4: var(--c-red-700);
   --vc-5: var(--c-steel-500);
-  --vc-6: var(--c-emerald-700);
+  --vc-6: var(--c-magenta-700);
 }
 .vc-root.on {
   display: grid;

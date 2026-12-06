@@ -120,7 +120,7 @@ export class CountFlowComponent {
   protected readonly osStill = signal(reducedMotion());
   protected readonly still = signal(this.prefs.still || reducedMotion());
   protected readonly place = this.view.place;
-  protected readonly walk = new CfWalk((p) => this.go(p, 'walk'));
+  protected readonly walk = new CfWalk((p) => this.go(p, 'walk'), this.store);
   private readonly viewport = inject(ViewportState);
   protected readonly comp = computed(() => {
     const { w, h } = this.viewport.size();

@@ -29,6 +29,7 @@ import { timeLeft } from '../../../domain/interim/interim';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { InterimTabKey, TvInterimTab } from '../tv-interim-tab';
 import { TvInterimComponent } from './tv-interim.component';
+import { TvInterimWilsComponent } from './tv-interim-wils.component';
 
 @Component({
   selector: 'div[appTvSlide]',
@@ -45,6 +46,7 @@ import { TvInterimComponent } from './tv-interim.component';
     TvRegionColumnsComponent,
     TvLocatorComponent,
     TvInterimComponent,
+    TvInterimWilsComponent,
     IconComponent,
     DigitsPipe,
   ],

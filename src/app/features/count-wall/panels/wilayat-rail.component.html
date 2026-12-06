@@ -17,14 +17,7 @@
       <i class="cx-rlb" aria-hidden="true"><i [style.--k]="s.k"></i></i>
     }
   </header>
-  <div
-    #list
-    class="cx-rll"
-    [style.--n]="rows().length"
-    [style.--at]="at()"
-    (wheel)="held.emit()"
-    (pointerdown)="held.emit()"
-  >
+  <div #list class="cx-rll" [style.--n]="rows().length" [style.--at]="at()">
     @if (at() >= 0) {
       <i class="cx-rlg" aria-hidden="true"></i>
     }

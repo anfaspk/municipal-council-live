@@ -38,7 +38,7 @@ import { listSep } from '../../../domain/locale';
       @for (w of view.wils(); track w.id) {
         <li><button type="button" [class]="'cf-row cf-st ' + (w.unread ? 'unread' : w.st)" [class.on]="lit() === w.id" [attr.aria-current]="lit() === w.id ? 'true' : null" [attr.data-w]="w.id" (click)="pick.emit(w.id)">
           <i class="cf-dot" aria-hidden="true"></i>
-          <span class="cf-row-m"><b class="cf-row-n">{{ w.name }}@if (w.tie === 'open') {<span class="cf-tie"><svg cfIcon="star"></svg>{{ 'cfTie' | cfT }}</span>} @else if (w.tie === 'drawn') {<span class="cf-tie"><svg cfIcon="crown"></svg>{{ 'cfDrawnTag' | cfT }}</span>}</b>
+          <span class="cf-row-m"><b class="cf-row-n">{{ w.name }}@if (w.tie === 'open') {<span class="cf-tie"><svg cfIcon="star"></svg>{{ 'cfTie' | cfT }}</span>} @else if (w.tie === 'drawn') {<span class="cf-tie"><svg cfIcon="medal"></svg>{{ 'cfDrawnTag' | cfT }}</span>}</b>
             <span class="cf-lead">@for (c of w.leaders; track c.id) {<span class="cf-av" mjRaceAv small [cand]="c"></span>}<span class="cf-lead-n">{{ w.unread ? '—' : w.leaders.length ? names(w.leaders) : (st[w.st] | cfT) }}</span></span>
             <span class="cf-pbar" aria-hidden="true"><i [style.--k]="w.k"></i></span></span>
           <span class="cf-row-e"><b class="mj-num">{{ w.p }}</b>@if (w.seats) {<small>{{ 'cxSeatsN' | cfT: { s: w.seats } }}</small>}</span>

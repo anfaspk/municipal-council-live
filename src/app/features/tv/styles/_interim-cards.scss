@@ -72,78 +72,11 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  gap: $sp-12;
-  padding: $sp-24 $sp-24 $sp-14;
+  gap: $sp-16;
+  padding: $sp-24 $sp-28 $sp-20;
 }
 .tv-ih-in.swap {
   animation: tv-int-swap $t-700 var(--ease-expo) both;
-}
-.tv-ih-walk {
-  position: absolute;
-  inset: $sp-10 $sp-24 auto;
-  display: flex;
-  gap: $sp-4;
-}
-.tv-ih-walk i {
-  flex: 1;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-  transition:
-    background $t-400 var(--ease-std),
-    box-shadow $t-400 var(--ease-std);
-}
-.tv-ih-walk i.read {
-  background: color-mix(in srgb, var(--rg) 38%, transparent);
-}
-.tv-ih-walk i.on {
-  background: linear-gradient(var(--to-end-deg), var(--rg-lite), var(--rg));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--rg) 70%, transparent);
-}
-.tv-ih-top {
-  display: flex;
-  align-items: center;
-  gap: $sp-14;
-}
-.tv-ih-pin {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: $r-14;
-  color: var(--rg-ink);
-  background: linear-gradient(
-    150deg,
-    color-mix(in srgb, var(--rg) 30%, transparent),
-    color-mix(in srgb, var(--rg-deep) 18%, transparent)
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--rg) 55%, transparent),
-    0 0 22px -6px var(--rg);
-}
-.tv-ih-pin svg {
-  width: 24px;
-  height: 24px;
-}
-.tv-ih-w {
-  display: flex;
-  align-items: baseline;
-  gap: $sp-12;
-  min-width: 0;
-  margin-inline-end: auto;
-}
-.tv-ih-w .mj-micro {
-  color: var(--rg-ink);
-}
-.tv-ih-w b {
-  font: 700 #{$fs-30}/ 1.1 var(--font-arabic);
-  text-shadow: 0 0 32px color-mix(in srgb, var(--rg-halo) 40%, transparent);
-  @include mixins.ellipsis;
-}
-.tv-ih-top .mj-chip {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--rg) 12%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg) 40%, transparent);
 }
 .tv-seats {
   display: grid;
@@ -155,8 +88,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: $sp-14;
-  padding: $sp-8 $sp-16 $sp-12;
+  gap: $sp-20;
+  padding: $sp-14 $sp-22 $sp-18;
   border-radius: $r-18;
   overflow: hidden;
   background:
@@ -183,6 +116,13 @@
   animation: tv-int-bar $t-1200 var(--ease-expo) $t-400 both;
   transition: transform $t-600 var(--ease-std);
 }
+.tv-seat .tv-iav.md {
+  width: 88px;
+  height: 88px;
+}
+.tv-seat .tv-iav.md b {
+  font-size: $fs-26;
+}
 .tv-seat .tv-iav {
   box-shadow:
     0 0 0 2px var(--rg),
@@ -198,7 +138,7 @@
 }
 .tv-seat .nm {
   max-width: 100%;
-  font: 700 #{$fs-22}/ 1.25 var(--font-arabic);
+  font: 700 #{$fs-28}/ 1.2 var(--font-arabic);
   @include mixins.ellipsis;
 }
 .tv-seat .pc {
@@ -208,7 +148,7 @@
   gap: $sp-6;
 }
 .tv-seat .pc b {
-  font: 800 #{$fs-38}/ 1 var(--font-display);
+  font: 800 #{$fs-52}/ 1 var(--font-display);
   letter-spacing: -0.02em;
   background: linear-gradient(
     180deg,
@@ -219,9 +159,9 @@
   color: transparent;
 }
 .tv-seat .pc span {
-  padding: $sp-3 $sp-8;
+  padding: $sp-4 $sp-10;
   border-radius: var(--radius-pill);
-  font: 700 #{$fs-14}/ 1 var(--font-sans);
+  font: 700 #{$fs-18}/ 1 var(--font-sans);
   color: var(--rg-ink);
   background: color-mix(in srgb, var(--rg) 16%, transparent);
 }
@@ -230,7 +170,7 @@
   gap: $sp-6 $sp-12;
 }
 .tv-seats.dense .tv-seat .nm {
-  font-size: $fs-18;
+  font-size: $fs-24;
 }
 .tv-seats.dense .tv-seat .pc {
   grid-column: 1 / -1;
@@ -239,21 +179,21 @@
   justify-content: space-between;
 }
 .tv-seats.dense .tv-seat .pc b {
-  font-size: $fs-28;
+  font-size: $fs-38;
 }
 .tv-seats.slim .tv-seat {
   gap: $sp-10;
   padding: $sp-6 $sp-10 $sp-9;
 }
 .tv-seats.slim .tv-iav {
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
 }
 .tv-seats.slim .tv-seat .nm {
-  font-size: $fs-16;
+  font-size: $fs-20;
 }
 .tv-seats.slim .tv-seat .pc b {
-  font-size: $fs-22;
+  font-size: $fs-28;
 }
 .tv-seats.slim .tv-seat .pc span {
   display: none;
@@ -264,14 +204,14 @@
   gap: $sp-6;
   padding: $sp-4 $sp-10;
   border-radius: var(--radius-pill);
-  font: 700 #{$fs-12}/ 1 var(--font-sans);
+  font: 700 #{$fs-15}/ 1 var(--font-sans);
   color: var(--canvas-0);
   background: var(--rg-chip);
   box-shadow: 0 4px 14px -4px var(--rg);
 }
 .tv-ih-badge svg {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
 }
 .tv-ih-head {
   position: relative;
@@ -294,6 +234,7 @@
   );
 }
 .tv-ih-head .mj-micro {
+  font-size: $fs-17;
   color: var(--rg-ink);
 }
 .tv-ih-wait {

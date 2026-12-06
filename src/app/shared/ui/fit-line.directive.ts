@@ -46,7 +46,7 @@ export class FitLineDirective {
     if (!room || need <= room) return;
     const base = parseFloat(getComputedStyle(el).fontSize),
       min = base * MIN_SCALE;
-    let size = Math.max(min, Math.floor(base * (room / need) * 10) / 10);
+    let size = Math.max(min, Math.floor(base * (Math.max(1, room - 2) / need) * 10) / 10);
     el.style.fontSize = size + 'px';
     while (size > min && el.scrollWidth > el.clientWidth) {
       size = Math.max(min, size - 0.5);

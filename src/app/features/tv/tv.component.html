@@ -72,17 +72,7 @@
       }
     </div>
     <div class="tva-opts">
-      <select
-        class="tva-region"
-        [attr.aria-label]="'scrHere' | t"
-        [title]="'scrHere' | t"
-        (change)="setRegion($event)"
-      >
-        <option value="nat" [selected]="region() === 'nat'">{{ 'tvOman' | t }}</option>
-        @for (g of regions(); track g.id) {
-          <option [value]="g.id" [selected]="region() === g.id">{{ g | name }}</option>
-        }
-      </select>
+      <div [ctvRegion]="regionItems()" [index]="regionIndex()" (pick)="setRegion($event)"></div>
       <button
         type="button"
         class="mj-btn tva-motion tva-rot"

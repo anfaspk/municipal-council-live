@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ScreenState } from '../../core/screen/screen.state';
 import { ct } from '../../core/i18n/count-strings';
 import { CEvent, CGov, CWil } from '../../domain/count/count';
+import { AHEAD } from '../../domain/count/speed';
 import { ListPager } from '../../shared/motion/list-pager';
 import { warmPortraits } from '../../shared/ui/portrait';
 import { govWalk, natWalk } from './count-wall.model';
@@ -15,7 +16,7 @@ import { cssEscape, LiveHost, RACE_SCROLL, WallLive } from './wall-live';
 import { WallPlayback } from './wall-playback';
 import { listSep } from '../../domain/locale';
 
-export interface ScreensHost extends Omit<LiveHost, 'manualHold' | 'selectWil' | 'backToList'> {
+export interface ScreensHost extends Omit<LiveHost, 'selectWil' | 'backToList'> {
   play: WallPlayback;
   wilPanel(face: Face): WilayatPanel | undefined;
   detectChanges(): void;
@@ -30,13 +31,11 @@ export class WallScreens {
   private link: string | null = null;
   private linkWil: number | null = null;
   private readonly pager: ListPager;
-  private walked = false;
   readonly rail = signal<RailView | null>(null);
   constructor(private readonly h: ScreensHost) {
     this.pager = new ListPager(h.frames, h.play.clock, 'wall');
     this.live = new WallLive({
       ...h,
-      manualHold: () => h.play.manualHold(),
       selectWil: (w, user, origin) => this.selectWil(w, user, origin),
       backToList: (user) => this.backToList(user),
     });
@@ -91,7 +90,7 @@ export class WallScreens {
       this.live.wireWil(f);
       const sc2 = f.querySelector(RACE_SCROLL);
       if (sc2) sc2.scrollTop = top;
-      if (this.walked) this.page();
+      this.page();
       return;
     }
     const panel = this.h.wilPanel(f);
@@ -154,7 +153,6 @@ export class WallScreens {
     const gv = this.h.feed.gov(state.gov)!,
       face = this.h.faces.current()!,
       same = state.wil === w.n;
-    if (user) this.h.play.manualHold();
     if (!this.h.stage().landed) {
       state.pendWil = w.n;
       return;
@@ -165,8 +163,13 @@ export class WallScreens {
     this.h.stage().setSel(w.n);
     const view = this.h.faces.view('wilayat', gv, w);
     this.live.wireWil(this.h.faces.swap(view, origin || WallFaces.origin(face)));
-    this.rail.set({ gov: gv, wil: w.n, per: user ? 0 : this.h.sec() * 1000, on: true });
-    this.page(user);
+    if (user)
+      this.walkFrom(
+        gv,
+        gv.wil.findIndex((x) => x.id === w.id),
+      );
+    this.rail.set({ gov: gv, wil: w.n, per: this.h.sec() * 1000, on: true });
+    this.page();
     this.h.say(w.n + listSep() + ct(STATUS_LABEL[w.st]), !!user);
   }
   backToList(user?: boolean): void {
@@ -175,7 +178,7 @@ export class WallScreens {
     const gv = this.h.feed.gov(state.gov!)!;
     this.pager.stop();
     this.closeRail();
-    if (user) this.h.play.manualHold();
+    if (user) this.walkFrom(gv, -1);
     const wn = cssEscape(state.wil);
     state.wil = null;
     this.h.feed.want(null);
@@ -199,14 +202,17 @@ export class WallScreens {
     };
     cycle(0);
   }
-  planGov(gv: CGov): void {
+  planGov(gv: CGov, from = -1): void {
     const walk = govWalk(gv.wil.length, this.h.sec()),
       clock = this.h.play.clock;
-    const cycle = (k: number, s: number) => {
+    const cycle = (k: number, s: number, after = -1) => {
       if (k > 0) clock.at(s, () => this.h.stage().relock());
-      clock.at(s, () => this.warm(gv.wil[0]));
+      clock.at(s, () => this.warm(gv.wil[after + 1]));
       gv.wil.forEach((w, i) => {
-        clock.at(s + walk.hold + i * walk.per, () => {
+        if (i <= after) return;
+        const at = s + walk.hold + i * walk.per;
+        clock.at(at - AHEAD, () => this.h.feed.ahead(w.id));
+        clock.at(at, () => {
           const cur = this.h.feed.wilById(w.id);
           if (cur) this.selectWil(cur, false);
           this.warm(gv.wil[i + 1]);
@@ -215,7 +221,13 @@ export class WallScreens {
       clock.at(s + walk.back, () => this.backToList(false));
       const next = clock.at(s + walk.length - 40, () => cycle(k + 1, next.at + 40));
     };
-    cycle(0, walk.start(0));
+    if (from < 0) cycle(0, walk.start(0));
+    else cycle(0, clock.now() - walk.hold - from * walk.per, from);
+  }
+  private walkFrom(gv: CGov, from: number): void {
+    this.h.play.clock.reset();
+    this.planGov(gv, from);
+    this.h.play.sync();
   }
   private warm(w: CWil | undefined): void {
     const cur = w && this.h.feed.wilById(w.id);
@@ -226,10 +238,8 @@ export class WallScreens {
         ),
       );
   }
-  private page(user?: boolean): void {
+  private page(): void {
     this.pager.stop();
-    this.walked = !user;
-    if (user) return;
     const clock = this.h.play.clock;
     this.pager.run(() => this.h.faces.current()?.querySelector<HTMLElement>(RACE_SCROLL) ?? null, {
       time: this.h.sec() * 1000,

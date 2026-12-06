@@ -153,7 +153,7 @@ export class CountStage implements AfterViewInit {
       this.flight = null;
       this.state.onFly?.(null);
     }
-    if (!this.cam || this.still() || this.actions().settled() || dur === 0) {
+    if (!this.cam || this.still() || dur === 0) {
       this.applyCam(c);
       if (done) done();
       return;

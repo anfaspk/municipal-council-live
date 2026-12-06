@@ -10,7 +10,6 @@ export type IconName =
   | 'people'
   | 'badge'
   | 'ballot'
-  | 'crown'
   | 'medal'
   | 'prev'
   | 'search'

@@ -200,21 +200,12 @@
   stroke: var(--c);
   stroke-width: 1;
 }
-.cx-n .ini {
-  font: 700 $fs-9-5 var(--font-sans);
-  fill: var(--ink);
-  text-anchor: middle;
-  letter-spacing: 0.02em;
-}
 .cx-n .dot {
   fill: var(--c);
 }
 .cx-n.decl .core {
   fill: var(--gold);
   stroke: var(--gold-glow);
-}
-.cx-n.decl .ini {
-  fill: var(--on-gold);
 }
 .cx-n .ln {
   fill: none;

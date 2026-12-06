@@ -45,6 +45,21 @@ export abstract class DrawToss {
     if (!n) return '';
     return it.votes === null ? ct('cxTossTiedN', { n }) : ct('cxTossTied', { n, v: fmt(it.votes) });
   });
+  protected readonly result = computed(() => {
+    const w = this.won();
+    if (this.phase() !== 'end' || !w.size) return null;
+    const tied = this.item().tied;
+    return {
+      win: tied
+        .filter((c) => w.has(c.id))
+        .map((c) => ({ c, seat: w.get(c.id)! }))
+        .sort((a, b) => a.seat - b.seat),
+      out: tied.filter((c) => !w.has(c.id)),
+    };
+  });
+  protected seatLabel(n: number | undefined): string {
+    return n === 1 ? ct('cxSeat1') : n === 2 ? ct('cxSeat2') : ct('cxdSeatN', { n: n ?? 0 });
+  }
   protected readonly steps = computed(() => {
     const it = this.item();
     if (it.state !== 'open') return [];
@@ -144,7 +159,7 @@ export abstract class DrawToss {
     this.clear();
     this.lit.set(null);
     this.seat.set(0);
-    this.say.set('');
+    this.say.set(shown ? shown.wins.map((x) => this.said(it, x.id, x.seat)).join(' · ') : '');
     this.won.set(shown ? new Map(shown.wins.map((x) => [x.id, x.seat])) : new Map());
     this.phase.set(shown ? 'end' : 'rest');
   }

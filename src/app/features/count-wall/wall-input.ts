@@ -13,8 +13,6 @@ export interface InputHost {
   tv(): HTMLElement | null;
   state: CountWallState;
   wake(): void;
-  manualHold(): void;
-  release(): void;
   toggle(pause?: boolean): void;
   show(k: number): void;
   at(): { k: number; n: number };
@@ -41,7 +39,6 @@ export function wallAction(action: CountShellAction, h: InputHost): void {
     case 'previous':
     case 'next':
     case 'slide':
-      h.release();
       return h.show(action.type === 'slide' ? action.index : k + (action.type === 'next' ? 1 : -1));
     case 'seconds':
       return h.setSec(action.value);
@@ -59,13 +56,13 @@ export function wallKey(e: KeyboardEvent, h: InputHost): void {
   const onBtn = t && t.closest && t.closest('button,[role="button"]'),
     inList = t && t.closest && t.closest(RACE_SCROLL);
   h.wake();
-  if (k === 'Tab') return trapTab(h.root, e, 'button, [tabindex="0"]');
+  if (t?.closest?.('.ctv-rgn-list') && k !== 'Tab') return;
+  if (k === 'Tab') return trapTab(h.root, e, 'button, select, [tabindex="0"]');
   if ((k === ' ' || k === 'Enter') && onBtn) return;
   const tabs = t && t.closest && t.closest('.cxr-tabs');
   if (tabs && (k === 'ArrowLeft' || k === 'ArrowRight')) {
     e.preventDefault();
     const nt = tabs.getAttribute('data-t') === 'win' ? 'race' : 'win';
-    h.manualHold();
     h.resTab(nt);
     tabs.querySelector<HTMLElement>('[data-t="' + nt + '"]')!.focus();
     return;
@@ -79,10 +76,8 @@ export function wallKey(e: KeyboardEvent, h: InputHost): void {
   if (action.type === 'close') {
     e.preventDefault();
     if (state.wil) h.backToList();
-    else if (state.mode === 'gov') {
-      h.manualHold();
-      h.show(0);
-    } else h.leave();
+    else if (state.mode === 'gov') h.show(0);
+    else h.leave();
     return;
   }
   if (action.type === 'fullscreen') {
@@ -99,7 +94,6 @@ export function wallKey(e: KeyboardEvent, h: InputHost): void {
     e.preventDefault();
     const { k: at, n } = h.at();
     const go = { next: at + 1, prev: at - 1, first: 0, last: n - 1 }[action.to];
-    h.release();
     h.show(go);
   }
 }

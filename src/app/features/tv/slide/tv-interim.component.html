@@ -2,17 +2,6 @@
   <div class="tv-ih" style="--i:3">
     @if (featured(); as f) {
         <div class="tv-ih-in" #hero>
-          <div class="tv-ih-walk" aria-hidden="true">@for (r of g.rows; track r.id) {<i [class.on]="r.id === f.id" [class.read]="!!r.wil"></i>}</div>
-          <div class="tv-ih-top">
-            <span class="tv-ih-pin" aria-hidden="true"><svg [mjIcon]="'ballot'"></svg></span>
-            <div class="tv-ih-w"><span class="mj-micro">{{ 'intWil' | t }}</span><b>{{ f.name }}</b></div>
-            @if (f.wil; as w) {
-              @if (f.seats) {
-                <span class="mj-chip">{{ 'resSeatsN' | t: { n: f.seats } }}</span>
-              }
-              <span class="mj-chip">{{ 'resCands' | t: { n: w.candCount } }}</span>
-            }
-          </div>
           @if (!f.wil) {
             <div class="tv-ih-wait"><i></i>{{ 'intWait' | t }}</div>
           } @else {
@@ -23,8 +12,8 @@
                     <i class="tv-seat-w" [style.--w]="seatW(f, c.v)"></i>
                     <span class="tv-iav md" mjRaceAv [cand]="c"></span>
                     <div class="who">
-                      <span class="tv-ih-badge"><svg [mjIcon]="'crown'"></svg>{{ (f.seats > 1 ? (k < 2 ? 'resSeat' + (k + 1) : 'resSeat') : 'intLead') | t: { n: k + 1 } }}</span>
-                      <b class="nm" data-api lang="ar">{{ c.name }}</b>
+                      <span class="tv-ih-badge"><svg [mjIcon]="'medal'"></svg>{{ (f.seats > 1 ? (k < 2 ? 'resSeat' + (k + 1) : 'resSeat') : 'intLead') | t: { n: k + 1 } }}</span>
+                      <b class="nm" data-api lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
                     </div>
                     <div class="pc"><b class="mj-num" [attr.data-fig]="'tv.int.' + c.id + '.votes'">{{ c.v | fmt }}</b><span class="mj-num" [attr.data-fig]="'tv.int.' + c.id + '.share'">{{ c.vP | share }}</span></div>
                   </div>
@@ -41,7 +30,7 @@
                 <div class="tv-ir" [class.next]="k === 0 && f.leaders.length > 0 && !f.tied" [style.--k]="k < 12 ? k : 12">
                   <span class="p mj-num">{{ b.c.pos | digits }}</span>
                   <span class="tv-iav sm" mjRaceAv small [cand]="b.c"></span>
-                  <span class="tv-ir-t" [style.--w]="b.w"><i></i><span class="nm" data-api lang="ar">{{ b.c.name }}</span></span>
+                  <span class="tv-ir-t" [style.--w]="b.w"><i></i><span class="nm" data-api lang="ar" [mjFitLine]="b.c.name">{{ b.c.name }}</span></span>
                   <span class="vp"><span class="v mj-num" [attr.data-fig]="'tv.int.' + b.c.id + '.votes'">{{ b.c.v | fmt }}</span><b class="pc mj-num" [attr.data-fig]="'tv.int.' + b.c.id + '.share'">{{ b.c.vP | share }}</b></span>
                 </div>
               }

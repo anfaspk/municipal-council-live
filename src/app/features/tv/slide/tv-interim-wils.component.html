@@ -1,0 +1,22 @@
+<div #list class="tv-iw-l" [style.--n]="rows().length">
+  @for (r of rows(); track r.id) {
+    @let on = $index === at();
+    <button
+      type="button"
+      class="tv-iw-r"
+      [class.on]="on"
+      [class.read]="!!r.wil"
+      [attr.data-w]="$index"
+      [attr.aria-current]="on ? 'true' : null"
+      [style.--k]="$index < 12 ? $index : 12"
+    >
+      <span class="p mj-num">{{ $index + 1 | digits }}</span>
+      <span class="tv-iw-t"
+        ><span class="nm">{{ r.name }}</span>
+        @if (on) {
+          <i class="tv-iw-m" aria-hidden="true"></i>
+        }
+      </span>
+    </button>
+  }
+</div>

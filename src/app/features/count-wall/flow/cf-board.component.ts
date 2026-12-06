@@ -1,10 +1,16 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
+  inject,
   input,
   ViewEncapsulation,
 } from '@angular/core';
+import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
+import { Glide } from '../../../shared/motion/glide';
+import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
 import { RaceView, restGrid } from '../../../shared/ui/race-board.model';
@@ -13,7 +19,16 @@ import { CfTPipe } from './cf-t.pipe';
 
 @Component({
   selector: 'div[cfBoard]',
-  imports: [CfIconComponent, CfTPipe, FmtPipe, SharePipe, RaceAvatarComponent, DigitsPipe],
+  imports: [
+    CfIconComponent,
+    CfTPipe,
+    CountUpDirective,
+    FmtPipe,
+    SharePipe,
+    RaceAvatarComponent,
+    DigitsPipe,
+  ],
+  providers: [CountUpGroup],
   host: { class: 'cf-board', '[style.--cols]': 'grid().cols' },
   template: `@let r = race();
     @if (holders().length) {
@@ -21,8 +36,8 @@ import { CfTPipe } from './cf-t.pipe';
         @for (c of holders(); track c.id) {
           <article class="cf-seat" [class.one]="r.seats === 1" [attr.data-id]="c.id">
             <span class="cf-av lg" mjRaceAv [cand]="c"></span>
-            <div class="cf-who"><span class="cf-badge"><svg cfIcon="crown"></svg>{{ 'cfSeatN' | cfT: { n: c.seat } }}@if (drawWins().includes(c.id)) {<em class="cf-drawn">{{ 'cfDrawnTag' | cfT }}</em>}</span><b class="cf-nm" lang="ar">{{ c.name }}</b></div>
-            <div class="cf-vp"><b class="mj-num">{{ c.v | fmt }}</b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
+            <div class="cf-who"><span class="cf-badge"><svg cfIcon="medal"></svg>{{ 'cfSeatN' | cfT: { n: c.seat } }}@if (drawWins().includes(c.id)) {<em class="cf-drawn">{{ 'cfDrawnTag' | cfT }}</em>}</span><b class="cf-nm" lang="ar">{{ c.name }}</b></div>
+            <div class="cf-vp"><b class="mj-num" [mjCountUp]="c.v" [countDuration]="900"></b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
           </article>
         }
       </div>
@@ -34,7 +49,7 @@ import { CfTPipe } from './cf-t.pipe';
             <span class="cf-av md" mjRaceAv [cand]="c"></span>
             <span class="cf-badge"><svg cfIcon="star"></svg>{{ 'cfLevel' | cfT: { n: c.seat } }}</span>
             <b class="cf-nm" lang="ar">{{ c.name }}</b>
-            <div class="cf-vp sm"><b class="mj-num">{{ c.v | fmt }}</b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
+            <div class="cf-vp sm"><b class="mj-num" [mjCountUp]="c.v" [countDuration]="900"></b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></div>
           </article>
         }
       </div>
@@ -44,19 +59,19 @@ import { CfTPipe } from './cf-t.pipe';
         <article class="cf-seat one cf-duel" [attr.data-id]="nx.id">
           <span class="cf-av lg" mjRaceAv [cand]="nx"></span>
           <div class="cf-who"><span class="cf-badge">{{ 'cfNext' | cfT }}</span><b class="cf-nm" lang="ar">{{ nx.name }}</b>@if (nx.need !== null) {<span class="cf-need mj-num">{{ 'cfNeed' | cfT: { n: (nx.need | fmt) } }}</span>}</div>
-          <div class="cf-vp"><b class="mj-num">{{ nx.v | fmt }}</b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></div>
+          <div class="cf-vp"><b class="mj-num" [mjCountUp]="nx.v" [countDuration]="900"></b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></div>
         </article>
       } @else {
         @if (nx.need !== null) {<p class="cf-line"><i aria-hidden="true"></i>{{ 'cfLine' | cfT: { n: (nx.need | fmt), s: r.seats } }}</p>}
         <p class="cf-micro">{{ 'cfNext' | cfT }}</p>
-        <ol class="cf-cands"><li class="cf-cr" [attr.data-id]="nx.id"><span class="cf-pos mj-num">{{ nx.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="nx"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ nx.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="nx.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ nx.v | fmt }}</b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></span></li></ol>
+        <ol class="cf-cands"><li class="cf-cr" [attr.data-id]="nx.id"><span class="cf-pos mj-num">{{ nx.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="nx"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ nx.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="nx.w"></i></span></span><span class="cf-vp sm"><b class="mj-num" [mjCountUp]="nx.v" [countDuration]="900"></b><span class="mj-num"><bdi>{{ nx.share | share }}</bdi></span></span></li></ol>
       }
     }
     @if (r.rest.length || nota() !== null) {
       <p class="cf-micro">{{ (holders().length || level().length ? 'cfRest' : 'cfAll') | cfT: { a: r.restFrom, b: r.restTo } }}</p>
       <ol class="cf-cands cf-rest">
         @for (c of r.rest; track c.id) {
-          <li class="cf-cr" [attr.data-id]="c.id"><span class="cf-pos mj-num">{{ c.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="c"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ c.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="c.w"></i></span></span><span class="cf-vp sm"><b class="mj-num">{{ c.v | fmt }}</b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></span></li>
+          <li class="cf-cr" [attr.data-id]="c.id"><span class="cf-pos mj-num">{{ c.rank | digits }}</span><span class="cf-av sm" mjRaceAv small [cand]="c"></span><span class="cf-cr-m"><b class="cf-nm" lang="ar">{{ c.name }}</b><span class="cf-cbar" aria-hidden="true"><i [style.--k]="c.w"></i></span></span><span class="cf-vp sm"><b class="mj-num" [mjCountUp]="c.v" [countDuration]="900"></b><span class="mj-num"><bdi>{{ c.share | share }}</bdi></span></span></li>
         }
         @if (nota(); as n) {
           <li class="cf-cr other"><span class="cf-pos"></span><span class="cf-av sm none" aria-hidden="true"></span><span class="cf-cr-m"><b class="cf-nm">{{ 'cxNota' | cfT }}</b></span><span class="cf-vp sm"><b class="mj-num">{{ n.v | fmt }}</b><span class="mj-num"><bdi>{{ n.p | share }}</bdi></span></span></li>
@@ -78,4 +93,22 @@ export class CfBoardComponent {
     this.race().seatCards.filter((c) => this.tied().has(c.id)),
   );
   protected readonly grid = computed(() => restGrid(this.race().rest.length, 1));
+
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+  private readonly glide = new Glide(this.host, 'cf-rise');
+
+  constructor() {
+    const counts = inject(CountUpGroup);
+    afterRenderEffect(() => {
+      this.race();
+      this.tied();
+      const still = reducedMotion() || !!this.host.closest('.cf.still');
+      counts.live = !still;
+      this.glide.update(
+        Array.from(this.host.querySelectorAll<HTMLElement>('[data-id]')),
+        still,
+        (n) => (n.classList.contains('cf-cr') ? 0.03 : 0.012),
+      );
+    });
+  }
 }

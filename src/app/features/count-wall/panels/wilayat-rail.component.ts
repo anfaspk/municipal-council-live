@@ -46,7 +46,6 @@ export class WilayatRail {
   readonly view = input.required<RailView | null>({ alias: 'countRail' });
   readonly pick = output<RailPick>();
   readonly oman = output<void>();
-  readonly held = output<void>();
   protected readonly text = ct;
   private readonly list = viewChild<ElementRef<HTMLElement>>('list');
   private readonly frames = inject(FrameLoop);

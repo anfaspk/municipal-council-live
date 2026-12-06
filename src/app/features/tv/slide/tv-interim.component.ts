@@ -13,6 +13,7 @@ import {
 import { InterimStore } from '../../../data/interim.store';
 import { restartAnimation } from '../../../shared/motion/restart-animation';
 import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
+import { FitLineDirective } from '../../../shared/ui/fit-line.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
@@ -21,7 +22,15 @@ import { TvSlide } from '../tv-slide.model';
 
 @Component({
   selector: 'div[appTvInterim]',
-  imports: [FmtPipe, SharePipe, TPipe, IconComponent, RaceAvatarComponent, DigitsPipe],
+  imports: [
+    FmtPipe,
+    SharePipe,
+    TPipe,
+    IconComponent,
+    RaceAvatarComponent,
+    DigitsPipe,
+    FitLineDirective,
+  ],
   host: { class: 'tv-int' },
   templateUrl: './tv-interim.component.html',
   encapsulation: ViewEncapsulation.None,

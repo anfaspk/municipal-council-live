@@ -33,5 +33,6 @@
   "intLine": "{n|vote} behind the position above",
   "intOther": "None of the candidates",
   "intNote": "Preliminary results, not final · they may change until the results are announced",
-  "intWil": "Wilayat"
+  "intWil": "Wilayat",
+  "intWilsL": "Wilayat of {g}"
 }

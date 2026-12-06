@@ -42,12 +42,12 @@ import { watchStageSwipe } from '../../shared/motion/stage-swipe';
 import { TvWalk } from './tv-walk';
 import { TvMemo } from './tv-memo';
 import { INT_FROM, INT_STEP, interimDuration } from './tv-interim.model';
-import { NamePipe } from '../../shared/ui/format.pipes';
+import { RegionPick } from '../../shared/ui/region-pick.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 @Component({
   selector: 'div.mj-tv',
   imports: [
-    NamePipe,
+    RegionPick,
     HorizonComponent,
     LatticeComponent,
     IconComponent,

@@ -12,7 +12,6 @@ export interface CountStageActions {
   backToNational(): void;
   face(): HTMLElement | undefined;
   highlight(id: string): void;
-  settled(): boolean;
   still(): boolean;
 }
 

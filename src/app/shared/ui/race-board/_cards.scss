@@ -213,6 +213,9 @@
   );
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
+.rs-rise {
+  z-index: $z-3;
+}
 .rs-row::before,
 .rs-fill {
   position: absolute;

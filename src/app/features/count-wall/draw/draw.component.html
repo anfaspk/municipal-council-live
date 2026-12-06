@@ -74,7 +74,7 @@
                   [attr.aria-current]="it.id === cur?.id ? 'true' : null"
                   (click)="choose(it.id)"
                 >
-                  <svg class="cxd-ri" [mjIcon]="it.state === 'drawn' ? 'crown' : 'people'"></svg>
+                  <svg class="cxd-ri" [mjIcon]="it.state === 'drawn' ? 'medal' : 'people'"></svg>
                   <span class="cxd-rn"
                     ><b>{{ it.name }}</b
                     ><span>{{ it.gov }} · {{ text('cxdSeats', { n: it.seats }) }}</span></span

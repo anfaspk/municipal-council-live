@@ -1,5 +1,7 @@
 import { ct } from '../../core/i18n/count-strings';
 import { CGov, CNat, CWil } from '../../domain/count/count';
+import { name } from '../../domain/format';
+import { bareGov } from '../../domain/places/places';
 import { CountShellView } from './count-wall-shell.component';
 
 export interface CountWallState {
@@ -25,27 +27,35 @@ export interface PanelView {
 }
 
 export const CHROME0: CountShellView = {
-  slides: [],
+  names: [],
+  ids: [],
   index: 0,
   results: false,
   theme: 'night',
   paused: false,
   still: false,
   osMotion: false,
-  seconds: 6,
+  seconds: 10,
   next: '',
 };
+
+export const screenLabel = (i: number, n: number, g: CGov | null): string =>
+  ct('tvGoTo', { n: i + 1, m: n, name: g ? name(g) : ct('cxOman') });
 
 export function chromeOf(
   list: readonly string[],
   k: number,
   s: CountWallState,
   play: { paused: boolean; still: boolean; sec: number },
-  label: (i: number) => string,
+  gov: (i: number) => CGov | null,
   o: { os: boolean; next: string | undefined },
 ): CountShellView {
   return {
-    slides: list.map((_, i) => label(i)),
+    names: list.map((_, i) => {
+      const g = gov(i);
+      return g ? bareGov(name(g)) : ct('cxOman');
+    }),
+    ids: list.slice(),
     index: k,
     results: s.res,
     theme: s.theme,

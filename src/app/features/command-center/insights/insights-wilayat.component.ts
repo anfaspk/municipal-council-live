@@ -31,7 +31,7 @@ import { listSep } from '../../../domain/locale';
         >
           <span class="ix-rk">
             @if (i === 0) {
-              <svg [mjIcon]="'crown'"></svg>
+              <svg [mjIcon]="'medal'"></svg>
             }
             <b>{{ i + 1 | digits }}</b></span
           >

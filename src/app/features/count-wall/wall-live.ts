@@ -24,7 +24,6 @@ export interface LiveHost {
   instant(): boolean;
   govPanel(face: Face, gv: CGov, w?: CWil): void;
   detectChanges(): void;
-  manualHold(): void;
   goGovUser(id: string): void;
   selectWil(w: CWil, user: boolean, origin?: Origin): void;
   backToList(user: boolean): void;
@@ -73,18 +72,12 @@ export class WallLive {
   wireWil(face: Face): void {
     const bk = face.querySelector('.cx-bk');
     if (bk) bk.addEventListener('click', () => this.h.backToList(true));
-    face.querySelectorAll('.cxr-tab').forEach((b) =>
-      b.addEventListener('click', () => {
-        this.h.manualHold();
-        this.resTab(face, b.getAttribute('data-t')!);
-      }),
-    );
-    if (this.h.state.res) this.countUps(face);
-    const cl = face.querySelector(RACE_SCROLL);
-    if (cl)
-      ['wheel', 'pointerdown', 'touchstart', 'keydown'].forEach((ev) =>
-        cl.addEventListener(ev, () => this.h.manualHold(), { passive: true }),
+    face
+      .querySelectorAll('.cxr-tab')
+      .forEach((b) =>
+        b.addEventListener('click', () => this.resTab(face, b.getAttribute('data-t')!)),
       );
+    if (this.h.state.res) this.countUps(face);
   }
   resTab(face: Face, t: string): void {
     const tl = face.querySelector('.cxr-tabs');

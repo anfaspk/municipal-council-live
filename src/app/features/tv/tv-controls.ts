@@ -1,5 +1,7 @@
 import { computed, ElementRef, inject, Injector, signal, WritableSignal } from '@angular/core';
 
+import { bareGov } from '../../domain/places/places';
+import { name } from '../../domain/format';
 import { TurnoutStore } from '../../data/turnout.store';
 
 import { t } from '../../shared/ui/tv-strings';
@@ -76,8 +78,19 @@ export abstract class TvControls {
     this.syncClock();
   }
 
-  protected setRegion(e: Event): void {
-    this.screen.setRegion((e.target as HTMLSelectElement).value);
+  protected readonly regionItems = computed(() => [
+    { id: 'nat', name: t('tvOman') },
+    ...this.regions().map((g) => ({ id: g.id, name: bareGov(name(g)) })),
+  ]);
+  protected readonly regionIndex = computed(() =>
+    Math.max(
+      0,
+      this.regionItems().findIndex((r) => r.id === this.region()),
+    ),
+  );
+  protected setRegion(index: number): void {
+    const r = this.regionItems()[index];
+    if (r) this.screen.setRegion(r.id);
   }
   protected toggleRotation(): void {
     this.screen.setRotation(this.pinned() ? 'auto' : 'pinned');

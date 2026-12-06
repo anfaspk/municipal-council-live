@@ -1,0 +1,207 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.cxd-resbox {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $sp-24;
+  width: min(100%, 760px);
+  margin-block: auto;
+}
+.cxd-win,
+.cxd-lose {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cxd-win {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: $sp-20;
+}
+.cxd-win .cxd-wc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-16;
+  width: auto;
+  padding: $sp-36 $sp-24 $sp-24;
+  border-radius: $r-24;
+  background:
+    radial-gradient(
+      90% 120% at 50% 0%,
+      color-mix(in srgb, var(--gold) 22%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--canvas-1) 92%, transparent);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--gold) 80%, transparent),
+    0 24px 70px -30px var(--gold-glow);
+  transform: none;
+}
+.cxd-win.one .cxd-wc {
+  flex-direction: row;
+  justify-content: center;
+  gap: $sp-32;
+  padding: $sp-40 $sp-40 $sp-36;
+}
+.cxd-wc .cxd-av {
+  flex: none;
+  width: 132px;
+  height: 160px;
+  border-radius: $r-20;
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 18px 40px -18px var(--gold-glow);
+}
+.cxd-win.one .cxd-av {
+  width: 168px;
+  height: 204px;
+}
+.cxd-wtx {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-14;
+  min-width: 0;
+}
+.cxd-win.one .cxd-wtx {
+  flex: 0 1 auto;
+  align-items: flex-start;
+}
+.cxd-wc .cxd-nm {
+  font: 700 #{$fs-24}/ 1.3 var(--font-arabic);
+  text-align: center;
+}
+.cxd-win.one .cxd-nm {
+  font-size: $fs-32;
+  text-align: start;
+}
+.cxd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-10;
+}
+.cxd-win.one .cxd-meta {
+  justify-content: flex-start;
+}
+.cxd-wc .cxd-v {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 $sp-14;
+  border-radius: var(--radius-pill);
+  font: 600 #{$fs-17}/ 1 var(--font-arabic);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.cxd-wc .cxd-won {
+  height: 36px;
+  padding: 0 $sp-16;
+}
+.cxd-rib {
+  position: absolute;
+  inset-block-start: -$sp-18;
+  inset-inline: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-8;
+  width: max-content;
+  height: 36px;
+  margin-inline: auto;
+  padding: 0 $sp-20;
+  border-radius: var(--radius-pill);
+  font: 700 #{$fs-18}/ 1 var(--font-arabic);
+  color: var(--on-gold);
+  background: linear-gradient(160deg, var(--gold-pale), var(--gold));
+  box-shadow: var(--glow-gold);
+  animation: cxd-pop $t-600 cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: $t-300;
+}
+.cxd-rib svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cxd-res-o {
+  display: flex;
+  align-items: center;
+  gap: $sp-16;
+  margin: $sp-8 0 0;
+  font: 600 #{$fs-16}/ 1.2 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.cxd-res-o::before,
+.cxd-res-o::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.cxd-lose {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $sp-12;
+}
+.cxd-lose .cxd-lc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $sp-14;
+  width: auto;
+  padding: $sp-12 $sp-16;
+  border-radius: $r-18;
+  background: color-mix(in srgb, var(--canvas-0) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  opacity: 1;
+  filter: none;
+}
+.cxd-lc .cxd-av {
+  width: 56px;
+  height: 64px;
+  border-radius: $r-14;
+  filter: grayscale(0.65);
+}
+.cxd-lc .cxd-av b {
+  font-size: $fs-20;
+}
+.cxd-ltx {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+  min-width: 0;
+}
+.cxd-lc .cxd-nm {
+  font: 600 #{$fs-18}/ 1.3 var(--font-arabic);
+  text-align: start;
+  @include mixins.lines(2);
+}
+.cxd-lc .cxd-v {
+  font-size: $fs-15;
+}
+.cxd-out {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 $sp-12;
+  border-radius: var(--radius-pill);
+  font: normal 600 #{$fs-14}/ 1 var(--font-arabic);
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  white-space: nowrap;
+}
+
+.cxd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

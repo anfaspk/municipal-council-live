@@ -21,7 +21,7 @@ import { AgeView } from './insights.model';
     <div class="ix-ahd">
       <p class="ix-apill" [class.on]="v.top >= 0">
         @if (v.top >= 0) {
-          <svg [mjIcon]="'crown'"></svg>
+          <svg [mjIcon]="'medal'"></svg>
         }
         <span>{{ v.head }}</span>
       </p>

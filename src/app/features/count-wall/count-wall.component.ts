@@ -1,5 +1,5 @@
 import { CountStage, CountStageActions } from './stage/count-stage.component';
-import { CHROME0, chromeOf, CountWallState } from './count-wall-state';
+import { CHROME0, chromeOf, CountWallState, screenLabel } from './count-wall-state';
 import { CountWallShell, CountShellView, CountShellAction } from './count-wall-shell.component';
 import { NationalPanel } from './panels/national-panel.component';
 import { GovernoratePanel } from './panels/governorate-panel.component';
@@ -95,13 +95,9 @@ export class CountWallComponent implements AfterViewInit {
     goGov: (id) => this.goGovUser(id),
     backToList: (user) => this.screens.backToList(user),
     selectWil: (wilayat, user) => this.screens.selectWil(wilayat, user),
-    backToNational: () => {
-      this.play.manualHold();
-      this.tvShow(0, true);
-    },
+    backToNational: () => this.tvShow(0, true),
     face: () => this.faces.current(),
     highlight: (id) => this.screens.natHot(id),
-    settled: () => this.settledNow,
     still: () => this.still(),
   };
   private readonly pacer = new EventPacer(
@@ -113,7 +109,7 @@ export class CountWallComponent implements AfterViewInit {
   private readonly faces = new WallFaces({
     root: this.root,
     frames: this.frames,
-    instant: () => this.still() || this.settledNow,
+    instant: () => this.still(),
     detectChanges: () => this.changeDetector.detectChanges(),
     national: () => this.feed.national(),
     governors: () => this.feed.govs.slice(),
@@ -137,7 +133,7 @@ export class CountWallComponent implements AfterViewInit {
     play: this.play,
     stage: () => this.stage()!,
     still: () => this.still(),
-    instant: () => this.still() || this.settledNow,
+    instant: () => this.still(),
     govPanel: (f, gv, w) => {
       const p = this.governoratePanels().find((x) => x.element.parentElement === f);
       p?.update(gv, w);
@@ -150,7 +146,6 @@ export class CountWallComponent implements AfterViewInit {
   });
   private tvList: string[] = [];
   private tvK = 0;
-  private settledNow = false;
   private rzT?: ReturnType<typeof setTimeout>;
   private readonly onKey = (e: KeyboardEvent) => wallKey(e, this.input);
   private readonly onResize = () => this.resized();
@@ -159,8 +154,6 @@ export class CountWallComponent implements AfterViewInit {
     tv: () => this.tvEl(),
     state: this.state,
     wake: () => this.play.wake(),
-    manualHold: () => this.play.manualHold(),
-    release: () => this.play.release(),
     toggle: (v?: boolean) => this.tvToggle(v),
     show: (k: number) => this.tvShow(k, true),
     at: () => ({ k: this.tvK, n: this.tvList.length }),
@@ -175,7 +168,7 @@ export class CountWallComponent implements AfterViewInit {
   private renderChrome(): void {
     const next = this.tvList[(this.tvK + 1) % this.tvList.length];
     this.chrome.set(
-      chromeOf(this.tvList, this.tvK, this.state, this.play, (i) => this.tvLabel(i), {
+      chromeOf(this.tvList, this.tvK, this.state, this.play, this.tvGov, {
         os: reducedMotion(),
         next: next && next !== 'nat' ? name(this.feed.gov(next)) || undefined : undefined,
       }),
@@ -205,13 +198,14 @@ export class CountWallComponent implements AfterViewInit {
       this.play.destroy();
       clearTimeout(this.rzT);
       this.stage()?.stop();
+      this.feed.pause(false);
       this.feed.stop(this);
       this.pacer.stop();
     });
   }
   private openWall(theme: string): void {
     this.play.paused = false;
-    this.play.release();
+    this.feed.pause(false);
     this.setTheme(theme);
     this.root.hidden = false;
     if (!this.listening) {
@@ -235,8 +229,8 @@ export class CountWallComponent implements AfterViewInit {
     tv.classList.remove('on');
     this.root.hidden = true;
     this.play.reset();
-    this.play.release();
     this.stage()?.stop();
+    this.feed.pause(false);
     this.feed.stop(this);
     this.pacer.stop();
   }
@@ -255,11 +249,8 @@ export class CountWallComponent implements AfterViewInit {
   private tvOn(): boolean {
     return !!this.tvEl()?.classList.contains('on');
   }
-  private tvLabel(k: number): string {
-    const key = this.tvList[k]!,
-      g = key === 'nat' ? null : this.feed.gov(key);
-    return ct('tvGoTo', { n: k + 1, m: this.tvList.length, name: g ? name(g) : ct('cTvNat') });
-  }
+  private tvGov = (k: number) => (this.tvList[k] === 'nat' ? null : this.feed.gov(this.tvList[k]!));
+  private tvLabel = (k: number) => screenLabel(k, this.tvList.length, this.tvGov(k));
   private tvSay(text: string, polite?: boolean): void {
     const r = this.root.querySelector('.ct-tv .tva-live');
     if (!r) return;
@@ -270,7 +261,6 @@ export class CountWallComponent implements AfterViewInit {
     const k = this.tvList.indexOf(id);
     if (k < 0) return;
     this.state.pendWil = wn || null;
-    this.play.manualHold();
     if (this.state.mode === 'gov' && this.state.gov === id) {
       const w = wn ? this.feed.wil(id, wn) : null;
       if (w) this.screens.selectWil(w, true);
@@ -282,12 +272,10 @@ export class CountWallComponent implements AfterViewInit {
     if (!this.tvOn()) return;
     this.tvK = ((k % this.tvList.length) + this.tvList.length) % this.tvList.length;
     const key = this.tvList[this.tvK]!;
-    this.settledNow = this.play.paused;
     this.play.clock.reset();
     this.renderChrome();
-    if (key === 'nat') this.screens.goNat(this.settledNow);
-    else this.screens.goGov(key, this.settledNow);
-    this.settledNow = false;
+    if (key === 'nat') this.screens.goNat();
+    else this.screens.goGov(key);
     if (key === 'nat') this.screens.planNat();
     else this.screens.planGov(this.feed.gov(key)!);
     this.tvSay(this.tvLabel(this.tvK), user || this.play.paused);
@@ -314,6 +302,7 @@ export class CountWallComponent implements AfterViewInit {
   }
   private tvToggle(v?: boolean): void {
     this.play.toggle(v);
+    this.feed.pause(this.play.paused);
     this.tvSay(this.play.paused ? ct('tvPaused') : this.tvLabel(this.tvK), true);
   }
   private tvSetSec(v: number): void {

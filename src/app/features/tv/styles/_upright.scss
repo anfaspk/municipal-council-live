@@ -9,7 +9,7 @@
 }
 .tv-body.tabbed:has(> .tv-int:not(.off)) {
   @include mixins.tier(lg) {
-    grid-template-columns: minmax(0, min(1040px, 61cqi)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(380px, 24cqi));
   }
 }
 .tv-info .tv-cards {

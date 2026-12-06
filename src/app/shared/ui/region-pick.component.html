@@ -1,0 +1,52 @@
+<button
+  #btn
+  type="button"
+  class="mj-btn ctv-rgn-btn"
+  aria-haspopup="listbox"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? listId : null"
+  [title]="here"
+  (click)="toggle()"
+  (keydown)="btnKey($event)"
+>
+  <i class="ctv-rgn-sw" aria-hidden="true" [style.--sw]="swatch(current()?.id)"></i>
+  <b class="ctv-rgn-n">{{ current()?.name }}</b
+  ><svg class="ctv-rgn-ch" viewBox="0 0 12 12" aria-hidden="true">
+    <path d="M3 7.5 6 4.5l3 3" />
+  </svg>
+</button>
+@if (open()) {
+  <div
+    #list
+    class="ctv-rgn-list"
+    role="listbox"
+    tabindex="-1"
+    [id]="listId"
+    [attr.aria-label]="here"
+    [attr.aria-activedescendant]="listId + '-' + active()"
+    (keydown)="listKey($event)"
+    (click)="clickAt($event)"
+    (pointermove)="hoverAt($event)"
+  >
+    @for (it of items(); track it.id; let i = $index) {
+      <div
+        role="option"
+        class="ctv-rgn-o"
+        [class.nat]="it.id === 'nat'"
+        [class.act]="i === active()"
+        [class.on]="i === index()"
+        [id]="listId + '-' + i"
+        [attr.aria-selected]="i === index()"
+        [attr.data-i]="i"
+      >
+        <i class="ctv-rgn-sw" aria-hidden="true" [style.--sw]="swatch(it.id)"></i
+        ><span>{{ it.name }}</span>
+        @if (i === index()) {
+          <svg class="ctv-rgn-ok" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 6.5 5 9l4.5-5.5" />
+          </svg>
+        }
+      </div>
+    }
+  </div>
+}

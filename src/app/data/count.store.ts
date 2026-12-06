@@ -7,15 +7,7 @@ import { ServerClock } from '../core/clock/server-clock.service';
 import { PollScheduler } from '../core/poll/poll-scheduler';
 import { forgetDown, watchDown } from '../core/screen/error-page';
 import { clockStr } from '../domain/format';
-import {
-  CGov,
-  CNat,
-  countNat,
-  CountOverallResp,
-  CountRegionResp,
-  CWil,
-  CWilRow,
-} from '../domain/count/count';
+import { CGov, CNat, countNat, CountRegionsResp, CWil, CWilRow } from '../domain/count/count';
 import { indexCount } from '../domain/count/count-index';
 import { CountEvent, countComplete } from '../domain/count/diff';
 import { fillCount } from '../domain/count/fill';
@@ -76,7 +68,7 @@ export class CountStore {
   private alone = false;
   private readonly issues = new IssueLog('counting');
   private readonly poll = inject(PollScheduler).create({
-    every: () => this.beat(),
+    every: () => this.every(),
     run: (signal) => this.pull(signal),
     spread: () => {
       const c = this.clock.countingStart(),
@@ -95,13 +87,9 @@ export class CountStore {
   get govs(): CGov[] {
     return this.shown();
   }
+  /* one counting/region/overall read per its pace (cRS while anything moves), and the open wilayat's list on its own */
   every(): number {
-    const focus = this.focusGov ? this.got.state().find((g) => g.id === this.focusGov) : undefined;
-    return Math.min(
-      this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)),
-      focus ? this.regionEvery(focus.apiId, true) : Infinity,
-      this.need !== null ? this.listEvery(this.need) : Infinity,
-    );
+    return Math.min(this.allEvery(), this.need !== null ? this.listEvery(this.need) : Infinity);
   }
   start(owner: object, screen = false): void {
     this.owners.add(owner);
@@ -144,18 +132,18 @@ export class CountStore {
     effect((onCleanup) => {
       if (!this.screenN() || !this.clock.counting()) return;
       if (this._ready()) return forgetDown();
-      onCleanup(watchDown(API_BASE + '/' + endpoints.countOverall.path));
+      onCleanup(watchDown(API_BASE + '/' + endpoints.countRegions.path));
     });
   }
   holdDetails(check: () => boolean): () => void {
     this.holds.add(check);
     return () => this.holds.delete(check);
   }
+  /* the governorate on view: every governorate comes in the one regions answer, so this only says which figures the
+     stale label watches */
   focus(gid: string | null): void {
     this.focusGov = gid;
     this.look();
-    const g = gid ? this.got.state().find((x) => x.id === gid) : undefined;
-    if (g) this.move(this.regionRead(g.apiId, true));
   }
   want(id: number | null, alone = false): void {
     const old = this.need;
@@ -187,17 +175,8 @@ export class CountStore {
     return this.shownIndex().wil(id);
   }
 
-  private beat(): number {
-    const govs = this.got.state();
-    if (govs.some((g) => !this.got.lastRegion.has(g.apiId))) return pace.MIN_BEAT;
-    return Math.min(
-      this.clock.countEvery('fast'),
-      pace.spreadBeat(this.clock.countEvery('slow'), govs.length || 1),
-    );
-  }
-  private regionEvery(id: number, focused = false): number {
-    const speed = pace.regionSpeed(this.got.lastRegion.get(id));
-    return this.clock.countEvery(focused || speed === 'final' ? speed : 'slow');
+  private allEvery(): number {
+    return this.clock.countEvery(pace.regionsSpeed(this.got.lastRegions));
   }
   private listEvery(id: number): number {
     return this.clock.countEvery(
@@ -212,22 +191,7 @@ export class CountStore {
 
   private async pull(signal: AbortSignal): Promise<void> {
     this.registered.ask(signal);
-    const now = this.clock.now(),
-      fid = this.focusGov !== null && /^\d+$/.test(this.focusGov) ? Number(this.focusGov) : null,
-      other = this.got
-        .state()
-        .filter(
-          (g) => g.apiId !== fid && this.reads.due('r' + g.apiId, this.regionEvery(g.apiId), now),
-        )
-        .sort((a, b) => this.reads.at('r' + a.apiId) - this.reads.at('r' + b.apiId))[0],
-      due = [
-        this.reads.due('o', this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)), now)
-          ? this.overallRead()
-          : null,
-        fid !== null ? this.regionRead(fid, true) : null,
-        other ? this.regionRead(other.apiId) : null,
-        this.listNow(),
-      ].filter((r): r is Read => !!r);
+    const due = [this.allRead(), this.listNow()].filter((r): r is Read => !!r);
     if (due.length) await this.run(due, signal);
   }
   private listNow(): Read | null {
@@ -250,6 +214,7 @@ export class CountStore {
       const r = reads[i]!;
       if (a.status === 'rejected') {
         log.warn(r.fail, a.reason);
+        r.miss?.();
         return this.age.missed(r.key);
       }
       ok++;
@@ -272,51 +237,48 @@ export class CountStore {
       this._ready.set(true);
       this.events.next({ type: 'ready' });
     } else this.events.next({ type: 'poll', events: evs, complete: !was && this._done() });
-    this.focus(this.focusGov);
     this.move(this.listNow());
   }
 
   private look(): void {
     const g = this.focusGov ? this.got.state().find((x) => x.id === this.focusGov) : undefined,
-      overall = this.clock.countEvery(pace.overallSpeed(this.got.lastOverall)),
-      every = g ? this.regionEvery(g.apiId, true) : overall,
       list = g && this.alone && this.need !== null ? 'w' + this.need : null;
-    this.age.look(g ? 'r' + g.apiId : 'o', list, STALE_POLLS * every, this.clock.now());
+    this.age.look(g ? 'r' + g.apiId : 'o', list, STALE_POLLS * this.allEvery(), this.clock.now());
+  }
+  private aged(missing: number[] | null): void {
+    const now = this.clock.now(),
+      mark = (key: string, ok: boolean) =>
+        ok ? this.age.answered(key, now) : this.age.missed(key);
+    mark('o', !!missing && !missing.length);
+    this.got.state().forEach((g) => mark('r' + g.apiId, !!missing && !missing.includes(g.apiId)));
   }
 
-  private overallRead(): Read {
-    return {
-      key: 'o',
-      fail: 'counting/overall failed',
-      get: (signal) => this.api.get(endpoints.countOverall, { signal }),
-      apply: (a) => this.got.overall(a as CountOverallResp),
-    };
-  }
-  private regionRead(id: number, focused = false): Read | null {
-    const key = 'r' + id,
-      wils = this.got.state().find((g) => g.apiId === id)?.wil ?? [];
-    if (wils.some((w) => this.reads.busy('w' + w.id))) return null;
-    if (!this.reads.due(key, this.regionEvery(id, focused), this.clock.now())) return null;
+  private allRead(): Read | null {
+    const key = 'R';
+    if (!this.reads.due(key, this.allEvery() - pace.SLACK, this.clock.now())) return null;
     return {
       key,
-      fail: 'counting/region failed',
-      get: (signal) => this.api.get(endpoints.countRegion(id), { signal }),
+      fail: 'counting/region/overall failed',
+      get: (signal) => this.api.get(endpoints.countRegions, { signal }),
+      miss: () => this.aged(null),
       apply: (a, evs, turn) => {
-        const firstRead = !this.got.lastRegion.has(id),
-          step = this.got.region(id, a as CountRegionResp, turn),
-          govs = this.got.state();
-        if (govs.every((g) => this.got.lastRegion.has(g.apiId))) this._in.set(true);
+        const first = !this.got.lastRegions,
+          step = this.got.regions(a as CountRegionsResp, turn);
+        this.aged(step.missing);
+        if (this.got.state().every((g) => this.got.lastRegion.has(g.apiId))) this._in.set(true);
         const w = 'w' + this.need;
         if (step.wanted.includes(this.need!) && this.reads.at(w) < this.reads.at(key))
           this.reads.again(w);
-        const told = !firstRead || govs.find((g) => g.apiId === id)?.id === this.focusGov;
-        if (told) this.collect(evs, step.events);
+        if (!first) this.collect(evs, step.events);
       },
     };
   }
   private listRead(id: number): Read | null {
     const key = 'w' + id;
-    if (!this.got.index().wil(id) || !this.reads.due(key, this.listEvery(id), this.clock.now()))
+    if (
+      !this.got.index().wil(id) ||
+      !this.reads.due(key, this.listEvery(id) - pace.SLACK, this.clock.now())
+    )
       return null;
     return {
       key,

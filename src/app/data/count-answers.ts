@@ -5,6 +5,7 @@ import {
   CGov,
   CountOverallResp,
   CountRegionResp,
+  CountRegionsResp,
   CWilRow,
   figsOf,
   SHOW_WINNERS,
@@ -12,10 +13,16 @@ import {
 import { indexCount } from '../domain/count/count-index';
 import { CountEvent } from '../domain/count/diff';
 import { reduceCount } from '../domain/count/reduce';
+import { overallOf } from '../domain/count/regions';
 import { detailStep, regionStep } from '../domain/count/steps';
 import { Issue } from '../domain/stats/check';
 import { num } from '../domain/stats/stats';
-import { checkCountOverall, checkCountRegion, checkCountWilayat } from '../domain/validate/answers';
+import {
+  checkCountOverall,
+  checkCountRegion,
+  checkCountRegions,
+  checkCountWilayat,
+} from '../domain/validate/answers';
 import { CountReads } from './count-reads';
 
 export class CountAnswers {
@@ -23,6 +30,8 @@ export class CountAnswers {
   readonly index = computed(() => indexCount(this.state()));
   readonly total = signal<CFigs | null>(null);
   lastOverall: CountOverallResp | null = null;
+  /** the items of the last counting/region/overall answer (its pace) */
+  lastRegions: (CountRegionResp | null)[] | null = null;
   readonly lastRegion = new Map<number, CountRegionResp>();
   readonly rows = new Map<string, CWilRow>();
   private readonly fixed = new Map<string, Issue[]>();
@@ -42,31 +51,41 @@ export class CountAnswers {
     ];
   }
 
-  overall(a: CountOverallResp): void {
+  /* counting/region/overall: the governorates and their totals first (as counting/overall did), then every region's
+     rows in one step; a row older than the open wilayat's own list is left for that list */
+  regions(
+    a: CountRegionsResp,
+    turn: number,
+  ): { events: CountEvent[]; wanted: number[]; missing: number[] } {
+    const c = checkCountRegions(a),
+      list = this.checked('R', c);
+    this.overall(overallOf(list, c.missing));
+    const regions = new Map<number, CountRegionResp>();
+    list.forEach(({ r, i }) => {
+      const all = this.checked('r' + r.i, checkCountRegion(r.i, i)),
+        cIWL = (all.cIWL || []).filter((row) => !((this.listTurn.get(row?.w?.i) ?? 0) > turn));
+      regions.set(r.i, { ...all, cIWL });
+      this.lastRegion.set(r.i, i);
+    });
+    const step = regionStep(this.state(), regions, SHOW_WINNERS, (wid) => wid === this.open());
+    this.lastRegions = [...list.map((e) => e.i), ...c.missing.map(() => null)];
+    this.take(step.govs);
+    regions.forEach(({ cIWL }) =>
+      cIWL.forEach((row) => {
+        if (!row?.w) return;
+        this.rows.set('r' + row.w.i, row);
+        this.rowTurn.set(row.w.i, turn);
+      }),
+    );
+    return { ...step, missing: c.missing.map((r) => r.i) };
+  }
+
+  private overall(a: CountOverallResp): void {
     const overall = this.checked('o', checkCountOverall(a)),
       total = figsOf(overall);
     this.lastOverall = a;
     if (total && (overall.cIRL?.length || !this.state().length)) this.total.set(total);
     this.state.set(reduceCount(this.state(), { overall }));
-  }
-
-  region(id: number, a: CountRegionResp, turn: number): { events: CountEvent[]; wanted: number[] } {
-    const all = this.checked('r' + id, checkCountRegion(id, a)),
-      cIWL = (all.cIWL || []).filter((row) => !((this.listTurn.get(row?.w?.i) ?? 0) > turn)),
-      step = regionStep(
-        this.state(),
-        new Map([[id, { ...all, cIWL }]]),
-        SHOW_WINNERS,
-        (wid) => wid === this.open(),
-      );
-    this.lastRegion.set(id, a);
-    this.take(step.govs);
-    cIWL.forEach((row) => {
-      if (!row?.w) return;
-      this.rows.set('r' + row.w.i, row);
-      this.rowTurn.set(row.w.i, turn);
-    });
-    return step;
   }
 
   list(id: number, a: CWilRow, turn: number): CountEvent[] | null {

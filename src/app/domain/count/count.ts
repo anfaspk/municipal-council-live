@@ -124,6 +124,8 @@ export interface CountOverallResp {
   cIRL: { r: Ref; v: CCounts; c: CCounts }[];
 }
 export type CountWilayatResp = CWilRow;
+/* counting/region/overall: every governorate's counting/region answer in one list (`l`), its governorate beside it */
+export type CountRegionsResp = { r: Ref; i: CountRegionResp | null }[];
 
 export function seedOf(s: string): number {
   let h = 7;

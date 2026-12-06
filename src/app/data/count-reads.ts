@@ -6,6 +6,7 @@ export interface Read {
   get: (signal: AbortSignal) => Promise<unknown>;
   apply: (answer: unknown, evs: CountEvent[], turn: number) => void;
   fail: string;
+  miss?: () => void;
 }
 
 export class CountReads {
@@ -14,9 +15,6 @@ export class CountReads {
   private turns = 0;
   turn(): number {
     return ++this.turns;
-  }
-  busy(key: string): boolean {
-    return this.flying.has(key);
   }
 
   due(key: string, every: number, now: number): boolean {

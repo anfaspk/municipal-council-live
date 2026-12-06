@@ -2,7 +2,7 @@ import { AcceptLink } from '../../domain/conflict/accept';
 import { CmpRequest, CmpResp } from '../../domain/compare/compare';
 import { VtRequest, VtResp } from '../../domain/voters/voters';
 import { ConflictInfoResp } from '../../domain/conflict/conflict';
-import { CountOverallResp, CountRegionResp, CountWilayatResp } from '../../domain/count/count';
+import { CountRegionsResp, CountWilayatResp } from '../../domain/count/count';
 import { InterimResp } from '../../domain/interim/interim';
 import { WinnerResp } from '../../domain/winners/winners';
 import {
@@ -48,8 +48,12 @@ export const endpoints = {
   statsRegion: (id: number) => at<RegionResp>('statistics/region/' + id),
   statsWilayat: (id: number) => at<WilayatResp>('statistics/wilayat/' + id),
   statsVillage: (id: number) => at<VillageResp>('statistics/village/' + id),
-  countOverall: at<CountOverallResp>('counting/overall'),
-  countRegion: (id: number) => at<CountRegionResp>('counting/region/' + id),
+  /* every governorate's counting/region answer in one call (backend 2026-12-01; frontend guide): the filters fill the
+     region rows' top m (lCL, not yet published) and winners (wCL, published), as counting/region/{id} sends them */
+  countRegions: {
+    path: 'counting/region/overall?lCL=true&wCL=true',
+    list: true,
+  } as Endpoint<CountRegionsResp>,
   countWilayat: (id: number) => at<CountWilayatResp>('counting/wilayat/' + id),
   interimWilayat: (id: number) => at<InterimResp>('intermediate/result/get/wilayat/' + id),
   conflictInfo: (id: number) => at<ConflictInfoResp>('conflict/get/info/wilayat/' + id),

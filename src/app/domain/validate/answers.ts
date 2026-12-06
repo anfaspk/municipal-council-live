@@ -13,9 +13,11 @@ import {
   CCandRow,
   CountOverallResp,
   CountRegionResp,
+  CountRegionsResp,
   CountWilayatResp,
   CWilRow,
 } from '../count/count';
+import { CountRegionEntry } from '../count/regions';
 import { InterimResp } from '../interim/interim';
 import { isNumericText, wholeId } from './figure';
 import { cleanText, hasBidi } from './text';
@@ -170,6 +172,30 @@ export function checkCountRegion(id: number, r: CountRegionResp): Checked<CountR
   return {
     value: { ...r, cIWL: Array.isArray(rows) ? rows.map((row) => wilRow(notes, row)) : rows },
     issues: notes.issues,
+  };
+}
+
+/* counting/region/overall: the governorates (first of a repeated id wins), an entry without its item left out; each
+   item is then checked as counting/region/{id} (checkCountRegion) by the store */
+export function checkCountRegions(
+  list: CountRegionsResp,
+): Checked<CountRegionEntry[]> & { missing: Ref[] } {
+  const notes = new Notes('counting/region/overall'),
+    all = uniq(notes, list, 'r', 'governorate');
+  if (!Array.isArray(all)) {
+    notes.add('list', 'no governorate list');
+    return { value: [], issues: notes.issues, missing: [] };
+  }
+  const out: CountRegionEntry[] = [];
+  all.forEach((x) =>
+    x.i && typeof x.i === 'object'
+      ? out.push({ r: x.r, i: x.i })
+      : notes.add('empty:' + x.r.i, 'governorate ' + x.r.i + ' has no answer (left out)'),
+  );
+  return {
+    value: out,
+    issues: notes.issues,
+    missing: all.filter((x) => !out.some((e) => e.r === x.r)).map((x) => x.r),
   };
 }
 

@@ -30,15 +30,17 @@
     <div class="map-rail mj-z"></div>
     <div class="map-wrap mj-z">
       <div class="map-stage" dir="ltr"></div>
-      <button
-        class="mj-btn icon cc-map-full"
-        type="button"
-        [title]="'full' | t"
-        [attr.aria-label]="'full' | t"
-        (click)="openMapFull()"
-      >
-        <svg [mjIcon]="'expand'"></svg>
-      </button>
+      @if (mapFullOffered) {
+        <button
+          class="mj-btn icon cc-map-full"
+          type="button"
+          [title]="'full' | t"
+          [attr.aria-label]="'full' | t"
+          (click)="openMapFull()"
+        >
+          <svg [mjIcon]="'expand'"></svg>
+        </button>
+      }
     </div>
     <div class="map-focus mj-z"></div>
   </section>
@@ -96,6 +98,8 @@
             <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
               <polygon [attr.points]="star" />
             </svg>
+          } @else if (t.icon === 'trend') {
+            <svg class="trend" [mjIcon]="'trend'"></svg>
           }
         </span>
         <div class="tx">

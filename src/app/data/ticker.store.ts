@@ -6,7 +6,16 @@ import { TurnoutStore } from './turnout.store';
 export type Tick =
   | { kind: 'counted'; time: string; gov: string; votes: number }
   | { kind: 'passes'; time: string; gov: string; p: number }
-  | { kind: 'final'; time: string; turnout: number };
+  | { kind: 'final'; time: string; turnout: number }
+  | {
+      kind: 'hour';
+      time: string;
+      from: number;
+      win: 'now' | 'then' | 'level';
+      y: number;
+      o: number;
+      n: number;
+    };
 
 const KEEP = 14;
 
@@ -56,6 +65,9 @@ export class TickerStore {
     const tick: Tick = { kind: 'final', time, turnout };
     this._ticks.update((a) => a.map((x) => (x === old ? tick : x)));
     if (this._latest() === old) this._latest.set(tick);
+  }
+  note(tick: Tick): void {
+    this.add(tick);
   }
   private add(tick: Tick): void {
     this._ticks.update((a) => [tick, ...a].slice(0, KEEP));

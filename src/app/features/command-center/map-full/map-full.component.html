@@ -1,81 +1,39 @@
 <header class="cc-bar mj-glass mf-bar">
   <div class="ttl">
-    <img
-      class="mf-logo before"
-      [src]="night() ? moiDark : moi"
-      width="790"
-      height="875"
-      decoding="async"
-      [alt]="'moiLogoAlt' | t"
-    />
+    <img class="mf-logo before" [src]="night() ? moiDark : moi" width="790" height="875" decoding="async"
+      [alt]="'moiLogoAlt' | t" />
     <div class="t">{{ 'title' | t }}</div>
     <div class="cc-subtitle">{{ 'mfSub' | t }}</div>
-    <img
-      class="mf-logo after"
-      [src]="night() ? electionDark : election"
-      width="1000"
-      height="1082"
-      decoding="async"
-      [alt]="'elecLogoAlt' | t"
-    />
+    <img class="mf-logo after" [src]="night() ? electionDark : election" width="1000" height="1082" decoding="async"
+      [alt]="'elecLogoAlt' | t" />
   </div>
   <span class="cc-gap"></span>
   <button mjLang class="mj-btn cc-lang"></button>
-  <button
-    class="mj-btn icon theme"
-    type="button"
-    [title]="'theme' | t"
-    [attr.aria-label]="'theme' | t"
-    (click)="state.toggleTheme()"
-  >
+  <button class="mj-btn icon theme" type="button" [title]="'theme' | t" [attr.aria-label]="'theme' | t"
+    (click)="state.toggleTheme()">
     <svg [mjIcon]="night() ? 'sun' : 'moon'"></svg>
   </button>
-  <button
-    class="mj-btn icon tvb"
-    type="button"
-    [title]="'tv' | t"
-    [attr.aria-label]="'tv' | t"
-    (click)="screen.show('tv')"
-  >
+  <button class="mj-btn icon tvb" type="button" [title]="'tv' | t" [attr.aria-label]="'tv' | t"
+    (click)="screen.show('tv')">
     <svg [mjIcon]="'tv'"></svg>
   </button>
-  <button
-    class="mj-btn icon ctvb"
-    type="button"
-    [title]="liveCount"
-    [attr.aria-label]="liveCount"
-    (click)="screen.show('wall')"
-  >
+  <button class="mj-btn icon ctvb" type="button" [title]="liveCount" [attr.aria-label]="liveCount"
+    (click)="screen.show('wall')">
     <svg [mjIcon]="'ballot'"></svg>
   </button>
-  <button
-    class="mj-btn icon wnb"
-    type="button"
-    [title]="'winners' | t"
-    [attr.aria-label]="'winners' | t"
-    (click)="screen.show('winners')"
-  >
+  <button class="mj-btn icon wnb" type="button" [title]="'winners' | t" [attr.aria-label]="'winners' | t"
+    (click)="screen.show('winners')">
     <svg [mjIcon]="'medal'"></svg>
   </button>
-  <button
-    class="mj-btn icon cmpb"
-    type="button"
-    [title]="'compare' | t"
-    [attr.aria-label]="'compare' | t"
-    (click)="screen.show('compare')"
-  >
+  <button class="mj-btn icon cmpb" type="button" [title]="'compare' | t" [attr.aria-label]="'compare' | t"
+    (click)="screen.show('compare')">
     <svg [mjIcon]="'trend'"></svg>
   </button>
   @if (full.offered()) {
-    <button
-      class="mj-btn icon full"
-      type="button"
-      [title]="(full.on() ? 'fullOff' : 'full') | t"
-      [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t"
-      (click)="full.toggle()"
-    >
-      <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
-    </button>
+  <button class="mj-btn icon full" type="button" [title]="(full.on() ? 'fullOff' : 'full') | t"
+    [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">
+    <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
+  </button>
   }
 </header>
 <aside mfNav></aside>
@@ -99,9 +57,9 @@
         <dt>{{ 'registered' | t }}</dt>
         <dd class="mj-num" data-fig="nat.registered">
           @if (regKnown()) {
-            <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
+          <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
           } @else {
-            —
+          —
           }
         </dd>
       </div>
@@ -109,41 +67,25 @@
         <dt>{{ 'yetToVote' | t }}</dt>
         <dd class="mj-num">
           @if (regKnown()) {
-            <span [mjCountUp]="yet()" [countDuration]="1200"></span>
+          <span [mjCountUp]="yet()" [countDuration]="1200"></span>
           } @else {
-            —
+          —
           }
         </dd>
       </div>
     </dl>
     <div class="mf-tools">
-      <button
-        class="mj-btn icon mf-layers"
-        type="button"
-        [title]="(bands() ? 'mfByGov' : 'mfByBand') | t"
-        [attr.aria-label]="(bands() ? 'mfByGov' : 'mfByBand') | t"
-        (click)="bands.set(!bands())"
-      >
+      <button class="mj-btn icon mf-layers" type="button" [title]="(bands() ? 'mfByGov' : 'mfByBand') | t"
+        [attr.aria-label]="(bands() ? 'mfByGov' : 'mfByBand') | t" (click)="bands.set(!bands())">
         <svg [mjIcon]="'layers'"></svg>
       </button>
-      <button
-        class="mj-btn icon mf-play"
-        type="button"
-        [class.gold]="playing()"
-        [title]="(playing() ? 'mfPause' : 'mfPlay') | t"
-        [attr.aria-label]="(playing() ? 'mfPause' : 'mfPlay') | t"
-        [attr.aria-pressed]="playing()"
-        (click)="toggle()"
-      >
+      <button class="mj-btn icon mf-play" type="button" [class.gold]="playing()"
+        [title]="(playing() ? 'mfPause' : 'mfPlay') | t" [attr.aria-label]="(playing() ? 'mfPause' : 'mfPlay') | t"
+        [attr.aria-pressed]="playing()" (click)="toggle()">
         <svg [mjIcon]="playing() ? 'pause' : 'play'"></svg>
       </button>
-      <button
-        class="mj-btn icon mf-close"
-        type="button"
-        [title]="('fullOff' | t) + ' (Esc)'"
-        [attr.aria-label]="'fullOff' | t"
-        (click)="leave()"
-      >
+      <button class="mj-btn icon mf-close" type="button" [title]="('fullOff' | t) + ' (Esc)'"
+        [attr.aria-label]="'fullOff' | t" (click)="leave()">
         <svg [mjIcon]="'shrink'"></svg>
       </button>
     </div>
@@ -151,28 +93,21 @@
   <div class="mf-sub">
     <nav class="mf-crumbs" [attr.aria-label]="'crumbsL' | t">
       @if (focused(); as g) {
-        <button
-          class="mf-crumb"
-          type="button"
-          [disabled]="!state.pinned()"
-          (click)="state.close()"
-        >
-          {{ 'tvOman' | t }}
-        </button>
-        <span class="sep" aria-hidden="true">›</span>
-        @for (n of [g]; track n) {
-          <b class="mf-swap" aria-current="true">{{ n }}</b>
-        }
+      <button class="mf-crumb" type="button" [disabled]="!state.pinned()" (click)="state.close()">
+        {{ 'tvOman' | t }}
+      </button>
+      <span class="sep" aria-hidden="true">›</span>
+      @for (n of [g]; track n) {
+      <b class="mf-swap" aria-current="true">{{ n }}</b>
+      }
       } @else {
-        <b aria-current="true">{{ 'tvOman' | t }}</b>
+      <b aria-current="true">{{ 'tvOman' | t }}</b>
       }
     </nav>
     @if (stats.staleAt(); as at) {
-      <span class="mf-live stale">{{ 'figuresAt' | t: { t: at } }}</span>
-    } @else if (stats.done()) {
-      <span class="mf-live done">{{ 'declared' | t }}</span>
-    } @else {
-      <span class="mf-live"><i class="hs-live"></i>{{ 'live' | t }}</span>
+    <span class="mf-live stale">{{ 'figuresAt' | t: { t: at } }}</span>
+    } @else if (!stats.done()) {
+    <span class="mf-live"><i class="hs-live"></i>{{ 'live' | t }}</span>
     }
   </div>
   <div class="map-wrap">
@@ -180,11 +115,11 @@
   </div>
   <footer class="mf-foot">
     @if (bands()) {
-      <ul class="mf-key">
-        @for (b of bandKeys; track b) {
-          <li><i class="mj-sw" [class]="b" aria-hidden="true"></i>{{ b | t }}</li>
-        }
-      </ul>
+    <ul class="mf-key">
+      @for (b of bandKeys; track b) {
+      <li><i class="mj-sw" [class]="b" aria-hidden="true"></i>{{ b | t }}</li>
+      }
+    </ul>
     }
     <span class="mf-hint">{{ (state.pinned() ? 'mfHintIn' : 'mfHint') | t }}</span>
   </footer>

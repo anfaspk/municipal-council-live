@@ -30,6 +30,7 @@ import { CommandCenterState } from '../command-center.state';
 import { InsightsAgesComponent } from './insights-ages.component';
 import { moveInk, replayAges } from './insights-dom';
 import { InsightsGenderComponent } from './insights-gender.component';
+import { InsightsHoursComponent } from './insights-hours.component';
 import {
   AgeView,
   ageView,
@@ -44,11 +45,14 @@ import { InsightsWilayatComponent } from './insights-wilayat.component';
 import { TouchHold } from '../../../shared/motion/touch-hold';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
 
-const SLIDES = [
+const HOURS = false;
+const ALL_SLIDES = [
   { k: 'gen', t: 'ixGenT', s: 'ixGenS' },
   { k: 'wil', t: 'ixWilT', s: 'ixWilS' },
   { k: 'age', t: 'ixAgeT', s: 'ixAgeS' },
+  { k: 'hrs', t: 'ixHrsT', s: 'ixHrsS' },
 ] as const;
+const SLIDES = ALL_SLIDES.filter((s) => HOURS || s.k !== 'hrs');
 const SLIDE_COUNT = SLIDES.length,
   EVERY = 10000,
   EVERY_FILL: KeyframeAnimationOptions = { duration: EVERY, fill: 'forwards' };
@@ -58,6 +62,7 @@ const SLIDE_COUNT = SLIDES.length,
     IconComponent,
     InsightsAgesComponent,
     InsightsGenderComponent,
+    InsightsHoursComponent,
     InsightsWilayatComponent,
     TPipe,
     DigitsPipe,
@@ -71,6 +76,7 @@ export class InsightsComponent implements AfterViewInit {
   protected readonly stats = inject(TurnoutStore);
   private readonly updates = inject(ScreenUpdates);
   protected readonly slides = SLIDES;
+  protected readonly hours = HOURS;
   protected readonly u = uid('ix');
   protected readonly name = name;
   protected readonly scopeId = signal('all');
@@ -88,6 +94,7 @@ export class InsightsComponent implements AfterViewInit {
   protected readonly age = signal<AgeView | null>(null);
   protected readonly gen = signal<GenView | null>(null);
   protected readonly wil = signal<WilView | null>(null);
+  protected readonly hrs = signal<Scope | null>(null);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly el: HTMLElement = inject(ElementRef).nativeElement;
@@ -205,14 +212,15 @@ export class InsightsComponent implements AfterViewInit {
         };
   }
   private take(i: number): void {
-    const k = SLIDES[i]!.k;
-    if (k === 'age') this.age.set(ageView(this.scope()));
-    else if (k === 'gen') this.gen.set(genView(this.scope()));
-    else this.wil.set(wilView(this.scope(), this.stats.govs()));
+    const k = SLIDES[i]!.k,
+      s = this.scope();
+    if (k === 'age') this.age.set(ageView(s));
+    else if (k === 'gen') this.gen.set(genView(s));
+    else if (k === 'hrs') this.hrs.set(s);
+    else this.wil.set(wilView(s, this.stats.govs()));
   }
   private taken(i: number): boolean {
-    const k = SLIDES[i]!.k;
-    return (k === 'age' ? this.age() : k === 'gen' ? this.gen() : this.wil()) !== null;
+    return { gen: this.gen, wil: this.wil, age: this.age, hrs: this.hrs }[SLIDES[i]!.k]() !== null;
   }
   private rendered(fn: () => void): void {
     afterNextRender(

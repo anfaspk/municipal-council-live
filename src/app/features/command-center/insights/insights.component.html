@@ -25,6 +25,23 @@
     [attr.aria-label]="slideLabel(2)" inert aria-hidden="true">
     <div class="ix-in">@defer (on idle) {@if (age(); as v) {<div class="ix-age" [view]="v"></div>}}</div>
   </div>
+  @if (hours) {
+    <div
+      class="ix-slide ix-s-hrs"
+      [id]="u + 's3'"
+      role="tabpanel"
+      aria-roledescription="slide"
+      [attr.aria-label]="slideLabel(3)"
+      inert
+      aria-hidden="true"
+    >
+      <div class="ix-in">
+        @defer (on idle) {
+          <div class="ix-hrs" [scope]="hrs()"></div>
+        }
+      </div>
+    </div>
+  }
 </div>
 <div class="ix-dock" role="tablist" tabindex="-1" [attr.aria-label]="'ixTabs' | t" (click)="tabClick($event)"
   (keydown)="tabKey($event)">

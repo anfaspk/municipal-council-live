@@ -22,6 +22,7 @@ import { TurnoutStore } from '../../data/turnout.store';
 import { govShade } from '../../shared/ui/gov-shade';
 import { ScreenEvent, ScreenUpdates } from '../screens/screen-updates';
 import { name, pct } from '../../domain/format';
+import { HOSTING } from '../../domain/hosting';
 import { boot, BootFlag } from '../../shared/motion/boot';
 import { reducedMotion } from '../../shared/motion/reduced-motion';
 import { RemoteNav } from '../../shared/motion/remote-nav';
@@ -101,7 +102,7 @@ export class CommandCenterComponent implements AfterViewInit {
   private readonly clock = inject(ServerClock);
   protected readonly cueNear = signal(false);
   protected readonly mapFull = signal(false);
-
+  protected readonly mapFullOffered = HOSTING.mode === 'internal';
   private readonly root: HTMLElement = inject(ElementRef).nativeElement;
   private readonly frame = inject(SCREEN_FRAME);
   private readonly screen = inject(ScreenState);

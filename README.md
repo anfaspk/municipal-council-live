@@ -31,3 +31,7 @@ Develop with `npm run start:internal`. Everything about it: [INTERNAL_HOSTING_MO
 ## Candidate photos (branch `CandidateImageGuid`)
 
 The candidate photo handling was changed for the guid-named photos and the new API fields (`cIB` base url, `imu` / `ims` / `imm` / `iml`). What changed and why: [CANDIDATE_PHOTOS_CHANGES.md](CANDIDATE_PHOTOS_CHANGES.md).
+
+## VAPT fix: conflict accept as POST (branch `vapt-public-fixes`)
+
+The conflict accept call is now sent as POST (same url); the Public API refuses a GET of it with 405. Deploy together with the Public API. What changed and why: [VAPT_PUBLIC_CHANGES.md](VAPT_PUBLIC_CHANGES.md).

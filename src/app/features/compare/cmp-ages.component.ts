@@ -3,106 +3,86 @@ import {
   Component,
   computed,
   input,
+  signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { CmpElection } from '../../domain/compare/compare';
-import { pct } from '../../domain/format';
-import { ColumnHover, tipSide } from './cmp-column-hover';
+import { GlyphComponent } from '../../shared/ui/glyph.component';
+import { IconComponent } from '../../shared/ui/icon.component';
+import { CmpColsComponent } from './cmp-cols.component';
+import { CmpDataTableComponent } from './cmp-data-table.component';
 import { CmpTPipe } from './cmp-t.pipe';
+import { CmpViewComponent } from './cmp-view.component';
 import { cmp } from './compare-strings';
-import { ageGroups } from './compare.model';
+import { ageColumns, agesTable } from './compare-panels.model';
+import { colorOf, labelOf } from './compare.model';
 
-/* Voters by age: per age band a column for each election on one share axis, youngest at the
-   start; the band under the pointer, a tap or the arrow keys is lit and its shares shown in a tip. */
+type Who = 't' | 'm' | 'f';
+
 @Component({
   selector: 'section[cmpAges]',
-  imports: [CmpTPipe],
+  imports: [
+    CmpTPipe,
+    GlyphComponent,
+    IconComponent,
+    CmpColsComponent,
+    CmpDataTableComponent,
+    CmpViewComponent,
+  ],
   template: `<header class="cmp-ch">
-      <div>
-        <h3 class="mj-micro gold">{{ 'cmpAgesT' | cmpT }}</h3>
-        <p class="mj-panel-title">{{ 'cmpAgesS' | cmpT }}</p>
+      <div class="cmp-cht">
+        <span class="cmp-ic" aria-hidden="true"><svg [mjIcon]="'layers'"></svg></span>
+        <div>
+          <h3 class="mj-micro gold">{{ 'cmpAgesT' | cmpT }}</h3>
+          <p class="mj-panel-title">{{ 'cmpAgesS' | cmpT }}</p>
+        </div>
+      </div>
+      <div class="cmp-ch-end">
+        <div class="cmp-tabs cmp-who" role="group" [attr.aria-label]="'cmpAgesWho' | cmpT">
+          @for (w of whos; track w.id) {
+            <button type="button" [attr.aria-pressed]="who() === w.id" (click)="who.set(w.id)">
+              @if (w.id !== 't') {
+                <span [mjGlyph]="w.id" [class.m]="w.id === 'm'" [class.f]="w.id === 'f'"></span>
+              }
+              {{ w.key | cmpT }}
+            </button>
+          }
+        </div>
+        <span cmpView [(table)]="table"></span>
       </div>
     </header>
-    @let a = view();
-    @let i = hover.at();
-    <div class="cmp-plot cmp-cplot" [style.--n]="a.groups.length">
-      @for (t of a.ticks; track $index) {
-        <span class="cmp-yl" [style.--y]="t.f">{{ t.text }}</span>
-      }
-      <div
-        class="cmp-pbox cmp-cbox"
-        tabindex="0"
-        role="img"
-        [class.hov]="i !== null"
-        [attr.aria-label]="'cmpAgesAria' | cmpT"
-        (pointerleave)="hover.leave($event)"
-        (blur)="hover.at.set(null)"
-        (keydown)="hover.key($event, a.groups.length)"
-      >
-        @for (t of a.ticks; track $index) {
-          <i class="cmp-cgl" [style.--y]="t.f"></i>
-        }
-        @for (g of a.groups; track g.band; let gi = $index) {
-          <div class="cmp-cg" [class.on]="i === gi" (pointerenter)="hover.enter(gi)" (pointerdown)="hover.enter(gi)">
-            @for (b of g.bars; track b.code) {
-              <span class="cmp-cb" [style.--c]="b.color" [style.--k]="b.k" [style.--i]="gi"><i></i></span>
-            }
-          </div>
-        }
-        @if (tip(); as tp) {
-          <div class="cmp-tip cmp-ctip" [class.before]="!tp.after" [style.--a]="tp.a" aria-hidden="true">
-            <b>{{ tp.title }}</b>
-            @for (r of tp.rows; track r.code) {
-              <span [style.--c]="r.color"><i></i>{{ r.label }}<em>{{ r.text }}</em></span>
-            }
-          </div>
+    @if (table()) {
+      <div cmpDataTable [table]="rows()" [caption]="'cmpAgesT' | cmpT"></div>
+    } @else {
+      <div cmpCols [chart]="chart()" [aria]="aria"></div>
+    }
+    <footer class="cmp-hfoot">
+      <div class="cmp-legend">
+        @for (e of els(); track e.code) {
+          <span [style.--c]="color(e)"><i></i>{{ label(e) }}</span>
         }
       </div>
-      <div class="cmp-cxls" aria-hidden="true">
-        @for (g of a.groups; track g.band; let gi = $index) {
-          <span class="cmp-cxl" [class.on]="i === gi">{{ name(g) }}</span>
-        }
-      </div>
-    </div>
-    <footer class="cmp-legend">
-      @for (b of a.groups[0]?.bars ?? []; track b.code) {
-        <span [style.--c]="b.color"><i></i>{{ b.label }}</span>
-      }
-    </footer>
-    <p class="cmp-note">{{ 'cmpAgeNote' | cmpT }}</p>
-    <p class="mj-sr" aria-live="polite">{{ said() }}</p>`,
+      <p class="cmp-note">{{ 'cmpAgeNote' | cmpT }}</p>
+    </footer>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CmpAgesComponent {
   readonly els = input.required<readonly CmpElection[]>();
-  protected readonly hover = new ColumnHover();
-  protected readonly view = computed(() => ageGroups(this.els()));
-
-  protected readonly tip = computed(() => {
-    const groups = this.view().groups,
-      i = this.hover.at();
-    const g = i === null ? undefined : groups[i];
-    if (!g || i === null) return null;
-    return {
-      ...tipSide(i, groups.length),
-      title: cmp('cmpAgeBand', { n: this.name(g) }),
-      rows: g.bars.map((b) => ({
-        code: b.code,
-        color: b.color,
-        label: b.label,
-        text: b.v === null ? '—' : pct(b.v),
-      })),
-    };
-  });
-  protected readonly said = computed(() => {
-    const t = this.tip();
-    return t ? t.title + ': ' + t.rows.map((r) => r.label + ' ' + r.text).join(' · ') : '';
-  });
-
-  protected name(g: Group): string {
-    return g.over ? cmp('cmpAgeOver', { n: g.label }) : g.label;
+  protected readonly whos: readonly { id: Who; key: string }[] = [
+    { id: 't', key: 'cmpAll' },
+    { id: 'm', key: 'cmpMen' },
+    { id: 'f', key: 'cmpWomen' },
+  ];
+  protected readonly who = signal<Who>('t');
+  protected readonly table = signal(false);
+  protected readonly aria = cmp('cmpAgesAria');
+  protected readonly chart = computed(() => ageColumns(this.els(), this.who()));
+  protected readonly rows = computed(() => agesTable(this.els(), this.who()));
+  protected color(e: CmpElection): string {
+    return colorOf(e.code);
+  }
+  protected label(e: CmpElection): string {
+    return labelOf(e);
   }
 }
-
-type Group = ReturnType<typeof ageGroups>['groups'][number];

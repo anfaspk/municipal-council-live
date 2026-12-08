@@ -18,6 +18,7 @@ export function parseVotersQuery(search: string): VtQuery {
   const g = q.get('g'),
     h = HOURS.exec(q.get('h') ?? ''),
     lit = q.get('lit'),
+    hm = q.get('hm'),
     vil = q.get('vil');
   const from = h ? +h[1]! : -1,
     to = h ? +h[2]! : -1;
@@ -30,6 +31,8 @@ export function parseVotersQuery(search: string): VtQuery {
       sort: q.get('sort') === 'most' ? 'most' : 'api',
       hours: h && from <= to && to <= 23 ? { from, to } : null,
       lit: lit !== null && /^\d{1,4}$/.test(lit) ? +lit : null,
+      hm: hm === 'cum' || hm === 'mix' ? hm : 'each',
+      stack: q.get('st') === 'sex' ? 'sex' : 'type',
     },
     vil: vil !== null && ID.test(vil) && +vil !== 0 ? +vil : null,
   };
@@ -44,5 +47,7 @@ export function votersQuery(f: VtFilters, vil: number | null): Record<string, st
   if (f.sort !== 'api') out['sort'] = f.sort;
   if (f.hours) out['h'] = f.hours.from + '-' + f.hours.to;
   if (f.lit !== null) out['lit'] = String(f.lit);
+  if (f.hm !== 'each') out['hm'] = f.hm;
+  if (f.stack !== 'type') out['st'] = f.stack;
   return out;
 }

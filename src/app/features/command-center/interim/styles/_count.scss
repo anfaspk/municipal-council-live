@@ -156,10 +156,14 @@
 }
 .ir-num b {
   grid-area: 1 / 1;
+  align-self: center;
   font: 700 $fs-62 var(--font-display);
   font-variant-numeric: tabular-nums;
   color: var(--ir-c);
   text-shadow: 0 0 26px var(--ir-glow);
+}
+.ir-num.long b {
+  font-size: $fs-44;
 }
 .ir-num small {
   grid-area: 2 / 1;
@@ -260,6 +264,11 @@
 .ir-num b {
   @include mixins.short {
     font-size: $fs-38;
+  }
+}
+.ir-num.long b {
+  @include mixins.short {
+    font-size: $fs-28;
   }
 }
 

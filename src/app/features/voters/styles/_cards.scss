@@ -1,0 +1,210 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: $sp-20;
+}
+.vc-work {
+  grid-column: 1 / span 5;
+  block-size: 470px;
+}
+.vc-edu {
+  grid-column: 6 / span 7;
+  block-size: 470px;
+}
+.vc-sex {
+  grid-column: 1 / span 5;
+  block-size: 520px;
+}
+.vc-prof {
+  grid-column: 6 / span 7;
+  block-size: 520px;
+}
+.vc-hrs {
+  grid-column: 1 / -1;
+  block-size: 600px;
+}
+.vc-heat {
+  grid-column: 1 / -1;
+}
+.vc-card {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-14;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: $sp-18 $sp-20;
+  animation: vc-rise $t-700 var(--ease-expo) both;
+  animation-delay: $t-300;
+}
+.vc-card > :not(.mj-sr) {
+  position: relative;
+  z-index: $z-3;
+}
+.vc-ch {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $sp-12;
+}
+.vc-cht {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-12;
+  min-inline-size: 0;
+}
+.vc-ch .mj-micro {
+  margin: 0;
+  font-size: $fs-18;
+  line-height: 1.3;
+}
+.vc-ch .mj-panel-title {
+  margin: $sp-2 0 0;
+  font-size: $fs-13;
+  color: var(--ink-muted);
+}
+.vc-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: $r-12;
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
+  color: var(--gold-ink);
+}
+.vc-ic svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.vc-ch-end {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $sp-10;
+}
+.vc-tabs {
+  flex: none;
+  display: inline-flex;
+  gap: $sp-2;
+  padding: $sp-3;
+  border-radius: var(--radius-pill);
+  @include mixins.glass-fill;
+}
+.vc-tabs button {
+  @include mixins.hit;
+  block-size: 32px;
+  padding-inline: $sp-12;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  font: 600 #{$fs-13}/ 1 var(--font-sans);
+  white-space: nowrap;
+}
+.vc-tabs button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  color: var(--ink);
+}
+.vc-view {
+  @include mixins.hit;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  block-size: 38px;
+  padding-inline: $sp-14 $sp-16;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font: 700 #{$fs-14}/ 1 var(--font-sans);
+}
+.vc-root .vc-view[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.vc-view svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.vc-empty {
+  margin: auto;
+  font: 500 #{$fs-15}/ 1.4 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-card .dim {
+  opacity: 0.22;
+}
+
+.vc-tscroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: $r-12;
+}
+.vc-tscroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: $sp-2;
+}
+.vc-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 500 #{$fs-14}/ 1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.vc-table :is(th, td) {
+  padding: $sp-10 $sp-12;
+  text-align: start;
+  border-block-end: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+.vc-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: $z-1;
+  background: var(--glass-solid);
+  font: 700 #{$fs-13}/ 1.2 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-table .num {
+  text-align: end;
+}
+.vc-table th i {
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: $sp-8;
+  border-radius: $r-3;
+  background: var(--c);
+}
+.vc-table tbody th {
+  font-weight: 600;
+  white-space: normal;
+}
+.vc-table tbody tr {
+  animation: vc-rise $t-500 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-30});
+}
+.vc-table tbody tr.mark {
+  background: var(--row-lit);
+}
+.vc-table tfoot :is(th, td) {
+  border-block-end: 0;
+  font-weight: 800;
+  color: var(--gold-ink);
+}
+@include mixins.hover {
+  .vc-table tbody tr:hover {
+    background: var(--glass-tint-faint);
+  }
+}

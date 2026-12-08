@@ -2,26 +2,39 @@
 @use '../../../../styles/scales' as *;
 
 .vc-filters {
+  position: sticky;
+  inset-block-start: 0;
   z-index: $z-5;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: $sp-12;
-  padding-inline: $sp-12;
-  border-radius: $r-16;
-  @include mixins.glass-fill;
+  gap: $sp-12 $sp-20;
+  margin-inline: calc(-1 * var(--vc-x));
+  padding: $sp-14 var(--vc-x);
+  background: var(--canvas-0);
+  box-shadow:
+    0 1px 0 var(--hairline),
+    0 12px 24px -18px var(--canvas-0);
 }
 .vc-place {
   position: relative;
   display: flex;
   align-items: center;
   gap: $sp-2;
-  padding-inline-end: $sp-10;
-  border-inline-end: 1px solid var(--hairline);
+  min-inline-size: 0;
+}
+.vc-fls {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $sp-10 $sp-18;
 }
 .vc-pin {
   flex: none;
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 26px;
+  block-size: 26px;
   margin-inline-end: $sp-6;
   fill: none;
   stroke: var(--gold);
@@ -40,13 +53,17 @@
   white-space: nowrap;
 }
 .vc-crumb.on {
+  block-size: 44px;
+  padding-inline: $sp-16;
   background: color-mix(in srgb, var(--gold) 16%, transparent);
-  color: var(--gold-ink);
-  font-weight: 700;
+  color: var(--ink);
+  font: 700 #{$fs-22}/ 1 var(--font-sans);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 .vc-crumb.add {
-  border: 1px dashed var(--hairline);
+  margin-inline-start: $sp-8;
+  border: 1px dashed color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--gold-ink);
 }
 .vc-crumb-sep {
   display: inline-block;
@@ -175,34 +192,33 @@
   gap: $sp-2;
   padding: $sp-3;
   border-radius: var(--radius-pill);
-  background: var(--glass-tint-faint);
-  border: 1px solid var(--glass-stroke);
+  @include mixins.glass-fill;
 }
 .vc-seg button {
   @include mixins.hit;
-  block-size: 30px;
-  padding-inline: $sp-12;
+  block-size: 34px;
+  padding-inline: $sp-14;
   border-radius: var(--radius-pill);
   font-size: $fs-14;
+  font-weight: 600;
   color: var(--ink-muted);
   white-space: nowrap;
+  transition:
+    background-color var(--dur-ui) var(--ease-std),
+    color var(--dur-ui) var(--ease-std);
 }
 .vc-seg button[aria-pressed='true'] {
-  background: var(--gold);
-  color: var(--on-gold);
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--ink);
   font-weight: 700;
-}
-.vc-seg.sm button {
-  block-size: 26px;
-  padding-inline: $sp-10;
-  font-size: $fs-13;
 }
 
 .vc-chip {
   display: inline-flex;
   align-items: center;
   gap: $sp-6;
-  block-size: 34px;
+  block-size: 40px;
   padding-inline: $sp-12;
   border-radius: var(--radius-pill);
   font-size: $fs-14;
@@ -242,8 +258,12 @@ button.vc-chip {
 }
 .vc-reset {
   @include mixins.hit;
-  margin-inline-start: auto;
+  block-size: 40px;
+  padding-inline: $sp-16;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
   font-size: $fs-14;
+  font-weight: 600;
   color: var(--ink-muted);
   white-space: nowrap;
 }

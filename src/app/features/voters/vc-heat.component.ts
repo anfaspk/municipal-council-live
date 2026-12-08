@@ -8,11 +8,13 @@ import {
 } from '@angular/core';
 import { digits, hourStr, name } from '../../domain/format';
 import { VtHeatRow, VtRange } from '../../domain/voters/voters-view';
+import { VcTPipe } from './vc-t.pipe';
 import { vc } from './voters-strings';
 import { colorOf, shareOf } from './voters.model';
 
 @Component({
   selector: 'div[vcHeat]',
+  imports: [VcTPipe],
   host: { class: 'vc-hm', '[style.--n]': 'hours().length' },
   template: `<div class="vc-hm-r head" aria-hidden="true">
       <span class="vc-hm-n"></span>
@@ -21,6 +23,7 @@ import { colorOf, shareOf } from './voters.model';
           <span class="vc-hm-h">{{ h }}</span>
         }
       </span>
+      <span class="vc-hm-pk">{{ 'vcPeak' | vcT }}</span>
     </div>
     @for (r of view(); track r.id) {
       <div class="vc-hm-r" [class.dim]="lit() !== null && lit() !== r.id">
@@ -42,6 +45,7 @@ import { colorOf, shareOf } from './voters.model';
             >
           }
         </span>
+        <span class="vc-hm-pk" [style.--c]="r.color">{{ r.peak }}</span>
       </div>
     }`,
   encapsulation: ViewEncapsulation.None,
@@ -62,6 +66,7 @@ export class VcHeatComponent {
         id: row.type.id,
         name: n,
         color: colorOf(row.type.id),
+        peak: row.top < 0 ? '—' : hourStr(row.cells[row.top]!.h),
         cells: row.cells.map((c, i) => {
           const share = shareOf(c.n, row.sum);
           return {

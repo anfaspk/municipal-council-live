@@ -1,0 +1,200 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-root {
+  @include mixins.form(flow) {
+    position: fixed;
+    --vc-bar: 64px;
+    --vc-x: max(#{$sp-16}, var(--safe-left), var(--safe-right));
+  }
+}
+.vc-top {
+  @include mixins.form(flow) {
+    gap: $sp-10;
+    padding-block-start: var(--safe-top);
+    block-size: calc(var(--vc-bar) + var(--safe-top));
+  }
+}
+.vc-logo,
+.vc-sep {
+  @include mixins.form(flow) {
+    display: none;
+  }
+}
+.vc-ttl {
+  @include mixins.form(flow) {
+    padding-inline-start: 0;
+    border: 0;
+  }
+}
+.vc-ttl h1 {
+  @include mixins.form(flow) {
+    font-size: $fs-18;
+    @include mixins.ellipsis;
+  }
+}
+.vc-ttl span,
+.vc-live {
+  @include mixins.tier(xs) {
+    display: none;
+  }
+}
+.vc-top .mj-btn {
+  @include mixins.form(flow) {
+    block-size: 40px;
+  }
+}
+.vc-page {
+  @include mixins.form(flow) {
+    gap: $sp-14;
+    padding-block-end: calc(#{$sp-24} + var(--safe-bottom));
+  }
+}
+.vc-filters {
+  @include mixins.form(flow) {
+    position: static;
+    padding-block: $sp-12;
+  }
+}
+.vc-fls {
+  @include mixins.form(flow) {
+    justify-content: flex-start;
+  }
+}
+.vc-place {
+  @include mixins.form(flow) {
+    flex-wrap: wrap;
+  }
+}
+.vc-crumb.on {
+  @include mixins.form(flow) {
+    font-size: $fs-18;
+  }
+}
+.vc-pop {
+  @include mixins.form(flow) {
+    inline-size: min(360px, calc(100vw - 2 * var(--vc-x)));
+  }
+}
+.vc-kpis {
+  @include mixins.form(flow) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $sp-12;
+  }
+}
+.vc-met.main {
+  @include mixins.form(flow) {
+    grid-column: 1 / -1;
+  }
+}
+.vc-met-v {
+  @include mixins.form(flow) {
+    font-size: $fs-28;
+  }
+}
+.vc-met.main .vc-met-v {
+  @include mixins.form(flow) {
+    font-size: $fs-38;
+  }
+}
+.vc-met-t {
+  @include mixins.form(flow) {
+    font-size: $fs-17;
+  }
+}
+.vc-grid {
+  @include mixins.form(flow) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp-14;
+  }
+}
+.vc-grid > .vc-card {
+  @include mixins.form(flow) {
+    grid-column: auto;
+    block-size: auto;
+    min-block-size: 360px;
+    padding: $sp-14;
+  }
+}
+.vc-ch {
+  @include mixins.tier(xs) {
+    flex-direction: column;
+  }
+}
+.vc-ch-end {
+  @include mixins.tier(xs) {
+    justify-content: flex-start;
+  }
+}
+.vc-cat-b {
+  @include mixins.tier(xs) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
+.vc-ring {
+  @include mixins.tier(xs) {
+    inline-size: 190px;
+    block-size: 190px;
+  }
+}
+.vc-bars {
+  @include mixins.tier(xs) {
+    inline-size: 100%;
+  }
+}
+.vc-cplot {
+  @include mixins.form(flow) {
+    flex: 1 0 300px;
+  }
+}
+.vc-hrs-b {
+  @include mixins.form(flow) {
+    flex: 1 0 320px;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+}
+.vc-plot {
+  @include mixins.tier(xs) {
+    min-inline-size: 760px;
+  }
+}
+.vc-hint {
+  @include mixins.form(flow) {
+    margin-inline-start: 0;
+  }
+}
+.vc-tscroll {
+  @include mixins.form(flow) {
+    flex: none;
+    max-block-size: 520px;
+  }
+}
+.vc-heat {
+  @include mixins.form(flow) {
+    overflow: auto hidden;
+  }
+}
+.vc-hm {
+  @include mixins.tier(xs) {
+    min-inline-size: 760px;
+  }
+}
+.vc-hm-r {
+  @include mixins.form(flow) {
+    grid-template-columns: 150px minmax(0, 1fr) 60px;
+  }
+}
+.vc-skel {
+  @include mixins.form(flow) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 130px) 320px 320px 320px;
+  }
+}
+.vc-skel :is(.a, .b, .c) {
+  @include mixins.form(flow) {
+    grid-column: 1 / -1;
+  }
+}

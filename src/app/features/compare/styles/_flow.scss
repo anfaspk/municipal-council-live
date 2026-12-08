@@ -46,8 +46,6 @@
 }
 .cmp-page {
   @include mixins.form(flow) {
-    overflow: hidden auto;
-    overscroll-behavior: contain;
     padding-block-end: calc(#{$sp-24} + var(--safe-bottom));
   }
 }
@@ -111,25 +109,49 @@
 }
 .cmp-grid {
   @include mixins.form(flow) {
-    flex: none;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
+    gap: $sp-14;
   }
 }
-.cmp-grid > :is(.cmp-card, .cmp-stack) {
+.cmp-grid > .cmp-card {
   @include mixins.form(flow) {
     grid-column: auto;
     grid-row: auto;
+    block-size: auto;
+    min-block-size: 420px;
   }
 }
-.cmp-grid {
-  @include mixins.tier(md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.cmp-bar {
+  @include mixins.form(flow) {
+    position: static;
+    padding-block: $sp-12;
   }
 }
-.cmp-grid > :is(.cmp-c-hours, .cmp-c-units) {
-  @include mixins.tier(md) {
-    grid-column: 1 / -1;
+.cmp-ukpis {
+  @include mixins.tier(xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cmp-ucards {
+  @include mixins.form(flow) {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+.cmp-hscroll {
+  @include mixins.form(flow) {
+    flex: 1 0 300px;
+  }
+}
+.cmp-hscroll {
+  @include mixins.tier(xs) {
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+}
+.cmp-hscroll > .cmp-plot {
+  @include mixins.tier(xs) {
+    min-inline-size: 1200px;
   }
 }
 .cmp-plot {
@@ -150,7 +172,6 @@
 }
 .cmp-skel {
   @include mixins.form(flow) {
-    flex: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 170px 170px 260px 320px;
   }

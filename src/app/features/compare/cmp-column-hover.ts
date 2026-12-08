@@ -12,11 +12,10 @@ export class ColumnHover {
   leave(e: PointerEvent): void {
     if (e.pointerType === 'mouse') this.at.set(null);
   }
-  /* `y`: the groups are rows (↓ next, ↑ previous). */
-  key(e: KeyboardEvent, n: number, axis: 'x' | 'y' = 'x'): void {
+  key(e: KeyboardEvent, n: number, axis: 'x' | 'y' | 'ltr' = 'x'): void {
     const i = this.at(),
-      next = axis === 'y' ? 'ArrowDown' : forwardArrow(),
-      prev = axis === 'y' ? 'ArrowUp' : backArrow();
+      next = axis === 'y' ? 'ArrowDown' : axis === 'ltr' ? 'ArrowRight' : forwardArrow(),
+      prev = axis === 'y' ? 'ArrowUp' : axis === 'ltr' ? 'ArrowLeft' : backArrow();
     const to =
       e.key === next
         ? Math.min(n - 1, (i ?? -1) + 1)

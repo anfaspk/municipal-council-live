@@ -6,16 +6,21 @@
       .cmp-table tbody tr,
       .cmp-line,
       .cmp-area,
-      .cmp-cb i,
+      .cmp-3d,
       .cmp-pside i,
-      .cmp-vbar .reg
+      .cmp-met,
+      .cmp-met-bar i,
+      .cmp-ucards li,
+      .cmp-uc-track i
     ),
   .cmp-split i,
   .cmp-skel i {
     animation: none;
   }
 }
-:where([data-fx='lite']) .cmp-root :is(.cmp-el-card, .cmp-card, .cmp-table tbody tr) {
+:where([data-fx='lite'])
+  .cmp-root
+  :is(.cmp-el-card, .cmp-card, .cmp-met, .cmp-ucards li, .cmp-table tbody tr) {
   animation: none;
 }
 :where([data-fx='lite']) .cmp-glow {

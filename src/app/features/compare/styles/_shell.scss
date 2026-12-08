@@ -20,12 +20,16 @@
   --cmp-e2: var(--c-teal-400);
   --cmp-e3: var(--c-sky-300);
   --cmp-e4: var(--c-gold-300);
+  --cmp-reg: var(--c-steel-300);
+  --cmp-vot: var(--c-emerald-400);
 }
 :where([data-theme='daylight']) .cmp-root {
   --cmp-e1: var(--c-violet-600);
   --cmp-e2: var(--c-teal-700);
   --cmp-e3: var(--c-sky-600);
   --cmp-e4: var(--c-gold-700);
+  --cmp-reg: var(--c-steel-500);
+  --cmp-vot: var(--c-emerald-700);
 }
 .cmp-root.on {
   display: flex;
@@ -155,17 +159,32 @@
   min-block-size: 0;
   display: flex;
   flex-direction: column;
-  gap: $sp-12;
-  padding-block: $sp-12 $sp-16;
+  gap: $sp-20;
+  padding-block: 0 $sp-40;
   padding-inline: var(--cmp-x);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block-start: 96px;
+}
+.cmp-page > * {
+  flex: none;
 }
 
 .cmp-bar {
-  flex: none;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: $z-5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: $sp-12 $sp-16;
+  margin-inline: calc(-1 * var(--cmp-x));
+  padding: $sp-14 var(--cmp-x);
+  background: color-mix(in srgb, var(--canvas-0) 94%, transparent);
+  box-shadow:
+    0 1px 0 var(--hairline),
+    0 12px 24px -18px var(--canvas-0);
 }
 .cmp-crumbs {
   display: flex;
@@ -242,6 +261,13 @@
     opacity var(--dur-ui) var(--ease-std),
     background-color var(--dur-ui) var(--ease-std);
 }
+.cmp-el-t {
+  padding: $sp-3 $sp-8;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+  font: 700 #{$fs-14}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
 .cmp-el i {
   inline-size: 10px;
   block-size: 10px;
@@ -289,7 +315,8 @@
 }
 
 .cmp-msg {
-  flex: 1;
+  flex: 1 0 auto;
+  min-block-size: 480px;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -301,10 +328,9 @@
   margin: 0;
 }
 .cmp-skel {
-  flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: 190px 1fr 1fr;
+  grid-template-rows: 190px 280px 420px;
   gap: $sp-16;
   min-block-size: 0;
 }

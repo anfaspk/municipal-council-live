@@ -85,100 +85,102 @@
     </div>
   }
 </div>
-<span class="vc-fl" role="group" [attr.aria-label]="'vcSex' | vcT">
-  <em aria-hidden="true">{{ 'vcSex' | vcT }}</em>
-  <span class="vc-seg">
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().sex === 'all'"
-      (click)="set.emit({ sex: 'all' })"
-    >
-      {{ 'vcAll' | vcT }}
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().sex === 'm'"
-      (click)="set.emit({ sex: 'm' })"
-    >
-      {{ 'vcMen' | vcT }}
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().sex === 'f'"
-      (click)="set.emit({ sex: 'f' })"
-    >
-      {{ 'vcWomen' | vcT }}
-    </button>
+<div class="vc-fls">
+  <span class="vc-fl" role="group" [attr.aria-label]="'vcSex' | vcT">
+    <em aria-hidden="true">{{ 'vcSex' | vcT }}</em>
+    <span class="vc-seg">
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().sex === 'all'"
+        (click)="set.emit({ sex: 'all' })"
+      >
+        {{ 'vcAll' | vcT }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().sex === 'm'"
+        (click)="set.emit({ sex: 'm' })"
+      >
+        {{ 'vcMen' | vcT }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().sex === 'f'"
+        (click)="set.emit({ sex: 'f' })"
+      >
+        {{ 'vcWomen' | vcT }}
+      </button>
+    </span>
   </span>
-</span>
-<span class="vc-fl" role="group" [attr.aria-label]="'vcBy' | vcT">
-  <em aria-hidden="true">{{ 'vcBy' | vcT }}</em>
-  <span class="vc-seg">
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().by === 'work'"
-      (click)="set.emit({ by: 'work' })"
-    >
-      {{ 'vcWork' | vcT }}
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().by === 'edu'"
-      (click)="set.emit({ by: 'edu' })"
-    >
-      {{ 'vcEdu' | vcT }}
-    </button>
+  <span class="vc-fl" role="group" [attr.aria-label]="'vcBy' | vcT">
+    <em aria-hidden="true">{{ 'vcBy' | vcT }}</em>
+    <span class="vc-seg">
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().by === 'work'"
+        (click)="set.emit({ by: 'work' })"
+      >
+        {{ 'vcWork' | vcT }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().by === 'edu'"
+        (click)="set.emit({ by: 'edu' })"
+      >
+        {{ 'vcEdu' | vcT }}
+      </button>
+    </span>
   </span>
-</span>
-<span class="vc-fl" role="group" [attr.aria-label]="'vcShow' | vcT">
-  <em aria-hidden="true">{{ 'vcShow' | vcT }}</em>
-  <span class="vc-seg">
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().show === 'count'"
-      (click)="set.emit({ show: 'count' })"
-    >
-      {{ 'vcCount' | vcT }}
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().show === 'pct'"
-      (click)="set.emit({ show: 'pct' })"
-    >
-      {{ 'vcShare' | vcT }}
-    </button>
+  <span class="vc-fl" role="group" [attr.aria-label]="'vcShow' | vcT">
+    <em aria-hidden="true">{{ 'vcShow' | vcT }}</em>
+    <span class="vc-seg">
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().show === 'count'"
+        (click)="set.emit({ show: 'count' })"
+      >
+        {{ 'vcCount' | vcT }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().show === 'pct'"
+        (click)="set.emit({ show: 'pct' })"
+      >
+        {{ 'vcShare' | vcT }}
+      </button>
+    </span>
   </span>
-</span>
-<span class="vc-fl" role="group" [attr.aria-label]="'vcSort' | vcT">
-  <em aria-hidden="true">{{ 'vcSort' | vcT }}</em>
-  <span class="vc-seg">
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().sort === 'api'"
-      (click)="set.emit({ sort: 'api' })"
-    >
-      {{ 'vcSortApi' | vcT }}
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="filters().sort === 'most'"
-      (click)="set.emit({ sort: 'most' })"
-    >
-      {{ 'vcSortMost' | vcT }}
-    </button>
+  <span class="vc-fl" role="group" [attr.aria-label]="'vcSort' | vcT">
+    <em aria-hidden="true">{{ 'vcSort' | vcT }}</em>
+    <span class="vc-seg">
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().sort === 'api'"
+        (click)="set.emit({ sort: 'api' })"
+      >
+        {{ 'vcSortApi' | vcT }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="filters().sort === 'most'"
+        (click)="set.emit({ sort: 'most' })"
+      >
+        {{ 'vcSortMost' | vcT }}
+      </button>
+    </span>
   </span>
-</span>
-@if (range()) {
-  <button
-    type="button"
-    class="vc-chip on"
-    [title]="'vcHoursClear' | vcT"
-    [attr.aria-label]="('vcHoursClear' | vcT) + ' ' + hoursText()"
-    (click)="set.emit({ hours: null })"
-  >
-    <i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}<svg [mjIcon]="'close'"></svg>
-  </button>
-} @else {
-  <span class="vc-chip"><i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}</span>
-}
-<button type="button" class="vc-reset" (click)="resetAll.emit()">{{ 'vcReset' | vcT }}</button>
+  @if (range()) {
+    <button
+      type="button"
+      class="vc-chip on"
+      [title]="'vcHoursClear' | vcT"
+      [attr.aria-label]="('vcHoursClear' | vcT) + ' ' + hoursText()"
+      (click)="set.emit({ hours: null })"
+    >
+      <i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}<svg [mjIcon]="'close'"></svg>
+    </button>
+  } @else {
+    <span class="vc-chip"><i class="vc-clock" aria-hidden="true"></i>{{ hoursText() }}</span>
+  }
+  <button type="button" class="vc-reset" (click)="resetAll.emit()">{{ 'vcReset' | vcT }}</button>
+</div>

@@ -41,7 +41,7 @@ import { HeaderComponent } from './header/header.component';
 import { HeroComponent } from './hero/hero.component';
 import { InterimCountComponent } from './interim/interim-count.component';
 import { InterimCueComponent } from './interim/interim-cue.component';
-import { cueFetchIn } from './interim/interim-cue.model';
+import { cueWait } from './interim/interim-cue.model';
 import { InsightsComponent } from './insights/insights.component';
 import { KpisComponent } from './kpis/kpis.component';
 import { MapFocusComponent } from './map/map-focus.component';
@@ -123,9 +123,7 @@ export class CommandCenterComponent implements AfterViewInit {
     inject(RemoteNav).zone({ root: this.frame, on: () => this.screen.is('dashboard') });
     inject(TickerStore);
     effect((onCleanup) => {
-      const c = this.clock,
-        voting = c.phase() === 'live' && !c.closed() && !c.counting(),
-        wait = voting ? cueFetchIn(c.interimFrom(), c.interimTo(), c.now()) : null;
+      const wait = cueWait(this.clock);
       if (wait === null || this.cueNear()) return;
       const timer = setTimeout(() => this.cueNear.set(true), wait);
       onCleanup(() => clearTimeout(timer));

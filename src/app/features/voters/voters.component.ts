@@ -23,8 +23,8 @@ import { parseVotersQuery, votersQuery } from '../../domain/voters/voters-url';
 import {
   axisOf,
   heatRows,
-  hourCols,
   kpisOf,
+  profileOf,
   rangeOn,
   typesView,
   VT_DEFAULTS,
@@ -38,13 +38,13 @@ import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand'
 import { trapTab } from '../../shared/ui/focus-trap';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
-import { VcBarsComponent } from './vc-bars.component';
+import { VcCatComponent } from './vc-cat.component';
 import { VcFiltersComponent, VcPlace } from './vc-filters.component';
 import { VcHeatComponent } from './vc-heat.component';
-import { VcHoursComponent } from './vc-hours.component';
+import { VcHrsComponent } from './vc-hrs.component';
 import { VcKpisComponent } from './vc-kpis.component';
-import { VcRingComponent } from './vc-ring.component';
-import { VcSplitComponent } from './vc-split.component';
+import { VcProfileComponent } from './vc-profile.component';
+import { VcSexComponent } from './vc-sex.component';
 import { VcTPipe } from './vc-t.pipe';
 import { vc } from './voters-strings';
 
@@ -58,10 +58,10 @@ const OMAN: VcPlace = { gov: null, wil: null, vil: null };
     VcTPipe,
     VcFiltersComponent,
     VcKpisComponent,
-    VcRingComponent,
-    VcBarsComponent,
-    VcSplitComponent,
-    VcHoursComponent,
+    VcCatComponent,
+    VcSexComponent,
+    VcProfileComponent,
+    VcHrsComponent,
     VcHeatComponent,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'voters' }],
@@ -115,17 +115,15 @@ export class VotersComponent {
     const d = this.data();
     return d ? kpisOf(d, this.f().sex, this.range()) : null;
   });
-  protected readonly cols = computed(() => {
-    const d = this.data(),
-      f = this.f();
-    return d ? hourCols(d, f.by, f.sex, f.cum) : [];
+  protected readonly profile = computed(() => {
+    const d = this.data();
+    return d ? profileOf(d, this.f().by, this.range()) : null;
   });
   protected readonly heat = computed(() => {
     const d = this.data(),
       f = this.f();
     return d ? heatRows(d, f.by, f.sex) : [];
   });
-  protected readonly detTypes = computed(() => this.data()?.[this.f().by] ?? []);
   protected readonly empty = computed(() => this.data()?.total.t === 0);
   protected readonly startsAt = computed(() => {
     const s = this.clock.votingStart();

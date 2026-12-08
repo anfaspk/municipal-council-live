@@ -1,0 +1,190 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.cmp-sec {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+}
+.cmp-sec-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-8 $sp-18;
+}
+.cmp-sec-h h3 {
+  margin: 0;
+  margin-inline-end: $sp-6;
+  font: 700 #{$fs-20}/ 1.2 var(--font-sans);
+}
+.cmp-sec-key {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  font: 600 #{$fs-14}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+}
+.cmp-sec-key i {
+  inline-size: 14px;
+  block-size: 10px;
+  border-radius: $r-3;
+}
+.cmp-sec-key.v i {
+  background: linear-gradient(var(--to-end), var(--cmp-e1), var(--cmp-e2), var(--cmp-e3));
+}
+.cmp-sec-key.n i {
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--ink-muted) 38%, transparent) 0 2px,
+    color-mix(in srgb, var(--ink-muted) 12%, transparent) 2px 5px
+  );
+}
+
+.cmp-mets {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $sp-20;
+}
+.cmp-met {
+  --m: var(--cmp-reg);
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  min-inline-size: 0;
+  padding: $sp-18 $sp-20 $sp-16;
+  overflow: hidden;
+  animation: cmp-rise $t-700 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-80} + #{$t-150});
+}
+.cmp-met[data-k='voted'] {
+  --m: var(--cmp-vot);
+}
+.cmp-met[data-k='not'] {
+  --m: var(--ink-muted);
+}
+.cmp-met[data-k='turnout'] {
+  --m: var(--gold);
+}
+.cmp-met > * {
+  position: relative;
+  z-index: $z-3;
+}
+.cmp-met::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 3px;
+  background: linear-gradient(
+    var(--to-end),
+    var(--m),
+    color-mix(in srgb, var(--m) 20%, transparent)
+  );
+}
+.cmp-met-h {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  padding-block-end: $sp-14;
+  border-block-end: 1px solid var(--hairline);
+}
+.cmp-met-h h3 {
+  margin: 0;
+  font: 700 #{$fs-18}/ 1.2 var(--font-sans);
+}
+.cmp-met-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: $r-12;
+  background: color-mix(in srgb, var(--m) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 35%, transparent);
+  color: var(--m);
+}
+.cmp-met-ic svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.cmp-met-rows {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-met-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-8 $sp-10;
+}
+.cmp-met-el {
+  justify-self: start;
+  padding: $sp-4 $sp-10;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);
+  font: 700 #{$fs-13}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cmp-met-v {
+  justify-self: end;
+  font: 700 #{$fs-20}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.cmp-met-row.last .cmp-met-v {
+  font-size: $fs-26;
+  color: var(--gold-ink);
+}
+.cmp-met-bar {
+  grid-column: 1 / -1;
+  display: block;
+  block-size: 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+.cmp-met-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--c) 55%, transparent),
+    var(--c)
+  );
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 40%, transparent);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  animation: cmp-grow-x $t-1000 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-80} + #{$t-400});
+}
+.cmp-met-note {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font: 500 #{$fs-12}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.cmp-mets {
+  @include mixins.tier(lg) {
+    gap: $sp-12;
+  }
+  @include mixins.tall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include mixins.form(flow) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $sp-12;
+  }
+}
+.cmp-mets {
+  @include mixins.tier(xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

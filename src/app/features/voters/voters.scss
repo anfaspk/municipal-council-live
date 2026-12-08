@@ -6,8 +6,12 @@
   @include meta.load-css('styles/shell');
   @include meta.load-css('styles/filters');
   @include meta.load-css('styles/kpis');
+  @include meta.load-css('styles/cards');
   @include meta.load-css('styles/charts');
+  @include meta.load-css('styles/columns');
   @include meta.load-css('styles/hours');
+  @include meta.load-css('styles/flow');
+  @include meta.load-css('styles/fit');
 }
 @layer states {
   @include meta.load-css('styles/states');

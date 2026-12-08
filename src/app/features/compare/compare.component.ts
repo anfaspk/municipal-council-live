@@ -15,7 +15,14 @@ import {
 import { Fullscreen } from '../../core/screen/fullscreen';
 import { ScreenState } from '../../core/screen/screen.state';
 import { CmpPlace, CompareStore } from '../../data/compare.store';
-import { CmpCode, CmpElection, sortRows, UnitSort, unitRows } from '../../domain/compare/compare';
+import {
+  CmpCode,
+  CmpElection,
+  sortRows,
+  turnoutOf,
+  UnitSort,
+  unitRows,
+} from '../../domain/compare/compare';
 import { name, pct, pctNum } from '../../domain/format';
 import { regionName, REGIONS, regionWils, WILAYAT } from '../../domain/places/places';
 import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
@@ -28,6 +35,7 @@ import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 import { CmpAgesComponent } from './cmp-ages.component';
 import { CmpCardsComponent } from './cmp-cards.component';
 import { CmpGenderComponent } from './cmp-gender.component';
+import { CmpMetricsComponent } from './cmp-metrics.component';
 import { CmpHoursComponent } from './cmp-hours.component';
 import { CmpPyramidComponent } from './cmp-pyramid.component';
 import { CmpTPipe } from './cmp-t.pipe';
@@ -45,6 +53,7 @@ const OMAN: CmpPlace = { scope: 'overall', id: 0 };
     LangSwitchComponent,
     CmpTPipe,
     CmpCardsComponent,
+    CmpMetricsComponent,
     CmpHoursComponent,
     CmpGenderComponent,
     CmpAgesComponent,
@@ -80,7 +89,7 @@ export class CompareComponent {
   protected readonly isOpen = signal(false);
   protected readonly place = signal<CmpPlace>(OMAN);
   protected readonly hidden = signal<ReadonlySet<CmpCode>>(new Set());
-  protected readonly mode = signal<HoursMode>('cum');
+  protected readonly mode = signal<HoursMode>('hour');
   protected readonly sort = signal<UnitSort>('order');
   protected readonly say = signal('');
 
@@ -121,6 +130,10 @@ export class CompareComponent {
   });
   protected elLabel(e: CmpElection): string {
     return labelOf(e);
+  }
+  protected chipTurnout(e: CmpElection): string {
+    const t = turnoutOf(e);
+    return t === null ? '—' : pct(t);
   }
   protected readonly bestText = computed(() => {
     const b = this.head()?.best;

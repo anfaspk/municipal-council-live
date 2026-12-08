@@ -295,12 +295,15 @@ export interface AgeGroup {
     k: number;
   }[];
 }
-export function ageGroups(els: readonly CmpElection[]): {
+export function ageGroups(
+  els: readonly CmpElection[],
+  who: 't' | 'm' | 'f' = 't',
+): {
   groups: AgeGroup[];
   max: number;
   ticks: ColTick[];
 } {
-  const parts = els.map((e) => AGE_BANDS.map((_, i) => agePart(e, i)));
+  const parts = els.map((e) => AGE_BANDS.map((_, i) => agePart(e, i, who)));
   const { max, ticks } = colAxis(
     Math.max(0, ...parts.flat().filter((v): v is number => v !== null)),
   );

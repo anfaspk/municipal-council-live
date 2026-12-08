@@ -7,13 +7,6 @@
     --cmp-x: #{$sp-24};
   }
 }
-.cmp-page {
-  @include mixins.tall {
-    overflow: hidden auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-  }
-}
 .cmp-el-card {
   @include mixins.tier(lg) {
     padding-inline: $sp-16;
@@ -25,57 +18,41 @@
     gap: $sp-8;
   }
 }
-.cmp-grid {
-  @include mixins.tall {
-    flex: 1 0 auto;
-    grid-template-rows: minmax(290px, 1fr) minmax(310px, 1fr) auto;
-  }
-}
-.cmp-c-hours {
+.cmp-c-vol {
   @include mixins.tall {
     grid-column: 1 / -1;
-  }
-  @include mixins.ultra {
-    grid-area: 1 / 1 / span 2 / span 5;
   }
 }
 .cmp-c-gender {
   @include mixins.tall {
-    grid-column: 1 / span 5;
+    grid-column: 1 / -1;
   }
+}
+.cmp-grid.solo .cmp-c-ages,
+.cmp-c-pyr {
+  @include mixins.tall {
+    grid-column: 1 / -1;
+  }
+}
+.cmp-c-hours {
   @include mixins.ultra {
-    grid-area: 1 / 6 / auto / span 3;
+    grid-column: 1 / span 7;
+    block-size: 640px;
+  }
+}
+.cmp-c-vol {
+  @include mixins.ultra {
+    grid-column: 8 / -1;
+  }
+}
+.cmp-c-gender {
+  @include mixins.ultra {
+    grid-column: 1 / span 5;
   }
 }
 .cmp-c-ages {
-  @include mixins.tall {
+  @include mixins.ultra {
     grid-column: 6 / -1;
-  }
-  @include mixins.ultra {
-    grid-area: 2 / 6 / auto / span 3;
-  }
-}
-.cmp-c-units {
-  @include mixins.tall {
-    grid-area: 3 / 1 / auto / -1;
-  }
-  @include mixins.ultra {
-    grid-column: 9 / -1;
-  }
-}
-.cmp-stack {
-  @include mixins.tall {
-    flex-direction: row;
-    min-block-size: 420px;
-  }
-}
-.cmp-stack > .cmp-card {
-  @include mixins.tall {
-    flex: 1;
-  }
-}
-.cmp-vol li {
-  @include mixins.tier(lg) {
-    grid-template-columns: 108px minmax(0, 1fr);
+    block-size: 640px;
   }
 }

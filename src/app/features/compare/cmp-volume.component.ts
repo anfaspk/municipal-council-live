@@ -7,52 +7,71 @@ import {
 } from '@angular/core';
 import { CmpElection, turnoutOf } from '../../domain/compare/compare';
 import { fmt, pct } from '../../domain/format';
+import { IconComponent } from '../../shared/ui/icon.component';
+import { CmpColsComponent } from './cmp-cols.component';
 import { CmpTPipe } from './cmp-t.pipe';
+import { cmp } from './compare-strings';
+import { volumeColumns } from './compare-panels.model';
 import { colorOf, labelOf } from './compare.model';
 
 @Component({
   selector: 'section[cmpVolume]',
-  imports: [CmpTPipe],
+  imports: [CmpTPipe, IconComponent, CmpColsComponent],
   template: `<header class="cmp-ch">
-      <div>
-        <h3 class="mj-micro gold">{{ 'cmpRegistered' | cmpT }} · {{ 'cmpVoted' | cmpT }}</h3>
-        <p class="mj-panel-title">{{ 'cmpWilNote' | cmpT }}</p>
+      <div class="cmp-cht">
+        <span class="cmp-ic" aria-hidden="true"><svg [mjIcon]="'people'"></svg></span>
+        <div>
+          <h3 class="mj-micro gold">{{ 'cmpVolT' | cmpT }}</h3>
+          <p class="mj-panel-title">{{ 'cmpVolS' | cmpT }}</p>
+        </div>
       </div>
     </header>
-    <ol class="cmp-vol">
-      @for (r of rows(); track r.code; let i = $index) {
-        <li [style.--c]="r.color" [style.--i]="i">
-          <span class="cmp-gy"><i></i>{{ r.label }}</span>
-          <div class="cmp-vbar" role="img" [attr.aria-label]="r.say">
-            <span class="reg" [style.--k]="r.regK"><i class="vot" [style.--k]="r.votK"></i></span>
-          </div>
-          <span class="cmp-vfig"><b>{{ r.votes }}</b> / {{ r.reg }}</span>
-          <span class="cmp-vt">{{ r.turnout }}</span>
-        </li>
-      }
-    </ol>`,
+    <div class="cmp-legend cmp-legend-sq">
+      <span class="reg"><i></i>{{ 'cmpRegistered' | cmpT }}</span>
+      <span class="vot"><i></i>{{ 'cmpVotesCast' | cmpT }}</span>
+    </div>
+    <div cmpCols [chart]="chart()" [aria]="aria"></div>
+    <div class="cmp-tscroll cmp-mini" tabindex="0" role="region" [attr.aria-label]="'cmpVolT' | cmpT">
+      <table class="cmp-table">
+        <caption class="mj-sr">{{ 'cmpVolT' | cmpT }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'cmpTermCol' | cmpT }}</th>
+            <th scope="col" class="num">{{ 'cmpRegistered' | cmpT }}</th>
+            <th scope="col" class="num">{{ 'cmpVoted' | cmpT }}</th>
+            <th scope="col" class="num">{{ 'cmpTurnout' | cmpT }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows(); track r.code; let i = $index) {
+            <tr [style.--i]="i" [style.--c]="r.color">
+              <th scope="row" class="cmp-dth"><i class="cmp-dot-s"></i>{{ r.label }}</th>
+              <td class="num">{{ r.reg }}</td>
+              <td class="num">{{ r.votes }}</td>
+              <td class="num strong">{{ r.turnout }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CmpVolumeComponent {
   readonly els = input.required<readonly CmpElection[]>();
-  protected readonly rows = computed(() => {
-    const els = this.els(),
-      top = Math.max(1, ...els.map((e) => e.reg.t));
-    return els.map((e) => {
+  protected readonly aria = cmp('cmpVolAria');
+  protected readonly chart = computed(() => volumeColumns(this.els()));
+  protected readonly rows = computed(() =>
+    this.els().map((e) => {
       const t = turnoutOf(e);
       return {
         code: e.code,
         color: colorOf(e.code),
-        year: e.year,
         label: labelOf(e),
-        regK: e.reg.t / top,
-        votK: e.has && e.reg.t ? Math.min(1, e.v.t / e.reg.t) : 0,
-        votes: e.has ? fmt(e.v.t) : '—',
         reg: fmt(e.reg.t),
+        votes: e.has ? fmt(e.v.t) : '—',
         turnout: t === null ? '—' : pct(t),
-        say: (e.has ? fmt(e.v.t) : '—') + ' / ' + fmt(e.reg.t),
       };
-    });
-  });
+    }),
+  );
 }

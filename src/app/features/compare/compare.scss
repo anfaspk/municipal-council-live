@@ -6,10 +6,13 @@
   @include meta.load-css('styles/shell');
   @include meta.load-css('styles/cards');
   @include meta.load-css('styles/charts');
+  @include meta.load-css('styles/panels');
+  @include meta.load-css('styles/metrics');
   @include meta.load-css('styles/bars');
   @include meta.load-css('styles/columns');
   @include meta.load-css('styles/pyramid');
   @include meta.load-css('styles/units');
+  @include meta.load-css('styles/ucards');
   @include meta.load-css('styles/flow');
   @include meta.load-css('styles/fit');
 }

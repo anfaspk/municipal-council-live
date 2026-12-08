@@ -36,6 +36,8 @@ export type { TurnoutEvent, TurnoutEvents } from './turnout-events';
 
 const OMAN_MS = 4 * 60 * 60 * 1000;
 const STALE_POLLS = 3;
+const READY_LEAD = 3000;
+const WARM_MARGIN = 2000;
 
 @Injectable({ providedIn: 'root' })
 export class TurnoutStore {
@@ -91,10 +93,15 @@ export class TurnoutStore {
     every: () => this.every(),
     run: (signal) => this.pull(signal),
     spread: () => {
-      const s = this.clock.votingStart(),
-        every = this.every();
-      return s !== null && this.clock.now() - s < every ? every : 0;
+      const l = this.clock.left();
+      return l !== null && l > READY_LEAD ? l - READY_LEAD : 0;
     },
+  });
+  readonly warm = computed(() => {
+    const l = this.clock.left();
+    return (
+      this.clock.phase() === 'before' && l !== null && l <= this.every() + READY_LEAD + WARM_MARGIN
+    );
   });
   private readonly places = new TurnoutPlaces(this.api, this.events, (wid, d) =>
     this.ownWilayat(wid, d),

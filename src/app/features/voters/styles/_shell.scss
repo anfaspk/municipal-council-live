@@ -4,20 +4,19 @@
 .vc-root {
   @include mixins.cover;
   @include mixins.arabic;
+  --vc-bar: 104px;
+  --vc-x: #{$sp-40};
   z-index: $z-screen;
   display: none;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: 72px 50px 104px minmax(0, 1fr) 318px;
-  gap: $sp-14;
-  padding-block: $sp-18 $sp-22;
-  padding-inline: $sp-28;
+  flex-direction: column;
   overflow: clip;
   color: var(--ink);
   font-size: $fs-15;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
   background:
-    radial-gradient(120% 70% at 50% -10%, var(--canvas-1), var(--canvas-0) 70%), var(--canvas-0);
+    radial-gradient(120% 80% at 50% -10%, var(--canvas-1), transparent 60%), var(--canvas-0);
+  @include mixins.frame;
 }
 .vc-root {
   --vc-1: var(--c-violet-300);
@@ -37,15 +36,10 @@
   --vc-6: var(--c-magenta-700);
 }
 .vc-root.on {
-  display: grid;
+  display: flex;
 }
 .vc-root:focus {
   outline: none;
-}
-.vc-root > * {
-  position: relative;
-  grid-column: 1 / -1;
-  min-inline-size: 0;
 }
 .vc-root button {
   font: inherit;
@@ -55,15 +49,15 @@
   padding: 0;
   cursor: pointer;
 }
-.vc-root :is(h1, h2, h3, p, ol) {
+.vc-root :is(h1, h2, h3, p, ol, ul) {
   margin: 0;
   padding: 0;
 }
-.vc-root ol {
+.vc-root :is(ol, ul) {
   list-style: none;
 }
 
-.vc-root > .vc-sky {
+.vc-sky {
   @include mixins.cover;
   z-index: $z-under;
   overflow: hidden;
@@ -71,32 +65,51 @@
 }
 .vc-glow {
   position: absolute;
-  inline-size: 47%;
+  inline-size: 60%;
   aspect-ratio: 1;
   border-radius: $radius-round;
   filter: blur(120px);
+  opacity: 0.14;
 }
 .vc-glow.a {
-  inset-block-start: -57%;
-  inset-inline-start: 12%;
+  inset-block-start: -30%;
+  inset-inline-start: -12%;
   background: var(--gold);
-  opacity: 0.12;
 }
 .vc-glow.b {
-  inset-block-end: -65%;
-  inset-inline-end: -10%;
+  inset-block-end: -40%;
+  inset-inline-end: -16%;
   background: var(--vc-1);
-  opacity: 0.1;
 }
 
 .vc-top {
+  position: relative;
+  z-index: $z-6;
+  flex: none;
   display: flex;
   align-items: center;
-  gap: $sp-18;
+  gap: $sp-16;
+  block-size: var(--vc-bar);
+  padding-inline: var(--vc-x);
+}
+.vc-top::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 1px;
+  background: linear-gradient(
+    var(--to-start-deg),
+    transparent,
+    color-mix(in srgb, var(--gold) 55%, transparent) 30%,
+    color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%,
+    color-mix(in srgb, var(--gold) 55%, transparent) 70%,
+    transparent
+  );
 }
 .vc-logo {
   display: block;
-  block-size: 52px;
+  block-size: 56px;
   inline-size: auto;
 }
 .vc-logo.day,
@@ -107,28 +120,31 @@
   display: block;
 }
 .vc-sep {
+  flex: none;
   inline-size: 1px;
   block-size: 40px;
-  background: var(--hairline);
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
 }
 .vc-ttl {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
   min-inline-size: 0;
+  padding-inline-start: $sp-20;
+  border-inline-start: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
 }
 .vc-ttl h1 {
-  display: flex;
-  align-items: center;
-  gap: $sp-10;
-  font: 700 #{$fs-30}/ 1.2 var(--font-sans);
+  font: 700 #{$fs-30}/ 1.15 var(--font-sans);
+  background: linear-gradient(180deg, var(--ink), var(--gold-glow) 60%, var(--gold));
+  background-clip: text;
+  color: transparent;
+}
+:where([data-theme='daylight']) .vc-ttl h1 {
+  background: none;
   color: var(--gold-ink);
 }
-.vc-ttl h1 svg {
-  inline-size: 28px;
-  block-size: 28px;
-  color: var(--gold);
-}
 .vc-ttl span {
-  display: block;
-  font-size: $fs-14;
+  font: 500 #{$fs-16}/ 20px var(--font-sans);
   color: var(--ink-muted);
   @include mixins.ellipsis;
 }
@@ -138,18 +154,18 @@
 .vc-live {
   display: inline-flex;
   align-items: center;
-  gap: $sp-8;
-  padding-block: $sp-6;
-  padding-inline: $sp-14;
+  gap: $sp-10;
+  block-size: 44px;
+  padding-inline: $sp-18;
   border-radius: var(--radius-pill);
   @include mixins.glass-fill;
-  font-size: $fs-14;
+  font: 600 #{$fs-15}/ 1 var(--font-sans);
   color: var(--ink-muted);
   white-space: nowrap;
 }
 .vc-live i {
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: 10px;
+  block-size: 10px;
   border-radius: $radius-round;
   background: var(--live);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 25%, transparent);
@@ -159,23 +175,43 @@
   box-shadow: none;
 }
 .vc-top .mj-btn {
-  block-size: 44px;
+  block-size: 48px;
 }
 .vc-btn svg {
   inline-size: 22px;
   block-size: 22px;
 }
 
-.vc-root > :is(.vc-wait, .vc-msg) {
-  grid-row: 3 / -1;
+.vc-page {
+  position: relative;
+  z-index: $z-1;
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-20;
+  padding-block: 0 $sp-40;
+  padding-inline: var(--vc-x);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block-start: 96px;
+}
+.vc-page > * {
+  flex: none;
+}
+
+.vc-wait,
+.vc-msg {
+  min-block-size: 520px;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: $sp-14;
   text-align: center;
 }
-.vc-root > .vc-msg.below {
-  grid-row: 4 / -1;
+.vc-msg {
+  min-block-size: 360px;
 }
 .vc-wait-ic {
   display: grid;
@@ -205,33 +241,38 @@
   @include mixins.hit;
 }
 
-.vc-root > .vc-skel {
-  grid-row: 3 / -1;
+.vc-skel {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: 104px minmax(0, 1fr) 318px;
-  gap: $sp-14;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 196px 460px 520px;
+  gap: $sp-20;
 }
 .vc-skel i {
   border-radius: var(--radius-panel);
-  background: var(--glass-tint-faint);
-  border: 1px solid var(--glass-stroke);
-}
-.vc-skel .k {
-  grid-column: 1 / -1;
+  @include mixins.glass-fill;
 }
 .vc-skel .a {
-  grid-column: span 4;
+  grid-column: span 2;
 }
 .vc-skel .b {
-  grid-column: span 5;
+  grid-column: span 4;
 }
 .vc-skel .c {
-  grid-column: span 3;
+  grid-column: 1 / -1;
 }
-.vc-skel .d {
-  grid-column: span 7;
+@keyframes vc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
-.vc-skel .e {
-  grid-column: span 5;
+@keyframes vc-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes vc-grow-y {
+  from {
+    transform: scaleY(0);
+  }
 }

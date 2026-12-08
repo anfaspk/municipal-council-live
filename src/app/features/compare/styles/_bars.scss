@@ -21,20 +21,6 @@
   inline-size: 18px;
   block-size: 18px;
 }
-.cmp-gy {
-  grid-row: 1 / span 2;
-  display: inline-flex;
-  align-items: center;
-  gap: $sp-6;
-  font: 700 #{$fs-16}/ 1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-}
-.cmp-gy i {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: $radius-round;
-  background: var(--c);
-}
 @keyframes cmp-grow-x {
   from {
     transform: scaleX(0);

@@ -9,7 +9,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
-import { cueRing, cueSecs, cueUrgent } from './interim-cue.model';
+import { cueClock, cueRing, cueSecs, cueUrgent } from './interim-cue.model';
 import { InterimCue } from './interim-cue.state';
 import { irT } from './interim-strings';
 
@@ -34,12 +34,13 @@ const WAVE: Keyframe[] = [
 })
 export class InterimCountComponent {
   private readonly cue = inject(InterimCue);
-  readonly s = {
-    kick: irT('irKick'),
-    tag: irT('irTag'),
-    sub: irT('irCueS'),
-    sec: irT('irSec'),
-  };
+  readonly s = { sec: irT('irSec') };
+  private readonly toCount = computed(() => this.cue.kind() === 'count');
+  readonly kick = computed(() => irT(this.toCount() ? 'irCntKick' : 'irKick'));
+  readonly tag = computed(() =>
+    this.toCount() ? (this.cue.closed() ? irT('irCntTag') : null) : irT('irTag'),
+  );
+  readonly sub = computed(() => irT(this.toCount() ? 'irCntS' : 'irCueS'));
 
   private readonly counting = computed(() => this.cue.cue() === 'count');
   readonly shown = computed(() => this.counting() || this.cue.landing());
@@ -47,12 +48,15 @@ export class InterimCountComponent {
   private readonly left = computed(() => (this.counting() ? this.cue.left() : 0));
   readonly ring = computed(() => cueRing(this.left()));
   readonly secs = computed(() => cueSecs(this.left()));
+  readonly clock = computed(() => cueClock(this.left()));
+  readonly long = computed(() => this.secs() >= 60);
   readonly urgent = computed(() => this.counting() && cueUrgent(this.left()));
   readonly title = computed(() => {
     const at = this.cue.fromAt();
-    return at ? irT('irCueT', { t: at }) : irT('irCueTNow');
+    const c = this.toCount();
+    return at ? irT(c ? 'irCntT' : 'irCueT', { t: at }) : irT(c ? 'irCntTNow' : 'irCueTNow');
   });
-  readonly timerL = computed(() => irT('irCueL', { n: this.secs() }));
+  readonly timerL = computed(() => irT(this.toCount() ? 'irCntL' : 'irCueL', { n: this.secs() }));
   private readonly num = viewChild<ElementRef<HTMLElement>>('num');
   private readonly wave = viewChild<ElementRef<HTMLElement>>('wave');
 

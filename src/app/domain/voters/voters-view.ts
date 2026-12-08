@@ -3,6 +3,8 @@ import { Voters, VtCount, VtHour, VtList, VtType } from './voters';
 export type VtSex = 'all' | 'm' | 'f';
 export type VtShow = 'count' | 'pct';
 export type VtSort = 'api' | 'most';
+export type VtHourMode = 'each' | 'cum' | 'mix';
+export type VtStack = 'type' | 'sex';
 export interface VtRange {
   from: number;
   to: number;
@@ -14,7 +16,8 @@ export interface VtFilters {
   sort: VtSort;
   hours: VtRange | null;
   lit: number | null;
-  cum: boolean;
+  hm: VtHourMode;
+  stack: VtStack;
 }
 export const VT_DEFAULTS: VtFilters = {
   sex: 'all',
@@ -23,7 +26,8 @@ export const VT_DEFAULTS: VtFilters = {
   sort: 'api',
   hours: null,
   lit: null,
-  cum: false,
+  hm: 'each',
+  stack: 'type',
 };
 
 export const pickSex = (c: VtCount, s: VtSex): number | null =>
@@ -157,4 +161,59 @@ export function rangeOn(axis: readonly number[], r: VtRange | null): VtRange | n
   const from = Math.max(r.from, axis[0]!),
     to = Math.min(r.to, axis.at(-1)!);
   return from <= to ? { from, to } : null;
+}
+
+export const SEX_M = -1;
+export const SEX_F = -2;
+export function stackCols(
+  v: Voters,
+  list: VtList,
+  sex: VtSex,
+  stack: VtStack,
+  mode: VtHourMode,
+): VtHourCol[] {
+  if (stack === 'type') return mixOf(hourCols(v, list, sex, mode === 'cum'), mode);
+  const by = new Map(v.hours.map((h) => [h.h, h])),
+    run = [0, 0];
+  const cols = axisOf(v).map((h) => {
+    const c = by.get(h)?.c;
+    let parts = [sex === 'f' ? 0 : (c?.m ?? 0), sex === 'm' ? 0 : (c?.f ?? 0)];
+    if (mode === 'cum') parts = parts.map((x, j) => (run[j] = run[j]! + x));
+    return { h, parts, sum: parts[0]! + parts[1]! };
+  });
+  return mixOf(cols, mode);
+}
+function mixOf(cols: VtHourCol[], mode: VtHourMode): VtHourCol[] {
+  return mode !== 'mix'
+    ? cols
+    : cols.map((c) => ({ ...c, parts: c.parts.map((x) => (c.sum ? x / c.sum : 0)) }));
+}
+
+export interface VtProfileRow {
+  type: VtType;
+  m: number | null;
+  f: number | null;
+  mk: number | null;
+  fk: number | null;
+}
+export interface VtProfile {
+  rows: readonly VtProfileRow[];
+  m: number | null;
+  f: number | null;
+}
+export function profileOf(v: Voters, list: VtList, r: VtRange | null): VtProfile {
+  const t = typesView(v, list, 'all', r, 'api'),
+    all = totalIn(v, r),
+    part = (x: number | null, whole: number | null) => (x === null || !whole ? null : x / whole);
+  return {
+    rows: t.rows.map((x) => ({
+      type: x.type,
+      m: x.m,
+      f: x.f,
+      mk: part(x.m, all.m),
+      fk: part(x.f, all.f),
+    })),
+    m: all.m,
+    f: all.f,
+  };
 }

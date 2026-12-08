@@ -8,26 +8,49 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { CmpElection } from '../../domain/compare/compare';
+import { IconComponent } from '../../shared/ui/icon.component';
+import { CmpColsComponent } from './cmp-cols.component';
+import { CmpDataTableComponent } from './cmp-data-table.component';
+import { CmpViewComponent } from './cmp-view.component';
+import { hourColumns, hoursTable, peakPills } from './compare-panels.model';
 import { hourStr, pct } from '../../domain/format';
 import { uid } from '../../shared/ui/uid';
 import { CmpTPipe } from './cmp-t.pipe';
 import { cmp } from './compare-strings';
-import { HOURS_BOX, hoursChart, HoursMode, nearestHour } from './compare.model';
+import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from './compare.model';
 
 @Component({
   selector: 'section[cmpHours]',
-  imports: [CmpTPipe],
+  imports: [CmpTPipe, IconComponent, CmpColsComponent, CmpDataTableComponent, CmpViewComponent],
   template: `<header class="cmp-ch">
-      <div>
-        <h3 class="mj-micro gold">{{ 'cmpHoursT' | cmpT }}</h3>
-        <p class="mj-panel-title">{{ (mode() === 'cum' ? 'cmpHoursCum' : 'cmpHoursPer') | cmpT }}</p>
+      <div class="cmp-cht">
+        <span class="cmp-ic" aria-hidden="true"><svg [mjIcon]="'trend'"></svg></span>
+        <div>
+          <h3 class="mj-micro gold">{{ 'cmpHoursT' | cmpT }}</h3>
+          <p class="mj-panel-title">{{ (mode() === 'cum' ? 'cmpHoursCumS' : 'cmpHoursPerS') | cmpT }}</p>
+        </div>
       </div>
-      <div class="cmp-tabs" role="group" [attr.aria-label]="'cmpMode' | cmpT">
-        <button type="button" [attr.aria-pressed]="mode() === 'cum'" (click)="modeChange.emit('cum')">{{ 'cmpHoursCum' | cmpT }}</button>
-        <button type="button" [attr.aria-pressed]="mode() === 'hour'" (click)="modeChange.emit('hour')">{{ 'cmpHoursPer' | cmpT }}</button>
+      <div class="cmp-ch-end">
+        <div class="cmp-tabs" role="group" [attr.aria-label]="'cmpMode' | cmpT">
+          <button type="button" [attr.aria-pressed]="mode() === 'hour'" (click)="modeChange.emit('hour')">{{ 'cmpHoursPer' | cmpT }}</button>
+          <button type="button" [attr.aria-pressed]="mode() === 'cum'" (click)="modeChange.emit('cum')">{{ 'cmpHoursCum' | cmpT }}</button>
+        </div>
+        <span cmpView [(table)]="table"></span>
       </div>
     </header>
-    @if (chart(); as c) {
+    @if (table()) {
+      @if (rows(); as t) {
+        <div cmpDataTable [table]="t" [caption]="'cmpHoursPer' | cmpT"></div>
+      } @else {
+        <p class="cmp-empty">{{ 'cmpNoData' | cmpT }}</p>
+      }
+    } @else if (mode() === 'hour') {
+      @if (cols(); as c) {
+        <div class="cmp-hscroll"><div cmpCols [chart]="c" [ltr]="true" [aria]="aria()"></div></div>
+      } @else {
+        <p class="cmp-empty">{{ 'cmpNoData' | cmpT }}</p>
+      }
+    } @else if (chart(); as c) {
       @let i = at();
       <div class="cmp-plot" dir="ltr">
         @for (t of c.ticks; track $index) {
@@ -93,30 +116,50 @@ import { HOURS_BOX, hoursChart, HoursMode, nearestHour } from './compare.model';
           }
         </div>
       </div>
-      <footer class="cmp-legend">
-        @for (s of c.series; track s.code) {
-          <span [style.--c]="s.color"><i></i>{{ s.label }}</span>
-        }
-        @if (c.hour8 !== null) {
-          <span class="cmp-note">{{ 'cmpHour8' | cmpT: { h: h8 } }}</span>
-        }
-      </footer>
       <p class="mj-sr" aria-live="polite">{{ said() }}</p>
     } @else {
       <p class="cmp-empty">{{ 'cmpNoData' | cmpT }}</p>
-    }`,
+    }
+    <footer class="cmp-hfoot">
+      <div class="cmp-legend">
+        @for (e of els(); track e.code) {
+          <span [style.--c]="color(e)"><i></i>{{ label(e) }}</span>
+        }
+      </div>
+      @if (peaks().length) {
+        <ul class="cmp-peaks" [attr.aria-label]="'cmpPeaks' | cmpT">
+          @for (p of peaks(); track p.code) {
+            <li [style.--c]="p.color"><i></i><b>{{ p.label }}</b>{{ 'cmpPeak' | cmpT: { h: p.hour } }}</li>
+          }
+        </ul>
+      }
+      @if (has8()) {
+        <p class="cmp-note cmp-h8-note"><i aria-hidden="true">i</i>{{ 'cmpHour8' | cmpT: { h: h8 } }}</p>
+      }
+    </footer>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CmpHoursComponent {
   readonly els = input.required<readonly CmpElection[]>();
-  readonly mode = input<HoursMode>('cum');
+  readonly mode = input<HoursMode>('hour');
   readonly modeChange = output<HoursMode>();
 
   protected readonly box = HOURS_BOX;
   protected readonly fill = uid('cmp-fill');
   protected readonly h8 = hourStr(8);
   protected readonly chart = computed(() => hoursChart(this.els(), this.mode()));
+  protected readonly cols = computed(() => hourColumns(this.els()));
+  protected readonly rows = computed(() => hoursTable(this.els()));
+  protected readonly peaks = computed(() => peakPills(this.els()));
+  protected readonly has8 = computed(() => !!this.cols()?.groups.some((g) => g.mark));
+  protected readonly table = signal(false);
+  protected color(e: CmpElection): string {
+    return colorOf(e.code);
+  }
+  protected label(e: CmpElection): string {
+    return labelOf(e);
+  }
   protected readonly at = signal<number | null>(null);
 
   protected readonly aria = computed(() =>

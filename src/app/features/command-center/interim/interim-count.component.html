@@ -16,16 +16,19 @@
         <circle class="arc" cx="60" cy="60" r="46" pathLength="100" />
         <g class="head"><circle cx="60" cy="14" r="4.5" /></g>
       </svg>
-      <span class="ir-num" aria-hidden="true">
-        <i class="ir-wave" #wave></i><b #num>{{ secs() }}</b>
+      <span class="ir-num" [class.long]="long()" aria-hidden="true">
+        <i class="ir-wave" #wave></i><b #num>{{ clock() }}</b>
       </span>
     </div>
     <div class="ir-txt">
       <p class="ir-kick">
-        <i class="ir-dot"></i>{{ s.kick }}<em class="ir-tag">{{ s.tag }}</em>
+        <i class="ir-dot"></i>{{ kick() }}
+        @if (tag(); as tg) {
+          <em class="ir-tag">{{ tg }}</em>
+        }
       </p>
       <p class="ir-title">{{ title() }}</p>
-      <p class="ir-sub">{{ s.sub }}</p>
+      <p class="ir-sub">{{ sub() }}</p>
     </div>
     <span class="ir-bar" aria-hidden="true"><i></i></span>
   </div>

@@ -1,0 +1,240 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.cmp-cht {
+  display: flex;
+  align-items: flex-start;
+  gap: $sp-12;
+  min-inline-size: 0;
+}
+.cmp-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: $r-12;
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
+  color: var(--gold-ink);
+}
+.cmp-ic svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.cmp-ch-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $sp-10;
+}
+.cmp-view {
+  @include mixins.hit;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  block-size: 38px;
+  padding-inline: $sp-14 $sp-16;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--cmp-reg) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cmp-reg) 34%, transparent);
+  color: var(--ink);
+  font: 700 #{$fs-14}/ 1 var(--font-sans);
+  cursor: pointer;
+}
+.cmp-view[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.cmp-view svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cmp-who button {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.cmp-tabs button .mj-sex {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.cmp-tabs button .m {
+  color: var(--male);
+}
+.cmp-tabs button .f {
+  color: var(--female);
+}
+
+.cmp-hscroll {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+}
+.cmp-hscroll > .cmp-plot {
+  flex: 1;
+}
+
+.cmp-hfoot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-10 $sp-20;
+}
+.cmp-hfoot > .cmp-note {
+  flex: 1 1 100%;
+}
+.cmp-legend i {
+  block-size: 10px;
+  inline-size: 10px;
+  border-radius: $r-3;
+}
+.cmp-peaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-8;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  list-style: none;
+}
+.cmp-peaks li {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  padding: $sp-6 $sp-14;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
+  font: 500 #{$fs-13}/ 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.cmp-peaks li i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+.cmp-peaks li b {
+  color: var(--ink);
+}
+.cmp-h8-note {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+}
+.cmp-h8-note i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: $radius-round;
+  box-shadow: inset 0 0 0 1px currentcolor;
+  font: 700 italic #{$fs-11}/ 1 var(--font-sans);
+}
+
+.cmp-legend-sq {
+  flex: none;
+}
+.cmp-legend-sq .reg {
+  --c: var(--cmp-reg);
+}
+.cmp-legend-sq .vot {
+  --c: var(--cmp-vot);
+}
+.cmp-tscroll.cmp-mini,
+.cmp-tscroll.cmp-dtable {
+  flex: none;
+}
+.cmp-tscroll.cmp-dtable {
+  flex: 1;
+}
+.cmp-mini .cmp-table tbody th,
+.cmp-dth {
+  inline-size: auto;
+  padding: $sp-6 $sp-10;
+  white-space: nowrap;
+}
+.cmp-mini .cmp-table td.strong {
+  font-weight: 800;
+  color: var(--gold-ink);
+}
+.cmp-dot-s {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: $sp-8;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+
+.cmp-sxt {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $sp-12;
+}
+.cmp-sxt-i {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  padding: $sp-12 $sp-16;
+  border-radius: $r-14;
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
+}
+.cmp-sxt-i.m {
+  --c: var(--male);
+}
+.cmp-sxt-i.f {
+  --c: var(--female);
+}
+.cmp-sxt-h {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  font: 600 #{$fs-14}/ 1.2 var(--font-sans);
+  color: var(--ink-muted);
+}
+.cmp-sxt-h .mj-sex {
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--c);
+}
+.cmp-sxt-i b {
+  font: 800 #{$fs-30}/ 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--c);
+}
+.cmp-sxt-i.m b {
+  color: var(--male-neon);
+}
+.cmp-sxt-i small {
+  font: 500 #{$fs-12}/ 1.3 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.cmp-sxt-d {
+  font-weight: 700;
+  color: var(--ink);
+}
+.cmp-sxt-d.up {
+  color: var(--declared);
+}
+.cmp-sxt-d.down {
+  color: var(--live-ink);
+}
+.cmp-tscroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: $sp-2;
+}

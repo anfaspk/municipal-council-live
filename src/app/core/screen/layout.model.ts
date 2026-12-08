@@ -33,6 +33,7 @@ export const FLOW_READY: Ready = new Map([
   ['draw', 'all'],
   ['winners', 'all'],
   ['compare', 'all'],
+  ['voters', 'all'],
 ]);
 export const PHONE_W = 600;
 export const PHONE_H = 500;

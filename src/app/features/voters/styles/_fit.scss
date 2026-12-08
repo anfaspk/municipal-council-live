@@ -1,0 +1,47 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-root {
+  @include mixins.tier(lg) {
+    --vc-bar: 88px;
+    --vc-x: #{$sp-24};
+  }
+}
+.vc-kpis,
+.vc-grid {
+  @include mixins.tier(lg) {
+    gap: $sp-14;
+  }
+}
+.vc-kpis {
+  @include mixins.tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.vc-grid > .vc-card {
+  @include mixins.tall {
+    grid-column: 1 / -1;
+  }
+}
+.vc-work,
+.vc-sex {
+  @include mixins.ultra {
+    grid-column: span 2;
+  }
+}
+.vc-edu,
+.vc-prof {
+  @include mixins.ultra {
+    grid-column: span 4;
+  }
+}
+.vc-hrs {
+  @include mixins.ultra {
+    grid-column: 1 / span 7;
+  }
+}
+.vc-heat {
+  @include mixins.ultra {
+    grid-column: 8 / -1;
+  }
+}

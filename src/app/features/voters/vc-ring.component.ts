@@ -37,7 +37,7 @@ const R = 42,
       }
     </svg>
     <div class="vc-ring-in">
-      <b data-fig="vc.ring">{{ total() }}</b>
+      <b [attr.data-fig]="'vc.ring.' + list()">{{ total() }}</b>
       <span>{{ 'vcVotes' | vcT }}</span>
     </div>`,
   encapsulation: ViewEncapsulation.None,
@@ -45,6 +45,7 @@ const R = 42,
 })
 export class VcRingComponent {
   readonly view = input.required<VtTypesView>();
+  readonly list = input.required<'work' | 'edu'>();
   readonly lit = input<number | null>(null);
 
   protected readonly r = R;

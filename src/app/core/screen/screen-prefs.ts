@@ -30,7 +30,7 @@ function screenOfName(v: string | null): Screen | null {
   return s ?? (BOOT_SCREENS.includes(v) ? (v as Screen) : null);
 }
 const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare', 'voters'];
-const VOTER_KEYS: readonly string[] = ['vil', 'g', 'by', 'show', 'sort', 'h', 'lit'];
+const VOTER_KEYS: readonly string[] = ['vil', 'g', 'by', 'show', 'sort', 'h', 'lit', 'hm', 'st'];
 
 export function isRegion(v: unknown, govs: readonly string[]): v is string {
   return typeof v === 'string' && (v === NAT || govs.includes(v));

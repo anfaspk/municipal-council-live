@@ -1,22 +1,35 @@
 @use '../../../../styles/scales' as *;
 
 @media (prefers-reduced-motion: reduce) {
+  .vc-root :is(.vc-met, .vc-card, .vc-3d, .vc-table tbody tr) {
+    animation: none;
+  }
   .vc-root
     :is(
       .vc-bt i,
+      .vc-met-bar i,
       .vc-arc,
       .vc-stack,
-      .vc-seg,
+      .vc-part,
       .vc-hc,
       .vc-hm-c,
       .vc-hm-r,
       .vc-bar,
       .vc-sp,
-      .vc-kpi,
+      .vc-met,
+      .vc-cg,
+      .vc-cb,
+      .vc-peaks li,
       .vc-legend button
     ) {
     transition: none;
   }
+}
+:where([data-fx='lite']) .vc-root :is(.vc-met, .vc-card, .vc-table tbody tr) {
+  animation: none;
+}
+:where([data-fx='lite']) .vc-glow {
+  display: none;
 }
 
 @media (forced-colors: active) {
@@ -24,22 +37,38 @@
     :is(
       .vc-sw,
       .vc-bt i,
+      .vc-met-bar i,
+      .vc-met-split i,
       .vc-sp-bar i,
-      .vc-seg,
+      .vc-part,
+      .vc-3d,
       .vc-hm-c,
       .vc-legend i,
       .vc-hm-n i,
       .vc-sp-n i,
-      .vc-kpi b.txt i
+      .vc-cxl i,
+      .vc-peaks li i,
+      .vc-table th i
     ) {
     forced-color-adjust: none;
   }
-  .vc-root :is(.vc-kpi, .vc-c, .vc-filters, .vc-pop) {
+  .vc-root :is(.vc-met, .vc-card, .vc-filters, .vc-pop) {
     border: 1px solid canvastext;
   }
-  .vc-root :is(.vc-seg button[aria-pressed='true'], .vc-pop-l button.on, .vc-bar.lit .vc-bar-b) {
+  .vc-root
+    :is(
+      .vc-seg button[aria-pressed='true'],
+      .vc-tabs button[aria-pressed='true'],
+      .vc-view[aria-pressed='true'],
+      .vc-pop-l button.on,
+      .vc-bar.lit .vc-bar-b
+    ) {
     background: highlight;
     color: highlighttext;
     forced-color-adjust: none;
+  }
+  .vc-root :is(.vc-met.main .vc-met-v, .vc-ttl h1) {
+    background: none;
+    color: canvastext;
   }
 }

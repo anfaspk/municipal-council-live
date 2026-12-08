@@ -112,7 +112,7 @@
             [title]="'cmpTerm' | cmpT: { n: e.code.slice(2) }"
             (click)="toggle(e.code)"
           >
-            <i></i>{{ elLabel(e) }}
+            <i></i>{{ elLabel(e) }}<b class="cmp-el-t">{{ chipTurnout(e) }}</b>
           </button>
         }
       </div>
@@ -142,7 +142,15 @@
             <span class="cmp-wait"><i></i>{{ 'cmpMc4Wait' | cmpT: { y: 2026 } }}</span>
           }
         </div> -->
-        <section class="cmp-cards" cmpCards [views]="views()"></section>
+        <section class="cmp-sec" [attr.aria-label]="'cmpPartT' | cmpT">
+          <header class="cmp-sec-h">
+            <h3>{{ 'cmpPartT' | cmpT }}</h3>
+            <span class="cmp-sec-key v"><i></i>{{ 'cmpVoted' | cmpT }}</span>
+            <span class="cmp-sec-key n"><i></i>{{ 'cmpNotVoted' | cmpT }}</span>
+          </header>
+          <section class="cmp-cards" cmpCards [views]="views()"></section>
+        </section>
+        <section class="cmp-mets" cmpMetrics [els]="els()"></section>
         <div class="cmp-grid" [class.solo]="!unitKind()">
           <section
             class="mj-glass cmp-card cmp-c-hours"
@@ -151,6 +159,7 @@
             [mode]="mode()"
             (modeChange)="mode.set($event)"
           ></section>
+          <section class="mj-glass cmp-card cmp-c-vol" cmpVolume [els]="els()"></section>
           <section class="mj-glass cmp-card cmp-c-gender" cmpGender [els]="els()"></section>
           <section class="mj-glass cmp-card cmp-c-ages" cmpAges [els]="els()"></section>
           @if (unitKind(); as k) {
@@ -165,10 +174,7 @@
               (open)="openUnit($event)"
             ></section>
           } @else {
-            <div class="cmp-c-units cmp-stack">
-              <section class="mj-glass cmp-card" cmpVolume [els]="els()"></section>
-              <section class="mj-glass cmp-card cmp-c-pyr" cmpPyramid [els]="els()"></section>
-            </div>
+            <section class="mj-glass cmp-card cmp-c-pyr" cmpPyramid [els]="els()"></section>
           }
         </div>
       }

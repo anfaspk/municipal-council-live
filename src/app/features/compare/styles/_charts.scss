@@ -2,43 +2,35 @@
 @use '../../../../styles/scales' as *;
 
 .cmp-grid {
-  flex: 1;
-  min-block-size: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: $sp-16;
+  gap: $sp-20;
 }
 .cmp-c-hours {
-  grid-column: 1 / span 7;
-  grid-row: 1;
+  grid-column: 1 / -1;
+  block-size: 580px;
+}
+.cmp-c-vol {
+  grid-column: 1 / span 6;
+  block-size: 640px;
 }
 .cmp-c-gender {
-  grid-column: 1 / span 3;
-  grid-row: 2;
+  grid-column: 7 / span 6;
+  block-size: 640px;
 }
 .cmp-c-ages {
-  grid-column: 4 / span 4;
-  grid-row: 2;
+  grid-column: 1 / -1;
+  block-size: 540px;
+}
+.cmp-grid.solo .cmp-c-ages {
+  grid-column: 1 / span 7;
+}
+.cmp-c-pyr {
+  grid-column: 8 / span 5;
+  block-size: 540px;
 }
 .cmp-c-units {
-  grid-column: 8 / span 5;
-  grid-row: 1 / span 2;
-}
-/* A wilayat has no smaller units: the volume card at its own height and voters by age and sex
-   under it, filling the column. */
-.cmp-stack {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-16;
-  min-inline-size: 0;
-  min-block-size: 0;
-}
-.cmp-stack > .cmp-card {
-  flex: none;
-}
-.cmp-stack > .cmp-c-pyr {
-  flex: 1;
+  grid-column: 1 / -1;
 }
 .cmp-card {
   display: flex;
@@ -113,14 +105,15 @@
   flex: 1;
   min-block-size: 120px;
   --cmp-xh: 26px;
+  --cmp-yw: 52px;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: var(--cmp-yw) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) var(--cmp-xh);
 }
 .cmp-yl {
   position: absolute;
   inset-inline-start: 0;
-  inline-size: 36px;
+  inline-size: calc(var(--cmp-yw) - #{$sp-8});
   inset-block-start: calc((100% - var(--cmp-xh)) * var(--y));
   transform: translateY(-50%);
   text-align: end;

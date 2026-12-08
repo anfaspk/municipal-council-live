@@ -9,5 +9,11 @@
   "irEnds": "Ends in",
   "irPick": "Choose a governorate",
   "irNav": "Preliminary results by governorate",
-  "irGo": "{g}: show the preliminary results in presentation mode"
+  "irGo": "{g}: show the preliminary results in presentation mode",
+  "irCntKick": "Vote counting",
+  "irCntTag": "Voting closed",
+  "irCntT": "Counting starts at {t}",
+  "irCntTNow": "Counting starts in a moment",
+  "irCntS": "The screen switches to the counting board by itself when it starts, to follow the results live",
+  "irCntL": "Vote counting starts in {n|second}"
 }

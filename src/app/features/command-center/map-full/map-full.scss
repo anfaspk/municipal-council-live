@@ -25,6 +25,11 @@
     margin: auto;
     text-align: center;
   }
+  .mf-bar .ttl .t {
+    font-weight: 700;
+    font-size: $fs-20;
+    line-height: 26px;
+  }
   .mf-logo {
     position: absolute;
     inset-block: 0;

@@ -57,8 +57,11 @@ export const endpoints = {
   countWilayat: (id: number) => at<CountWilayatResp>('counting/wilayat/' + id),
   interimWilayat: (id: number) => at<InterimResp>('intermediate/result/get/wilayat/' + id),
   conflictInfo: (id: number) => at<ConflictInfoResp>('conflict/get/info/wilayat/' + id),
+  /* accepting changes data, so the API takes it as POST only (VAPT M002; a GET of this url answers 405).
+     The empty body only makes ApiClient send POST: every value is in the path, as before. */
   conflictAccept: (l: AcceptLink): Endpoint<{ s?: number; m?: string }> => ({
     path: `conflict/c/${l.cid}/w/${l.wid}/cc/${l.ccid}/n/${l.nid}/s/${encodeURIComponent(l.sec)}`,
+    body: {},
     fresh: true,
     bare: true,
   }),

@@ -1,0 +1,135 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-sum {
+  display: grid;
+  grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+  gap: var(--vc-gap);
+}
+.vc-fact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+  min-inline-size: 0;
+  padding: $sp-22 $sp-24;
+  border-radius: $r-24;
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-line);
+  overflow: hidden;
+  animation: vc-rise $t-600 var(--ease-expo) both;
+  animation-delay: calc(var(--i, 0) * #{$t-60});
+}
+.vc-fact:is(.top, .low)::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -40%;
+  inset-inline-end: -20%;
+  inline-size: 60%;
+  aspect-ratio: 1;
+  border-radius: $radius-round;
+  background: var(--c);
+  filter: blur(60px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.vc-fact-k {
+  font: 600 #{$fs-15}/ 1.2 var(--font-sans);
+  font-style: normal;
+  color: var(--ink-muted);
+}
+.vc-fact-v {
+  font: 700 #{$fs-48}/ 1.05 var(--font-sans);
+  letter-spacing: 0;
+}
+.vc-fact.total .vc-fact-v {
+  background: linear-gradient(180deg, var(--ink), var(--gold-glow) 70%, var(--gold));
+  background-clip: text;
+  color: transparent;
+}
+:where([data-theme='daylight']) .vc-fact.total .vc-fact-v {
+  background: none;
+  color: var(--gold-ink);
+}
+.vc-fact-t {
+  font: 700 #{$fs-24}/ 1.2 var(--font-sans);
+  @include mixins.lines(2);
+}
+.vc-fact-p {
+  font: 600 #{$fs-16}/ 1.3 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-fact-n {
+  font-size: $fs-14;
+  color: var(--ink-muted);
+}
+.vc-fact-n.note {
+  margin-block-start: auto;
+  padding-block-start: $sp-8;
+  border-block-start: 1px dashed var(--vc-line);
+}
+.vc-fact-bar {
+  display: block;
+  block-size: 8px;
+  margin-block-start: auto;
+  border-radius: var(--radius-pill);
+  background: var(--vc-track);
+  overflow: hidden;
+}
+.vc-fact-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  transition: transform $t-900 var(--ease-expo);
+}
+
+.vc-mf {
+  display: flex;
+  gap: $sp-3;
+  block-size: 10px;
+  margin-block-start: $sp-4;
+}
+.vc-mf i {
+  border-radius: var(--radius-pill);
+  transition: flex-grow $t-900 var(--ease-expo);
+}
+.vc-mf .m {
+  flex: var(--m) 1 0;
+  background: linear-gradient(var(--to-end-deg), var(--male), var(--male-deep));
+}
+.vc-mf .f {
+  flex: calc(1 - var(--m)) 1 0;
+  background: linear-gradient(var(--to-start-deg), var(--female), var(--female-deep));
+}
+.vc-mf-l {
+  display: flex;
+  justify-content: space-between;
+  gap: $sp-12;
+}
+.vc-mf-l > span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  font: 500 #{$fs-14}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+  transition: opacity $t-250 var(--ease-std);
+}
+.vc-mf-l > span.mute {
+  opacity: 0.4;
+}
+.vc-mf-l b {
+  font: 700 #{$fs-16}/ 1 var(--font-sans);
+  color: var(--ink);
+}
+.vc-mf-l small {
+  font-size: $fs-13;
+}
+.vc-mf-l .m .vc-g {
+  color: var(--male);
+}
+.vc-mf-l .f .vc-g {
+  color: var(--female);
+}

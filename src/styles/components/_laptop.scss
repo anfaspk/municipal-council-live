@@ -41,23 +41,6 @@
     .cc-kpis .mj-kpi .val {
       font-size: $fs-26;
     }
-    .cc-pulse :is(.gp-sexes, .gp-sex) {
-      gap: $sp-6;
-    }
-    .cc-pulse .gp-g {
-      width: 28px;
-      height: 28px;
-    }
-    .cc-pulse .gp-g .mj-sex {
-      width: 18px;
-      height: 18px;
-    }
-    .cc-pulse .gp-gap {
-      max-width: 96px;
-      padding: $sp-4 $sp-8;
-      white-space: normal;
-      text-align: center;
-    }
     .cc-map {
       grid-template-columns: 284px minmax(0, 1fr) 244px;
       gap: $sp-12;
@@ -87,21 +70,6 @@
       .cc-kpis .mj-kpi .foot {
         font-size: $fs-10;
       }
-      .cc-pulse .gp-gap {
-        max-width: 64px;
-        line-height: 1.1;
-      }
-      .cc-pulse .gp-nums {
-        gap: $sp-4;
-      }
-      .cc-pulse .gp-n > span {
-        font-size: $fs-11;
-      }
-      .cc-pulse .gp-rl {
-        max-width: 56px;
-        white-space: normal;
-        text-align: center;
-      }
       .cc-age .ix-gsum {
         position: relative;
         padding-block-end: $sp-20;
@@ -128,10 +96,7 @@
       gap: $sp-6;
     }
     .cc-podium .mj-pod {
-      width: 86px;
-      @include mixins.lang(en) {
-        width: 72px;
-      }
+      width: 92px;
     }
     .cc-podium .mj-runner .rr {
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -155,12 +120,6 @@
   @include mixins.short {
     > .cc-pulse {
       padding-block: $sp-12 $sp-10;
-    }
-    .cc-pulse .gp-body {
-      gap: $sp-6;
-    }
-    .cc-pulse .gp-row {
-      gap: $sp-4;
     }
 
     .cc-side {
@@ -223,7 +182,7 @@
       order: 1;
     }
     .cc-podium .mj-pod .who {
-      min-width: 0;
+      min-width: min-content;
       margin: 0;
       text-align: end;
     }

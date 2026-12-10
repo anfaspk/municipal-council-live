@@ -15,6 +15,7 @@ import { TvTheme } from '../../core/screen/tv-theme';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { browserWakeHost, WakeKeeper } from '../../core/screen/wake-lock';
 import { TurnoutStore } from '../../data/turnout.store';
+import { BootFlag } from '../../shared/motion/boot';
 import { FrameLoop } from '../../shared/motion/frame-loop.service';
 import { MagneticDirective, SpotlightDirective } from '../../shared/motion/pointer.directive';
 import { TPipe } from '../../shared/ui/t.pipe';
@@ -118,6 +119,10 @@ export class ScreensComponent {
   );
 
   constructor() {
+    const bootFlag = inject(BootFlag);
+    effect(() => {
+      if (!this.screen.is('dashboard')) bootFlag.first = false;
+    });
     let gateT: ReturnType<typeof setTimeout> | undefined;
     const waiting: (() => void)[] = [];
     const busy = () =>

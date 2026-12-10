@@ -1,210 +1,256 @@
 @use '../../../../styles/mixins';
 @use '../../../../styles/scales' as *;
 
-.vc-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: $sp-20;
-}
-.vc-work {
-  grid-column: 1 / span 5;
-  block-size: 470px;
-}
-.vc-edu {
-  grid-column: 6 / span 7;
-  block-size: 470px;
-}
-.vc-sex {
-  grid-column: 1 / span 5;
-  block-size: 520px;
-}
-.vc-prof {
-  grid-column: 6 / span 7;
-  block-size: 520px;
-}
-.vc-hrs {
-  grid-column: 1 / -1;
-  block-size: 600px;
-}
-.vc-heat {
-  grid-column: 1 / -1;
-}
 .vc-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: $sp-14;
+  gap: $sp-20;
   min-inline-size: 0;
-  min-block-size: 0;
-  padding: $sp-18 $sp-20;
+  padding: $sp-28;
+  border-radius: $r-24;
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-line);
+  box-shadow: 0 24px 50px -40px var(--shadow-ink-70);
   animation: vc-rise $t-700 var(--ease-expo) both;
-  animation-delay: $t-300;
 }
-.vc-card > :not(.mj-sr) {
-  position: relative;
-  z-index: $z-3;
+.vc-rank {
+  animation-delay: $t-100;
+}
+.vc-shr {
+  animation-delay: $t-150;
+}
+.vc-gen {
+  animation-delay: $t-200;
+}
+.vc-fo {
+  animation-delay: $t-250;
 }
 .vc-ch {
-  flex: none;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: $sp-12;
+  flex-direction: column;
+  gap: $sp-4;
 }
-.vc-cht {
-  display: flex;
-  align-items: flex-start;
-  gap: $sp-12;
-  min-inline-size: 0;
-}
-.vc-ch .mj-micro {
-  margin: 0;
-  font-size: $fs-18;
-  line-height: 1.3;
-}
-.vc-ch .mj-panel-title {
-  margin: $sp-2 0 0;
-  font-size: $fs-13;
-  color: var(--ink-muted);
-}
-.vc-ic {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 42px;
-  block-size: 42px;
-  border-radius: $r-12;
-  background: color-mix(in srgb, var(--gold) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent);
-  color: var(--gold-ink);
-}
-.vc-ic svg {
-  inline-size: 22px;
-  block-size: 22px;
-}
-.vc-ch-end {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: $sp-10;
-}
-.vc-tabs {
-  flex: none;
-  display: inline-flex;
-  gap: $sp-2;
-  padding: $sp-3;
-  border-radius: var(--radius-pill);
-  @include mixins.glass-fill;
-}
-.vc-tabs button {
-  @include mixins.hit;
-  block-size: 32px;
-  padding-inline: $sp-12;
-  border-radius: var(--radius-pill);
-  color: var(--ink-muted);
-  font: 600 #{$fs-13}/ 1 var(--font-sans);
-  white-space: nowrap;
-}
-.vc-tabs button[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  color: var(--ink);
-}
-.vc-view {
-  @include mixins.hit;
+.vc-kick {
   display: inline-flex;
   align-items: center;
   gap: $sp-8;
-  block-size: 38px;
-  padding-inline: $sp-14 $sp-16;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-  font: 700 #{$fs-14}/ 1 var(--font-sans);
-}
-.vc-root .vc-view[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
-}
-.vc-view svg {
-  inline-size: 18px;
-  block-size: 18px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.vc-empty {
-  margin: auto;
-  font: 500 #{$fs-15}/ 1.4 var(--font-sans);
-  color: var(--ink-muted);
-}
-.vc-card .dim {
-  opacity: 0.22;
-}
-
-.vc-tscroll {
-  flex: 1;
-  min-block-size: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  border-radius: $r-12;
-}
-.vc-tscroll:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: $sp-2;
-}
-.vc-table {
-  inline-size: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font: 500 #{$fs-14}/ 1.3 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-.vc-table :is(th, td) {
-  padding: $sp-10 $sp-12;
-  text-align: start;
-  border-block-end: 1px solid var(--hairline);
-  white-space: nowrap;
-}
-.vc-table thead th {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: $z-1;
-  background: var(--glass-solid);
-  font: 700 #{$fs-13}/ 1.2 var(--font-sans);
-  color: var(--ink-muted);
-}
-.vc-table .num {
-  text-align: end;
-}
-.vc-table th i {
-  display: inline-block;
-  inline-size: 9px;
-  block-size: 9px;
-  margin-inline-end: $sp-8;
-  border-radius: $r-3;
-  background: var(--c);
-}
-.vc-table tbody th {
-  font-weight: 600;
-  white-space: normal;
-}
-.vc-table tbody tr {
-  animation: vc-rise $t-500 var(--ease-expo) both;
-  animation-delay: calc(var(--i, 0) * #{$t-30});
-}
-.vc-table tbody tr.mark {
-  background: var(--row-lit);
-}
-.vc-table tfoot :is(th, td) {
-  border-block-end: 0;
-  font-weight: 800;
+  font: 700 #{$fs-13}/ 1 var(--font-sans);
   color: var(--gold-ink);
 }
-@include mixins.hover {
-  .vc-table tbody tr:hover {
-    background: var(--glass-tint-faint);
+.vc-kick::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+}
+.vc-h {
+  font: 700 #{$fs-22}/ 1.3 var(--font-sans);
+}
+.vc-s {
+  font-size: $fs-15;
+  color: var(--ink-muted);
+}
+
+.vc-rk-l {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+}
+.vc-root .vc-rk {
+  @include mixins.hit;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'n t v'
+    'n b b';
+  align-items: center;
+  gap: $sp-8 $sp-16;
+  inline-size: 100%;
+  padding: $sp-12 $sp-14;
+  border-radius: $r-16;
+  border: 1px solid transparent;
+  animation: vc-rise $t-500 var(--ease-expo) both;
+  animation-delay: calc(#{$t-150} + var(--i) * #{$t-50});
+  transition:
+    background-color $t-250 var(--ease-std),
+    border-color $t-250 var(--ease-std);
+}
+.vc-root .vc-rk.on {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c) 55%, transparent);
+}
+.vc-root .vc-rk:not(.on) {
+  @include mixins.hover {
+    &:hover {
+      background: var(--vc-track);
+    }
+  }
+}
+.vc-rk-n {
+  grid-area: n;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: $r-12;
+  background: color-mix(in srgb, var(--c) 20%, transparent);
+  color: var(--ink);
+  font: 700 #{$fs-18}/ 1 var(--font-sans);
+}
+.vc-rk-name {
+  grid-area: t;
+  font: 600 #{$fs-18}/ 1.25 var(--font-sans);
+  @include mixins.ellipsis;
+}
+.vc-rk-v {
+  grid-area: v;
+  display: inline-flex;
+  align-items: baseline;
+  gap: $sp-10;
+  white-space: nowrap;
+}
+.vc-rk-v b {
+  font: 700 #{$fs-22}/ 1 var(--font-sans);
+}
+.vc-rk-v small {
+  min-inline-size: 64px;
+  padding: $sp-4 $sp-8;
+  border-radius: var(--radius-pill);
+  background: var(--vc-track);
+  font: 600 #{$fs-14}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+  text-align: center;
+}
+.vc-rk-bar {
+  grid-area: b;
+  display: block;
+  block-size: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--vc-track);
+  overflow: hidden;
+}
+.vc-rk-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--to-end-deg),
+    var(--c),
+    color-mix(in srgb, var(--c) 60%, var(--ink))
+  );
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  transition: transform $t-900 var(--ease-expo);
+  animation: vc-grow $t-1200 var(--ease-expo) backwards;
+  animation-delay: calc(#{$t-200} + var(--i) * #{$t-60});
+}
+
+.vc-shr-b {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-28;
+}
+.vc-donut {
+  position: relative;
+  inline-size: 280px;
+  aspect-ratio: 1;
+}
+.vc-donut svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+}
+.vc-donut circle {
+  fill: none;
+  stroke-width: 18;
+}
+.vc-donut-t {
+  stroke: var(--vc-track);
+}
+.vc-slice {
+  stroke: var(--c);
+  stroke-dasharray: max(0, calc(var(--l) - 0.6)) 100;
+  stroke-dashoffset: calc(-1 * var(--a));
+  transition:
+    opacity $t-250 var(--ease-std),
+    stroke-width $t-250 var(--ease-std);
+  animation: vc-fade $t-600 var(--ease-expo) backwards;
+  animation-delay: calc(#{$t-200} + var(--i) * #{$t-80});
+}
+.vc-shr.has-lit .vc-slice:not(.on) {
+  opacity: 0.25;
+}
+.vc-slice.on {
+  stroke-width: 22;
+}
+.vc-donut-c {
+  position: absolute;
+  inset: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-6;
+  text-align: center;
+}
+.vc-donut-c b {
+  font: 700 #{$fs-38}/ 1 var(--font-sans);
+  color: var(--c);
+}
+:where([data-theme='daylight']) .vc-donut-c b {
+  color: var(--ink);
+}
+.vc-donut-c span {
+  font: 600 #{$fs-14}/ 1.25 var(--font-sans);
+  color: var(--ink-muted);
+  @include mixins.lines(2);
+}
+.vc-shr-k {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+}
+.vc-root .vc-shr-k button {
+  @include mixins.hit;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $sp-12;
+  inline-size: 100%;
+  padding: $sp-10 $sp-12;
+  border-radius: $r-12;
+  transition:
+    background-color $t-250 var(--ease-std),
+    opacity $t-250 var(--ease-std);
+}
+.vc-shr-k button i {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: $r-4;
+  background: var(--c);
+}
+.vc-shr-k button span {
+  font: 500 #{$fs-15}/ 1.25 var(--font-sans);
+  @include mixins.lines(2);
+}
+.vc-shr-k button b {
+  font: 700 #{$fs-18}/ 1 var(--font-sans);
+}
+.vc-root .vc-shr-k button.on {
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.vc-shr.has-lit .vc-shr-k button:not(.on) {
+  opacity: 0.5;
+}
+.vc-root .vc-shr-k button {
+  @include mixins.hover {
+    &:hover {
+      background: var(--vc-track);
+    }
   }
 }

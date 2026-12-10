@@ -35,6 +35,8 @@ export class CommandCenterState {
   readonly wilSel = signal<string | null>(null);
   readonly wilPicked = new Subject<string>();
   readonly held = signal(false);
+  readonly streamAt = signal<number | null>(null);
+  readonly streamCinema = signal<'off' | 'own' | 'kept'>('off');
 
   private sideKey: string | null = null;
   private sideTimer?: ReturnType<typeof setTimeout>;

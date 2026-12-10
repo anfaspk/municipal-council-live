@@ -1,0 +1,219 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  min-inline-size: 0;
+}
+.vc-place-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: $r-16;
+  background: linear-gradient(
+    145deg,
+    var(--gold),
+    color-mix(in srgb, var(--gold) 55%, var(--canvas-0))
+  );
+  box-shadow: 0 10px 24px -12px var(--gold);
+}
+.vc-place-ic svg {
+  inline-size: 26px;
+  block-size: 26px;
+  fill: none;
+  stroke: var(--on-gold);
+  stroke-width: 1.9;
+}
+.vc-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-6;
+  min-inline-size: 0;
+}
+.vc-path li {
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.vc-path li + li::before {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  border-block-start: 1.5px solid currentcolor;
+  border-inline-end: 1.5px solid currentcolor;
+  color: var(--ink-muted);
+  opacity: 0.5;
+  transform: rotate(calc(var(--flip) * 45deg));
+}
+.vc-root .vc-pill {
+  @include mixins.hit;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  block-size: 44px;
+  padding-inline: $sp-16;
+  border-radius: var(--radius-pill);
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-line);
+  font: 600 #{$fs-16}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition:
+    border-color $t-200 var(--ease-std),
+    color $t-200 var(--ease-std);
+}
+.vc-root .vc-pill.on {
+  block-size: 52px;
+  padding-inline: $sp-20;
+  color: var(--ink);
+  font: 700 #{$fs-20}/ 1 var(--font-sans);
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, var(--vc-surface));
+}
+.vc-root .vc-pill.add {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  background: none;
+  color: var(--gold-ink);
+}
+.vc-root .vc-pill {
+  @include mixins.hover {
+    &:hover {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+    }
+  }
+}
+.vc-caret {
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block-start: -$sp-4;
+  border-block-end: 2px solid currentcolor;
+  border-inline-end: 2px solid currentcolor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+.vc-plus {
+  position: relative;
+  inline-size: 12px;
+  block-size: 12px;
+}
+.vc-plus::before,
+.vc-plus::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - #{$sp-1}) 0;
+  background: currentcolor;
+  border-radius: $r-1;
+}
+.vc-plus::after {
+  rotate: 90deg;
+}
+
+.vc-pop {
+  position: absolute;
+  inset-block-start: calc(100% + #{$sp-12});
+  inset-inline-start: 0;
+  z-index: $z-8;
+  inline-size: 720px;
+  max-inline-size: calc(100vw - 2 * var(--vc-x));
+  display: flex;
+  flex-direction: column;
+  gap: $sp-14;
+  padding: $sp-20;
+  border-radius: $r-24;
+  background: var(--glass-solid);
+  border: 1px solid var(--vc-line);
+  box-shadow: 0 30px 60px -24px var(--shadow-ink-70);
+  animation: vc-rise $t-250 var(--ease-expo) both;
+}
+.vc-pop-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp-12;
+}
+.vc-pop-h b {
+  font: 700 #{$fs-18}/ 1.2 var(--font-sans);
+}
+.vc-pop-h small {
+  font-size: $fs-14;
+  color: var(--ink-muted);
+}
+.vc-search {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  block-size: 48px;
+  padding-inline: $sp-16;
+  border-radius: $r-14;
+  background: var(--vc-track);
+}
+.vc-search svg {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--ink-muted);
+}
+.vc-search input {
+  @include mixins.field;
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 #{$fs-16}/ 1 var(--font-sans);
+  outline: none;
+}
+.vc-pop-l {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-8;
+  max-block-size: 420px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+.vc-pop-l.vil {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vc-pop-l button {
+  @include mixins.hit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $sp-2;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: $sp-8 $sp-14;
+  border-radius: $r-12;
+  border: 1px solid var(--vc-line);
+  font: 600 #{$fs-15}/ 1.25 var(--font-sans);
+}
+.vc-pop-l button small {
+  font-size: $fs-13;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.vc-pop-l button.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+}
+.vc-pop-l button {
+  @include mixins.hover {
+    &:hover {
+      background: var(--vc-track);
+    }
+  }
+}
+.vc-pop-none {
+  grid-column: 1 / -1;
+  padding: $sp-16;
+  color: var(--ink-muted);
+  text-align: center;
+}

@@ -3,19 +3,13 @@
 
 .vc-root {
   @include mixins.tier(lg) {
-    --vc-bar: 88px;
     --vc-x: #{$sp-24};
+    --vc-gap: #{$sp-16};
   }
 }
-.vc-kpis,
-.vc-grid {
-  @include mixins.tier(lg) {
-    gap: $sp-14;
-  }
-}
-.vc-kpis {
+.vc-sum {
   @include mixins.tall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .vc-grid > .vc-card {
@@ -23,25 +17,11 @@
     grid-column: 1 / -1;
   }
 }
-.vc-work,
-.vc-sex {
+.vc-rank,
+.vc-shr,
+.vc-gen,
+.vc-fo {
   @include mixins.ultra {
-    grid-column: span 2;
-  }
-}
-.vc-edu,
-.vc-prof {
-  @include mixins.ultra {
-    grid-column: span 4;
-  }
-}
-.vc-hrs {
-  @include mixins.ultra {
-    grid-column: 1 / span 7;
-  }
-}
-.vc-heat {
-  @include mixins.ultra {
-    grid-column: 8 / -1;
+    grid-column: span 3;
   }
 }

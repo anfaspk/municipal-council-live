@@ -1,73 +1,69 @@
 @use '../../../../styles/scales' as *;
 
 @media (prefers-reduced-motion: reduce) {
-  .vc-root :is(.vc-met, .vc-card, .vc-3d, .vc-table tbody tr) {
+  .vc-root :is(.vc-fact, .vc-card, .vc-rk, .vc-rk-bar i, .vc-slice, .vc-gr, .vc-col, .vc-pop) {
     animation: none;
   }
   .vc-root
     :is(
-      .vc-bt i,
-      .vc-met-bar i,
-      .vc-arc,
-      .vc-stack,
-      .vc-part,
-      .vc-hc,
-      .vc-hm-c,
-      .vc-hm-r,
-      .vc-bar,
-      .vc-sp,
-      .vc-met,
-      .vc-cg,
-      .vc-cb,
-      .vc-peaks li,
-      .vc-legend button
+      .vc-tab,
+      .vc-tab-ic,
+      .vc-tab-mix,
+      .vc-sx,
+      .vc-rk,
+      .vc-rk-bar i,
+      .vc-slice,
+      .vc-shr-k button,
+      .vc-gr,
+      .vc-gr-b i,
+      .vc-mf i,
+      .vc-fact-bar i,
+      .vc-col
     ) {
     transition: none;
   }
 }
-:where([data-fx='lite']) .vc-root :is(.vc-met, .vc-card, .vc-table tbody tr) {
+:where([data-fx='lite']) .vc-root :is(.vc-fact, .vc-card, .vc-rk, .vc-gr, .vc-col, .vc-slice) {
   animation: none;
 }
-:where([data-fx='lite']) .vc-glow {
+:where([data-fx='lite']) .vc-root :is(.vc-bg i, .vc-fact::before) {
   display: none;
 }
 
 @media (forced-colors: active) {
   .vc-root
     :is(
-      .vc-sw,
-      .vc-bt i,
-      .vc-met-bar i,
-      .vc-met-split i,
-      .vc-sp-bar i,
-      .vc-part,
-      .vc-3d,
-      .vc-hm-c,
-      .vc-legend i,
-      .vc-hm-n i,
-      .vc-sp-n i,
-      .vc-cxl i,
-      .vc-peaks li i,
-      .vc-table th i
+      .vc-tab-mix i,
+      .vc-rk-bar i,
+      .vc-rk-n,
+      .vc-slice,
+      .vc-shr-k button i,
+      .vc-gr-b i,
+      .vc-gr-n i,
+      .vc-mf i,
+      .vc-fo-sw,
+      .vc-fact-bar i,
+      .vc-col
     ) {
     forced-color-adjust: none;
   }
-  .vc-root :is(.vc-met, .vc-card, .vc-filters, .vc-pop) {
+  .vc-root :is(.vc-fact, .vc-card, .vc-tab, .vc-pop, .vc-top, .vc-pill) {
     border: 1px solid canvastext;
   }
   .vc-root
     :is(
-      .vc-seg button[aria-pressed='true'],
-      .vc-tabs button[aria-pressed='true'],
-      .vc-view[aria-pressed='true'],
-      .vc-pop-l button.on,
-      .vc-bar.lit .vc-bar-b
+      .vc-sx[aria-pressed='true'],
+      .vc-tab.on,
+      .vc-rk.on,
+      .vc-gr.on,
+      .vc-shr-k button.on,
+      .vc-pop-l button.on
     ) {
     background: highlight;
     color: highlighttext;
     forced-color-adjust: none;
   }
-  .vc-root :is(.vc-met.main .vc-met-v, .vc-ttl h1) {
+  .vc-root .vc-fact.total .vc-fact-v {
     background: none;
     color: canvastext;
   }

@@ -26,7 +26,9 @@ export type IconName =
   | 'village'
   | 'layers'
   | 'gauge'
-  | 'pause';
+  | 'pause'
+  | 'sound'
+  | 'mute';
 
 const ATTRS = {
   viewBox: '0 0 24 24',

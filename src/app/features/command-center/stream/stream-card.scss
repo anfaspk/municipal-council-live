@@ -1,0 +1,188 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .ls-in {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ls-in .mj-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-10;
+  }
+  .ls-view {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin-block-start: $sp-10;
+    padding: 0;
+    border-radius: $r-14;
+    overflow: hidden;
+    background: var(--canvas-0);
+    color: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .ls-view .ls-open {
+    @include mixins.cover;
+    z-index: $z-2;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .ls-view .ls-open:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .ls-view .ls-fs {
+    @include mixins.hit;
+    position: absolute;
+    inset-block-start: $sp-10;
+    inset-inline-end: $sp-10;
+    z-index: $z-3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-round;
+    background: var(--shadow-ink-60);
+    color: var(--paper);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--dur-ui) var(--ease-std);
+  }
+  .ls-view .ls-fs svg {
+    width: 18px;
+    height: 18px;
+  }
+  .ls-view:focus-within .ls-fs {
+    opacity: 1;
+  }
+  .ls-view .ls-fs:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @include mixins.coarse {
+    .ls-view .ls-fs {
+      opacity: 1;
+    }
+  }
+  .ls-view .ls-video {
+    @include mixins.cover;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .ls-view::after {
+    content: '';
+    @include mixins.cover;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 40%, var(--shadow-ink-70));
+  }
+  .ls-view .ls-cta {
+    position: absolute;
+    inset-inline-start: $sp-14;
+    inset-block-end: $sp-12;
+    z-index: $z-2;
+    display: flex;
+    align-items: center;
+    gap: $sp-10;
+    font: 600 #{$fs-15}/ 1 var(--font-sans);
+    text-shadow: 0 1px 6px var(--shadow-ink-60);
+  }
+  .ls-view .ls-play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-round;
+    background: var(--gold);
+    color: var(--canvas-0);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 24%, transparent);
+    transition: transform var(--dur-ui) var(--ease-std);
+  }
+  .ls-view .ls-play svg {
+    width: 18px;
+    height: 18px;
+    margin-inline-start: $sp-2;
+    fill: currentcolor;
+  }
+  @include mixins.hover {
+    .ls-view:hover .ls-play {
+      transform: scale(1.08);
+    }
+    .ls-view:hover .ls-fs {
+      opacity: 1;
+    }
+    .ls-view .ls-fs:hover {
+      background: var(--shadow-ink-80);
+    }
+  }
+  .ls-view .ls-note {
+    position: absolute;
+    inset-block-start: $sp-10;
+    inset-inline: $sp-10 $sp-56;
+    z-index: $z-2;
+    padding: $sp-6 $sp-12;
+    border-radius: var(--radius-pill);
+    background: var(--shadow-ink-60);
+    font: 500 #{$fs-13}/ 1.3 var(--font-sans);
+    text-align: center;
+  }
+  .ls-in .ls-live {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-6;
+    padding: $sp-4 $sp-10;
+    border-radius: var(--radius-pill);
+    background: var(--live);
+    color: var(--paper);
+    font: 700 #{$fs-12}/ 1 var(--font-sans);
+  }
+  .ls-in .ls-live i {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-round;
+    background: currentcolor;
+    animation: ls-blink $t-1600 ease-in-out infinite;
+  }
+}
+
+@layer motion {
+  @keyframes ls-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+@layer states {
+  :where([data-fx='lite']) .ls-in .ls-live i {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ls-in .ls-live i {
+      animation: none;
+    }
+    .ls-view :is(.ls-play, .ls-fs) {
+      transition: none;
+    }
+  }
+}

@@ -4,12 +4,13 @@
 
 @layer app {
   @include meta.load-css('styles/shell');
-  @include meta.load-css('styles/filters');
-  @include meta.load-css('styles/kpis');
+  @include meta.load-css('styles/states-page');
+  @include meta.load-css('styles/place');
+  @include meta.load-css('styles/tabs');
+  @include meta.load-css('styles/summary');
   @include meta.load-css('styles/cards');
-  @include meta.load-css('styles/charts');
-  @include meta.load-css('styles/columns');
-  @include meta.load-css('styles/hours');
+  @include meta.load-css('styles/gender');
+  @include meta.load-css('styles/focus');
   @include meta.load-css('styles/flow');
   @include meta.load-css('styles/fit');
 }

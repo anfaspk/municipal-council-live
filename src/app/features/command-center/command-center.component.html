@@ -10,10 +10,15 @@
     [inert]="paged"
     [attr.aria-label]="'natTurnout' | t"
   ></section>
-  <section class="cc-pulse mj-glass" data-boot [inert]="paged" [attr.aria-label]="'gender' | t">
+  <section
+    class="cc-pulse mj-glass"
+    data-boot
+    [inert]="paged"
+    [attr.aria-label]="'streamTitle' | t"
+  >
     <span class="mj-crenel"></span>
     @defer (on idle) {
-      <div gpPulse></div>
+      <div lsCard [covered]="paged"></div>
     }
   </section>
   <section class="cc-kpis" data-boot [inert]="paged" [attr.aria-label]="'kpisL' | t"></section>
@@ -69,6 +74,11 @@
     (focusin)="tourFocus(true)"
     (focusout)="tourFocus(false, $event)"
   ></div>
+}
+@if (state.streamAt() !== null) {
+  @defer (on immediate) {
+    <div lsFull [from]="state.streamAt() ?? 0"></div>
+  }
 }
 @if (paged) {
   @defer (on immediate) {

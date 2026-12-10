@@ -1,0 +1,176 @@
+@let p = player();
+<div class="mj-ambient"></div>
+<div class="mj-horizon"></div>
+<div class="ls-glow"></div>
+<div class="ls-shade"></div>
+<header class="ls-top">
+  <div class="ls-top-s">
+    <img
+      class="ls-logo"
+      [src]="night() ? moiDark : moi"
+      width="790"
+      height="875"
+      decoding="async"
+      [alt]="'moiLogoAlt' | t"
+    />
+    @if (p?.live()) {
+      <span class="ls-live"><i></i>{{ 'streamLive' | t }}</span>
+    }
+  </div>
+  <div class="ls-ttl">
+    <b>{{ 'title' | t }}</b>
+    <span>{{ 'streamTitle' | t }}</span>
+  </div>
+  <div class="ls-top-e">
+    <img
+      class="ls-logo"
+      [src]="night() ? electionDark : election"
+      width="1000"
+      height="1082"
+      decoding="async"
+      [alt]="'elecLogoAlt' | t"
+    />
+  </div>
+</header>
+<div class="ls-stage">
+  <div class="ls-screen mj-glass" [class.ls-on]="p?.playing()">
+    <video
+      #video
+      class="ls-video"
+      [poster]="poster()"
+      (click)="toggle()"
+      (dblclick)="screenFull()"
+    ></video>
+    @if (p?.status() === 'error') {
+      <span class="ls-note">{{ 'streamErr' | t }}</span>
+    } @else if (!p || p.status() === 'load') {
+      <span class="ls-note ls-wait"><i></i>{{ 'streamWait' | t }}</span>
+    } @else if (!p.playing()) {
+      <button type="button" class="ls-big" tabindex="-1" aria-hidden="true" (click)="toggle()">
+        <svg [mjIcon]="'play'"></svg>
+      </button>
+    }
+  </div>
+</div>
+<div class="ls-dock" role="group" [attr.aria-label]="'streamTitle' | t">
+  <div class="ls-pill">
+    <button type="button" class="mj-btn ls-toggle" (click)="toggle()">
+      <svg [mjIcon]="p?.playing() ? 'pause' : 'play'"></svg
+      ><span>{{ (p?.playing() ? 'streamPause' : 'streamPlay') | t }}</span>
+    </button>
+  </div>
+  <div class="ls-pill ls-track">
+    @if (p?.live()) {
+      <span class="ls-live"><i></i>{{ 'streamLive' | t }}</span>
+    } @else {
+      <span class="ls-time mj-num">{{ clock() }}</span>
+      <input
+        class="ls-seek"
+        type="range"
+        min="0"
+        max="1000"
+        step="1"
+        [value]="at()"
+        [disabled]="!p || p.status() !== 'ready'"
+        [attr.aria-label]="'streamSeek' | t"
+        [attr.aria-valuetext]="clock() + ' / ' + length()"
+        (input)="seek($event)"
+      />
+      <span class="ls-time mj-num">{{ length() }}</span>
+    }
+  </div>
+  <div class="ls-pill">
+    <button
+      type="button"
+      class="mj-btn icon"
+      [title]="(p?.muted() ? 'streamUnmute' : 'streamMute') | t"
+      [attr.aria-label]="(p?.muted() ? 'streamUnmute' : 'streamMute') | t"
+      [attr.aria-pressed]="!!p?.muted()"
+      (click)="mute()"
+    >
+      <svg [mjIcon]="p?.muted() ? 'mute' : 'sound'"></svg>
+    </button>
+    <input
+      class="ls-vol"
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      [value]="vol()"
+      [attr.aria-label]="'streamVol' | t"
+      (input)="setVol($event)"
+    />
+    @if (p && p.qualities().length > 1) {
+      <div class="ls-q">
+        <button
+          type="button"
+          class="mj-btn ls-qbtn"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="menu()"
+          [title]="'streamQ' | t"
+          [attr.aria-label]="('streamQ' | t) + ': ' + quality()"
+          (click)="openMenu()"
+        >
+          <svg [mjIcon]="'gauge'"></svg><span>{{ quality() }}</span>
+        </button>
+        @if (menu()) {
+          <div class="ls-menu" role="menu" [attr.aria-label]="'streamQ' | t">
+            <button
+              type="button"
+              role="menuitemradio"
+              class="ls-mi"
+              [attr.aria-checked]="!p.pick()"
+              (click)="choose(0)"
+            >
+              {{ 'streamAuto' | t }}
+            </button>
+            @for (q of p.qualities(); track q.height) {
+              <button
+                type="button"
+                role="menuitemradio"
+                class="ls-mi"
+                [attr.aria-checked]="p.pick() === q.height"
+                (click)="choose(q.height)"
+              >
+                {{ 'streamRes' | t: { h: q.height } }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <div class="ls-pill ls-langs" role="group" [attr.aria-label]="'streamLang' | t">
+    @for (l of langs; track l) {
+      <button
+        type="button"
+        class="mj-btn ls-lng"
+        [attr.lang]="l"
+        [attr.aria-pressed]="bLang() === l"
+        (click)="setLang(l)"
+      >
+        {{ names[l] }}
+      </button>
+    }
+  </div>
+  <div class="ls-pill">
+    <button
+      class="mj-btn icon ls-fsbtn"
+      type="button"
+      [title]="(cinema() ? 'fullOff' : 'full') | t"
+      [attr.aria-label]="(cinema() ? 'fullOff' : 'full') | t"
+      (click)="screenFull()"
+    >
+      <svg [mjIcon]="cinema() ? 'shrink' : 'expand'"></svg>
+    </button>
+    <button
+      class="mj-btn icon ls-close"
+      type="button"
+      [title]="('streamClose' | t) + ' (Esc)'"
+      [attr.aria-label]="'streamClose' | t"
+      (click)="leave()"
+    >
+      <svg [mjIcon]="'close'"></svg>
+    </button>
+  </div>
+</div>

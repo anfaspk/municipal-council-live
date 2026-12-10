@@ -1,38 +1,39 @@
-<div class="vc-sky" aria-hidden="true"><i class="vc-glow a"></i><i class="vc-glow b"></i></div>
+<div class="vc-bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <header class="vc-top">
-  <img
-    class="vc-logo night"
-    [src]="logos.moiDark"
-    [alt]="'moiLogoAlt' | vcT"
-    decoding="async"
-    width="790"
-    height="875"
-  />
-  <img
-    class="vc-logo day"
-    [src]="logos.moi"
-    [alt]="'moiLogoAlt' | vcT"
-    decoding="async"
-    width="790"
-    height="875"
-  />
-  <i class="vc-sep"></i>
-  <img
-    class="vc-logo night"
-    [src]="logos.elDark"
-    [alt]="'elecLogoAlt' | vcT"
-    decoding="async"
-    width="1000"
-    height="1082"
-  />
-  <img
-    class="vc-logo day"
-    [src]="logos.el"
-    [alt]="'elecLogoAlt' | vcT"
-    decoding="async"
-    width="1000"
-    height="1082"
-  />
+  <div class="vc-brand">
+    <img
+      class="vc-logo night"
+      [src]="logos.moiDark"
+      [alt]="'moiLogoAlt' | vcT"
+      decoding="async"
+      width="790"
+      height="875"
+    />
+    <img
+      class="vc-logo day"
+      [src]="logos.moi"
+      [alt]="'moiLogoAlt' | vcT"
+      decoding="async"
+      width="790"
+      height="875"
+    />
+    <img
+      class="vc-logo night"
+      [src]="logos.elDark"
+      [alt]="'elecLogoAlt' | vcT"
+      decoding="async"
+      width="1000"
+      height="1082"
+    />
+    <img
+      class="vc-logo day"
+      [src]="logos.el"
+      [alt]="'elecLogoAlt' | vcT"
+      decoding="async"
+      width="1000"
+      height="1082"
+    />
+  </div>
   <div class="vc-ttl">
     <h1>{{ 'vcTitle' | vcT }}</h1>
     <span>{{ 'vcSub' | vcT }}</span>
@@ -45,7 +46,7 @@
       <span class="vc-live"><i></i>{{ 'vcLive' | vcT: { t: at } }}</span>
     }
   }
-  <button mjLang class="mj-btn vc-lang"></button>
+  <button mjLang class="mj-btn vc-btn vc-lang"></button>
   @if (full.offered()) {
     <button
       type="button"
@@ -68,137 +69,103 @@
   </button>
 </header>
 <div class="vc-page">
-  <nav
-    vcFilters
-    [place]="place()"
-    [vilName]="data()?.vil?.ar ?? ''"
-    [filters]="f()"
-    [range]="range()"
-    (go)="go($event)"
-    (set)="set($event)"
-    (resetAll)="reset()"
-  ></nav>
+  <div class="vc-hero">
+    <div vcPlace [place]="place()" [vilName]="data()?.vil?.ar ?? ''" (go)="go($event)"></div>
+    <div class="vc-sexes" role="group" [attr.aria-label]="'vcSex' | vcT">
+      @for (s of sexes; track s.key) {
+        <button
+          type="button"
+          [class]="'vc-sx ' + s.key"
+          [attr.aria-pressed]="f().sex === s.key"
+          (click)="setSex(s.key)"
+        >
+          @if (s.key !== 'all') {
+            <span class="vc-g" [mjGlyph]="s.key === 'm' ? 'm' : 'f'"></span>
+          }
+          {{ s.label | vcT }}
+        </button>
+      }
+    </div>
+  </div>
   @switch (store.load()) {
     @case ('wait') {
-      <section class="vc-wait mj-glass" role="status">
-        <div class="vc-wait-ic"><svg [mjIcon]="'layers'"></svg></div>
+      <section class="vc-state" role="status">
+        <div class="vc-state-ic"><svg [mjIcon]="'layers'"></svg></div>
         <h2>{{ 'vcWaitT' | vcT }}</h2>
         <p>{{ 'vcWaitP' | vcT }}</p>
         @if (startsAt(); as t) {
-          <span class="vc-chip on"
-            ><i class="vc-clock" aria-hidden="true"></i>{{ 'vcWaitAt' | vcT: { t } }}</span
-          >
+          <span class="vc-state-at">{{ 'vcWaitAt' | vcT: { t } }}</span>
         }
       </section>
     }
     @case ('failed') {
-      <div class="vc-msg mj-glass" role="alert">
-        <p>{{ 'vcFailed' | vcT }}</p>
+      <section class="vc-state vc-msg" role="alert">
+        <h2>{{ 'vcFailed' | vcT }}</h2>
         <button type="button" class="mj-btn vc-retry" (click)="store.retry()">
           {{ 'vcRetry' | vcT }}
         </button>
-      </div>
+      </section>
     }
     @case ('ready') {
-      @if (kpis(); as k) {
-        <section
-          vcKpis
-          [k]="k"
-          [sex]="f().sex"
-          [range]="range()"
-          [lastVote]="data()?.lastVote ?? ''"
-        ></section>
-      }
-      @if (empty()) {
-        <div class="vc-msg mj-glass" role="status">
-          <p>{{ 'vcNoVotes' | vcT }}</p>
-        </div>
-      } @else {
-        <div class="vc-grid">
-          @if (work(); as w) {
-            <section
-              class="mj-glass vc-card vc-work"
-              vcCat
-              list="work"
-              [view]="w"
-              [show]="f().show"
-              [lit]="f().lit"
-              (pick)="pick($event)"
-            ></section>
-          }
-          @if (edu(); as e) {
-            <section
-              class="mj-glass vc-card vc-edu"
-              vcCat
-              list="edu"
-              [view]="e"
-              [show]="f().show"
-              [lit]="f().lit"
-              (pick)="pick($event)"
-            ></section>
-          }
-          @if (det(); as d) {
-            <section
-              class="mj-glass vc-card vc-sex"
-              vcSex
-              [view]="d"
-              [byName]="byName()"
-              [lit]="f().lit"
-              (pick)="pick($event)"
-            ></section>
-          }
-          @if (profile(); as p) {
-            <section
-              class="mj-glass vc-card vc-prof"
-              vcProfile
-              [profile]="p"
-              [byName]="byName()"
-              [lit]="f().lit"
-              (pick)="pick($event)"
-            ></section>
-          }
-          @if (data(); as d) {
-            <section
-              class="mj-glass vc-card vc-hrs"
-              vcHrs
-              [data]="d"
-              [f]="f()"
-              [range]="range()"
-              [byName]="byName()"
-              (pick)="pick($event)"
-              (rangeChange)="setHours($event)"
-              (set)="set($event)"
-            ></section>
-          }
-          <section class="mj-glass vc-card vc-heat">
-            <header class="vc-ch">
-              <div class="vc-cht">
-                <span class="vc-ic" aria-hidden="true"><svg [mjIcon]="'ballot'"></svg></span>
-                <div>
-                  <h3 class="mj-micro gold">{{ 'vcHeatK' | vcT }}</h3>
-                  <p class="mj-panel-title">{{ 'vcHeatT' | vcT: { c: byName() } }}</p>
-                </div>
-              </div>
-              <div class="vc-ch-end vc-heat-key" aria-hidden="true">
-                <span>{{ 'vcHeatLow' | vcT }}</span
-                ><i></i><span>{{ 'vcHeatHigh' | vcT }}</span>
-              </div>
-            </header>
-            <div
-              vcHeat
-              [rows]="heat()"
-              [lit]="f().lit"
-              [range]="range()"
-              (pick)="pick($event)"
-            ></div>
+      <div vcTabs [by]="f().by" [work]="work()" [edu]="edu()" (pick)="setTab($event)"></div>
+      <div
+        id="vc-panel"
+        class="vc-panel"
+        role="tabpanel"
+        [attr.aria-labelledby]="'vc-tab-' + f().by"
+      >
+        @if (empty()) {
+          <section class="vc-state vc-msg" role="status">
+            <h2>{{ 'vcNoVotes' | vcT }}</h2>
           </section>
-        </div>
-      }
+        } @else {
+          @for (by of [f().by]; track by) {
+            @if (data(); as d) {
+              @if (cat(); as c) {
+                <section vcSummary [data]="d" [cat]="c" [sex]="f().sex"></section>
+                <div class="vc-grid">
+                  <section
+                    vcRank
+                    [cat]="c"
+                    [list]="by"
+                    [lit]="focus()?.type?.id ?? null"
+                    (pick)="pick($event)"
+                  ></section>
+                  <section
+                    vcShare
+                    [cat]="c"
+                    [lit]="lit()"
+                    [focus]="focus()?.type?.id ?? null"
+                    (pick)="pick($event)"
+                  ></section>
+                  <section
+                    vcGender
+                    [cat]="c"
+                    [sex]="f().sex"
+                    [lit]="focus()?.type?.id ?? null"
+                    (pick)="pick($event)"
+                  ></section>
+                  @if (focus(); as g) {
+                    <section
+                      vcFocus
+                      [data]="d"
+                      [list]="by"
+                      [sex]="f().sex"
+                      [cat]="c"
+                      [group]="g"
+                    ></section>
+                  }
+                </div>
+              }
+            }
+          }
+        }
+      </div>
     }
     @default {
       <div class="vc-skel" role="status" [attr.aria-label]="'vcLoading' | vcT" aria-busy="true">
-        <i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i
-        ><i class="k"></i><i class="a"></i><i class="b"></i><i class="c"></i>
+        <i class="t"></i><i class="t"></i><i class="k"></i><i class="k"></i><i class="k"></i
+        ><i class="k"></i><i class="a"></i><i class="b"></i>
       </div>
     }
   }

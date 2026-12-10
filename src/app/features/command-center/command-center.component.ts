@@ -50,7 +50,8 @@ import { offIn } from './offset-in';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { OmanMapComponent } from './map/oman-map.component';
 import { PodiumComponent } from './podium/podium.component';
-import { PulseComponent } from './pulse/pulse.component';
+import { StreamCardComponent } from './stream/stream-card.component';
+import { StreamFullComponent } from './stream/stream-full.component';
 import { GovRailComponent } from './rail/gov-rail.component';
 import { TickerComponent } from './ticker/ticker.component';
 import { DetailRecoverDirective } from './detail/detail-recover.directive';
@@ -68,7 +69,8 @@ import { DetailRecoverDirective } from './detail/detail-recover.directive';
     KpisComponent,
     GovRailComponent,
     PodiumComponent,
-    PulseComponent,
+    StreamCardComponent,
+    StreamFullComponent,
     OmanMapComponent,
     MapFocusComponent,
     InsightsComponent,
@@ -82,6 +84,7 @@ import { DetailRecoverDirective } from './detail/detail-recover.directive';
   ],
   host: {
     '[class.cc-mapfull-on]': 'mapFull()',
+    '[class.cc-streamfull-on]': 'state.streamAt() !== null',
     '(document:keydown)': 'key($event)',
     '(window:resize)': 'resized()',
   },
@@ -150,7 +153,7 @@ export class CommandCenterComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    boot(this.frame);
+    if (this.bootFlag.first) boot(this.frame);
     this.bootFlag.first = false;
     this.tour.idx = -1;
     this.tourSchedule(20000);
@@ -165,7 +168,6 @@ export class CommandCenterComponent implements AfterViewInit {
         });
       }
     });
-    this.stats.start();
   }
 
   private drawerMoved(id: string | null): void {

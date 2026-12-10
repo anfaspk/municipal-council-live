@@ -4,8 +4,11 @@
 .vc-root {
   @include mixins.cover;
   @include mixins.arabic;
-  --vc-bar: 104px;
   --vc-x: #{$sp-40};
+  --vc-gap: #{$sp-24};
+  --vc-surface: color-mix(in srgb, var(--canvas-1) 72%, transparent);
+  --vc-line: color-mix(in srgb, var(--ink) 9%, transparent);
+  --vc-track: color-mix(in srgb, var(--ink) 7%, transparent);
   z-index: $z-screen;
   display: none;
   flex-direction: column;
@@ -14,8 +17,7 @@
   font-size: $fs-15;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
-  background:
-    radial-gradient(120% 80% at 50% -10%, var(--canvas-1), transparent 60%), var(--canvas-0);
+  background: var(--canvas-0);
   @include mixins.frame;
 }
 .vc-root {
@@ -28,6 +30,7 @@
   --vc-0: var(--c-slate-500);
 }
 :where([data-theme='daylight']) .vc-root {
+  --vc-surface: color-mix(in srgb, var(--paper) 86%, transparent);
   --vc-1: var(--c-violet-600);
   --vc-2: var(--c-gold-700);
   --vc-3: var(--c-bronze-500);
@@ -48,6 +51,7 @@
   border: 0;
   padding: 0;
   cursor: pointer;
+  text-align: start;
 }
 .vc-root :is(h1, h2, h3, p, ol, ul) {
   margin: 0;
@@ -57,29 +61,38 @@
   list-style: none;
 }
 
-.vc-sky {
+.vc-bg {
   @include mixins.cover;
   z-index: $z-under;
   overflow: hidden;
   pointer-events: none;
+  background-image: radial-gradient(var(--vc-line) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, var(--canvas-0), transparent 70%);
 }
-.vc-glow {
+.vc-bg i {
   position: absolute;
-  inline-size: 60%;
+  inline-size: 46%;
   aspect-ratio: 1;
   border-radius: $radius-round;
-  filter: blur(120px);
-  opacity: 0.14;
+  filter: blur(140px);
+  opacity: 0.16;
 }
-.vc-glow.a {
-  inset-block-start: -30%;
-  inset-inline-start: -12%;
+.vc-bg .a {
+  inset-block-start: -24%;
+  inset-inline-start: -8%;
   background: var(--gold);
 }
-.vc-glow.b {
-  inset-block-end: -40%;
-  inset-inline-end: -16%;
+.vc-bg .b {
+  inset-block-start: 10%;
+  inset-inline-end: -14%;
   background: var(--vc-1);
+}
+.vc-bg .c {
+  inset-block-end: -30%;
+  inset-inline-start: 30%;
+  background: var(--vc-5);
+  opacity: 0.1;
 }
 
 .vc-top {
@@ -89,7 +102,7 @@
   display: flex;
   align-items: center;
   gap: $sp-16;
-  block-size: var(--vc-bar);
+  block-size: 88px;
   padding-inline: var(--vc-x);
 }
 .vc-top::after {
@@ -98,14 +111,14 @@
   inset-inline: 0;
   inset-block-end: 0;
   block-size: 1px;
-  background: linear-gradient(
-    var(--to-start-deg),
-    transparent,
-    color-mix(in srgb, var(--gold) 55%, transparent) 30%,
-    color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%,
-    color-mix(in srgb, var(--gold) 55%, transparent) 70%,
-    transparent
-  );
+  background: linear-gradient(var(--to-start-deg), transparent, color-mix(in srgb, var(--gold) 55%, transparent) 30%, color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%, color-mix(in srgb, var(--gold) 55%, transparent) 70%, transparent);
+}
+.vc-brand {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  padding-inline-end: $sp-16;
+  border-inline-end: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
 }
 .vc-logo {
   display: block;
@@ -119,19 +132,12 @@
 :where([data-theme='daylight']) .vc-logo.day {
   display: block;
 }
-.vc-sep {
-  flex: none;
-  inline-size: 1px;
-  block-size: 40px;
-  background: color-mix(in srgb, var(--gold) 35%, transparent);
-}
 .vc-ttl {
   display: flex;
   flex-direction: column;
   gap: $sp-4;
   min-inline-size: 0;
-  padding-inline-start: $sp-20;
-  border-inline-start: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  padding-inline-start: $sp-4;
 }
 .vc-ttl h1 {
   font: 700 #{$fs-30}/ 1.15 var(--font-sans);
@@ -155,20 +161,23 @@
   display: inline-flex;
   align-items: center;
   gap: $sp-10;
-  block-size: 44px;
-  padding-inline: $sp-18;
+  block-size: 42px;
+  padding-inline: $sp-16;
   border-radius: var(--radius-pill);
-  @include mixins.glass-fill;
-  font: 600 #{$fs-15}/ 1 var(--font-sans);
+  background: color-mix(in srgb, var(--live) 10%, transparent);
+  font: 600 #{$fs-14}/ 1 var(--font-sans);
   color: var(--ink-muted);
   white-space: nowrap;
 }
 .vc-live i {
-  inline-size: 10px;
-  block-size: 10px;
+  inline-size: 9px;
+  block-size: 9px;
   border-radius: $radius-round;
   background: var(--live);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 25%, transparent);
+}
+.vc-live.stale {
+  background: color-mix(in srgb, var(--stat-pending) 12%, transparent);
 }
 .vc-live.stale i {
   background: var(--stat-pending);
@@ -176,6 +185,14 @@
 }
 .vc-top .mj-btn {
   block-size: 48px;
+  border-radius: $r-14;
+  flex: none;
+}
+.vc-top .vc-lang {
+  min-inline-size: 112px;
+  padding-inline: $sp-16;
+  font-size: $fs-15;
+  white-space: nowrap;
 }
 .vc-btn svg {
   inline-size: 22px;
@@ -189,90 +206,88 @@
   min-block-size: 0;
   display: flex;
   flex-direction: column;
-  gap: $sp-20;
-  padding-block: 0 $sp-40;
-  padding-inline: var(--vc-x);
+  gap: var(--vc-gap);
+  padding: $sp-24 var(--vc-x) $sp-40;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scroll-padding-block-start: 96px;
 }
 .vc-page > * {
   flex: none;
 }
+.vc-hero {
+  position: relative;
+  z-index: $z-5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-16 $sp-24;
+}
 
-.vc-wait,
-.vc-msg {
-  min-block-size: 520px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: $sp-14;
-  text-align: center;
+.vc-sexes {
+  display: inline-flex;
+  gap: $sp-4;
+  padding: $sp-5;
+  border-radius: var(--radius-pill);
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-line);
 }
-.vc-msg {
-  min-block-size: 360px;
-}
-.vc-wait-ic {
-  display: grid;
-  place-items: center;
-  inline-size: 112px;
-  block-size: 112px;
-  border-radius: $radius-round;
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
-  box-shadow: 0 0 0 14px color-mix(in srgb, var(--gold) 6%, transparent);
-}
-.vc-wait-ic svg {
-  inline-size: 54px;
-  block-size: 54px;
-  color: var(--gold);
-}
-.vc-wait h2 {
-  font: 700 #{$fs-34}/ 1.3 var(--font-sans);
-  color: var(--gold-ink);
-}
-.vc-wait p,
-.vc-msg p {
-  max-inline-size: 640px;
-  font-size: $fs-18;
-  color: var(--ink-muted);
-}
-.vc-retry {
+.vc-root .vc-sx {
   @include mixins.hit;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  block-size: 44px;
+  padding-inline: $sp-20;
+  border-radius: var(--radius-pill);
+  font: 600 #{$fs-16}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+  transition:
+    background-color $t-250 var(--ease-std),
+    color $t-250 var(--ease-std);
+}
+.vc-root .vc-sx[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--on-gold);
+  box-shadow: 0 8px 20px -10px var(--gold);
+}
+.vc-root .vc-sx:not([aria-pressed='true']) {
+  @include mixins.hover {
+    &:hover {
+      color: var(--ink);
+      background: var(--vc-track);
+    }
+  }
+}
+.vc-g {
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
+.vc-sx.m:not([aria-pressed='true']) .vc-g {
+  color: var(--male);
+}
+.vc-sx.f:not([aria-pressed='true']) .vc-g {
+  color: var(--female);
 }
 
-.vc-skel {
+.vc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vc-gap);
+}
+.vc-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: 196px 460px 520px;
-  gap: $sp-20;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--vc-gap);
+  align-items: stretch;
 }
-.vc-skel i {
-  border-radius: var(--radius-panel);
-  @include mixins.glass-fill;
+.vc-rank,
+.vc-gen {
+  grid-column: span 7;
 }
-.vc-skel .a {
-  grid-column: span 2;
-}
-.vc-skel .b {
-  grid-column: span 4;
-}
-.vc-skel .c {
-  grid-column: 1 / -1;
-}
-@keyframes vc-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-@keyframes vc-grow-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes vc-grow-y {
-  from {
-    transform: scaleY(0);
-  }
+.vc-shr,
+.vc-fo {
+  grid-column: span 5;
 }

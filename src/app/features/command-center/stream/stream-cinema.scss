@@ -1,0 +1,78 @@
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .ls-full .ls-langs {
+    gap: $sp-2;
+  }
+  .ls-full .ls-pill .ls-lng {
+    padding-block: 0;
+    padding-inline: $sp-14;
+    font: 600 #{$fs-14}/ 1 var(--font-sans);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .ls-full .ls-pill .ls-lng[aria-pressed='true'] {
+    background: var(--glass-fill-strong);
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--glass-stroke);
+  }
+
+  .ls-full .ls-shade {
+    display: none;
+  }
+  .ls-full.ls-cinema {
+    display: block;
+    padding: 0;
+    background: var(--c-black);
+  }
+  .ls-full.ls-cinema > :is(.mj-ambient, .mj-horizon, .ls-glow, .ls-top) {
+    display: none;
+  }
+  .ls-full.ls-cinema > .ls-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .ls-full.ls-cinema .ls-screen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .ls-full.ls-cinema .ls-screen::before,
+  .ls-full.ls-cinema .ls-screen::after {
+    display: none;
+  }
+  .ls-full.ls-cinema > .ls-shade {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: $z-3;
+    height: 220px;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--shadow-ink-70));
+    transition: opacity $t-450 var(--ease-std);
+  }
+  .ls-full.ls-cinema > .ls-dock {
+    position: absolute;
+    inset-inline: var(--tv-title-x);
+    inset-block-end: var(--tv-action-y);
+    z-index: $z-4;
+  }
+  .ls-full.ls-cinema.ls-idle > .ls-shade {
+    opacity: 0;
+  }
+}
+
+@layer states {
+  @media (prefers-reduced-motion: reduce) {
+    .ls-full .ls-shade {
+      transition: none;
+    }
+  }
+}

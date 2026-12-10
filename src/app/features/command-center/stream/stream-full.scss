@@ -1,0 +1,366 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .ls-full {
+    @include mixins.cover;
+    @include mixins.frame;
+    z-index: $z-mapfull;
+    display: grid;
+    grid-template-rows: 64px minmax(0, 1fr) var(--tv-dock-h);
+    gap: $sp-24;
+    padding: var(--tv-title-y) var(--tv-title-x) var(--tv-action-y);
+    background: var(--canvas-0);
+    overflow: hidden;
+    animation: ls-open $t-420 var(--ease-expo) backwards;
+  }
+  .ls-full > :is(.ls-top, .ls-stage, .ls-dock) {
+    position: relative;
+    z-index: $z-2;
+  }
+  .ls-full .ls-glow {
+    @include mixins.cover;
+    pointer-events: none;
+    background: radial-gradient(
+      52% 60% at 50% 52%,
+      color-mix(in srgb, var(--gold) 10%, transparent),
+      transparent 72%
+    );
+  }
+
+  .ls-full .ls-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: $sp-20;
+  }
+  .ls-full :is(.ls-top-s, .ls-top-e) {
+    display: flex;
+    align-items: center;
+    gap: $sp-20;
+    min-width: 0;
+  }
+  .ls-full .ls-top-e {
+    justify-content: flex-end;
+  }
+  .ls-full .ls-logo {
+    height: 56px;
+    width: auto;
+  }
+  .ls-full .ls-ttl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $sp-2;
+    text-align: center;
+  }
+  .ls-full .ls-ttl b {
+    font: 600 #{$fs-28}/ 36px var(--font-sans);
+  }
+  .ls-full .ls-ttl span {
+    font: 500 #{$fs-16}/ 20px var(--font-sans);
+    color: var(--gold);
+  }
+  .ls-full .ls-live {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-8;
+    padding: $sp-8 $sp-14;
+    border-radius: var(--radius-pill);
+    background: var(--live);
+    color: var(--paper);
+    font: 700 #{$fs-14}/ 1 var(--font-sans);
+  }
+  .ls-full .ls-live i {
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-round;
+    background: currentcolor;
+    animation: ls-blink $t-1600 ease-in-out infinite;
+  }
+
+  .ls-full .ls-stage {
+    container-type: size;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+  }
+  .ls-full .ls-screen {
+    position: relative;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border-radius: $r-24;
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 0 1px var(--glass-stroke),
+      0 40px 90px -40px var(--shadow-ink-80);
+  }
+  .ls-full .ls-video {
+    @include mixins.cover;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--c-black);
+    cursor: pointer;
+  }
+  .ls-full .ls-big {
+    position: absolute;
+    inset: 0;
+    z-index: $z-3;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-round;
+    background: var(--gold);
+    color: var(--canvas-0);
+    cursor: pointer;
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--gold) 22%, transparent);
+  }
+  .ls-full .ls-big svg {
+    width: 44px;
+    height: 44px;
+    margin-inline-start: $sp-6;
+    fill: currentcolor;
+  }
+  .ls-full .ls-note {
+    position: absolute;
+    inset: 0;
+    z-index: $z-3;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    gap: $sp-12;
+    padding: $sp-12 $sp-22;
+    border-radius: var(--radius-pill);
+    background: var(--shadow-ink-70);
+    color: var(--paper);
+    font: 500 #{$fs-18}/ 1.3 var(--font-sans);
+  }
+  .ls-full .ls-wait i {
+    width: 18px;
+    height: 18px;
+    border-radius: $radius-round;
+    border: 2px solid color-mix(in srgb, var(--paper) 30%, transparent);
+    border-top-color: var(--gold);
+    animation: ls-spin $t-1000 linear infinite;
+  }
+
+  .ls-full .ls-dock {
+    display: flex;
+    align-items: center;
+    gap: $sp-20;
+    transition: opacity $t-450 var(--ease-std);
+  }
+  .ls-full .ls-pill {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: $sp-4;
+    height: 48px;
+    padding: $sp-4;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--canvas-1) 74%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--hairline),
+      0 14px 34px -20px var(--shadow-ink-70);
+    backdrop-filter: blur(12px);
+
+    @include mixins.lite {
+      backdrop-filter: none;
+    }
+  }
+  .ls-full .ls-track {
+    flex: 1;
+    gap: $sp-12;
+    padding-inline: $sp-18;
+  }
+  .ls-full .ls-pill .mj-btn {
+    height: 40px;
+    min-width: 40px;
+    background: none;
+    box-shadow: none;
+  }
+  .ls-full .ls-pill .mj-btn.icon {
+    width: 40px;
+  }
+  .ls-full .ls-pill svg {
+    width: 20px;
+    height: 20px;
+  }
+  @include mixins.hover {
+    .ls-full .ls-pill .mj-btn:hover {
+      background: var(--glass-fill);
+    }
+  }
+  .ls-full .ls-pill .ls-toggle {
+    min-width: 132px;
+    gap: $sp-8;
+    padding-block: 0;
+    padding-inline: $sp-14 $sp-18;
+    font-size: $fs-15;
+    background: var(--glass-fill-strong);
+    box-shadow: inset 0 0 0 1px var(--glass-stroke);
+  }
+  .ls-full .ls-track .ls-live {
+    padding-block: $sp-6;
+  }
+  .ls-full .ls-time {
+    flex: none;
+    min-width: 52px;
+    font: 600 #{$fs-15}/ 1 var(--font-sans);
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .ls-full :is(.ls-seek, .ls-vol) {
+    @include mixins.hit-min;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .ls-full .ls-seek {
+    flex: 1;
+    min-width: 0;
+  }
+  .ls-full .ls-vol {
+    width: 104px;
+    margin-inline-end: $sp-8;
+  }
+
+  .ls-full .ls-q {
+    position: relative;
+  }
+  .ls-full .ls-pill .ls-qbtn {
+    gap: $sp-8;
+    padding-block: 0;
+    padding-inline: $sp-12 $sp-14;
+    font-size: $fs-14;
+    white-space: nowrap;
+  }
+  .ls-full .ls-menu {
+    position: absolute;
+    inset-block-end: calc(100% + #{$sp-12});
+    inset-inline-end: 0;
+    z-index: $z-4;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-2;
+    min-width: 148px;
+    padding: $sp-6;
+    border-radius: $r-16;
+    background: color-mix(in srgb, var(--canvas-1) 92%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--hairline),
+      0 18px 40px -18px var(--shadow-ink-70);
+    backdrop-filter: blur(12px);
+    animation: ls-pop $t-200 var(--ease-std) backwards;
+
+    @include mixins.lite {
+      backdrop-filter: none;
+    }
+  }
+  .ls-full .ls-mi {
+    @include mixins.hit;
+    display: flex;
+    align-items: center;
+    gap: $sp-10;
+    height: 36px;
+    padding-inline: $sp-12;
+    border: 0;
+    border-radius: $r-10;
+    background: none;
+    color: var(--ink);
+    font: 500 #{$fs-14}/ 1 var(--font-sans);
+    text-align: start;
+    cursor: pointer;
+  }
+  .ls-full .ls-mi::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-round;
+    background: transparent;
+  }
+  .ls-full .ls-mi[aria-checked='true'] {
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ls-full .ls-mi[aria-checked='true']::before {
+    background: currentcolor;
+  }
+  .ls-full .ls-mi:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+  @include mixins.hover {
+    .ls-full .ls-mi:hover {
+      background: var(--glass-fill);
+    }
+  }
+
+  .ls-full.ls-idle {
+    cursor: none;
+  }
+  .ls-full.ls-idle .ls-dock {
+    opacity: 0;
+  }
+  .ls-full.ls-out {
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity $t-320 var(--ease-std),
+      transform $t-320 var(--ease-std);
+  }
+}
+
+@layer motion {
+  @keyframes ls-open {
+    from {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+  @keyframes ls-pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes ls-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes ls-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer states {
+  :where([data-fx='lite']) .ls-full .ls-live i {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ls-full,
+    .ls-full .ls-menu,
+    .ls-full .ls-live i,
+    .ls-full .ls-wait i {
+      animation: none;
+    }
+    .ls-full .ls-dock {
+      transition: none;
+    }
+  }
+}

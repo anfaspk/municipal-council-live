@@ -1,5 +1,6 @@
 @use '../mixins';
 @use '../scales' as *;
+
 .mj-sr {
   position: absolute;
   width: 1px;
@@ -40,6 +41,7 @@
 [data-theme='daylight'] .cc-logo .night {
   display: none;
 }
+
 .mj-cc {
   width: 1920px;
   height: 1080px;
@@ -48,6 +50,7 @@
 .cc-dash {
   display: contents;
 }
+
 html.mj-fit,
 html.mj-fit body {
   margin: 0;
@@ -83,6 +86,7 @@ html.mj-fit.mj-zoomed body {
 }
 .cc-grid {
   @include mixins.frame;
+
   position: relative;
   z-index: $z-1;
   display: grid;
@@ -185,9 +189,9 @@ html.mj-fit.mj-zoomed body {
   inset-inline-end: 0;
   z-index: $z-5;
 }
-.cc-dash.cc-mapfull-on > .cc-grid > *,
-.cc-dash.cc-mapfull-on .cc-side > *,
-.cc-dash.cc-mapfull-on > :is(.mj-drawer, .mj-scrim) {
+.cc-dash:is(.cc-mapfull-on, .cc-streamfull-on) > .cc-grid > *,
+.cc-dash:is(.cc-mapfull-on, .cc-streamfull-on) .cc-side > *,
+.cc-dash:is(.cc-mapfull-on, .cc-streamfull-on) > :is(.mj-drawer, .mj-scrim) {
   visibility: hidden;
   content-visibility: hidden;
 }
@@ -206,17 +210,41 @@ html.mj-fit.mj-zoomed body {
   flex: none;
   height: 226px;
   padding: $sp-16 $sp-20;
+  display: flex;
+  flex-direction: column;
 }
 .cc-podium .mj-panel-head {
+  flex: none;
   margin-bottom: $sp-4;
 }
+.cc-podium .pd-head {
+  flex: 1;
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 0 $sp-10;
+}
+.cc-podium .pd-head .mj-micro {
+  min-width: 0;
+  line-height: $lh-head;
+  overflow-wrap: break-word;
+}
 .cc-podium .pod {
-  height: 150px;
+  flex: 1;
+  min-height: 0;
   position: relative;
   z-index: $z-3;
 }
 .cc-podium .mj-pod {
-  width: 96px;
+  width: 104px;
+}
+.cc-podium .mj-pod .who {
+  margin-bottom: $sp-12;
+}
+.cc-podium .mj-pod .who b,
+.cc-podium .mj-runner .rr .n b {
+  @include mixins.lines(2);
+
+  overflow-wrap: break-word;
 }
 .cc-podium .mj-runner {
   justify-content: center;
@@ -239,10 +267,12 @@ html.mj-fit.mj-zoomed body {
   @include mixins.cover;
   z-index: $z-screen;
   background: var(--canvas-0);
+
   @include mixins.form(flow) {
     position: fixed;
   }
 }
+
 .mj-cc.cc-paged .cc-grid > :not(.cc-bar),
 .mj-cc.cc-paged .cc-side > *,
 .mj-cc.cc-paged .mj-drawer,
@@ -274,6 +304,7 @@ html.mj-fit.mj-zoomed body {
   vector-effect: non-scaling-stroke;
   filter: drop-shadow(0 0 $sp-12 var(--band));
 }
+
 .cc-dash.cc-inactive > * {
   visibility: hidden;
 }
@@ -283,6 +314,7 @@ html.mj-fit.mj-zoomed body {
   transition-duration: 0s !important;
   transition-delay: 0s !important;
 }
+
 .cc-dash > .mj-ambient .mj-breathe,
 .cc-dash > .mj-horizon .drift {
   animation-play-state: paused;

@@ -1,5 +1,6 @@
 @use '../mixins';
 @use '../scales' as *;
+
 .ix-card {
   padding: $sp-14 $sp-16 $sp-12;
 }
@@ -11,6 +12,7 @@
   gap: $sp-10;
   --dirx: var(--flip);
 }
+
 .ix-head {
   display: flex;
   align-items: flex-start;
@@ -122,6 +124,7 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
 .ix-stage {
   position: relative;
   flex: 1;
@@ -172,6 +175,7 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
 .ix-dock {
   position: relative;
   flex: none;
@@ -254,7 +258,6 @@
 }
 .ix-tl {
   min-width: 0;
-  overflow: hidden;
   text-overflow: ellipsis;
 }
 .ix-prog {

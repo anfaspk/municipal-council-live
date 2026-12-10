@@ -1,0 +1,119 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--vc-gap);
+}
+.vc-root .vc-tab {
+  @include mixins.hit;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-6 $sp-20;
+  padding: $sp-20 $sp-24 $sp-24;
+  border-radius: $r-24;
+  background: var(--vc-surface);
+  border: 1px solid var(--vc-line);
+  overflow: hidden;
+  transition:
+    border-color $t-300 var(--ease-std),
+    box-shadow $t-300 var(--ease-std),
+    transform $t-300 var(--ease-expo);
+}
+.vc-root .vc-tab.on {
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  background:
+    radial-gradient(
+      120% 160% at var(--start-x) 0%,
+      color-mix(in srgb, var(--gold) 16%, transparent),
+      transparent 60%
+    ),
+    var(--vc-surface);
+  box-shadow:
+    0 24px 48px -30px var(--gold),
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.vc-root .vc-tab:not(.on) {
+  @include mixins.hover {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+    }
+  }
+}
+.vc-tab-ic {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: $r-20;
+  background: var(--vc-track);
+  color: var(--ink-muted);
+  transition:
+    background-color $t-300 var(--ease-std),
+    color $t-300 var(--ease-std);
+}
+.vc-tab.on .vc-tab-ic {
+  background: linear-gradient(
+    145deg,
+    var(--gold),
+    color-mix(in srgb, var(--gold) 55%, var(--canvas-0))
+  );
+  color: var(--on-gold);
+  box-shadow: 0 12px 26px -12px var(--gold);
+}
+.vc-tab-ic svg {
+  inline-size: 32px;
+  block-size: 32px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vc-tab-tx {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  min-inline-size: 0;
+}
+.vc-tab-tx b {
+  font: 700 #{$fs-28}/ 1.15 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-tab.on .vc-tab-tx b {
+  color: var(--ink);
+}
+.vc-tab-tx small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-14;
+  font: 500 #{$fs-15}/ 1.3 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-tab-top {
+  @include mixins.ellipsis;
+  max-inline-size: 100%;
+}
+.vc-tab-mix {
+  position: absolute;
+  inset-inline: $sp-24;
+  inset-block-end: $sp-12;
+  display: flex;
+  gap: $sp-3;
+  block-size: 6px;
+  opacity: 0.45;
+  transition: opacity $t-300 var(--ease-std);
+}
+.vc-tab.on .vc-tab-mix {
+  opacity: 1;
+}
+.vc-tab-mix i {
+  flex: var(--k) 1 0;
+  min-inline-size: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--c);
+}

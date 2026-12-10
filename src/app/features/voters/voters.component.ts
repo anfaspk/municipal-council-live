@@ -20,32 +20,24 @@ import { clockStr, name } from '../../domain/format';
 import { regionName, REGIONS, WILAYAT } from '../../domain/places/places';
 import { VtAt, VtList } from '../../domain/voters/voters';
 import { parseVotersQuery, votersQuery } from '../../domain/voters/voters-url';
-import {
-  axisOf,
-  heatRows,
-  kpisOf,
-  profileOf,
-  rangeOn,
-  typesView,
-  VT_DEFAULTS,
-  VtFilters,
-  VtRange,
-} from '../../domain/voters/voters-view';
+import { typesView, VT_DEFAULTS, VtFilters, VtSex } from '../../domain/voters/voters-view';
 import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
 import { RemoteNav } from '../../shared/motion/remote-nav';
 import { keyOf } from '../../shared/motion/screen-keys';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { trapTab } from '../../shared/ui/focus-trap';
+import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
-import { VcCatComponent } from './vc-cat.component';
-import { VcFiltersComponent, VcPlace } from './vc-filters.component';
-import { VcHeatComponent } from './vc-heat.component';
-import { VcHrsComponent } from './vc-hrs.component';
-import { VcKpisComponent } from './vc-kpis.component';
-import { VcProfileComponent } from './vc-profile.component';
-import { VcSexComponent } from './vc-sex.component';
+import { VcFocusComponent } from './vc-focus.component';
+import { VcGenderComponent } from './vc-gender.component';
+import { VcPlace, VcPlaceComponent } from './vc-place.component';
+import { VcRankComponent } from './vc-rank.component';
+import { VcSummaryComponent } from './vc-summary.component';
 import { VcTPipe } from './vc-t.pipe';
+import { VcTabsComponent } from './vc-tabs.component';
+import { VcShareComponent } from './vc-share.component';
+import { categoryOf, focusOf } from './voters.model';
 import { vc } from './voters-strings';
 
 const OMAN: VcPlace = { gov: null, wil: null, vil: null };
@@ -54,15 +46,16 @@ const OMAN: VcPlace = { gov: null, wil: null, vil: null };
   selector: 'div.vc-root',
   imports: [
     IconComponent,
+    GlyphComponent,
     LangSwitchComponent,
     VcTPipe,
-    VcFiltersComponent,
-    VcKpisComponent,
-    VcCatComponent,
-    VcSexComponent,
-    VcProfileComponent,
-    VcHrsComponent,
-    VcHeatComponent,
+    VcPlaceComponent,
+    VcTabsComponent,
+    VcSummaryComponent,
+    VcRankComponent,
+    VcShareComponent,
+    VcGenderComponent,
+    VcFocusComponent,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'voters' }],
   host: {
@@ -71,7 +64,6 @@ const OMAN: VcPlace = { gov: null, wil: null, vil: null };
     'aria-modal': 'true',
     '[attr.aria-label]': 'label',
     '[class.on]': 'isOpen()',
-    '[class.has-lit]': 'f().lit !== null',
     '(document:keydown)': 'onKey($event)',
   },
   templateUrl: './voters.component.html',
@@ -89,6 +81,11 @@ export class VotersComponent {
 
   protected readonly label = vc('vcTitle');
   protected readonly logos = { moi: MOI_LOGO, moiDark: MOI_LOGO_DARK, el: LOGO, elDark: LOGO_DARK };
+  protected readonly sexes: { key: VtSex; label: string }[] = [
+    { key: 'all', label: 'vcAll' },
+    { key: 'm', label: 'vcMen' },
+    { key: 'f', label: 'vcWomen' },
+  ];
 
   protected readonly isOpen = signal(false);
   protected readonly place = signal<VcPlace>(OMAN);
@@ -103,26 +100,16 @@ export class VotersComponent {
     return p.gov !== null ? { scope: 'region', id: p.gov } : { scope: 'overall', id: 0 };
   });
   protected readonly data = this.store.data;
-  protected readonly range = computed(() => {
-    const d = this.data();
-    return d ? rangeOn(axisOf(d), this.f().hours) : null;
+  protected readonly work = computed(() => this.categoryFor('work'));
+  protected readonly edu = computed(() => this.categoryFor('edu'));
+  protected readonly cat = computed(() => (this.f().by === 'work' ? this.work() : this.edu()));
+  protected readonly lit = computed(() => {
+    const id = this.f().lit;
+    return id !== null && this.cat()?.groups.some((g) => g.type.id === id) ? id : null;
   });
-  protected readonly work = computed(() => this.view('work'));
-  protected readonly edu = computed(() => this.view('edu'));
-  protected readonly det = computed(() => (this.f().by === 'work' ? this.work() : this.edu()));
-  protected readonly byName = computed(() => vc(this.f().by === 'work' ? 'vcWork' : 'vcEdu'));
-  protected readonly kpis = computed(() => {
-    const d = this.data();
-    return d ? kpisOf(d, this.f().sex, this.range()) : null;
-  });
-  protected readonly profile = computed(() => {
-    const d = this.data();
-    return d ? profileOf(d, this.f().by, this.range()) : null;
-  });
-  protected readonly heat = computed(() => {
-    const d = this.data(),
-      f = this.f();
-    return d ? heatRows(d, f.by, f.sex) : [];
+  protected readonly focus = computed(() => {
+    const c = this.cat();
+    return c ? focusOf(c, this.lit()) : null;
   });
   protected readonly empty = computed(() => this.data()?.total.t === 0);
   protected readonly startsAt = computed(() => {
@@ -134,7 +121,7 @@ export class VotersComponent {
     inject(RemoteNav).zone({
       root: this.host,
       on: () => this.isOpen(),
-      controls: () => this.host.querySelector<HTMLElement>('.vc-filters'),
+      controls: () => this.host.querySelector<HTMLElement>('.vc-hero'),
     });
     effect(() => {
       const on = this.screen.is('voters');
@@ -151,10 +138,9 @@ export class VotersComponent {
     inject(DestroyRef).onDestroy(() => this.store.watch(null));
   }
 
-  private view(list: VtList) {
-    const d = this.data(),
-      f = this.f();
-    return d ? typesView(d, list, f.sex, this.range(), f.sort) : null;
+  private categoryFor(list: VtList) {
+    const d = this.data();
+    return d ? categoryOf(typesView(d, list, this.f().sex, null, 'most')) : null;
   }
 
   private open(): void {
@@ -164,7 +150,7 @@ export class VotersComponent {
       const q = parseVotersQuery(location.search),
         link = this.screen.takeBootWil(),
         boot = this.screen.bootRegion;
-      this.f.set(q.filters);
+      this.f.set({ ...VT_DEFAULTS, sex: q.filters.sex, by: q.filters.by, lit: q.filters.lit });
       if (link) this.place.set({ gov: +link.gov, wil: link.wil, vil: q.vil });
       else if (boot && boot !== 'nat' && REGIONS.some((r) => String(r.id) === boot))
         this.place.set({ gov: +boot, wil: null, vil: null });
@@ -185,21 +171,17 @@ export class VotersComponent {
     if (p.wil !== null) return name(WILAYAT.find((w) => w.id === p.wil));
     return p.gov === null ? vc('vcOman') : regionName(p.gov);
   }
-  protected set(patch: Partial<VtFilters>): void {
-    this.f.update((f) => ({ ...f, ...patch }));
+  protected setSex(sex: VtSex): void {
+    this.f.update((f) => ({ ...f, sex }));
   }
-  protected setHours(r: VtRange | null): void {
-    this.set({ hours: r });
-  }
-  protected reset(): void {
-    this.f.set(VT_DEFAULTS);
-    this.say.set(vc('vcReset'));
+  protected setTab(by: VtList): void {
+    if (this.f().by !== by) this.f.update((f) => ({ ...f, by, lit: null }));
   }
   protected pick(id: number): void {
-    const off = this.f().lit === id;
-    this.set({ lit: off ? null : id });
-    const t = [...(this.data()?.work ?? []), ...(this.data()?.edu ?? [])].find((x) => x.id === id);
-    this.say.set(off ? vc('vcLitOff') : vc('vcLitSay', { n: t ? name(t) : '' }));
+    const off = this.lit() === id;
+    this.f.update((f) => ({ ...f, lit: off ? null : id }));
+    const g = this.cat()?.groups.find((x) => x.type.id === id);
+    if (!off && g) this.say.set(vc('vcLitSay', { n: name(g.type) }));
   }
 
   protected onKey(e: KeyboardEvent): void {
@@ -209,8 +191,7 @@ export class VotersComponent {
     if (e.key === 'Tab') return trapTab(this.host, e, 'button, input, [tabindex="0"]');
     if (keyOf(e) === 'Escape') {
       e.preventDefault();
-      if (this.f().lit !== null) this.set({ lit: null });
-      else if (this.f().hours) this.set({ hours: null });
+      if (this.lit() !== null) this.f.update((f) => ({ ...f, lit: null }));
       else this.close();
       return;
     }

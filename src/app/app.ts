@@ -98,7 +98,8 @@ export class App {
     effect(() => {
       const on = this.screen.heading(),
         countOnly = this.clock.counting() && on !== 'dashboard' && on !== 'tv';
-      if ((this.clock.phase() === 'live' && !countOnly) || this.stats.warm()) this.stats.start();
+      const hold = countOnly && this.stats.ready();
+      if ((this.clock.phase() === 'live' && !hold) || this.stats.warm()) this.stats.start();
       else this.stats.stop();
     });
     effect((onCleanup) => {

@@ -1,0 +1,132 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+.vc-fo {
+  background:
+    radial-gradient(
+      90% 70% at var(--end-x) 0%,
+      color-mix(in srgb, var(--c) 14%, transparent),
+      transparent 70%
+    ),
+    var(--vc-surface);
+  border-color: color-mix(in srgb, var(--c) 35%, var(--vc-line));
+}
+.vc-fo-h {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $sp-16;
+}
+.vc-fo-sw {
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: $r-16;
+  background: linear-gradient(145deg, var(--c), color-mix(in srgb, var(--c) 45%, var(--canvas-0)));
+  box-shadow: 0 12px 26px -14px var(--c);
+}
+.vc-fo-h > div {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-6;
+  min-inline-size: 0;
+}
+.vc-fo-n {
+  font: 700 #{$fs-26}/ 1.2 var(--font-sans);
+  @include mixins.lines(2);
+}
+.vc-fo-rk {
+  padding: $sp-8 $sp-14;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  font: 700 #{$fs-14}/ 1 var(--font-sans);
+  white-space: nowrap;
+}
+.vc-fo-big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: $sp-6 $sp-16;
+}
+.vc-fo-big b {
+  font: 700 #{$fs-48}/ 1 var(--font-sans);
+}
+.vc-fo-big span {
+  font: 600 #{$fs-16}/ 1.3 var(--font-sans);
+  color: var(--ink-muted);
+}
+.vc-fo-sx {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-8;
+}
+.vc-fo-cmp {
+  font-size: $fs-13;
+  color: var(--ink-muted);
+}
+.vc-fo-hrs {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: $sp-10;
+  padding-block-start: $sp-16;
+  border-block-start: 1px solid var(--vc-line);
+}
+.vc-fo-t {
+  font: 600 #{$fs-15}/ 1.2 var(--font-sans);
+}
+.vc-fo-say {
+  font-size: $fs-14;
+  color: var(--ink-muted);
+}
+
+.vc-cols {
+  flex: 1;
+  min-block-size: 220px;
+  display: flex;
+  align-items: stretch;
+  gap: $sp-6;
+}
+.vc-cols li {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: $sp-6;
+}
+.vc-col {
+  grid-row: 2;
+  align-self: end;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 40px;
+  block-size: calc(var(--k) * 100%);
+  min-block-size: 2px;
+  border-radius: $r-6 $r-6 $r-2 $r-2;
+  background: color-mix(in srgb, var(--c) 42%, transparent);
+  transform-origin: 50% 100%;
+  animation: vc-draw $t-700 var(--ease-expo) backwards;
+  animation-delay: calc(#{$t-300} + var(--i) * #{$t-30});
+}
+.vc-cols li.pk .vc-col {
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 70%, var(--canvas-0)));
+  box-shadow: 0 10px 22px -12px var(--c);
+}
+.vc-col-v {
+  grid-row: 1;
+  font: 700 #{$fs-14}/ 1 var(--font-sans);
+  white-space: nowrap;
+}
+.vc-cols li:not(.pk) .vc-col-v {
+  visibility: hidden;
+}
+.vc-col-h {
+  grid-row: 3;
+  font: 500 #{$fs-12}/ 1 var(--font-sans);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.vc-col-h.hide {
+  visibility: hidden;
+}

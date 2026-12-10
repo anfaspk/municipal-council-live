@@ -1,42 +1,106 @@
-import { name, pctOf } from '../../domain/format';
-import { VtType } from '../../domain/voters/voters';
-import { SEX_F, SEX_M, VtStack } from '../../domain/voters/voters-view';
-import { vc } from './voters-strings';
+import { pctOf } from '../../domain/format';
+import { Voters, VtList, VtType } from '../../domain/voters/voters';
+import { axisOf, hourCols, VtSex, VtTypesView } from '../../domain/voters/voters-view';
 
 export const colorOf = (id: number): string =>
-  id === SEX_M
-    ? 'var(--male)'
-    : id === SEX_F
-      ? 'var(--female)'
-      : 'var(--vc-' + (id >= 0 && id <= 6 ? id : ((((id - 1) % 6) + 6) % 6) + 1) + ')';
+  'var(--vc-' + (id >= 0 && id <= 6 ? id : ((((id - 1) % 6) + 6) % 6) + 1) + ')';
 
 export const shareOf = (part: number | null, whole: number | null): string =>
   part === null || !whole ? '—' : pctOf(part, whole);
 
-export function countAxis(max: number): { top: number; ticks: number[] } {
-  if (max <= 0) return { top: 1, ticks: [0] };
-  const p = 10 ** Math.floor(Math.log10(max)),
-    step = [0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => max / s <= 5)!,
-    top = Math.ceil(max / step) * step,
-    ticks: number[] = [];
-  for (let n = 0; n <= top + step / 2; n += step) ticks.push(Math.round(n * 1e6) / 1e6);
-  return { top, ticks };
+export interface VcGroup {
+  type: VtType;
+  x: number | null;
+  m: number | null;
+  f: number | null;
+  k: number;
+  part: number | null;
+  rank: number;
+}
+export interface VcCategory {
+  groups: readonly VcGroup[];
+  total: number | null;
+}
+export function categoryOf(view: VtTypesView): VcCategory {
+  const t = view.total;
+  return {
+    total: t,
+    groups: view.rows.map((r, i) => ({
+      type: r.type,
+      x: r.x,
+      m: r.m,
+      f: r.f,
+      k: r.k,
+      part: r.x === null || !t ? null : r.x / t,
+      rank: i + 1,
+    })),
+  };
+}
+export function focusOf(c: VcCategory, id: number | null): VcGroup | null {
+  return (
+    c.groups.find((g) => g.type.id === id) ??
+    c.groups.find((g) => (g.x ?? 0) > 0) ??
+    c.groups[0] ??
+    null
+  );
+}
+export function smallestOf(c: VcCategory): VcGroup | null {
+  const real = c.groups.filter((g) => g.type.id !== 0 && (g.x ?? 0) > 0);
+  return real.length > 1 ? real.at(-1)! : null;
 }
 
-export const spanOf = (a: number, b: number): { from: number; to: number } =>
-  a <= b ? { from: a, to: b } : { from: b, to: a };
-
-export interface VcSeries {
+export interface VcSlice {
   id: number;
-  color: string;
-  label: string;
-  type: boolean;
+  a: number;
+  l: number;
 }
-export function seriesOf(types: readonly VtType[], stack: VtStack): VcSeries[] {
-  if (stack === 'sex')
-    return [
-      { id: SEX_M, color: colorOf(SEX_M), label: vc('vcMen'), type: false },
-      { id: SEX_F, color: colorOf(SEX_F), label: vc('vcWomen'), type: false },
-    ];
-  return types.map((t) => ({ id: t.id, color: colorOf(t.id), label: name(t), type: true }));
+export function slicesOf(c: VcCategory): VcSlice[] {
+  const voted = c.groups.filter((g) => (g.x ?? 0) > 0),
+    sum = voted.reduce((t, g) => t + g.x!, 0);
+  let at = 0;
+  return voted.map((g) => {
+    const l = sum ? (g.x! / sum) * 100 : 0,
+      out = { id: g.type.id, a: at, l };
+    at += l;
+    return out;
+  });
+}
+
+export interface VcSexRow {
+  type: VtType;
+  m: number | null;
+  f: number | null;
+  mPart: number | null;
+}
+export function sexRows(c: VcCategory): VcSexRow[] {
+  return c.groups.map((g) => ({
+    type: g.type,
+    m: g.m,
+    f: g.f,
+    mPart: g.m === null || g.f === null || !(g.m + g.f) ? null : g.m / (g.m + g.f),
+  }));
+}
+
+export function hoursOf(v: Voters, list: VtList, sex: VtSex, id: number): number[] {
+  const j = v[list].findIndex((t) => t.id === id);
+  return j < 0 ? axisOf(v).map(() => 0) : hourCols(v, list, sex, false).map((c) => c.parts[j]!);
+}
+export interface VcColumn {
+  h: number;
+  n: number;
+  k: number;
+  peak: boolean;
+  label: boolean;
+}
+export function columnsOf(hours: readonly number[], vals: readonly number[]): VcColumn[] {
+  const max = Math.max(0, ...vals),
+    top = max ? vals.indexOf(max) : -1,
+    step = hours.length > 12 ? 2 : 1;
+  return hours.map((h, i) => ({
+    h,
+    n: vals[i] ?? 0,
+    k: max ? (vals[i] ?? 0) / max : 0,
+    peak: i === top,
+    label: i % step === 0,
+  }));
 }

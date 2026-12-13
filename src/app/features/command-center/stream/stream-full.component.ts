@@ -27,7 +27,9 @@ import {
   playShare,
   playTime,
   posterOf,
+  resumeAt,
   sameBroadcast,
+  StreamResume,
 } from '../../../domain/stream';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { keyOf } from '../../../shared/motion/screen-keys';
@@ -65,7 +67,7 @@ const STEP_S = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StreamFullComponent {
-  readonly from = input(0);
+  readonly resume = input<StreamResume | null>(null);
   protected readonly label = t('streamTitle');
   protected readonly state = inject(CommandCenterState);
   protected readonly full = inject(Fullscreen);
@@ -207,7 +209,7 @@ export class StreamFullComponent {
     if (old ? old.src === b?.url : !b) return;
     const video = this.video().nativeElement,
       volume = old ? old.volume() : video.volume,
-      from = old ? (old.live() ? 0 : old.currentTime) : this.from();
+      from = old ? (old.live() ? 0 : old.currentTime) : resumeAt(b, this.resume());
     const opts: PlayerOptions = {
       muted: old ? old.muted() : false,
       autoplay: old ? old.playing() || old.status() !== 'ready' : true,
@@ -290,7 +292,7 @@ export class StreamFullComponent {
     this.out = setTimeout(() => this.done(), LEAVE_MS);
   }
   private done(): void {
-    if (this.state.streamAt() === null) return;
-    this.state.streamAt.set(null);
+    if (this.state.streamOpen() === null) return;
+    this.state.streamOpen.set(null);
   }
 }

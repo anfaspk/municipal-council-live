@@ -83,7 +83,7 @@ import { DetailRecoverDirective } from './detail/detail-recover.directive';
   ],
   host: {
     '[class.cc-mapfull-on]': 'mapFull()',
-    '[class.cc-streamfull-on]': 'state.streamAt() !== null',
+    '[class.cc-streamfull-on]': 'state.streamOpen() !== null',
     '(document:keydown)': 'key($event)',
     '(window:resize)': 'resized()',
   },

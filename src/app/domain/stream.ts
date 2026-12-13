@@ -1,4 +1,5 @@
 import { digits, pad2 } from './format';
+import type { Lang } from './locale';
 
 
 export interface BroadcastWire {
@@ -57,10 +58,7 @@ export function nameIn(b: Broadcast, page: string): string {
   return n && n !== b.tag && n.toLocaleLowerCase(page) !== b.name.toLocaleLowerCase(b.tag) ? n : '';
 }
 
-export function broadcastOf(w: BroadcastWire | null | undefined): Broadcast | null {
-  const code = typeof w?.lC === 'string' ? w.lC.trim().toLowerCase() : '',
-    sU = typeof w?.sU === 'string' ? w.sU.trim() : '';
-  if (!/^[a-z]{2,8}(-[a-z0-9]{1,8})*$/.test(code) || !HTTP.test(sU)) return null;
+function toBroadcast(code: string, sU: string): Broadcast {
   const cf = CLOUDFLARE.exec(sU),
     tag = tagOf(code);
   return Object.freeze({
@@ -71,6 +69,33 @@ export function broadcastOf(w: BroadcastWire | null | undefined): Broadcast | nu
     still: cf ? cf[1] + '/thumbnails/thumbnail.jpg?time=5s' : '',
   });
 }
+
+export function broadcastOf(w: BroadcastWire | null | undefined): Broadcast | null {
+  const code = typeof w?.lC === 'string' ? w.lC.trim().toLowerCase() : '',
+    sU = typeof w?.sU === 'string' ? w.sU.trim() : '';
+  return /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/.test(code) && HTTP.test(sU) ? toBroadcast(code, sU) : null;
+}
+
+const PREVIEW_HOST = 'https://customer-5zlgrooam8pvgmfj.cloudflarestream.com';
+const PREVIEW_IDS: Readonly<Record<Lang, string>> = {
+  ar: '6035f844e475314d2a9e9e96ab4941bc',
+  en: '4fb259d2b264a6f542072633d4b89cda',
+};
+const previews = new Map<Lang, Broadcast>();
+
+export function previewOf(l: Lang): Broadcast {
+  let b = previews.get(l);
+  if (!b) previews.set(l, (b = toBroadcast(l, `${PREVIEW_HOST}/${PREVIEW_IDS[l]}/manifest`)));
+  return b;
+}
+
+export interface StreamResume {
+  readonly url: string;
+  readonly at: number;
+}
+
+export const resumeAt = (b: Broadcast | null, from: StreamResume | null): number =>
+  b && from && b.url === from.url ? from.at : 0;
 
 export function parseBroadcasts(raw: readonly unknown[]): readonly Broadcast[] {
   const seen = new Set<string>(),

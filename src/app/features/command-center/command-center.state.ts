@@ -13,6 +13,7 @@ import { LangState } from '../../core/i18n/lang.state';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { TurnoutStore } from '../../data/turnout.store';
 import { shownWil } from '../../domain/places/places';
+import type { StreamResume } from '../../domain/stream';
 import type { Detent } from '../../shared/ui/sheet/sheet-detent.model';
 import type { Tab } from './drawer/drawer.model';
 import { loadTheme, saveTheme, themeOf, type Theme } from './theme-pref';
@@ -42,7 +43,7 @@ export class CommandCenterState {
   readonly wilPicked = new Subject<string>();
   readonly held = signal(false);
   readonly ixSlide = signal(0);
-  readonly streamAt = signal<number | null>(null);
+  readonly streamOpen = signal<StreamResume | null>(null);
   readonly streamCinema = signal<'off' | 'own' | 'kept'>('off');
 
   private sideKey: string | null = null;

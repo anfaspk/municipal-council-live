@@ -62,6 +62,7 @@ import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
     '[class.on]': 'isOpen()',
     '[class.tva-still]': 'still()',
     '[class.tva-paused]': 'paused()',
+    '[class.tva-again]': 'again()',
     '[class.tva-hold]': 'held()',
     '[class.tva-idle]': 'idle()',
     '[class.tva-pinned]': 'pinned()',
@@ -120,6 +121,7 @@ export class TvComponent extends TvControls {
       });
     });
     inject(DestroyRef).onDestroy(() => {
+      this.memo.paused = this.paused();
       this.clock.reset();
       clearTimeout(this.idleTimer);
     });
@@ -149,7 +151,8 @@ export class TvComponent extends TvControls {
     this.active.set(-1);
     this.k.set(0);
     this.keys.set([]);
-    this.paused.set(false);
+    this.paused.set(this.memo.key !== null && this.memo.paused);
+    this.again.set(this.paused());
     this.hover.set(false);
     this.idle.set(false);
     this.osReduced.set(os);

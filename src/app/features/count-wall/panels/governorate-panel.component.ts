@@ -13,7 +13,8 @@ import { CGov, CWil, countGov, countRace } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct, sharePct, signed } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { CountAvatar, CountStar, CountStats, CountTableHead } from './panel-parts';
+import { CountStar, CountStats, CountTableHead } from './panel-parts';
+import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { WilayatRow } from './wilayat-row.component';
 import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 
@@ -30,7 +31,7 @@ export const shareText = (vP: number | null): string => sharePct(vP);
   imports: [
     NamePipe,
     IconComponent,
-    CountAvatar,
+    CandidatePhotoComponent,
     CountStar,
     CountStats,
     CountTableHead,

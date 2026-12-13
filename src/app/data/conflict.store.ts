@@ -7,6 +7,7 @@ import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
 import { CDraw, CTie, tieInfoOf } from '../domain/conflict/conflict';
 import { checkConflictInfo } from '../domain/validate/conflict-answers';
 import { IssueLog } from './issue-log';
+import { Leaving } from './leaving';
 
 @Injectable({ providedIn: 'root' })
 export class ConflictStore {
@@ -20,6 +21,7 @@ export class ConflictStore {
   private readonly polls = inject(PollScheduler);
   private poll: Poll | null = null;
   private watched: number | null = null;
+  private readonly leaving = new Leaving<'watch'>();
 
   private readonly busy = new Map<number, AbortController>();
   private readonly failed = new Map<number, number>();
@@ -31,6 +33,11 @@ export class ConflictStore {
   }
 
   watch(id: number | null): void {
+    if (id === null) return this.leaving.go('watch', () => this.follow(null));
+    this.leaving.stay('watch');
+    this.follow(id);
+  }
+  private follow(id: number | null): void {
     const want = id !== null && !this._draws().has(id) ? id : null;
     if (want === this.watched && (want === null || this.poll?.running)) return;
     this.poll?.stop();

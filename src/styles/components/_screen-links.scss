@@ -1,0 +1,210 @@
+@use '../mixins';
+@use '../scales' as *;
+
+.cc-go {
+  --go: var(--gold);
+  --go-ink: var(--gold-ink);
+  font: inherit;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  border: 0;
+  transition:
+    box-shadow var(--dur-ui) var(--ease-std),
+    translate var(--dur-ui) var(--ease-expo),
+    scale var(--dur-micro) var(--ease-std);
+  @include mixins.hit-min;
+}
+.cc-go[data-go='voters'] {
+  --go: var(--data-cyan);
+  --go-ink: var(--data-cyan);
+}
+.cc-go[data-go='tv'] {
+  --go: var(--declared);
+  --go-ink: var(--declared);
+}
+.cc-go[data-go='wall'] {
+  --go: var(--live);
+  --go-ink: var(--live);
+}
+.cc-go[data-go='winners'] {
+  --go: var(--wn-amber);
+  --go-ink: var(--gold-ink);
+}
+
+.cc-go::before {
+  background: linear-gradient(
+    calc(var(--flip) * -125deg),
+    color-mix(in srgb, var(--go) 32%, transparent),
+    transparent 42%,
+    transparent 72%,
+    var(--glass-stroke)
+  );
+}
+
+.cc-go .holo {
+  background: radial-gradient(
+    120% 130% at var(--end-x) 0%,
+    color-mix(in srgb, var(--go) 10%, transparent),
+    transparent 60%
+  );
+}
+.cc-go .holo::before {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--go) 7%, transparent),
+    transparent 40%,
+    color-mix(in srgb, var(--go) 4%, transparent) 70%,
+    transparent
+  );
+}
+.cc-go .holo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 16%;
+  height: $sp-2;
+  border-radius: $r-2;
+  background: linear-gradient(var(--to-end), transparent, var(--go), transparent);
+  opacity: 0.3;
+  scale: 0.7 1;
+  transition:
+    scale var(--dur-panel) var(--ease-expo),
+    opacity var(--dur-ui) var(--ease-std);
+}
+
+.cc-go .ghost {
+  bottom: calc(-1 * #{$sp-24});
+  inset-inline-end: calc(-1 * #{$sp-20});
+  width: $sp-96;
+  height: $sp-96;
+  color: var(--go);
+  opacity: 0.06;
+  transition:
+    scale var(--dur-panel) var(--ease-expo),
+    opacity var(--dur-ui) var(--ease-std);
+}
+
+.cc-go :is(.top, .foot) {
+  z-index: $z-2;
+}
+.cc-go .mj-kpi-header {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  @include mixins.lines(2);
+}
+
+.cc-go .cc-go-ic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: $sp-44;
+  height: $sp-44;
+  border-radius: $r-14;
+  color: var(--go-ink);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--go) 16%, transparent),
+    color-mix(in srgb, var(--go) 4%, transparent)
+  );
+  box-shadow:
+    inset 0 $sp-1 0 color-mix(in srgb, var(--c-white) 12%, transparent),
+    inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 28%, transparent),
+    0 $sp-6 $sp-20 calc(-1 * #{$sp-6}) color-mix(in srgb, var(--go) 25%, transparent);
+  transition:
+    scale var(--dur-ui) var(--ease-spring),
+    rotate var(--dur-ui) var(--ease-spring);
+}
+.cc-go .cc-go-ic::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * #{$sp-5});
+  border-radius: $r-18;
+  border: $sp-1 solid color-mix(in srgb, var(--go) 14%, transparent);
+  opacity: 0.6;
+  transition:
+    scale var(--dur-panel) var(--ease-expo),
+    opacity var(--dur-ui) var(--ease-std);
+}
+.cc-go .cc-go-ic svg {
+  width: $sp-22;
+  height: $sp-22;
+  filter: drop-shadow(0 0 $sp-6 color-mix(in srgb, var(--go) 25%, transparent));
+}
+
+.cc-go .cc-go-d {
+  font-size: $fs-13;
+  line-height: 1.35;
+  white-space: normal;
+  @include mixins.lines(2);
+}
+.cc-go .cc-go-cta {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: $sp-28;
+  height: $sp-28;
+  border-radius: $radius-round;
+  color: var(--go-ink);
+  background: color-mix(in srgb, var(--go) 8%, var(--glass-solid));
+  box-shadow: inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 26%, transparent);
+  transition:
+    background-color var(--dur-ui) var(--ease-std),
+    color var(--dur-ui) var(--ease-std),
+    box-shadow var(--dur-ui) var(--ease-std);
+}
+.cc-go .cc-go-arr {
+  width: $sp-16;
+  height: $sp-16;
+  transform: scaleX(var(--flip));
+  transition: translate var(--dur-ui) var(--ease-spring);
+}
+
+@include mixins.hover {
+  .cc-go:hover {
+    translate: 0 calc(-1 * #{$sp-3});
+    box-shadow:
+      var(--shadow-panel),
+      0 $sp-16 $sp-32 calc(-1 * #{$sp-16}) color-mix(in srgb, var(--go) 28%, transparent),
+      inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 30%, transparent);
+  }
+  .cc-go:hover .holo::after {
+    scale: 1 1;
+    opacity: 0.6;
+  }
+  .cc-go:hover .ghost {
+    scale: 1.1;
+    opacity: 0.1;
+  }
+  .cc-go:hover .cc-go-ic {
+    scale: 1.06;
+    rotate: calc(var(--flip) * -4deg);
+  }
+  .cc-go:hover .cc-go-ic::after {
+    scale: 1.08;
+    opacity: 0.85;
+  }
+  .cc-go:hover .cc-go-cta {
+    background-color: color-mix(in srgb, var(--go) 20%, var(--glass-solid));
+    box-shadow:
+      inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 45%, transparent),
+      0 0 $sp-10 color-mix(in srgb, var(--go) 22%, transparent);
+  }
+  .cc-go:hover .cc-go-arr {
+    translate: calc(var(--flip) * #{$sp-2}) 0;
+  }
+}
+.cc-go:active {
+  scale: 0.985;
+}
+@media (forced-colors: active) {
+  .cc-go {
+    border: $sp-1 solid ButtonText;
+  }
+  .cc-go .cc-go-cta {
+    box-shadow: none;
+    border: $sp-1 solid ButtonText;
+  }
+}

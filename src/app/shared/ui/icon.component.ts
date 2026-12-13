@@ -28,7 +28,9 @@ export type IconName =
   | 'gauge'
   | 'pause'
   | 'sound'
-  | 'mute';
+  | 'mute'
+  | 'globe'
+  | 'antenna';
 
 const ATTRS = {
   viewBox: '0 0 24 24',

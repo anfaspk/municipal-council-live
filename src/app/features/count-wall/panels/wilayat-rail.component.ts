@@ -18,7 +18,8 @@ import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { seatHolders, STATUS_LABEL } from '../stage/stage-markup';
-import { CountAvatar } from './panel-parts';
+import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
+
 export interface RailView {
   gov: CGov;
   wil: string;
@@ -32,7 +33,7 @@ export interface RailPick {
 @Component({
   selector: 'nav[countRail]',
   templateUrl: './wilayat-rail.component.html',
-  imports: [CountAvatar, DigitsPipe, IconComponent, NamePipe],
+  imports: [CandidatePhotoComponent, DigitsPipe, IconComponent, NamePipe],
   host: {
     class: 'cx-rail',
     '[class.on]': '!!view()?.on',

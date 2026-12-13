@@ -1,5 +1,6 @@
 import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
+import { LangState } from '../core/i18n/lang.state';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
@@ -7,7 +8,14 @@ import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
 import { clockStr } from '../domain/format';
 import { regionName, regionWils } from '../domain/places/places';
 import { checkWinners } from '../domain/validate/winners-answers';
-import { allAnnounced, announcedOf, regionOf, winnersOf, WRegion } from '../domain/winners/winners';
+import {
+  allAnnounced,
+  announcedOf,
+  regionOf,
+  relabelWinners,
+  winnersOf,
+  WRegion,
+} from '../domain/winners/winners';
 import { IssueLog } from './issue-log';
 
 const STALE_POLLS = 2;
@@ -70,6 +78,7 @@ export class WinnersStore {
   });
 
   constructor() {
+    inject(LangState).follow(() => this.relabel());
     effect(() => {
       if (this.clock.counting()) untracked(() => this.restart());
     });
@@ -80,6 +89,14 @@ export class WinnersStore {
     if (id === this._region()) return;
     this._region.set(id);
     this.restart();
+  }
+
+  relabel(): void {
+    const m = this.cache();
+    if (![...m.values()].some((e) => relabelWinners(e.answer) !== e.answer)) return;
+    this.cache.set(
+      new Map([...m].map(([id, e]) => [id, { ...e, answer: relabelWinners(e.answer) }])),
+    );
   }
 
   retry(): void {

@@ -37,6 +37,7 @@ import { COUNT_TV_PREFS, loadTvPrefs, saveTvPrefs } from '../../../shared/ui/tv-
 import { DrawFocus } from '../draw/draw-focus';
 import { EventPacer, PacedEvent } from '../event-pacer';
 import { handOffToWinners } from '../wall-handoff';
+import { WallMemo } from '../wall-memo';
 import { CfGovComponent } from './cf-gov.component';
 import { CfFlyComponent } from './cf-fly.component';
 import { CfGovsComponent } from './cf-govs.component';
@@ -50,16 +51,10 @@ import { CfTPipe } from './cf-t.pipe';
 import { CfWalk } from './cf-walk';
 import { CfWilComponent } from './cf-wil.component';
 import { CfWideComponent } from './cf-wide.component';
-import { NAT, type Place, placeKey, placeOf, siblingOf, upOf } from './count-flow.model';
+import { CF_BAR, NAT, type Place, placeKey, placeOf, siblingOf, upOf } from './count-flow.model';
 import { CountView } from './count.view';
 
 const KEEP = 30;
-const BAR: readonly { s: Screen; icon: 'box' | 'medal' | 'grid' | 'tv'; key: string }[] = [
-  { s: 'wall', icon: 'box', key: 'cfBarCount' },
-  { s: 'winners', icon: 'medal', key: 'cfBarWin' },
-  { s: 'dashboard', icon: 'grid', key: 'cfBarDash' },
-  { s: 'tv', icon: 'tv', key: 'cfBarTv' },
-];
 
 @Component({
   selector: 'div[countFlow]',
@@ -102,13 +97,14 @@ export class CountFlowComponent {
   private readonly store = inject(CountStore);
   private readonly nav = inject(NavHistory);
   private readonly focus = inject(DrawFocus);
+  private readonly memo = inject(WallMemo);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly clock = inject(ServerClock);
   protected readonly counting = this.clock.counting;
 
   protected readonly label = cf('cfLabel');
-  protected readonly bar = BAR;
+  protected readonly bar = CF_BAR;
   protected readonly isOpen = signal(false);
   protected readonly look = signal<'night' | 'daylight'>('night');
   protected readonly sheet = signal<CfSheet | null>(null);
@@ -181,6 +177,8 @@ export class CountFlowComponent {
       place: this.place,
     });
     inject(DestroyRef).onDestroy(() => {
+      const p = this.place();
+      if (this.isOpen() && p.k === 'wil') this.memo.keep({ key: p.gid, wid: p.wid, paused: false });
       this.store.stop(this);
       this.pacer.stop();
       this.walk.stop();
@@ -196,9 +194,9 @@ export class CountFlowComponent {
     this.isOpen.set(true);
     this.store.start(this, true);
     this.stopNav = this.nav.listen('level', () => this.popped());
-    const back = this.focus.takeBack(),
+    const back = this.focus.takeBack()?.id ?? this.memo.take()?.wid,
       link = this.screen.takeBootWil(),
-      w = back ? this.store.wil(back.gid, back.n) : null,
+      w = back ? this.store.wilById(back) : null,
       r = this.screen.region();
     this.place.set(
       w

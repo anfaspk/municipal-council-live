@@ -17,11 +17,11 @@
     [attr.aria-label]="'streamTitle' | t"
   >
     <span class="mj-crenel"></span>
-    @defer (on idle) {
+    @defer (on idle; when state.rebuilt()) {
       <div lsCard [covered]="paged"></div>
     }
   </section>
-  <section class="cc-kpis" data-boot [inert]="paged" [attr.aria-label]="'kpisL' | t"></section>
+  <section class="cc-kpis" data-boot [inert]="paged" [attr.aria-label]="'goL' | t"></section>
   <section
     class="cc-map mj-glass"
     data-boot
@@ -67,7 +67,7 @@
 </div>
 @if (mapFull() && !paged) {
   <div
-    ccMapFull
+    ccMapFullSlot
     (closed)="closeMapFull()"
     (pointerenter)="tourEnter()"
     (pointerleave)="tourLeave()"

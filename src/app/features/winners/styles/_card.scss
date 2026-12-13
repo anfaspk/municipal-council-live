@@ -164,6 +164,12 @@
   opacity: 0;
   transition: opacity $t-700 var(--ease-std);
 }
+.wn-card.ph-wait .wn-ini {
+  visibility: hidden;
+}
+.wn-card.ph-wait .wn-shine {
+  animation-duration: $t-3600;
+}
 .wn-ini {
   position: relative;
   z-index: $z-1;

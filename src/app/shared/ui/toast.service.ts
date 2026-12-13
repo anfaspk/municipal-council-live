@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { LangState } from '../../core/i18n/lang.state';
 import { reducedMotion } from '../motion/reduced-motion';
 import { liteFx } from '../motion/effects-tier';
 
@@ -33,14 +34,22 @@ export class FxService {
   private id = 0;
   private burst = false;
 
+  constructor() {
+    inject(LangState).follow(() => this.clear());
+  }
+
   toast(o: ToastOpts): void {
     const t: Toast = { ...o, id: ++this.id };
     this.shown.set(true);
     this.toasts.update((a) => [...a, t]);
     setTimeout(() => {
+      if (!this.toasts().some((x) => x.id === t.id)) return;
       this.toasts.update((a) => a.map((x) => (x.id === t.id ? { ...x, out: true } : x)));
       setTimeout(() => this.toasts.update((a) => a.filter((x) => x.id !== t.id)), 520);
     }, o.ms || 4200);
+  }
+  clear(): void {
+    if (this.toasts().length) this.toasts.set([]);
   }
 
   confetti(host: HTMLElement, o: { x?: number; y?: number; count?: number } = {}): void {

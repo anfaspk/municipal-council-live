@@ -239,7 +239,7 @@
   .ls-full .ls-q {
     position: relative;
   }
-  .ls-full .ls-pill .ls-qbtn {
+  .ls-full .ls-pill :is(.ls-qbtn, .ls-lbtn) {
     gap: $sp-8;
     padding-block: 0;
     padding-inline: $sp-12 $sp-14;

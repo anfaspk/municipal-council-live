@@ -1,3 +1,4 @@
+import type { Photos } from '../../../core/photo/photos.service';
 import { CountStore } from '../../../data/count.store';
 import { CGov, CWil } from '../../../domain/count/count';
 import { Size } from '../../../domain/geo/projection';
@@ -37,6 +38,7 @@ export interface StageContext {
   readonly els: StageEls;
   readonly feed: CountStore;
   readonly frames: FrameLoop;
+  readonly photos: Photos;
   state(): CountWallState;
   actions(): CountStageActions;
   still(): boolean;

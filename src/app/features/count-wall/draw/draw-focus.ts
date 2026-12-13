@@ -10,8 +10,9 @@ export interface DrawWish {
 @Injectable({ providedIn: 'root' })
 export class DrawFocus {
   private wish: DrawWish | null = null;
-  private back: { gid: string; n: string } | null = null;
+  private back: { gid: string; id: number } | null = null;
   private view: { id: number; full: boolean } | null = null;
+  played: number | null = null;
 
   constructor() {
     const id = drawBootWil(location.search);
@@ -20,14 +21,14 @@ export class DrawFocus {
 
   open(w: CWil): void {
     this.wish = { id: w.id, play: !w.drawn };
-    this.back = { gid: w.gid, n: w.n };
+    this.back = { gid: w.gid, id: w.id };
   }
   take(): DrawWish | null {
     const w = this.wish;
     this.wish = null;
     return w;
   }
-  takeBack(): { gid: string; n: string } | null {
+  takeBack(): { gid: string; id: number } | null {
     const b = this.back;
     this.back = null;
     return b;

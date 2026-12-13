@@ -48,7 +48,13 @@
           @for (candidate of card.race.top; track candidate.id; let k = $index) {
             <span class="cxr-w" [style.--k]="k"
               ><span class="pv"
-                ><i [countAvatar]="candidate"></i
+                ><i
+                  class="cx-av"
+                  [class.ph]="!!candidate.pics"
+                  mjPhoto
+                  [pics]="candidate.pics"
+                  [ini]="candidate.ini"
+                ></i
                 ><i class="sn mj-num">{{ k + 1 | digits }}</i></span
               ><span class="tx"
                 ><b lang="ar">{{ candidate | name }}</b

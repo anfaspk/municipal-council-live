@@ -1,5 +1,6 @@
 import { isAcceptPath } from '../../domain/conflict/accept-path';
-import { chooseLang, dirOf, LANG_KEY, lang, parseLang, useLang } from '../../domain/locale';
+import { chooseLang, LANG_KEY, parseLang, useLang } from '../../domain/locale';
+import { applyLangDir } from './lang-dir';
 
 export function readLang(): void {
   if (isAcceptPath(location.pathname)) return useLang('ar');
@@ -16,8 +17,7 @@ export function readLang(): void {
     } catch {
     }
   }
-  document.documentElement.lang = lang();
-  document.documentElement.dir = dirOf();
+  applyLangDir();
 }
 
 readLang();

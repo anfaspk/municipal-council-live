@@ -1,6 +1,7 @@
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { Subject } from 'rxjs';
 import { ApiClient } from '../core/api/api-client';
+import { LangState } from '../core/i18n/lang.state';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { PollScheduler } from '../core/poll/poll-scheduler';
@@ -8,8 +9,9 @@ import { clockStr } from '../domain/format';
 import { checkStats, Issue } from '../domain/stats/check';
 import { diffStats, reached, toldKey } from '../domain/stats/diff';
 import { fillGovs, fillOverall, fillRegion } from '../domain/stats/fill';
-import { FocusAt, sameFocus } from '../domain/stats/focus-at';
+import type { FocusAt } from '../domain/stats/focus-at';
 import { indexGovs } from '../domain/stats/gov-index';
+import { relabelGovs } from '../domain/stats/relabel';
 import {
   Base,
   BASE_UNREAD,
@@ -25,11 +27,13 @@ import { nationalOf } from '../domain/stats/turnout';
 import { checkOverall, checkRegion, checkRegions } from '../domain/validate/answers';
 import { log } from '../core/log/log';
 import { IssueLog } from './issue-log';
+import { Leaving } from './leaving';
 import type { OwnFigures } from './own-figures';
 import { RegionLoad } from './region-load';
 import { RegionNeeds, withIds, type RegionNeed } from './region-needs';
 import { StaleClock } from './stale-clock';
 import type { TurnoutEvent } from './turnout-events';
+import { TurnoutFocus } from './turnout-focus';
 import { TurnoutPlaces } from './turnout-places';
 
 export type { TurnoutEvent, TurnoutEvents } from './turnout-events';
@@ -70,7 +74,9 @@ export class TurnoutStore {
   );
   private shown: Gov[] = [];
   private readonly own = signal<OwnFigures | null>(null);
+  private readonly labels = signal(0);
   readonly govs = computed(() => {
+    this.labels();
     const govs = (this.shown = fillGovs(this._govs(), this.shown));
     return this.own()?.lay(govs) ?? govs;
   });
@@ -104,9 +110,17 @@ export class TurnoutStore {
     );
   });
   private readonly places = new TurnoutPlaces(this.api, this.events, (wid, d) =>
-    this.ownWilayat(wid, d),
+    this.focused.wilayat(wid, d),
   );
-  private focusAt: FocusAt | null = null;
+  private readonly focused = new TurnoutFocus(
+    this.places,
+    () => this.own(),
+    () => this.govs(),
+    (at) => {
+      if (at) this.regionLoad.keep(() => false);
+      if (this.poll.running && this._ready()) this.poll.refresh();
+    },
+  );
   private readonly told = new Set<string>();
   private readonly lastRegions = new Map<number, RegionResp>();
   private readonly regionAt = new Map<number, number>();
@@ -115,8 +129,10 @@ export class TurnoutStore {
   private lastOverall: OverallResp | null = null;
   private readonly _read = signal<ReadonlySet<number>>(new Set());
   private readonly regionLoad = new RegionLoad();
+  private readonly leaving = new Leaving<object>();
 
   constructor() {
+    inject(LangState).follow(() => this.relabel());
     effect(() => {
       if (this.done()) untracked(() => this.events.next({ type: 'complete' }));
     });
@@ -133,17 +149,28 @@ export class TurnoutStore {
     this.fresh.stop();
   }
 
+  relabel(): void {
+    this._govs.update(relabelGovs);
+    this._others.update(relabelGovs);
+    this.shown = relabelGovs(this.shown);
+    this.own()?.relabel();
+    this.labels.update((n) => n + 1);
+  }
+
   needRegions(owner: object, ids: RegionNeed): void {
+    this.leaving.stay(owner);
     const had = new Set(this.needs.wanted(this.listed()));
     this.needs.set(owner, ids);
-    if (!this._ready() || this.focusAt) return;
+    if (!this._ready() || this.focused.at) return;
     const fresh = this.needs.wanted(this.listed()).filter((id) => !had.has(id));
     if (fresh.length) this.loadRegions(fresh);
   }
   release(owner: object): void {
-    if (!this.needs.delete(owner)) return;
-    const keep = new Set(this.needs.wanted(this.listed()));
-    this.regionLoad.keep((id) => keep.has(id));
+    this.leaving.go(owner, () => {
+      if (!this.needs.delete(owner)) return;
+      const keep = new Set(this.needs.wanted(this.listed()));
+      this.regionLoad.keep((id) => keep.has(id));
+    });
   }
   regionRead(apiId: number): boolean {
     return (
@@ -160,10 +187,7 @@ export class TurnoutStore {
 
   focus(at: FocusAt | null, own?: OwnFigures): void {
     if (own && !this.own()) this.own.set(own);
-    if (sameFocus(this.focusAt, at)) return;
-    this.focusAt = at;
-    if (at) this.regionLoad.keep(() => false);
-    if (this.poll.running && this._ready()) this.poll.refresh();
+    this.focused.set(at);
   }
 
   watchWilayat(wid: number | null, once = false): void {
@@ -182,22 +206,13 @@ export class TurnoutStore {
     return this.places.villageDetail(vid);
   }
 
-  clockStr(): string {
-    return clockStr(this.clock.now());
-  }
   wilayatAt(apiId: number): string | null {
     const at = this.regionAt.get(apiId);
     return at !== undefined && at < this._updatedAt() ? clockStr(at) : null;
   }
-  secondsSinceUpdate(): number {
-    return Math.max(0, Math.round((this.clock.now() - this._updatedAt()) / 1000));
-  }
-  updatedClockStr(): string {
-    return clockStr(this._updatedAt());
-  }
 
   private async pull(signal: AbortSignal): Promise<void> {
-    if (this.focusAt) return this.pullFocus(this.focusAt, signal);
+    if (this.focused.at) return this.pullFocus(this.focused.at, signal);
     const extra = this.places.beat();
     const want = this._ready() ? this.needs.wanted(this.listed()).length > 0 : this.needs.size > 0,
       [ov, rg] = await Promise.allSettled([
@@ -303,24 +318,10 @@ export class TurnoutStore {
   }
 
   private async pullFocus(at: FocusAt, signal: AbortSignal): Promise<void> {
-    if (at.vil !== undefined) this.places.first();
-    const ok =
-      at.vil !== undefined
-        ? await this.places.loadVillage(at.vil)
-        : at.wil !== undefined
-          ? await this.places.loadWilayat(at.wil)
-          : !!(await this.own()?.read(Number(at.gov), signal, () => this.govs()));
+    const ok = await this.focused.read(at, signal);
     if (signal.aborted) return;
     if (!ok) throw new Error("statistics: the page's place did not answer");
     this._updatedAt.set(this.clock.now());
     this.fresh.arm();
-  }
-  private ownWilayat(wid: number, d: WilayatDetail): void {
-    const at = this.focusAt;
-    if (at?.wil !== wid) return;
-    const row = this.govs()
-      .find((g) => g.id === at.gov)
-      ?.wils.find((w) => w.id === wid);
-    if (row) this.own()?.wilayat(row, d);
   }
 }

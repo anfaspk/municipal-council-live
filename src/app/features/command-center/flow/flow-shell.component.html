@@ -18,7 +18,7 @@
   } @error {}
 }
 <main class="fl-feed" [inert]="paged">
-  @defer (on idle) {
+  @defer (on idle; when state.rebuilt()) {
     <div flSince (said)="sayLive($event)"></div>
   } @error {}
   @if (follow.place() && c !== 'sign') {
@@ -30,7 +30,7 @@
   }
   <section flHero></section>
   @if (c === 'split' || c === 'sign') {
-    @defer (on idle) {
+    @defer (on idle; when state.rebuilt()) {
       <div class="fl-card fl-bb" aria-hidden="true"><div class="fl-bb-in" mvBallot></div></div>
     } @placeholder {
       <div class="fl-card fl-bb"></div>
@@ -108,7 +108,7 @@
   <ul class="fl-lines">
     @for (l of allLines(); track l.tick) {
       <li>
-        <time>{{ l.tick.time }}</time
+        <time>{{ l.time }}</time
         ><span>
           @for (p of l.parts; track $index) {
             @if (p.bold) {

@@ -5,6 +5,7 @@ import { CountLabelBox as Box, layoutCountLabels } from '../../../domain/geo/lab
 import { Box as Rect, Pt } from '../../../domain/geo/shapes';
 import { restartAnimation } from '../../../shared/motion/restart-animation';
 import { setMarkup, svgEl } from '../../../shared/ui/markup';
+import { fillPhotos } from '../../../shared/ui/photo/photo-markup';
 import * as C from './stage-camera';
 import { StageContext } from './stage-context';
 import { labelInner, lockReadout, nodeInner, nodeMarkup, STATUS_LABEL } from './stage-markup';
@@ -63,8 +64,9 @@ export class GovernorateOverlay {
       lb.className = 'cx-lb ' + w.st + (w.conflict ? ' tie' : '');
       lb.setAttribute('data-w', w.n);
       lb.style.setProperty('--j', String(i));
-      setMarkup(lb, labelInner(w));
+      setMarkup(lb, labelInner(w, this.x.photos));
       els.labels.appendChild(lb);
+      fillPhotos(lb, this.x.photos);
       this.nodes.push({
         wid: w.id,
         n: w.n,
@@ -217,7 +219,8 @@ export class GovernorateOverlay {
     const inner = nd.g.querySelector('.in')!;
     setMarkup(inner, nodeInner(w));
     nd.lb.className = 'cx-lb ' + w.st + (w.conflict ? ' tie' : '') + has(nd.lb, 'sel');
-    setMarkup(nd.lb, labelInner(w));
+    setMarkup(nd.lb, labelInner(w, this.x.photos));
+    fillPhotos(nd.lb, this.x.photos);
     this.x.relayout();
     return inner;
   }

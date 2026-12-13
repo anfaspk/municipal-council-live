@@ -41,8 +41,8 @@
   font: 700 #{$fs-11}/ 1 var(--font-sans);
   color: var(--ink);
 }
-.cx-av.ph:has(> .mj-pic.on) > b {
-  visibility: hidden;
+.cx-av:not(.ph) > b {
+  font: inherit;
 }
 [data-theme='daylight'] .cx-av.ph {
   background: radial-gradient(

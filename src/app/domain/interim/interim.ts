@@ -1,5 +1,6 @@
 import { candInitials, shareOf } from '../count/count';
-import { photoOf, thumbOf } from '../count/reduce';
+import { PhotoPaths } from '../photo/photo-path';
+import { cleanPics } from '../photo/photo-pics';
 import { num, Ref } from '../stats/stats';
 import { digits, pad2 } from '../format';
 import { shownWil } from '../places/places';
@@ -25,8 +26,7 @@ export interface ICand {
   id: number;
   name: string;
   ini: string;
-  photo: string | null;
-  thumb: string | null;
+  pics: PhotoPaths | null;
   pos: number;
   v: number;
   vP: number | null;
@@ -34,6 +34,7 @@ export interface ICand {
 export interface IWil {
   id: number;
   name: string;
+  ar: string;
   seats: number | null;
   votes: number | null;
   candCount: number;
@@ -46,7 +47,7 @@ const whole = (x: unknown): number | null => {
   return n !== null && Number.isInteger(n) && n >= 1 ? n : null;
 };
 
-export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
+export function interimOf(id: number, r: InterimResp, fallbackAr = ''): IWil {
   const rows = Array.isArray(r?.cL) ? r.cL : [];
   const cands = rows
     .map((x, k): ICand | null => {
@@ -57,8 +58,7 @@ export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
         id: x.c.i,
         name,
         ini: candInitials(name),
-        photo: photoOf(x.c) ?? null,
-        thumb: thumbOf(x.c) ?? null,
+        pics: cleanPics(x.c),
         pos: whole(x.p) ?? rows.length + k + 1,
         v,
         vP: shareOf(x.vP),
@@ -66,9 +66,11 @@ export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
     })
     .filter((c): c is ICand => c !== null)
     .sort((a, b) => a.pos - b.pos || b.v - a.v);
+  const ar = r?.w?.n || fallbackAr;
   return {
     id,
-    name: shownWil(id, r?.w?.n || fallbackName),
+    name: shownWil(id, ar),
+    ar,
     seats: whole(r?.m),
     votes: num(r?.v),
     candCount: num(r?.cC) ?? cands.length,
@@ -76,6 +78,15 @@ export function interimOf(id: number, r: InterimResp, fallbackName = ''): IWil {
     nota: num(r?.nV?.v),
     notaP: shareOf(r?.nV?.vP),
   };
+}
+
+export function relabelInterim(m: ReadonlyMap<number, IWil>): ReadonlyMap<number, IWil> {
+  let out: Map<number, IWil> | null = null;
+  for (const [id, w] of m) {
+    const name = shownWil(w.id, w.ar);
+    if (name !== w.name) (out ??= new Map(m)).set(id, { ...w, name });
+  }
+  return out ?? m;
 }
 
 export interface Race {

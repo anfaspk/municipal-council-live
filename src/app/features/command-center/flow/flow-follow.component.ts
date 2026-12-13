@@ -25,10 +25,11 @@ import { followCount, followPhase, followVote, followWin, placeWils } from './fo
 import { ringDash, RING_R } from './flow.model';
 import { fl } from './flow-strings';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
+import { PhotoImgDirective } from '../../../shared/ui/photo/photo-img.directive';
 
 @Component({
   selector: 'section[flFollow]',
-  imports: [FlTPipe, FlIconComponent, DigitsPipe],
+  imports: [FlTPipe, FlIconComponent, DigitsPipe, PhotoImgDirective],
   host: {
     class: 'fl-card fl-follow',
     '[attr.aria-label]': 'label',
@@ -54,7 +55,7 @@ import { DigitsPipe } from '../../../shared/ui/format.pipes';
     } @else {<p class="fl-gs-note">{{ 'flFollowWait' | flT }}</p>}}
     @case ('win') {@if (win(); as w) {
       <div class="fl-follow-wh"><b class="fl-follow-name">{{ w.name }}</b><span class="fl-chip gold">{{ 'flFollowWinT' | flT }}</span></div>
-      @if (w.winners.length) {<ol class="fl-follow-wins">@for (c of w.winners; track c.id) {<li><span class="fl-follow-av" aria-hidden="true"><i>{{ c.ini }}</i>@if (c.thumb) {<img [src]="c.thumb" alt="" loading="lazy" decoding="async" (error)="$any($event.target).remove()">}</span><b lang="ar">{{ c.name }}</b><small>{{ 'flVoteN' | flT: { n: c.votes === null ? '—' : fmt(c.votes) } }} · {{ share(c.share) }}</small><em>{{ 'flFollowSeat' | flT: { n: c.pos } }}</em></li>}</ol>}
+      @if (w.winners.length) {<ol class="fl-follow-wins">@for (c of w.winners; track c.id) {<li><span class="fl-follow-av" aria-hidden="true"><i>{{ c.ini }}</i><img [mjPhotoImg]="c.pics" lazy alt=""></span><b lang="ar">{{ c.name }}</b><small>{{ 'flVoteN' | flT: { n: c.votes === null ? '—' : fmt(c.votes) } }} · {{ share(c.share) }}</small><em>{{ 'flFollowSeat' | flT: { n: c.pos } }}</em></li>}</ol>}
       @else {<p class="fl-say small">{{ 'flFollowTally' | flT: { d: w.done, n: w.n } }}</p>}
       <button type="button" class="fl-btn ghost" (click)="openOn('winners')">{{ 'flFollowToWin' | flT: { w: w.name } }}<svg flIcon="back"></svg></button>
     } @else {<p class="fl-gs-note">{{ 'flFollowWait' | flT }}</p>}}

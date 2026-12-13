@@ -53,6 +53,9 @@
   font-size: $fs-44;
   font-weight: 700;
 }
+.wf-frame.wait .wf-ini {
+  visibility: hidden;
+}
 .wf-img {
   position: absolute;
   inset: 0;

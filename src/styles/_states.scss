@@ -1,3 +1,11 @@
+@media (prefers-reduced-motion: reduce) {
+  .mj-av.wait::before {
+    animation: none;
+  }
+}
+:where([data-fx='lite']) .mj-av.wait::before {
+  animation-play-state: paused;
+}
 .cc-dash.cc-inactive *,
 .cc-dash.cc-inactive *::before,
 .cc-dash.cc-inactive *::after {

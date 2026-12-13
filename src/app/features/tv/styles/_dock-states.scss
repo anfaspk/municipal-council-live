@@ -7,7 +7,10 @@
 }
 .mj-tv.tva-paused .tv-face.tva-settled *,
 .mj-tv.tva-paused .tv-face.tva-settled *::before,
-.mj-tv.tva-paused .tv-face.tva-settled *::after {
+.mj-tv.tva-paused .tv-face.tva-settled *::after,
+.mj-tv.tva-paused.tva-again *,
+.mj-tv.tva-paused.tva-again *::before,
+.mj-tv.tva-paused.tva-again *::after {
   animation-play-state: running;
 }
 .mj-tv.tva-still *,
@@ -15,13 +18,19 @@
 .mj-tv.tva-still *::after,
 .tv-face.tva-settled *,
 .tv-face.tva-settled *::before,
-.tv-face.tva-settled *::after {
+.tv-face.tva-settled *::after,
+.mj-tv.tva-again *,
+.mj-tv.tva-again *::before,
+.mj-tv.tva-again *::after {
   animation-duration: $t-1;
   animation-iteration-count: 1;
 }
 .tv-face.tva-settled *,
 .tv-face.tva-settled *::before,
-.tv-face.tva-settled *::after {
+.tv-face.tva-settled *::after,
+.mj-tv.tva-again *,
+.mj-tv.tva-again *::before,
+.mj-tv.tva-again *::after {
   animation-delay: 0s;
 }
 .mj-tv.tva-still .tv-prog i.on::after {

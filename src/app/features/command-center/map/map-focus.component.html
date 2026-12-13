@@ -88,15 +88,6 @@
             </div>
           </div>
         }
-        <div class="fg-turn mj-muted">
-          @for (p of d.turnoutBy; track $index) {
-            @if (p.bold) {
-              <b class="mj-num" [class]="p.key === 'm' ? 'm-t' : 'f-t'">{{ p.text }}</b>
-            } @else {
-              <ng-container>{{ p.text }}</ng-container>
-            }
-          }
-        </div>
       </div>
     </div>
   }

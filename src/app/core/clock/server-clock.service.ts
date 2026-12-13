@@ -1,7 +1,8 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { ApiClient } from '../api/api-client';
 import { endpoints } from '../api/endpoints';
-import { setPhotoBases } from '../../domain/photo-base';
+import { nextBases, NO_BASES, PhotoBases } from '../../domain/photo/photo-bases';
+import type { BroadcastWire } from '../../domain/stream';
 import { log } from '../log/log';
 import { PollScheduler } from '../poll/poll-scheduler';
 import { parseOman } from './oman-time';
@@ -36,6 +37,10 @@ export class ServerClock {
   private readonly iFrom = signal<number | null>(null);
   private readonly iTo = signal<number | null>(null);
   private readonly failed = signal(false);
+  private readonly bases = signal<PhotoBases>(NO_BASES);
+  private readonly asl = signal<readonly BroadcastWire[]>([], {
+    equal: (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b),
+  });
   private readonly clock = signal(performance.now());
   private readonly latched = signal(false);
   private readonly failedOpen = signal(false);
@@ -52,6 +57,8 @@ export class ServerClock {
   readonly closed = this.endLatched.asReadonly();
   readonly counting = this.countLatched.asReadonly();
   readonly countingStart = this.countStart.asReadonly();
+  readonly photoBases = this.bases.asReadonly();
+  readonly broadcastList = this.asl.asReadonly();
   readonly interimFrom = this.iFrom.asReadonly();
   readonly interimTo = this.iTo.asReadonly();
   readonly phase = computed<Phase>(() => {
@@ -106,7 +113,8 @@ export class ServerClock {
       this.dRS.set(refreshMs(d.dRS));
       this.sRS.set(refreshMs(d.sRS));
       this.cRS.set(refreshMs(d.cRS));
-      setPhotoBases(d.cIB, d.cCB);
+      this.bases.set(nextBases(d.cIB, d.cCB, this.bases()));
+      if (Array.isArray(d.aSL)) this.asl.set(d.aSL);
       this.clock.set(performance.now());
       this.start.set(start);
       this.end.set(opt(d.gVF));

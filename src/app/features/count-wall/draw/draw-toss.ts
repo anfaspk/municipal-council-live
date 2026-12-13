@@ -3,6 +3,7 @@ import { ct } from '../../../core/i18n/count-strings';
 import { drawKey as sameDraw } from '../../../domain/conflict/conflict';
 import { fmt } from '../../../domain/format';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
+import { DrawFocus } from './draw-focus';
 import { ackCount, STAGE_TEXT, stageStep, TieItem, TossEvent, tossPlan } from './draw.model';
 
 const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;
@@ -32,6 +33,7 @@ export abstract class DrawToss {
   protected readonly turns = signal(0);
   protected readonly say = signal('');
   protected readonly seen = signal(false);
+  private readonly focus = inject(DrawFocus);
   protected readonly waiting = signal(false);
 
   protected readonly line = computed(() => {
@@ -117,12 +119,13 @@ export abstract class DrawToss {
           (hold ? '|hold' : '') +
           (wait ? '|wait' : '');
       untracked(() => {
-        const asked = n !== this.lastPlay,
+        const first = this.lastKey === '',
+          asked = n !== this.lastPlay,
           same = this.lastKey.split('|')[0] === String(it.id),
           moved = key !== this.lastKey;
         this.lastPlay = n;
         this.lastKey = key;
-        if (!same) this.seen.set(false);
+        if (!same) this.seen.set(first && this.focus.played === it.id);
         if (it.draw && !hold && (asked || (moved && same && this.phase() === 'spin'))) this.run(it);
         else if (wait && same && this.waiting()) return;
         else if (wait) this.wait(it);
@@ -169,6 +172,7 @@ export abstract class DrawToss {
       lead = this.waiting() ? 0 : undefined;
     this.clear();
     this.seen.set(true);
+    this.focus.played = it.id;
     if (lead === undefined) this.lit.set(null);
     this.won.set(new Map());
     if (this.still() || reducedMotion()) {

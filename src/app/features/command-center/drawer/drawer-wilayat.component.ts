@@ -15,7 +15,7 @@ import { DrawerWilRowComponent } from './drawer-wil-row.component';
 import { wilList } from './drawer.model';
 import { DrawerState } from './drawer.state';
 
-const WIL_SORT_ITEMS: SegItem[] = [
+const wilSortItems = (): SegItem[] => [
   { v: 'order', label: t('sOrder') },
   { v: 'share', label: t('sShare') },
 ];
@@ -65,7 +65,7 @@ export class DrawerWilayatComponent {
   readonly sort = output<PlaceSort>();
   readonly page = output<number>();
   protected readonly drawer = inject(DrawerState);
-  protected readonly sortItems = WIL_SORT_ITEMS;
+  protected readonly sortItems = wilSortItems();
   protected readonly rows = computed(() =>
     wilList(this.drawer.snap()?.rows ?? [], this.drawer.wSort()),
   );

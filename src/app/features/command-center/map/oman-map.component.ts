@@ -170,6 +170,7 @@ export class OmanMapComponent implements AfterViewInit {
     });
     this.built = true;
     if (this.state.hot()) this.setHot(this.state.hot(), false);
+    if (this.state.pinned()) this.drill(this.state.pinned());
     if (this.state.pinned()) this.setPinned(this.state.pinned());
     this.sparks = new MapSparks({
       frames: this.frames,

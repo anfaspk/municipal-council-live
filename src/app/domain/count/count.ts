@@ -1,3 +1,4 @@
+import { PhotoPaths } from '../photo/photo-path';
 import { num, Ref } from '../stats/stats';
 
 export type CSt = 'await' | 'count' | 'pend' | 'decl';
@@ -9,8 +10,7 @@ export interface CCand {
   vP: number | null;
   rank: number;
   win: number;
-  photo?: string | undefined;
-  thumb?: string | undefined;
+  pics?: PhotoPaths | null | undefined;
 }
 export interface CWil {
   id: number;

@@ -6,7 +6,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { fmt, hourStr, name } from '../../domain/format';
+import { fmt, hourStr, name, shape } from '../../domain/format';
 import { stampOf } from '../../domain/stats/stamp';
 import { Voters } from '../../domain/voters/voters';
 import { pickSex, VtSex } from '../../domain/voters/voters-view';
@@ -100,7 +100,10 @@ export class VcSummaryComponent {
   });
   protected readonly top = computed(() => this.cat().groups.find((g) => (g.x ?? 0) > 0) ?? null);
   protected readonly low = computed(() => smallestOf(this.cat()));
-  protected readonly stamp = computed(() => stampOf(this.data().lastVote));
+  protected readonly stamp = computed(() => {
+    const s = stampOf(this.data().lastVote);
+    return s && shape(s);
+  });
   protected readonly peak = computed(() => {
     let at: number | null = null,
       best = 0;

@@ -2,6 +2,7 @@ import { computed, effect, inject, Injectable, signal, untracked } from '@angula
 import { Subject } from 'rxjs';
 import { API_BASE } from '../core/api/api-base';
 import { ApiClient } from '../core/api/api-client';
+import { LangState } from '../core/i18n/lang.state';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { PollScheduler } from '../core/poll/poll-scheduler';
@@ -9,8 +10,9 @@ import { forgetDown, watchDown } from '../core/screen/error-page';
 import { clockStr } from '../domain/format';
 import { CGov, CNat, countNat, CountRegionsResp, CWil, CWilRow } from '../domain/count/count';
 import { indexCount } from '../domain/count/count-index';
-import { CountEvent, countComplete } from '../domain/count/diff';
+import { CountEvent, countComplete, natPublished } from '../domain/count/diff';
 import { fillCount } from '../domain/count/fill';
+import { relabelCount } from '../domain/count/relabel';
 import * as pace from '../domain/count/speed';
 import { VoteHistory } from '../domain/count/leading';
 import { log } from '../core/log/log';
@@ -19,6 +21,7 @@ import { CountAnswers } from './count-answers';
 import { CountReads, Read } from './count-reads';
 import { CountRegistered } from './count-registered';
 import { IssueLog } from './issue-log';
+import { Leaving } from './leaving';
 import { StaleClock } from './stale-clock';
 import { TurnoutStore } from './turnout.store';
 
@@ -39,9 +42,11 @@ export class CountStore {
   private readonly reads = new CountReads();
   private readonly got = new CountAnswers(this.reads, () => this.need);
   private filled: CGov[] = [];
-  private readonly shown = computed(
-    () => (this.filled = fillCount(this.got.state(), this.filled, this._ready())),
-  );
+  private readonly labels = signal(0);
+  private readonly shown = computed(() => {
+    this.labels();
+    return (this.filled = fillCount(this.got.state(), this.filled, this._ready()));
+  });
   private readonly shownIndex = computed(() => indexCount(this.shown()));
   private readonly _ready = signal(false);
   private readonly _done = signal(false);
@@ -49,6 +54,7 @@ export class CountStore {
   readonly regionsIn = this._in.asReadonly();
   readonly ready = this._ready.asReadonly();
   readonly done = this._done.asReadonly();
+  readonly published = computed(() => this._ready() && natPublished(this.shown()));
   private readonly _updatedAt = signal(0);
   private readonly fresh = new StaleClock(
     () => STALE_POLLS * this.every(),
@@ -84,6 +90,7 @@ export class CountStore {
   private readonly screens = new Set<object>();
   private readonly screenN = signal(0);
   private readonly holds = new Set<() => boolean>();
+  private readonly leaving = new Leaving<object>();
 
   get govs(): CGov[] {
     return this.shown();
@@ -94,6 +101,7 @@ export class CountStore {
     return Math.min(this.allEvery(), this.need !== null ? this.listEvery(this.need) : Infinity);
   }
   start(owner: object, screen = false): void {
+    this.leaving.stay(owner);
     this.owners.add(owner);
     if (screen) this.screens.add(owner);
     this.wanted.set(this.owners.size);
@@ -101,6 +109,9 @@ export class CountStore {
     this.sync();
   }
   stop(owner: object): void {
+    this.leaving.go(owner, () => this.leave(owner));
+  }
+  private leave(owner: object): void {
     this.owners.delete(owner);
     const last = this.screens.delete(owner) && !this.screens.size;
     this.wanted.set(this.owners.size);
@@ -126,6 +137,7 @@ export class CountStore {
   }
 
   constructor() {
+    inject(LangState).follow(() => this.relabel());
     effect(() => {
       this.wanted();
       this.clock.counting();
@@ -141,8 +153,11 @@ export class CountStore {
     this.holds.add(check);
     return () => this.holds.delete(check);
   }
-  /* the governorate on view: every governorate comes in the one regions answer, so this only says which figures the
-     stale label watches */
+  relabel(): void {
+    this.got.state.update(relabelCount);
+    this.filled = relabelCount(this.filled);
+    this.labels.update((n) => n + 1);
+  }
   focus(gid: string | null): void {
     this.focusGov = gid;
     this.look();

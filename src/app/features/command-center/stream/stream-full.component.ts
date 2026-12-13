@@ -10,14 +10,25 @@ import {
   Injector,
   input,
   signal,
+  untracked,
   ViewEncapsulation,
   viewChild,
 } from '@angular/core';
+import { ServerClock } from '../../../core/clock/server-clock.service';
 import { t } from '../../../core/i18n/i18n';
 import { Fullscreen } from '../../../core/screen/fullscreen';
 import { ScreenState } from '../../../core/screen/screen.state';
-import { lang, type Lang } from '../../../domain/locale';
-import { playShare, playTime, streamPoster, streamUrl } from '../../../domain/stream';
+import { lang } from '../../../domain/locale';
+import {
+  Broadcast,
+  nameIn,
+  parseBroadcasts,
+  pickBroadcast,
+  playShare,
+  playTime,
+  posterOf,
+  sameBroadcast,
+} from '../../../domain/stream';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { keyOf } from '../../../shared/motion/screen-keys';
 import { AmbientComponent } from '../../../shared/ui/ambient.component';
@@ -27,7 +38,8 @@ import { HorizonComponent } from '../../../shared/ui/horizon.component';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
-import { StreamPlayer } from './stream-player';
+import { StreamOffComponent } from './stream-off.component';
+import { PlayerOptions, StreamPlayer } from './stream-player';
 
 const IDLE_MS = 4000;
 const LEAVE_MS = 320;
@@ -35,7 +47,7 @@ const STEP_S = 10;
 
 @Component({
   selector: 'div[lsFull]',
-  imports: [AmbientComponent, HorizonComponent, IconComponent, TPipe],
+  imports: [AmbientComponent, HorizonComponent, IconComponent, StreamOffComponent, TPipe],
   host: {
     class: 'ls-full',
     '[class.ls-out]': 'leaving()',
@@ -63,20 +75,24 @@ export class StreamFullComponent {
   protected readonly moiDark = MOI_LOGO_DARK;
   protected readonly election = LOGO;
   protected readonly electionDark = LOGO_DARK;
-  protected readonly bLang = signal<Lang>(lang());
-  protected readonly langs: readonly Lang[] = ['ar', 'en'];
-  protected readonly names: Readonly<Record<Lang, string>> = {
-    ar: t('streamInAr'),
-    en: t('streamInEn'),
-  };
-  protected readonly poster = computed(() => streamPoster(this.bLang(), 1080));
+  private readonly aSL = inject(ServerClock).broadcastList;
+  protected readonly casts = computed(() => parseBroadcasts(this.aSL()));
+  protected readonly langItems = computed(() =>
+    this.casts().map((b) => ({ b, hint: nameIn(b, lang()) })),
+  );
+  private readonly chosen = signal<string | null>(null);
+  protected readonly cast = computed(() => pickBroadcast(this.casts(), lang(), this.chosen()), {
+    equal: sameBroadcast,
+  });
+  protected readonly poster = computed(() => posterOf(this.cast(), 1080));
+  private readonly rendered = signal(false);
   protected readonly cinema = signal(false);
   private owned = false;
   private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   protected readonly player = signal<StreamPlayer | null>(null);
   protected readonly leaving = signal(false);
   protected readonly idle = signal(false);
-  protected readonly menu = signal(false);
+  protected readonly menu = signal<'q' | 'lang' | null>(null);
   protected readonly quality = computed(() => {
     const p = this.player();
     if (!p) return '';
@@ -114,14 +130,13 @@ export class StreamFullComponent {
       }
       was = on;
     });
+    effect(() => {
+      if (!this.rendered()) return;
+      const b = this.cast();
+      untracked(() => this.play(b));
+    });
     afterNextRender(() => {
-      this.player.set(
-        new StreamPlayer(this.video().nativeElement, streamUrl(this.bLang()), {
-          muted: false,
-          autoplay: true,
-          from: this.from(),
-        }),
-      );
+      this.rendered.set(true);
       this.host.querySelector<HTMLElement>('.ls-toggle')?.focus({ preventScroll: true });
       this.wake();
     });
@@ -148,11 +163,11 @@ export class StreamFullComponent {
   }
   protected down(e: PointerEvent): void {
     this.wake();
-    if (this.menu() && !(e.target as Element | null)?.closest('.ls-q')) this.menu.set(false);
+    if (this.menu() && !(e.target as Element | null)?.closest('.ls-q')) this.menu.set(null);
   }
 
-  protected openMenu(): void {
-    this.menu.update((m) => !m);
+  protected openMenu(which: 'q' | 'lang'): void {
+    this.menu.update((m) => (m === which ? null : which));
     if (this.menu())
       afterNextRender(
         () => this.host.querySelector<HTMLElement>('.ls-menu [aria-checked="true"]')?.focus(),
@@ -164,8 +179,11 @@ export class StreamFullComponent {
     this.closeMenu();
   }
   private closeMenu(): void {
-    this.menu.set(false);
-    this.host.querySelector<HTMLElement>('.ls-qbtn')?.focus({ preventScroll: true });
+    const which = this.menu();
+    this.menu.set(null);
+    this.host
+      .querySelector<HTMLElement>(which === 'lang' ? '.ls-lbtn' : '.ls-qbtn')
+      ?.focus({ preventScroll: true });
   }
   private walk(e: KeyboardEvent, k: string): boolean {
     const items = [...this.host.querySelectorAll<HTMLElement>('.ls-menu button')];
@@ -178,25 +196,29 @@ export class StreamFullComponent {
     return true;
   }
 
-  protected setLang(l: Lang): void {
+  protected setLang(code: string): void {
+    if (this.menu()) this.closeMenu();
+    this.chosen.set(code);
+    this.wake();
+  }
+
+  private play(b: Broadcast | null): void {
     const old = this.player();
-    if (!old || l === this.bLang()) return;
-    const from = old.live() ? 0 : old.currentTime,
-      volume = old.volume(),
-      go = old.playing() || old.status() !== 'ready';
-    const opts = {
-      muted: old.muted(),
-      autoplay: go,
-      quality: old.pick(),
+    if (old ? old.src === b?.url : !b) return;
+    const video = this.video().nativeElement,
+      volume = old ? old.volume() : video.volume,
+      from = old ? (old.live() ? 0 : old.currentTime) : this.from();
+    const opts: PlayerOptions = {
+      muted: old ? old.muted() : false,
+      autoplay: old ? old.playing() || old.status() !== 'ready' : true,
+      ...(old?.pick() ? { quality: old.pick() } : {}),
       ...(from ? { from } : {}),
     };
-    old.destroy();
-    this.menu.set(false);
-    this.bLang.set(l);
-    const video = this.video().nativeElement;
+    old?.destroy();
+    if (this.menu() === 'q') this.menu.set(null);
     video.volume = volume;
-    this.player.set(new StreamPlayer(video, streamUrl(l), opts));
-    this.wake();
+    this.player.set(b ? new StreamPlayer(video, b.url, opts) : null);
+    if (old) this.wake();
   }
 
   protected screenFull(): void {

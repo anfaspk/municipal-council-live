@@ -1,9 +1,10 @@
-<span class="mj-crenel"></span><canvas class="incense"></canvas>
+<span class="hero-bg" aria-hidden="true"><svg mjLattice></svg></span><span class="mj-crenel"></span
+><canvas class="incense"></canvas>
 <div class="hero-in">
   <div
     class="gwrap"
     [size]="236"
-    [label]="(stats.done() ? 'gaugeFinal' : 'live') | t"
+    [label]="(stats.done() ? 'gaugeFinal' : 'gaugeLive') | t"
     fig="nat.turnout"
     [value]="stats.turnout()"
     [introMs]="introMs"
@@ -40,7 +41,7 @@
       </div>
     </div>
   </div>
-  @defer (on idle) {
+  @defer (on idle; when state.rebuilt()) {
     <div class="bb" mvBallot></div>
   } @placeholder {
     <div class="bb"></div>

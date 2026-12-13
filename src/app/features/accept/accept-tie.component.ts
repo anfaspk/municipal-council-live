@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { AcceptPerson, AcceptView } from '../../domain/conflict/accept';
 import { fmt } from '../../domain/format';
-import { AcceptAvatarComponent } from './accept-avatar.component';
+import { CandidatePhotoComponent } from '../../shared/ui/photo/candidate-photo.component';
 import { at } from './accept-strings';
 import { CaTPipe } from './ca-t.pipe';
 
@@ -19,7 +19,7 @@ const ACK: Record<string, string> = {
 
 @Component({
   selector: 'section.ca-tie[caTie]',
-  imports: [AcceptAvatarComponent, CaTPipe],
+  imports: [CandidatePhotoComponent, CaTPipe],
   template: `
     <h2 class="ca-sec-t">{{ title() }}</h2>
     @if (each(); as e) {
@@ -28,7 +28,7 @@ const ACK: Record<string, string> = {
     <ul class="ca-ppl" [attr.aria-label]="'caTied' | caT">
       @for (p of people(); track p.id) {
         <li class="ca-p" [class.me]="p.me">
-          <span class="ca-av" [caAv]="p"></span>
+          <span class="ca-av" mjPhoto [pics]="p.pics" [ini]="p.initials" card></span>
           <span class="ca-pn">
             {{ p.name }}
             @if (p.me) {

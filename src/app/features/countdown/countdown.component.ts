@@ -15,11 +15,11 @@ import { LOGO, LOGO_DARK, logoFor, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/
 import { HorizonComponent } from '../../shared/ui/horizon.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { loadTheme, themeOf } from '../command-center/theme-pref';
-import { dirOf, intlTag, lang } from '../../domain/locale';
+import { dirOf, intlTag, lang, type Lang } from '../../domain/locale';
 import { hourStr, pad2 } from '../../domain/format';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
 
-const STR = {
+const strOf = () => ({
   title: t('cdnTitle'),
   moi: t('moiLogoAlt'),
   sub: t('cdnSub'),
@@ -30,13 +30,31 @@ const STR = {
   s: t('cdnS'),
   full: t('full'),
   fullOff: t('fullOff'),
-};
-const DATE = new Intl.DateTimeFormat(intlTag('number'), {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Asia/Muscat',
 });
+type Str = ReturnType<typeof strOf>;
+const STRS = new Map<Lang, Str>();
+const str = (): Str => {
+  const l = lang();
+  let s = STRS.get(l);
+  if (!s) STRS.set(l, (s = strOf()));
+  return s;
+};
+const DATES = new Map<Lang, Intl.DateTimeFormat>();
+function date(): Intl.DateTimeFormat {
+  const l = lang();
+  let d = DATES.get(l);
+  if (!d)
+    DATES.set(
+      l,
+      (d = new Intl.DateTimeFormat(intlTag('number'), {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'Asia/Muscat',
+      })),
+    );
+  return d;
+}
 const two = pad2;
 
 @Component({
@@ -80,7 +98,7 @@ export class CountdownComponent {
   private readonly clock = inject(ServerClock);
   protected readonly viewport = inject(ViewportState);
   protected readonly full = inject(Fullscreen);
-  readonly s = (): typeof STR => STR;
+  readonly s = str;
   protected readonly flow = computed(() => this.viewport.dashForm() === 'flow');
   protected readonly theme = computed(() =>
     this.flow() ? themeOf(loadTheme(), 'flow', this.viewport.scheme()) : 'night',
@@ -123,7 +141,7 @@ export class CountdownComponent {
     if (ms === null) return '';
     const o = new Date(ms + 4 * 3600 * 1000);
     return t('cdnAt', {
-      d: DATE.format(ms),
+      d: date().format(ms),
       t: hourStr(o.getUTCHours(), o.getUTCMinutes()),
     });
   });

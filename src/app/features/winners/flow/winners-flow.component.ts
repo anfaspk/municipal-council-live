@@ -29,7 +29,8 @@ import { AppbarComponent } from '../../../shared/ui/appbar/appbar.component';
 import { trapTab } from '../../../shared/ui/focus-trap';
 import { SheetComponent } from '../../../shared/ui/sheet/sheet.component';
 import { tapZone } from '../../../shared/ui/story/story.model';
-import { WinnerPhotos } from '../winner-photos';
+import { Photos } from '../../../core/photo/photos.service';
+import { warmWinners } from '../winners-warm';
 import { WinnersMemo } from '../winners-memo';
 import {
   placeholders,
@@ -71,7 +72,7 @@ const TOAST_MS = 3000;
     WfWilsComponent,
     LangSwitchComponent,
   ],
-  providers: [WinnersView, WinnerPhotos, { provide: FRAME_SCOPE, useValue: 'winners' }],
+  providers: [WinnersView, { provide: FRAME_SCOPE, useValue: 'winners' }],
   host: {
     class: 'wf',
     role: 'dialog',
@@ -96,7 +97,7 @@ export class WinnersFlowComponent {
   protected readonly full = inject(Fullscreen);
   protected readonly store = inject(WinnersStore);
   private readonly nav = inject(NavHistory);
-  private readonly photos = inject(WinnerPhotos);
+  private readonly photos = inject(Photos);
   private readonly memo = inject(WinnersMemo);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
@@ -179,10 +180,7 @@ export class WinnersFlowComponent {
     effect(() => {
       const g = this.gov(),
         pair = this.isOpen() && g ? [this.wil(), this.next()] : [];
-      const urls = pair.flatMap((w) =>
-        w?.published ? w.winners.flatMap((c) => (c.photo ? [c.photo] : [])) : [],
-      );
-      untracked(() => this.photos.warm(g ? [SCENE_IMG, ...urls] : urls));
+      untracked(() => warmWinners(this.photos, !!g, pair));
     });
     effect(() => {
       const run = this.isOpen() && !!this.gov() && !this.stopped();

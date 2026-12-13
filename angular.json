@@ -24,7 +24,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["assets/CandidateImages/*/lg/**"]
               }
             ],
             "styles": [
@@ -53,6 +54,12 @@
               "sourceMap": true
             },
             "internal": {
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public"
+                }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/app/domain/hosting.ts",

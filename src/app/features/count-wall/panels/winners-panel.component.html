@@ -12,7 +12,15 @@
         ><i class="mj-num">{{ k + 1 | digits }}</i
         >{{ text(k < 2 ? 'cxSeat' + (k + 1) : 'cxSeat', { n: k + 1 }) }}</span
       ><span class="por"
-        ><i class="ring"></i><span class="xl" [countAvatar]="c" big></span
+        ><i class="ring"></i
+        ><span
+          class="cx-av xl"
+          [class.ph]="!!c.pics"
+          mjPhoto
+          [pics]="c.pics"
+          [ini]="c.ini"
+          card
+        ></span
         ><i class="badge"><svg countStar></svg>{{ text('cxWinner') }}</i></span
       ><b class="nm" lang="ar">{{ c | name }}</b
       ><span class="alt"></span
@@ -32,7 +40,8 @@
 @if (r.chaser; as runner) {
   <div class="cxr-ru">
     <span class="k">{{ text('cxRunnerUp') }}</span
-    ><i [countAvatar]="runner"></i><b lang="ar">{{ runner | name }}</b
+    ><i class="cx-av" [class.ph]="!!runner.pics" mjPhoto [pics]="runner.pics" [ini]="runner.ini"></i
+    ><b lang="ar">{{ runner | name }}</b
     ><em class="mj-num">{{ number(runner.v) }}</em
     ><span class="mg"
       >{{ text('cxMarginL', { n: (runner | name) })

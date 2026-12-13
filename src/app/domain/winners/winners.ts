@@ -1,5 +1,6 @@
 import { candInitials, shareOf } from '../count/count';
-import { photoOf, thumbOf } from '../count/reduce';
+import { PhotoPaths } from '../photo/photo-path';
+import { cleanPics, samePics } from '../photo/photo-pics';
 import { kept, keptList } from '../same';
 import { num, Ref } from '../stats/stats';
 import { name as nameOf } from '../format';
@@ -29,8 +30,7 @@ export interface WCand {
   id: number;
   name: string;
   ini: string;
-  photo: string | null;
-  thumb: string | null;
+  pics: PhotoPaths | null;
   pos: number;
   votes: number | null;
   share: number | null;
@@ -38,6 +38,7 @@ export interface WCand {
 export interface WWil {
   id: number;
   name: string;
+  ar?: string;
   seats: number | null;
   published: boolean;
   winners: WCand[];
@@ -46,19 +47,21 @@ export interface WWil {
 export interface WRegion {
   id: number;
   name: string;
+  ar?: string;
   wils: WWil[];
-}
-export function bigPhoto(c: WinnerCandRow['c'] | null | undefined): string | null {
-  return photoOf(c) ?? thumbOf(c) ?? null;
-}
-export function smallPhoto(c: WinnerCandRow['c'] | null | undefined): string | null {
-  return thumbOf(c) ?? null;
 }
 
 const whole = (x: unknown): number | null => {
   const n = num(x);
   return n !== null && Number.isInteger(n) && n >= 1 ? n : null;
 };
+
+function keptCand(c: WCand, was: WCand | undefined): WCand {
+  return kept(
+    was && c.pics !== was.pics && samePics(c.pics, was.pics) ? { ...c, pics: was.pics } : c,
+    was,
+  );
+}
 
 function candOf(x: WinnerCandRow, k: number, n: number): WCand | null {
   if (!x?.c) return null;
@@ -67,13 +70,14 @@ function candOf(x: WinnerCandRow, k: number, n: number): WCand | null {
     id: x.c.i,
     name,
     ini: candInitials(name),
-    photo: bigPhoto(x.c),
-    thumb: smallPhoto(x.c),
+    pics: cleanPics(x.c),
     pos: whole(x.p) ?? n + k + 1,
     votes: num(x.v),
     share: shareOf(x.vP),
   };
 }
+
+const byName = (a: WWil, b: WWil): number => compareText(a.name, b.name) || a.id - b.id;
 
 export function winnersOf(r: WinnerResp, prev: WRegion | null = null): WRegion {
   const old = new Map((prev?.wils ?? []).map((w) => [w.id, w]));
@@ -89,25 +93,37 @@ export function winnersOf(r: WinnerResp, prev: WRegion | null = null): WRegion {
       const next: WWil = {
         id: x.w.i,
         name: shownWil(x.w.i, x.w.n || ''),
+        ar: x.w.n || '',
         seats: whole(x.m),
         published: winners.length > 0,
         winners: was
           ? keptList(
-              winners.map((c, i) => kept(c, was.winners[i])),
+              winners.map((c, i) => keptCand(c, was.winners[i])),
               was.winners,
             )
           : winners,
       };
       return kept(next, was);
     })
-    .sort((a, b) => compareText(a.name, b.name) || a.id - b.id);
+    .sort(byName);
   const id = r?.r?.i ?? prev?.id ?? 0;
   const next: WRegion = {
     id,
     name: (r?.r?.n && shownGov(id, r.r.n)) || prev?.name || '',
+    ar: r?.r?.n || prev?.ar || '',
     wils: prev ? keptList(wils, prev.wils) : wils,
   };
   return prev ? kept(next, prev) : next;
+}
+
+export function relabelWinners(r: WRegion): WRegion {
+  const wils = r.wils.map((w) => {
+    const name = w.ar === undefined ? w.name : shownWil(w.id, w.ar);
+    return name === w.name ? w : { ...w, name };
+  });
+  const sorted = keptList(wils.sort(byName), r.wils),
+    name = r.ar ? shownGov(r.id, r.ar) : r.name;
+  return sorted === r.wils && name === r.name ? r : { ...r, name, wils: sorted };
 }
 
 const NONE: WCand[] = [];
@@ -128,7 +144,15 @@ export function regionOf(
     (r): WWil =>
       read.get(r.id) ??
       kept(
-        { id: r.id, name: nameOf(r), seats: null, published: false, winners: NONE, unread: true },
+        {
+          id: r.id,
+          name: nameOf(r),
+          ar: r.ar,
+          seats: null,
+          published: false,
+          winners: NONE,
+          unread: true,
+        },
         old.get(r.id),
       ),
   );

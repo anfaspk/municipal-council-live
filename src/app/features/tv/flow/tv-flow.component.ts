@@ -187,6 +187,7 @@ export class TvFlowComponent extends TvfPlayer {
       }
     });
     inject(DestroyRef).onDestroy(() => {
+      this.memo.paused = this.paused();
       ro?.disconnect();
       this.clock.reset();
       clearTimeout(this.idleTimer);
@@ -202,7 +203,7 @@ export class TvFlowComponent extends TvfPlayer {
     const os = reducedMotion();
     this.osReduced.set(os);
     this.still.set(os || this.prefs.still);
-    this.paused.set(false);
+    this.paused.set(this.memo.key !== null && this.memo.paused);
     this.sheet.set(null);
     this.keys.set([]);
     this.isOpen.set(true);

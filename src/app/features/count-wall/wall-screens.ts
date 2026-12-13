@@ -1,20 +1,22 @@
 import { inject, signal } from '@angular/core';
+import { Photos } from '../../core/photo/photos.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ScreenState } from '../../core/screen/screen.state';
 import { ct } from '../../core/i18n/count-strings';
-import { CEvent, CGov, CWil } from '../../domain/count/count';
+import { CEvent, CGov, countRace, CWil } from '../../domain/count/count';
 import { AHEAD } from '../../domain/count/speed';
 import { ListPager } from '../../shared/motion/list-pager';
-import { warmPortraits } from '../../shared/ui/portrait';
 import { govWalk, natWalk } from './count-wall.model';
 import { DrawFocus } from './draw/draw-focus';
 import { RailPick, RailView } from './panels/wilayat-rail.component';
 import { WilayatPanel } from './panels/wilayat-panel.component';
-import { STATUS_LABEL } from './stage/stage-markup';
+import { seatHolders, STATUS_LABEL } from './stage/stage-markup';
 import { Face, Origin, WallFaces } from './wall-faces';
 import { cssEscape, LiveHost, RACE_SCROLL, WallLive } from './wall-live';
+import { WallMemo, type WallPlace } from './wall-memo';
 import { WallPlayback } from './wall-playback';
 import { listSep } from '../../domain/locale';
+import { wilEn } from '../../domain/places/places';
 
 export interface ScreensHost extends Omit<LiveHost, 'selectWil' | 'backToList'> {
   play: WallPlayback;
@@ -27,7 +29,9 @@ export interface ScreensHost extends Omit<LiveHost, 'selectWil' | 'backToList'> 
 export class WallScreens {
   readonly live: WallLive;
   private readonly drawBack = inject(DrawFocus);
+  private readonly memo = inject(WallMemo);
   private readonly screen = inject(ScreenState);
+  private readonly photos = inject(Photos);
   private link: string | null = null;
   private linkWil: number | null = null;
   private readonly pager: ListPager;
@@ -39,12 +43,30 @@ export class WallScreens {
       selectWil: (w, user, origin) => this.selectWil(w, user, origin),
       backToList: (user) => this.backToList(user),
     });
-    h.feed.events.pipe(takeUntilDestroyed()).subscribe(() => this.listIn());
+    h.feed.events.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.listIn();
+      this.warmRegion(this.h.state.gov);
+    });
+  }
+
+  fromSwitch(): WallPlace | null {
+    const m = this.memo.take();
+    if (m) this.h.state.pendWil = m.wid === null ? null : (this.h.feed.wilById(m.wid)?.n ?? null);
+    return m;
+  }
+  keep(key: string, paused: boolean): void {
+    const s = this.h.state,
+      n = s.mode === 'gov' ? s.wil : null,
+      w =
+        n === null
+          ? null
+          : this.h.feed.gov(s.gov ?? '')?.wil.find((x) => [x.n, x.ar, wilEn(x.id)].includes(n));
+    this.memo.keep({ key, wid: w?.id ?? null, paused });
   }
 
   fromDraw(): string | null {
     const b = this.drawBack.takeBack();
-    this.h.state.pendWil = b?.n ?? null;
+    this.h.state.pendWil = b ? (this.h.feed.wilById(b.id)?.n ?? null) : null;
     return b?.gid ?? null;
   }
 
@@ -232,9 +254,19 @@ export class WallScreens {
   private warm(w: CWil | undefined): void {
     const cur = w && this.h.feed.wilById(w.id);
     if (cur)
-      warmPortraits(
-        cur.cands.map((c) =>
-          c.rank >= 1 && c.rank <= cur.seats + 1 ? c.photo : (c.thumb ?? c.photo),
+      this.photos.warmFaces(
+        cur.cands.map((c) => ({
+          pics: c.pics,
+          role: c.rank >= 1 && c.rank <= cur.seats + 1 ? 'card' : 'list',
+        })),
+      );
+  }
+  warmRegion(gid: string | null): void {
+    const gv = gid ? this.h.feed.gov(gid) : null;
+    if (gv)
+      this.photos.warmFaces(
+        gv.wil.flatMap((w) =>
+          seatHolders(w, countRace(w)).held.map((c) => ({ pics: c.pics, role: 'list' as const })),
         ),
       );
   }

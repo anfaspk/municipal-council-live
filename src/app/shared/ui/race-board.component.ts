@@ -17,7 +17,7 @@ import { restartAnimation } from '../motion/restart-animation';
 import { FitLineDirective } from './fit-line.directive';
 import { DigitsPipe, FmtPipe, SharePipe } from './format.pipes';
 import { IconComponent } from './icon.component';
-import { RaceAvatarComponent } from './race-avatar.component';
+import { CandidatePhotoComponent } from './photo/candidate-photo.component';
 import { RaceView, restGrid } from './race-board.model';
 import { TvTPipe as TPipe } from './tv-t.pipe';
 
@@ -36,7 +36,7 @@ interface Seen {
     SharePipe,
     TPipe,
     IconComponent,
-    RaceAvatarComponent,
+    CandidatePhotoComponent,
     DigitsPipe,
   ],
   providers: [CountUpGroup],

@@ -95,6 +95,9 @@
     pointer-events: none;
     background: linear-gradient(180deg, transparent 40%, var(--shadow-ink-70));
   }
+  .ls-view.ls-none::after {
+    content: none;
+  }
   .ls-view .ls-cta {
     position: absolute;
     inset-inline-start: $sp-14;

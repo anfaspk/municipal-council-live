@@ -5,6 +5,7 @@ export class TvMemo {
   key: string | null = null;
   lit: number | null = null;
   order: readonly number[] = [];
+  paused = false;
 
   keep(key: string): void {
     this.key = key;
@@ -12,6 +13,7 @@ export class TvMemo {
     this.order = [];
   }
   clear(): void {
+    this.paused = false;
     this.key = null;
     this.lit = null;
     this.order = [];

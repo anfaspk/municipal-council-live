@@ -50,6 +50,7 @@ export abstract class TvControls {
   protected readonly faces = [signal<Face>(EMPTY_FACE), signal<Face>(EMPTY_FACE)] as const;
   protected readonly active = signal<-1 | 0 | 1>(-1);
   protected readonly paused = signal(false);
+  protected readonly again = signal(false);
   protected readonly still = signal(false);
   protected readonly osReduced = signal(false);
   protected readonly idle = signal(false);
@@ -113,6 +114,7 @@ export abstract class TvControls {
   }
 
   protected toggle(pause?: boolean): void {
+    this.again.set(false);
     this.paused.set(pause ?? !this.paused());
     this.syncClock();
     this.wake();

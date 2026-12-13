@@ -40,7 +40,7 @@
         @for (x of r.win; track x.c.id; let i = $index) {
           <li class="cxd-c won cxd-wc" [style.--d]="i">
             <span class="cxd-rib"><svg mjIcon="medal"></svg>{{ seatLabel(x.seat) }}</span>
-            <span class="cxd-av" mjRaceAv [cand]="x.c"></span>
+            <span class="cxd-av" mjPhoto [pics]="x.c.pics" [ini]="x.c.ini" card></span>
             <div class="cxd-wtx">
               <b class="cxd-nm" lang="ar">{{ x.c.name }}</b>
               <div class="cxd-meta">
@@ -58,7 +58,7 @@
         <ul class="cxd-lose">
           @for (c of r.out; track c.id; let i = $index) {
             <li class="cxd-c lost cxd-lc" [style.--d]="r.win.length + i">
-              <span class="cxd-av" mjRaceAv small [cand]="c"></span>
+              <span class="cxd-av" mjPhoto [pics]="c.pics" [ini]="c.ini"></span>
               <span class="cxd-ltx">
                 <b class="cxd-nm" lang="ar">{{ c.name }}</b>
                 <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
@@ -85,7 +85,7 @@
             [class.lost]="ph === 'end' && s === undefined"
             [style.--d]="i"
           >
-            <span class="cxd-av" mjRaceAv [cand]="c"></span>
+            <span class="cxd-av" mjPhoto [pics]="c.pics" [ini]="c.ini" card></span>
             <b class="cxd-nm" lang="ar">{{ c.name }}</b>
             <span class="cxd-v">{{ text('cxdVotes', { v: number(c.v) }) }}</span>
             @if (it.state === 'open') {
@@ -113,8 +113,8 @@
       <span>{{ text('cxdHeld') }}</span>
       @for (h of it.held; track h.cand.id) {
         <b
-          ><span class="cxd-hav" mjRaceAv small [cand]="h.cand"></span>{{ h.cand.name
-          }}<em>{{ text('cxdSeatN', { n: h.seat }) }}</em></b
+          ><span class="cxd-hav" mjPhoto [pics]="h.cand.pics" [ini]="h.cand.ini"></span
+          >{{ h.cand.name }}<em>{{ text('cxdSeatN', { n: h.seat }) }}</em></b
         >
       }
     </div>

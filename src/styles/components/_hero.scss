@@ -85,3 +85,32 @@
 [data-theme='daylight'] .hs.yet b {
   text-shadow: none;
 }
+
+.hero-bg {
+  @include mixins.cover;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  --hero-gx: calc(50% - var(--flip) * 36%);
+  --hero-bx: calc(50% + var(--flip) * 40%);
+  background:
+    radial-gradient(
+      ellipse 42% 90% at var(--hero-gx) 50%,
+      color-mix(in srgb, var(--gold-glow) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36% 80% at var(--hero-bx) 100%,
+      color-mix(in srgb, var(--data-cyan) 10%, transparent),
+      transparent 70%
+    );
+}
+.hero-bg .mj-lattice {
+  -webkit-mask-image: linear-gradient(var(--to-end), #000 0, #000 18%, transparent 46%);
+  mask-image: linear-gradient(var(--to-end), #000 0, #000 18%, transparent 46%);
+}
+@media (forced-colors: active) {
+  .hero-bg {
+    display: none;
+  }
+}

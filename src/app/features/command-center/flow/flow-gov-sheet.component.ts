@@ -59,9 +59,14 @@ export class FlowGovSheetComponent {
   });
   protected readonly wid = linkedSignal<string, number | null>({
     source: this.gid,
-    computation: () => null,
+    computation: (g, prev) => {
+      const n = untracked(this.cc.wilSel);
+      return prev || n === null
+        ? null
+        : (this.stats.gov(g)?.wils.find((w) => w.name === n)?.id ?? null);
+    },
   });
-  protected readonly vid = signal<number | null>(null);
+  protected readonly vid = signal<number | null>(untracked(this.cc.vilOpen));
 
   protected readonly gov = computed(() => this.stats.gov(this.gid()));
   protected readonly head = computed(() => {
@@ -156,11 +161,15 @@ export class FlowGovSheetComponent {
   }
 
   protected pickWil(e: Event): void {
-    this.wid.set(Number((e.target as HTMLSelectElement).value));
+    const id = Number((e.target as HTMLSelectElement).value);
+    this.wid.set(id);
     this.vid.set(null);
+    this.cc.wilSel.set(this.gov()?.wils.find((w) => w.id === id)?.name ?? null);
+    this.cc.vilOpen.set(null);
   }
   protected toggleVil(id: number): void {
     this.vid.update((v) => (v === id ? null : id));
+    this.cc.vilOpen.set(this.vid());
   }
   protected openPage(wil?: number, vil?: number): void {
     this.page.emit({

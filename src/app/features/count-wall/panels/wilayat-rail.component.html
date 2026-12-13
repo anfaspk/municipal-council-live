@@ -55,7 +55,7 @@
         </span>
         <span class="cx-rlf" aria-hidden="true">
           @for (c of r.held; track c.id) {
-            <i [countAvatar]="c"></i>
+            <i class="cx-av" [class.ph]="!!c.pics" mjPhoto [pics]="c.pics" [ini]="c.ini"></i>
           }
         </span>
         <span class="cx-rlp mj-num">{{ r.share }}</span>

@@ -225,6 +225,16 @@
   font-size: $fs-12;
   font-weight: 700;
 }
+.wf-faces > .mj-av {
+  position: relative;
+  overflow: hidden;
+}
+.wf-faces .mj-pic {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
 .wf-faces > * + * {
   margin-inline-start: -$sp-8;
 }

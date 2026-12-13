@@ -18,32 +18,6 @@
   [attr.aria-label]="'theme' | t" (click)="state.toggleTheme()">
   <svg [mjIcon]="state.theme() === 'night' ? 'sun' : 'moon'"></svg>
 </button>
-<button class="mj-btn icon tvb" type="button" [inert]="covered()" [title]="'tv' | t" [attr.aria-label]="'tv' | t"
-  (click)="screen.show('tv')">
-  <svg [mjIcon]="'tv'"></svg>
-</button>
-<button class="mj-btn icon ctvb" type="button" [inert]="covered()" [title]="liveCount" [attr.aria-label]="liveCount"
-  (click)="screen.show('wall')">
-  <svg [mjIcon]="'ballot'"></svg>
-</button>
-<button class="mj-btn icon wnb" type="button" [inert]="covered()" [title]="'winners' | t"
-  [attr.aria-label]="'winners' | t" (click)="screen.show('winners')">
-  <svg [mjIcon]="'medal'"></svg>
-</button>
-<button class="mj-btn icon cmpb" type="button" [inert]="covered()" [title]="'compare' | t"
-  [attr.aria-label]="'compare' | t" (click)="screen.show('compare')">
-  <svg [mjIcon]="'trend'"></svg>
-</button>
-<button
-  class="mj-btn icon vcb"
-  type="button"
-  [inert]="covered()"
-  [title]="'voters' | t"
-  [attr.aria-label]="'voters' | t"
-  (click)="screen.show('voters')"
->
-  <svg [mjIcon]="'layers'"></svg>
-</button>
 @if (full.offered()) {
 <button class="mj-btn icon full" type="button" [inert]="covered()" [title]="(full.on() ? 'fullOff' : 'full') | t"
   [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">

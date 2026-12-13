@@ -28,7 +28,7 @@
 
     @if (v().me; as me) {
       <div class="ca-who">
-        <span class="ca-av lg" [caAv]="me"></span>
+        <span class="ca-av lg" mjPhoto [pics]="me.pics" [ini]="me.initials" card></span>
         <div class="ca-who-tx">
           <p class="ca-name">{{ me.name }}</p>
           <p class="ca-role">{{ 'caRole' | caT }}</p>

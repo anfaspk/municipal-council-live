@@ -14,7 +14,7 @@ import { GEO } from '../../../domain/geo/geo.data';
 import { Pt } from '../../../domain/geo/shapes';
 import { ELECTION_MARK } from '../../../shared/ui/brand';
 import { html, Markup } from '../../../shared/ui/markup';
-import { picClass, portraitOk } from '../../../shared/ui/portrait';
+import { PhotoMemory, photoSlot } from '../../../shared/ui/photo/photo-markup';
 import { f1, f2 } from './stage-camera';
 export const STATUS_LABEL: Record<CSt, string> = {
   await: 'stAwait',
@@ -22,12 +22,10 @@ export const STATUS_LABEL: Record<CSt, string> = {
   pend: 'cxCountedSt',
   decl: 'stDecl',
 };
-export function avatar(c: CCand): Markup {
-  const p = c.thumb ?? c.photo;
-  return portraitOk(p)
-    ? html`<i class="cx-av ph "><b>${c.ini}</b><img class="${picClass(p)}" src="${p}" alt="" decoding="async"></i>`
-    : html`<i class="cx-av ">${c.ini}</i>`;
-}
+
+export const avatar = (c: CCand, photos: PhotoMemory | null): Markup =>
+  photoSlot({ ini: c.ini, pics: c.pics }, 'list', photos);
+
 export function stageMarkup(u: string, govName: (id: string) => string | null): Markup {
   const paths = Object.entries(GEO.g).map(
     ([id, g]) =>
@@ -58,14 +56,14 @@ export const seatHolders = (w: CWil, r: CRace): { open: boolean; held: CCand[] }
           ? r.sorted.slice(0, Math.max(0, w.seats)).filter((c) => c.v > 0)
           : r.top,
 });
-export function labelInner(w: CWil): Markup {
+export function labelInner(w: CWil, photos: PhotoMemory | null): Markup {
   const r = countRace(w),
     { open, held } = seatHolders(w, r);
   const head = html`<b>${w.n}</b><span class="pc mj-num">${w.unread ? '—' : pct(r.p)}</span>`;
   if (w.unread) return head;
   const sub =
     w.st === 'await' ? ct('stAwait') : open ? ct('cxTieS') : held.length ? null : ct('cStarting');
-  return html`${head}${held.map((c) => html`<span class="ld el">${avatar(c)}<span lang="ar">${name(c)}</span></span>`)}${sub && html`<span class="ld">${sub}</span>`}`;
+  return html`${head}${held.map((c) => html`<span class="ld el">${avatar(c, photos)}<span lang="ar">${name(c)}</span></span>`)}${sub && html`<span class="ld">${sub}</span>`}`;
 }
 export function natLabelInner(gv: CGov): Markup {
   const s = countGov(gv, true);

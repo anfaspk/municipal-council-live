@@ -9,8 +9,11 @@ import {
   untracked,
 } from '@angular/core';
 import { Subject } from 'rxjs';
+import { LangState } from '../../core/i18n/lang.state';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { TurnoutStore } from '../../data/turnout.store';
+import { shownWil } from '../../domain/places/places';
+import type { Detent } from '../../shared/ui/sheet/sheet-detent.model';
 import type { Tab } from './drawer/drawer.model';
 import { loadTheme, saveTheme, themeOf, type Theme } from './theme-pref';
 
@@ -21,6 +24,7 @@ export class CommandCenterState {
   private readonly stats = inject(TurnoutStore);
   private readonly viewport = inject(ViewportState);
   private readonly savedTheme = signal<Theme | null>(loadTheme());
+  readonly rebuilt = inject(LangState).switched;
 
   readonly theme = linkedSignal<Theme>(() =>
     themeOf(this.savedTheme(), this.viewport.form(), this.viewport.scheme()),
@@ -30,11 +34,14 @@ export class CommandCenterState {
   readonly focus = computed(() => this.hot() ?? this.pinned());
   readonly drilled = computed(() => this.pinned() !== null);
   readonly pane = signal<Tab>('ov');
+  readonly detent = signal<Detent>('peek');
   readonly side = signal<string | null>(null);
   readonly wilHot = signal<string | null>(null);
   readonly wilSel = signal<string | null>(null);
+  readonly vilOpen = signal<number | null>(null);
   readonly wilPicked = new Subject<string>();
   readonly held = signal(false);
+  readonly ixSlide = signal(0);
   readonly streamAt = signal<number | null>(null);
   readonly streamCinema = signal<'off' | 'own' | 'kept'>('off');
 
@@ -47,6 +54,14 @@ export class CommandCenterState {
       untracked(() => this.follow(k));
     });
     inject(DestroyRef).onDestroy(() => clearTimeout(this.sideTimer));
+    inject(LangState).follow(() => {
+      const n = this.wilSel(),
+        w = this.stats
+          .gov(this.pinned() ?? '')
+          ?.wils.find((r) => [r.name, r.ar, r.en].includes(n!));
+      this.wilHot.set(null);
+      this.wilSel.set(w ? shownWil(w.id, w.ar) : null);
+    });
   }
 
   setHot(id: string | null): void {
@@ -58,6 +73,7 @@ export class CommandCenterState {
     this.hot.set(null);
     this.wilHot.set(null);
     this.wilSel.set(null);
+    this.vilOpen.set(null);
   }
   close(): void {
     if (this.pinned() === null) return;
@@ -66,6 +82,7 @@ export class CommandCenterState {
     this.hot.set(null);
     this.wilHot.set(null);
     this.wilSel.set(null);
+    this.vilOpen.set(null);
   }
   pickWil(name: string): void {
     this.wilPicked.next(name);

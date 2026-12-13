@@ -6,7 +6,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
+import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { DrawToss } from './draw-toss';
 import { TieItem } from './draw.model';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
@@ -14,7 +14,7 @@ import { DigitsPipe } from '../../../shared/ui/format.pipes';
 @Component({
   selector: 'section[cxdStage]',
   templateUrl: './draw-stage.component.html',
-  imports: [IconComponent, RaceAvatarComponent, DigitsPipe],
+  imports: [IconComponent, CandidatePhotoComponent, DigitsPipe],
   host: {
     class: 'cxd-stage',
     '[attr.aria-label]': "text('cxTossL', { w: item().name })",

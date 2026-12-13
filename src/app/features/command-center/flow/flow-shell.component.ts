@@ -20,14 +20,13 @@ import { ViewportState } from '../../../core/screen/viewport.state';
 import { TickerStore } from '../../../data/ticker.store';
 import { name, pct } from '../../../domain/format';
 import { AppbarComponent } from '../../../shared/ui/appbar/appbar.component';
-import type { Detent } from '../../../shared/ui/sheet/sheet-detent.model';
 import { SheetComponent } from '../../../shared/ui/sheet/sheet.component';
 import type { Shared } from '../../../shared/ui/share';
 import { ScreenUpdates, type ScreenEvent } from '../../screens/screen-updates';
 import { CommandCenterState } from '../command-center.state';
 import type { DetailAt } from '../detail/detail-url';
 import { DetailState } from '../detail/detail.state';
-import { tickWords } from '../ticker/tick-words';
+import { tickTime, tickWords } from '../ticker/tick-words';
 import { DashboardView } from './dashboard.view';
 import { FlIconComponent } from './fl-icon.component';
 import { FlTPipe } from './fl-t.pipe';
@@ -99,7 +98,7 @@ export class FlowShellComponent {
   protected readonly heading = t('title').split(' · ')[0] ?? t('title');
   protected readonly gid = signal<string | null>(null);
   protected readonly sheetOpen = signal(false);
-  protected readonly detent = signal<Detent>('peek');
+  protected readonly detent = this.state.detent;
   protected readonly menuOpen = signal(false);
   protected readonly allOpen = signal(false);
   protected readonly toast = signal<{ title: string; sub: string } | null>(null);
@@ -122,7 +121,7 @@ export class FlowShellComponent {
     return (g && this.view.rows().find((r) => r.id === g)?.name) || fl('flGov');
   });
   protected readonly allLines = computed(() =>
-    this.ticker.ticks().map((tick) => ({ tick, parts: tickWords(tick) })),
+    this.ticker.ticks().map((tick) => ({ tick, time: tickTime(tick), parts: tickWords(tick) })),
   );
   private readonly live = viewChild.required<ElementRef<HTMLElement>>('live');
   private said: Said | null = null;
@@ -151,7 +150,7 @@ export class FlowShellComponent {
     });
     const pin = this.state.pinned();
     if (pin && !this.detail.at())
-      afterNextRender(() => this.comp() !== 'sign' && this.openGov(pin), {
+      afterNextRender(() => this.comp() !== 'sign' && this.openGov(pin, true), {
         injector: this.injector,
       });
     effect((onCleanup) => {
@@ -174,11 +173,11 @@ export class FlowShellComponent {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.toastT));
   }
 
-  protected openGov(id: string): void {
+  protected openGov(id: string, kept = false): void {
     if (this.comp() === 'split') return this.chosen.set(id);
     this.state.open(id);
     this.gid.set(id);
-    this.detent.set('peek');
+    if (!kept) this.detent.set('peek');
     this.sheetOpen.set(true);
   }
   protected openPage(at: DetailAt): void {

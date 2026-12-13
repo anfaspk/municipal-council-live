@@ -1,4 +1,5 @@
 import type { Type } from '@angular/core';
+import type { InternalPart } from './domain/hosting.model';
 
 /**
  * Internal build (Angular configuration "internal"): the root component of an internal route, or null for a
@@ -8,3 +9,6 @@ import type { Type } from '@angular/core';
  */
 export const loadInternal: ((route: string) => Promise<Type<unknown> | null>) | null = (route) =>
   import('./features/internal/internal.routes').then((m) => m.internalScreen(route));
+
+export const loadInternalPart: ((part: InternalPart) => Promise<Type<unknown>>) | null = (part) =>
+  import('./features/internal/internal.parts').then((m) => m.internalPart(part));

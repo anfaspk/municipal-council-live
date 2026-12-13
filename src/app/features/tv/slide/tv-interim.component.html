@@ -10,7 +10,7 @@
                 @for (c of f.leaders; track c.id; let k = $index) {
                   <div class="tv-seat" [style.--k]="k < 8 ? k : 8">
                     <i class="tv-seat-w" [style.--w]="seatW(f, c.v)"></i>
-                    <span class="tv-iav md" mjRaceAv [cand]="c"></span>
+                    <span class="tv-iav md" mjPhoto [pics]="c.pics" [ini]="c.ini" card></span>
                     <div class="who">
                       <span class="tv-ih-badge"><svg [mjIcon]="'medal'"></svg>{{ (f.seats > 1 ? (k < 2 ? 'resSeat' + (k + 1) : 'resSeat') : 'intLead') | t: { n: k + 1 } }}</span>
                       <b class="nm" data-api lang="ar" [mjFitLine]="c.name">{{ c.name }}</b>
@@ -29,7 +29,7 @@
               @for (b of f.rest; track b.c.id; let k = $index) {
                 <div class="tv-ir" [class.next]="k === 0 && f.leaders.length > 0 && !f.tied" [style.--k]="k < 12 ? k : 12">
                   <span class="p mj-num">{{ b.c.pos | digits }}</span>
-                  <span class="tv-iav sm" mjRaceAv small [cand]="b.c"></span>
+                  <span class="tv-iav sm" mjPhoto [pics]="b.c.pics" [ini]="b.c.ini"></span>
                   <span class="tv-ir-t" [style.--w]="b.w"><i></i><span class="nm" data-api lang="ar" [mjFitLine]="b.c.name">{{ b.c.name }}</span></span>
                   <span class="vp"><span class="v mj-num" [attr.data-fig]="'tv.int.' + b.c.id + '.votes'">{{ b.c.v | fmt }}</span><b class="pc mj-num" [attr.data-fig]="'tv.int.' + b.c.id + '.share'">{{ b.c.vP | share }}</b></span>
                 </div>

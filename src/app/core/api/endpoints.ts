@@ -1,4 +1,5 @@
 import { AcceptLink } from '../../domain/conflict/accept';
+import { BroadcastWire } from '../../domain/stream';
 import { CmpRequest, CmpResp } from '../../domain/compare/compare';
 import { VtRequest, VtResp } from '../../domain/voters/voters';
 import { ConflictInfoResp } from '../../domain/conflict/conflict';
@@ -37,6 +38,7 @@ export interface ElectionDetail {
   cIB?: string | null;
   /** CDN base url of the candidate photos: url of a path "<guid>/<1|10|11>/photo-<size>.png" = cCB + '/' + path */
   cCB?: string | null;
+  aSL?: readonly BroadcastWire[] | null;
 }
 
 const at = <T>(path: string): Endpoint<T> => ({ path });

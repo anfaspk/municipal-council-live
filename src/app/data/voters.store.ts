@@ -10,6 +10,7 @@ import { checkWilayat } from '../domain/validate/answers';
 import { checkVoters } from '../domain/validate/voters-answers';
 import { atKey, requestOf, Voters, VtAt } from '../domain/voters/voters';
 import { IssueLog } from './issue-log';
+import { Leaving } from './leaving';
 
 const STALE_POLLS = 2;
 
@@ -33,6 +34,7 @@ export class VotersStore {
   private poll: Poll | null = null;
   private readonly _villages = signal<ReadonlyMap<number, readonly Village[]>>(new Map());
   private readonly asked = new Set<number>();
+  private readonly leaving = new Leaving<'watch'>();
 
   readonly at = this._at.asReadonly();
   readonly open = computed(() => this.clock.phase() === 'live');
@@ -64,6 +66,11 @@ export class VotersStore {
   }
 
   watch(p: VtAt | null): void {
+    if (!p) return this.leaving.go('watch', () => this.follow(null));
+    this.leaving.stay('watch');
+    this.follow(p);
+  }
+  private follow(p: VtAt | null): void {
     const was = this._at();
     if (p && was && atKey(p) === atKey(was)) return;
     if (!p && !was) return;

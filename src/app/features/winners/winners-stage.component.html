@@ -29,7 +29,7 @@
       </header>
       <div class="wn-cards" [class.one]="layout(w) === 'one'" [class.two]="layout(w) === 'two'" [class.many]="layout(w) === 'many'">
         @if (w.published) {
-          @for (c of w.winners; track c.id; let i = $index) {<article class="wn-card" wnCard [cand]="c" [style.--k]="i"></article>}
+          @for (c of w.winners; track c.id; let i = $index) {<article class="wn-card" wnCard [cand]="c" [priority]="i === 0" [style.--k]="i"></article>}
         } @else {
           @for (k of seatsOf(w.seats); track k) {
             <div class="wn-card wait" [style.--k]="k">

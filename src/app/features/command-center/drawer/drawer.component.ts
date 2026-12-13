@@ -129,10 +129,7 @@ export class DrawerComponent {
       const t = this.drawer.tab();
       if (this.gid) untracked(() => this.state.pane.set(t));
     });
-    this.host.addEventListener('pointerleave', () => {
-      this.hot = null;
-      this.state.wilHot.set(null);
-    });
+    this.host.addEventListener('pointerleave', () => this.state.wilHot.set((this.hot = null)));
     inject(DestroyRef).onDestroy(() => {
       if (this.later) clearTimeout(this.later);
     });
@@ -150,13 +147,14 @@ export class DrawerComponent {
   }
   private openGov(gid: string, first: boolean): string | null {
     const d = this.drawer;
+    const kept = first && !!this.stats.gov(gid)?.wils.some((r) => r.name === d.wil());
     if (!this.stats.gov(gid)) return null;
     if (first) {
       d.tab.set(this.state.pane());
-      d.openVil(null);
+      d.openVil(kept ? d.vOpen() : null);
     }
     this.gid = gid;
-    d.wil.set(null);
+    if (!kept) d.wil.set(null);
     d.q.set('');
     this.hot = null;
     d.take(gid);

@@ -14,7 +14,7 @@
         [style.--d]="0.08 + k * 0.09"
       >
         <div class="rs-por">
-          <span class="rs-av lg" mjRaceAv [cand]="c"></span
+          <span class="rs-av lg" mjPhoto [pics]="c.pics" [ini]="c.ini" card></span
           ><span class="rs-coin mj-num" aria-hidden="true">{{ c.seat | digits }}</span>
         </div>
         <div class="rs-hi">
@@ -57,7 +57,7 @@
         style="--d: 0.17"
       >
         <div class="rs-por">
-          <span class="rs-av lg" mjRaceAv [cand]="nx"></span
+          <span class="rs-av lg" mjPhoto [pics]="nx.pics" [ini]="nx.ini" card></span
           ><span class="rs-coin mj-num" aria-hidden="true">{{ nx.rank | digits }}</span>
         </div>
         <div class="rs-hi">
@@ -108,7 +108,7 @@
           [style.--w]="c.w"
         >
           <i class="rs-fill"></i><span class="rs-rk mj-num">{{ c.rank | digits }}</span
-          ><span class="rs-av sm" mjRaceAv small [cand]="c"></span>&ngsp;
+          ><span class="rs-av sm" mjPhoto [pics]="c.pics" [ini]="c.ini"></span>&ngsp;
           <span class="rs-nm" lang="ar" [mjFitLine]="c.name">{{ c.name }}</span
           ><span class="rs-fig"
             ><b class="mj-num rs-val" [mjCountUp]="c.v" [countDuration]="900" countGroup="rr"></b

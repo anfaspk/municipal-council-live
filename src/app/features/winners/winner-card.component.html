@@ -5,19 +5,16 @@
       @if (!early()) {
         <span class="wn-ini" aria-hidden="true">{{ cand().ini }}</span>
       }
-      @if (photo(); as p) {
-        <img
-          #pic
-          class="wn-img"
-          [class.on]="shown()"
-          [class.late]="!early()"
-          [src]="p"
-          alt=""
-          decoding="async"
-          (load)="onLoad(pic)"
-          (error)="failed()"
-        />
-      }
+      <img
+        #ph="mjPhotoImg"
+        class="wn-img"
+        [mjPhotoImg]="cand().pics"
+        card
+        [priority]="priority()"
+        [class.on]="ph.state() === 'shown'"
+        [class.late]="!ph.now()"
+        alt=""
+      />
       <i class="wn-shine" aria-hidden="true"></i>
     </div>
     <span class="wn-sparks" aria-hidden="true">

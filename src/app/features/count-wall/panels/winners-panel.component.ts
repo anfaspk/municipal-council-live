@@ -9,13 +9,14 @@ import { CWil, countRace, seedOf } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct, signed } from '../../../domain/format';
 import { rng } from '../../../shared/ui/ornament';
-import { CountAvatar, CountStar } from './panel-parts';
+import { CountStar } from './panel-parts';
+import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { shareText } from './governorate-panel.component';
 import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 @Component({
   selector: 'div[countWinnersPanel]',
   templateUrl: './winners-panel.component.html',
-  imports: [NamePipe, CountAvatar, CountStar, DigitsPipe],
+  imports: [NamePipe, CandidatePhotoComponent, CountStar, DigitsPipe],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

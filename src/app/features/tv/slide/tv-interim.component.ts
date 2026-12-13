@@ -15,7 +15,7 @@ import { restartAnimation } from '../../../shared/motion/restart-animation';
 import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { FitLineDirective } from '../../../shared/ui/fit-line.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { RaceAvatarComponent } from '../../../shared/ui/race-avatar.component';
+import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
 import { interimGov, InterimRow, seatCols } from '../tv-interim.model';
 import { TvSlide } from '../tv-slide.model';
@@ -27,7 +27,7 @@ import { TvSlide } from '../tv-slide.model';
     SharePipe,
     TPipe,
     IconComponent,
-    RaceAvatarComponent,
+    CandidatePhotoComponent,
     DigitsPipe,
     FitLineDirective,
   ],

@@ -11,6 +11,7 @@ import {
   untracked,
 } from '@angular/core';
 import { GEO } from '../../domain/geo/geo.data';
+import { lang } from '../../domain/locale';
 import { ServerClock } from '../clock/server-clock.service';
 import { log } from '../log/log';
 import { leaveFor } from './error-page';
@@ -94,18 +95,31 @@ export class ScreenState {
       if (atLoad && untracked(this._chosen)) return;
       untracked(() => this.autoShow('wall'));
     });
+    const loaded = lang();
+    let moved = false;
     const popped = signal(0),
       onPop = () => popped.update((n) => n + 1);
     addEventListener('popstate', onPop);
     inject(DestroyRef).onDestroy(() => removeEventListener('popstate', onPop));
     effect(() => {
       popped();
+      const l = lang();
+      moved ||= l !== loaded;
       const s = this._screen(),
         at = s === 'compare' ? this._cmpAt() : s === 'voters' ? this._vcAt() : null,
         r = s === 'winners' ? this._winRegion() : at !== null ? at?.region : this._region();
       if (r !== undefined)
         untracked(() =>
-          this.address(screenSearch(location.search, s, r, at?.wil ?? null, at?.own ?? {})),
+          this.address(
+            screenSearch(
+              location.search,
+              s,
+              r,
+              at?.wil ?? null,
+              at?.own ?? {},
+              moved ? l : undefined,
+            ),
+          ),
         );
     });
   }

@@ -18,7 +18,7 @@ import { AcceptState, AcceptView, acceptView, leftClock } from '../../domain/con
 import { AmbientComponent } from '../../shared/ui/ambient.component';
 import { LOGO_DARK, logoFor } from '../../shared/ui/brand';
 import { HorizonComponent } from '../../shared/ui/horizon.component';
-import { AcceptAvatarComponent } from './accept-avatar.component';
+import { CandidatePhotoComponent } from '../../shared/ui/photo/candidate-photo.component';
 import { AcceptGlyphComponent, CaGlyph } from './accept-glyph.component';
 import { takeAcceptLink } from './accept-link';
 import { AcceptStepsComponent } from './accept-steps.component';
@@ -79,7 +79,7 @@ function msgOf(s: AcceptState, v: AcceptView, fresh: boolean): Msg | null {
   imports: [
     AmbientComponent,
     HorizonComponent,
-    AcceptAvatarComponent,
+    CandidatePhotoComponent,
     AcceptGlyphComponent,
     AcceptTieComponent,
     AcceptStepsComponent,

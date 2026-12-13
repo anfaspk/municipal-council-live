@@ -32,7 +32,7 @@ export class StreamPlayer {
 
   constructor(
     private readonly video: HTMLVideoElement,
-    private readonly src: string,
+    readonly src: string,
     private readonly opts: PlayerOptions,
   ) {
     this.pick.set(opts.quality ?? 0);

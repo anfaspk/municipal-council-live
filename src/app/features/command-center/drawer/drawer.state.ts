@@ -1,5 +1,6 @@
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
+import { CommandCenterState } from '../command-center.state';
 import { DetailState } from '../detail/detail.state';
 import { VillageDetail } from '../../../domain/stats/place';
 import { PlaceSort } from '../../../domain/stats/place-list';
@@ -21,13 +22,14 @@ export interface DrawerSnap {
 export class DrawerState {
   private readonly stats = inject(TurnoutStore);
   private readonly page = inject(DetailState);
+  private readonly cc = inject(CommandCenterState);
 
   readonly snap = signal<DrawerSnap | null>(null);
   readonly tab = signal<Tab>('ov');
-  readonly wil = signal<string | null>(null);
+  readonly wil = signal<string | null>(this.cc.wilSel());
   readonly wSort = signal<PlaceSort>('order');
   readonly q = signal('');
-  readonly vOpen = signal<number | null>(null);
+  readonly vOpen = signal<number | null>(this.cc.vilOpen());
   readonly detail = signal<VillageDetail | null>(null);
 
   readonly gt = computed(() => {
@@ -90,6 +92,7 @@ export class DrawerState {
   }
   openVil(vid: number | null): void {
     this.vOpen.set(vid);
+    this.cc.vilOpen.set(vid);
     if (!this.page.at()) this.stats.watchVillage(vid);
     this.readDetail();
   }

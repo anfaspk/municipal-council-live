@@ -21,9 +21,22 @@
     [attr.aria-label]="slideLabel(1)" inert aria-hidden="true">
     <div class="ix-in">@if (wil(); as v) {<div class="ix-wil" [view]="v"></div>}</div>
   </div>
-  <div class="ix-slide ix-s-age" [id]="u + 's2'" role="tabpanel" aria-roledescription="slide"
-    [attr.aria-label]="slideLabel(2)" inert aria-hidden="true">
-    <div class="ix-in">@defer (on idle) {@if (age(); as v) {<div class="ix-age" [view]="v"></div>}}</div>
+  <div
+    class="ix-slide ix-s-age"
+    [id]="u + 's2'"
+    role="tabpanel"
+    aria-roledescription="slide"
+    [attr.aria-label]="slideLabel(2)"
+    inert
+    aria-hidden="true"
+  >
+    <div class="ix-in">
+      @defer (on idle; when state.rebuilt()) {
+        @if (age(); as v) {
+          <div class="ix-age" [view]="v"></div>
+        }
+      }
+    </div>
   </div>
   @if (hours) {
     <div
@@ -36,7 +49,7 @@
       aria-hidden="true"
     >
       <div class="ix-in">
-        @defer (on idle) {
+        @defer (on idle; when state.rebuilt()) {
           <div class="ix-hrs" [scope]="hrs()"></div>
         }
       </div>

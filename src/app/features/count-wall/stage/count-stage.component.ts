@@ -22,6 +22,7 @@ import { cameraTransform, FlatCamera, projectFlat, Size } from '../../../domain/
 import { Box, boundsOf, pathRings, Pt } from '../../../domain/geo/shapes';
 import { CountWallState } from '../count-wall-state';
 import * as C from './stage-camera';
+import { Photos } from '../../../core/photo/photos.service';
 import { CountStageActions, findEls, StageContext, StageEls } from './stage-context';
 import { GovernorateOverlay } from './stage-governorate';
 import { NationalOverlay } from './stage-national';
@@ -69,6 +70,7 @@ export class CountStage implements AfterViewInit {
     els: this.els,
     feed: this.feed,
     frames: this.frames,
+    photos: inject(Photos),
     state: () => this.context(),
     actions: () => this.actions(),
     still: () => this.actions().still(),

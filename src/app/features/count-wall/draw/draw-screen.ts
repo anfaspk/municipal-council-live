@@ -92,7 +92,7 @@ export abstract class DrawScreen {
     this.isOpen.set(true);
     const id = this.sel(),
       gid = id === null ? null : govOfWil(id, GEO.wilPt);
-    if (id !== null && gid) {
+    if (id !== null && gid && (w || kept?.full)) {
       this.store.focus(gid);
       this.store.want(id);
     }

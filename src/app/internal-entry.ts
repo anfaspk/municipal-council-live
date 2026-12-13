@@ -1,4 +1,5 @@
 import type { Type } from '@angular/core';
+import type { InternalPart } from './domain/hosting.model';
 
 /**
  * Public build: no internal screens. /internal/... is not an application path, so main.ts sends it to 404.html,
@@ -7,3 +8,5 @@ import type { Type } from '@angular/core';
  * See INTERNAL_HOSTING_MODE.md.
  */
 export const loadInternal: ((route: string) => Promise<Type<unknown> | null>) | null = null;
+
+export const loadInternalPart: ((part: InternalPart) => Promise<Type<unknown>>) | null = null;

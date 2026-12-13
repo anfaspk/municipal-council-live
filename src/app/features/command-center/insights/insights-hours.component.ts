@@ -236,7 +236,7 @@ export class InsightsHoursComponent {
     this.fx.toast({ icon: 'trend', title, sub, ms: TOAST_MS });
     this.ticker.note({
       kind: 'hour',
-      time: this.stats.clockStr(),
+      at: this.clock.now(),
       from: x.h,
       win: x.win!,
       y: x.win === 'then' ? RACE_THEN : yNow,

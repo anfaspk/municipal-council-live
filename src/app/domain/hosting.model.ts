@@ -11,6 +11,8 @@
  */
 export type HostingMode = 'public' | 'internal';
 
+export type InternalPart = 'map-full';
+
 export interface HostingSettings {
   readonly mode: HostingMode;
   /** true: every screen uses the large candidate photo (iml) first, the other fields only when iml is missing */

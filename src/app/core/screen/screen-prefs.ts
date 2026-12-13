@@ -1,3 +1,5 @@
+import type { Lang } from '../../domain/locale';
+
 export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare' | 'voters';
 export type Rotation = 'auto' | 'pinned';
 export const NAT = 'nat';
@@ -88,6 +90,7 @@ export function screenSearch(
   region: string | null,
   wil: number | null = null,
   own: Readonly<Record<string, string>> = {},
+  lang?: Lang,
 ): string {
   const q = new URLSearchParams(search),
     name = URL_NAMES[screen],
@@ -103,6 +106,8 @@ export function screenSearch(
     if ((screen === 'compare' || screen === 'voters') && wil !== null) q.set('wil', String(wil));
     if (screen === 'voters') for (const [k, v] of Object.entries(own)) q.set(k, v);
   }
+  if (lang === 'ar') q.delete('lang');
+  else if (lang) q.set('lang', lang);
   const out = q.toString();
   return out ? '?' + out : '';
 }

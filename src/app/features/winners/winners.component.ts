@@ -24,13 +24,14 @@ import { SlideClock } from '../../shared/motion/slide-clock';
 import { LOGO_DARK, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { trapTab } from '../../shared/ui/focus-trap';
 import { IconComponent } from '../../shared/ui/icon.component';
-import { WinnerPhotos } from './winner-photos';
+import { Photos } from '../../core/photo/photos.service';
+import { preloadScene, warmWinners } from './winners-warm';
 import { WinnersMemo } from './winners-memo';
 import { WinnersPickerComponent } from './winners-picker.component';
 import { WinnersRegionComponent } from './winners-region.component';
 import { WinnersSkyComponent } from './winners-sky.component';
 import { wt } from './winners-strings';
-import { SCENE_IMG, stepIndex, WIL_STEP, winnersKey } from './winners.model';
+import { stepIndex, WIL_STEP, winnersKey } from './winners.model';
 import { WinnersView } from './winners.view';
 import { WnTPipe } from './wn-t.pipe';
 import { listSep } from '../../domain/locale';
@@ -46,7 +47,7 @@ import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
     WnTPipe,
     LangSwitchComponent,
   ],
-  providers: [{ provide: FRAME_SCOPE, useValue: 'winners' }, WinnerPhotos, WinnersView],
+  providers: [{ provide: FRAME_SCOPE, useValue: 'winners' }, WinnersView],
   host: {
     tabindex: '-1',
     'data-theme': 'night',
@@ -124,17 +125,14 @@ export class WinnersComponent {
         if (n && !this.stepSet) this.schedule();
       });
     });
-    const photos = inject(WinnerPhotos);
+    const photos = inject(Photos);
     effect(() => {
-      if (this.isOpen()) untracked(() => photos.warm([SCENE_IMG]));
+      if (this.isOpen()) untracked(() => preloadScene());
     });
     effect(() => {
       const ws = this.wils(),
         i = this.cur();
-      const urls = [ws[i], ws[(i + 1) % ws.length]].flatMap((w) =>
-        w?.published ? w.winners.flatMap((c) => (c.photo ? [c.photo] : [])) : [],
-      );
-      untracked(() => photos.warm(urls));
+      untracked(() => warmWinners(photos, false, [ws[i], ws[(i + 1) % ws.length]]));
     });
     this.memo.follow(
       this.isOpen,

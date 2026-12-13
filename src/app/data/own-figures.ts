@@ -3,6 +3,7 @@ import { ApiClient } from '../core/api/api-client';
 import { endpoints } from '../core/api/endpoints';
 import { log } from '../core/log/log';
 import { govFromRegion, wilRowFrom, withFocus } from '../domain/stats/focus';
+import { relabelGov, relabelRow } from '../domain/stats/relabel';
 import { WilayatDetail } from '../domain/stats/place';
 import { Gov, RegionResp, WilRow } from '../domain/stats/stats';
 import { checkRegion } from '../domain/validate/answers';
@@ -31,6 +32,14 @@ export class OwnFigures {
 
   lay(govs: Gov[]): Gov[] {
     return withFocus(govs, this.govs(), this.rows());
+  }
+  relabel(): void {
+    const govs = this.govs(),
+      rows = this.rows();
+    if ([...govs.values()].some((g) => relabelGov(g) !== g))
+      this.govs.set(new Map([...govs].map(([id, g]) => [id, relabelGov(g)])));
+    if ([...rows.values()].some((w) => relabelRow(w) !== w))
+      this.rows.set(new Map([...rows].map(([id, w]) => [id, relabelRow(w)])));
   }
   clear(): void {
     if (this.govs().size) this.govs.set(new Map());

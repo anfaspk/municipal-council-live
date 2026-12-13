@@ -38,9 +38,6 @@
       line-height: 1.25;
       @include mixins.lines(2);
     }
-    .cc-kpis .mj-kpi .val {
-      font-size: $fs-26;
-    }
     .cc-map {
       grid-template-columns: 284px minmax(0, 1fr) 244px;
       gap: $sp-12;

@@ -5,10 +5,19 @@ import { normalizeAr } from '../../domain/validate/search';
 import { KeyInfo, screenKey } from '../../shared/motion/screen-keys';
 import { name } from '../../domain/format';
 import { isRtl } from '../../domain/locale';
+import { PhotoPaths } from '../../domain/photo/photo-path';
+import { WWil } from '../../domain/winners/winners';
 
 export type MapSource = Pick<Geo, 'w' | 'h' | 'g' | 'wilPt' | 'outline'>;
 
 export const SCENE_IMG = 'assets/winners/stage-night.avif';
+
+export const cardFaces = (
+  wils: readonly (WWil | null | undefined)[],
+): { pics: PhotoPaths | null; role: 'card' }[] =>
+  wils.flatMap((w) =>
+    w?.published ? w.winners.map((c) => ({ pics: c.pics, role: 'card' as const })) : [],
+  );
 
 export const WIL_STEP = 14000;
 

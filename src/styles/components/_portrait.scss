@@ -1,3 +1,4 @@
+@use '../mixins';
 @use '../scales' as *;
 .mj-pic {
   opacity: 0;
@@ -14,4 +15,35 @@
 }
 .mj-av:has(> .mj-pic.on) > b {
   visibility: hidden;
+}
+
+.mj-av:is(.wait, .late)::before {
+  content: '';
+  @include mixins.cover;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.mj-av.wait::before {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    var(--glass-fill-strong) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: mj-photo-wait $t-1600 ease-in-out infinite;
+}
+.mj-av.late::before {
+  background: var(--glass-fill);
+}
+.mj-av.wait > b {
+  visibility: hidden;
+}
+.mj-av.late > b {
+  position: relative;
+}
+@keyframes mj-photo-wait {
+  to {
+    transform: translateX(100%);
+  }
 }

@@ -79,7 +79,8 @@ export class InsightsComponent implements AfterViewInit {
   protected readonly hours = HOURS;
   protected readonly u = uid('ix');
   protected readonly name = name;
-  protected readonly scopeId = signal('all');
+  protected readonly state = inject(CommandCenterState);
+  protected readonly scopeId = signal(this.state.side() || 'all');
   protected readonly scopeGov = computed(() => {
     const id = this.scopeId();
     return id !== 'all' ? this.stats.gov(id) : null;
@@ -88,7 +89,6 @@ export class InsightsComponent implements AfterViewInit {
     const g = this.scopeGov();
     return g ? name(g) : t('ixOman');
   });
-  private readonly state = inject(CommandCenterState);
   protected readonly paused = this.state.held;
   protected readonly ppLabel = computed(() => t(this.paused() ? 'ixPlay' : 'ixPause'));
   protected readonly age = signal<AgeView | null>(null);
@@ -192,7 +192,8 @@ export class InsightsComponent implements AfterViewInit {
             },
             'dashboard',
           );
-          this.startClock();
+          if (this.state.ixSlide()) this.go(this.state.ixSlide(), null);
+          else this.startClock();
         });
       },
     });
@@ -274,15 +275,16 @@ export class InsightsComponent implements AfterViewInit {
     this.sync();
     this.srEl().nativeElement.textContent = t(this.paused() ? 'ixPausedSr' : 'ixPlay');
   }
-  private go(k: number, user: boolean): void {
+
+  private go(k: number, user: boolean | null): void {
     k = ((k % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
     if (k === this.cur) return;
     const from = this.cur;
-    this.cur = k;
+    this.state.ixSlide.set((this.cur = k));
     this.take(k);
     this.rendered(() => this.swap(from, k, user));
   }
-  private swap(from: number, k: number, user: boolean): void {
+  private swap(from: number, k: number, user: boolean | null): void {
     if (this.swapT !== undefined) {
       clearTimeout(this.swapT);
       this.swapT = undefined;
@@ -300,7 +302,8 @@ export class InsightsComponent implements AfterViewInit {
       tb.tabIndex = i === k ? 0 : -1;
     });
     this.ink(k);
-    this.buildIn(k);
+    if (user === null) b.classList.add('ix-still');
+    else this.buildIn(k);
     b.removeAttribute('inert');
     b.removeAttribute('aria-hidden');
     a.setAttribute('inert', '');

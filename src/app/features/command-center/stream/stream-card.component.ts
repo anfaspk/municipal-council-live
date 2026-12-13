@@ -14,40 +14,46 @@ import {
   ViewEncapsulation,
   viewChild,
 } from '@angular/core';
+import { ServerClock } from '../../../core/clock/server-clock.service';
 import { Fullscreen } from '../../../core/screen/fullscreen';
 import { ScreenState } from '../../../core/screen/screen.state';
 import { lang } from '../../../domain/locale';
-import { streamPoster, streamUrl } from '../../../domain/stream';
+import { parseBroadcasts, pickBroadcast, posterOf, sameBroadcast } from '../../../domain/stream';
 import { ornaments } from '../../../shared/motion/effects-tier';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
+import { StreamOffComponent } from './stream-off.component';
 import { StreamPlayer } from './stream-player';
 
 @Component({
   selector: 'div[lsCard]',
-  imports: [IconComponent, TPipe],
+  imports: [IconComponent, StreamOffComponent, TPipe],
   host: { class: 'ls-in' },
   styleUrls: ['./stream-card.scss'],
   template: `@let p = player();
-    <div class="ls-view mj-z" [class.ls-on]="p?.playing()">
-      <video #video class="ls-video" aria-hidden="true" tabindex="-1" [poster]="poster"></video>
-      <button #view type="button" class="ls-open" (click)="open(false)">
-        <span class="ls-cta"
-          ><span class="ls-play"><svg [mjIcon]="'play'"></svg></span
-          ><b>{{ 'streamWatch' | t }}</b></span
+    <div class="ls-view mj-z" [class.ls-on]="p?.playing()" [class.ls-none]="!cast()">
+      <video #video class="ls-video" aria-hidden="true" tabindex="-1" [poster]="poster()"></video>
+      @if (cast()) {
+        <button #view type="button" class="ls-open" (click)="open(false)">
+          <span class="ls-cta"
+            ><span class="ls-play"><svg [mjIcon]="'play'"></svg></span
+            ><b>{{ 'streamWatch' | t }}</b></span
+          >
+        </button>
+        <button
+          type="button"
+          class="ls-fs"
+          [title]="'streamFull' | t"
+          [attr.aria-label]="'streamFull' | t"
+          (click)="open(true)"
         >
-      </button>
-      <button
-        type="button"
-        class="ls-fs"
-        [title]="'streamFull' | t"
-        [attr.aria-label]="'streamFull' | t"
-        (click)="open(true)"
-      >
-        <svg [mjIcon]="'expand'"></svg>
-      </button>
-      @if (p?.status() === 'error') {
+          <svg [mjIcon]="'expand'"></svg>
+        </button>
+      } @else {
+        <div lsOff></div>
+      }
+      @if (cast() && p?.status() === 'error') {
         <span class="ls-note">{{ 'streamErr' | t }}</span>
       }
     </div>`,
@@ -60,8 +66,13 @@ export class StreamCardComponent {
   private readonly screen = inject(ScreenState);
   private readonly full = inject(Fullscreen);
   private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
-  private readonly view = viewChild.required<ElementRef<HTMLButtonElement>>('view');
-  protected readonly poster = streamPoster(lang(), 540);
+  private readonly view = viewChild<ElementRef<HTMLButtonElement>>('view');
+  private readonly aSL = inject(ServerClock).broadcastList;
+  private readonly casts = computed(() => parseBroadcasts(this.aSL()));
+  protected readonly cast = computed(() => pickBroadcast(this.casts(), lang()), {
+    equal: sameBroadcast,
+  });
+  protected readonly poster = computed(() => posterOf(this.cast(), 540));
   protected readonly player = signal<StreamPlayer | null>(null);
   private readonly visible = signal(document.visibilityState !== 'hidden');
   private readonly rendered = signal(false);
@@ -80,11 +91,16 @@ export class StreamCardComponent {
     document.addEventListener('visibilitychange', seen);
     afterNextRender(() => this.rendered.set(true));
     effect(() => {
-      const show = this.shown();
+      const show = this.shown(),
+        cast = this.cast();
       untracked(() => {
         let p = this.player();
-        if (show && !p) {
-          p = new StreamPlayer(this.video().nativeElement, streamUrl(lang()), {
+        if (p && p.src !== cast?.url) {
+          p.destroy();
+          this.player.set((p = null));
+        }
+        if (show && cast && !p) {
+          p = new StreamPlayer(this.video().nativeElement, cast.url, {
             muted: true,
             autoplay: true,
           });
@@ -98,7 +114,7 @@ export class StreamCardComponent {
     effect(() => {
       const now = this.state.streamAt() !== null;
       if (open && !now)
-        afterNextRender(() => this.view().nativeElement.focus({ preventScroll: true }), {
+        afterNextRender(() => this.view()?.nativeElement.focus({ preventScroll: true }), {
           injector,
         });
       open = now;

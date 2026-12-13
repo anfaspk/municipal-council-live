@@ -20,6 +20,7 @@ import { keyMatches } from './lock.model';
 import { lk } from './lock-strings';
 import { dirOf, lang } from '../../domain/locale';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { LANG_RELOAD } from '../../core/i18n/switch';
 
 const mq = (q: string) => matchMedia(q).matches;
 function readEnv() {
@@ -61,6 +62,7 @@ const STR = {
 @Component({
   selector: 'app-root',
   imports: [AmbientComponent, HorizonComponent, LangSwitchComponent],
+  providers: [{ provide: LANG_RELOAD, useValue: true }],
   host: {
     class: 'mj-root mj-countdown mj-lock',
     '[class.cdn-flow]': 'flow()',

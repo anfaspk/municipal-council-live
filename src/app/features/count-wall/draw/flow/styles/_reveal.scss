@@ -132,6 +132,7 @@
     border-color $t-150 var(--ease-std);
 }
 .cfd-av {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: 96px;

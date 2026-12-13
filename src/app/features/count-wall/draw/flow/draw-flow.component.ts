@@ -17,7 +17,7 @@ import { ViewportState } from '../../../../core/screen/viewport.state';
 import { FRAME_SCOPE } from '../../../../shared/motion/frame-loop.service';
 import { SwipeDirective } from '../../../../shared/motion/swipe.directive';
 import { trapTab } from '../../../../shared/ui/focus-trap';
-import { RaceAvatarComponent } from '../../../../shared/ui/race-avatar.component';
+import { CandidatePhotoComponent } from '../../../../shared/ui/photo/candidate-photo.component';
 import { CfIconComponent } from '../../flow/cf-icon.component';
 import { fmt } from '../../../../domain/format';
 import { CfTPipe } from '../../flow/cf-t.pipe';
@@ -33,7 +33,7 @@ import { DrawWideComponent } from './draw-wide.component';
     CfTPipe,
     DrawRevealComponent,
     DrawWideComponent,
-    RaceAvatarComponent,
+    CandidatePhotoComponent,
     SwipeDirective,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'draw' }],

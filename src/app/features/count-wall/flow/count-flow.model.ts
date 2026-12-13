@@ -9,8 +9,17 @@ import {
   leftOf,
 } from '../../../domain/count/count';
 import { fmt, name, pctOf } from '../../../domain/format';
+import type { Screen } from '../../../core/screen/screen-prefs';
 import type { Geo } from '../../../domain/geo/geo.data';
 import { raceCand, ResCand } from '../../../shared/ui/race-board.model';
+
+export const CF_BAR: readonly { s: Screen; icon: 'box' | 'medal' | 'grid' | 'tv'; key: string }[] =
+  [
+    { s: 'wall', icon: 'box', key: 'cfBarCount' },
+    { s: 'winners', icon: 'medal', key: 'cfBarWin' },
+    { s: 'dashboard', icon: 'grid', key: 'cfBarDash' },
+    { s: 'tv', icon: 'tv', key: 'cfBarTv' },
+  ];
 
 export const STATUSES: readonly CSt[] = ['decl', 'pend', 'count', 'await'];
 export const ST_KEY = {

@@ -1,13 +1,21 @@
 import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
+import { LangState } from '../core/i18n/lang.state';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
 import { clockStr } from '../domain/format';
-import { interimOf, InterimPhase, interimPhase, IWil } from '../domain/interim/interim';
+import {
+  interimOf,
+  InterimPhase,
+  interimPhase,
+  IWil,
+  relabelInterim,
+} from '../domain/interim/interim';
 import { Issue } from '../domain/stats/check';
 import { checkInterimWilayat } from '../domain/validate/answers';
 import { IssueLog } from './issue-log';
+import { Leaving } from './leaving';
 import { TurnoutStore } from './turnout.store';
 
 const RETRY = 30 * 1000;
@@ -23,6 +31,7 @@ export class InterimStore {
   private readonly issues = new Map<number, Issue[]>();
 
   private readonly owners = signal<ReadonlySet<object>>(new Set());
+  private readonly leaving = new Leaving<object>();
   private readonly watching = computed(() => this.owners().size > 0);
   private readonly now = signal(0);
   private readonly _results = signal<ReadonlyMap<number, IWil>>(new Map());
@@ -52,6 +61,7 @@ export class InterimStore {
   private seen: string | null = null;
 
   constructor() {
+    inject(LangState).follow(() => this.relabel());
     effect(() => {
       const key = this.clock.interimFrom() + '/' + this.clock.interimTo();
       if (this.seen !== null && key !== this.seen) this.changedAt = performance.now();
@@ -70,6 +80,11 @@ export class InterimStore {
   }
 
   watch(owner: object, on: boolean): void {
+    if (on) this.leaving.stay(owner);
+    else if (this.owners().has(owner)) return this.leaving.go(owner, () => this.set(owner, false));
+    this.set(owner, on);
+  }
+  private set(owner: object, on: boolean): void {
     if (on === this.owners().has(owner)) return;
     const was = this.watching(),
       next = new Set(this.owners());
@@ -79,6 +94,10 @@ export class InterimStore {
     if (was === this.watching()) return;
     clearTimeout(this.timer);
     if (!was) this.tick();
+  }
+
+  relabel(): void {
+    this._results.update(relabelInterim);
   }
 
   want(id: number): void {
@@ -129,11 +148,11 @@ export class InterimStore {
       const { value, issues } = checkInterimWilayat(id, r);
       this.issues.set(id, issues);
       this.issueLog.report([...this.issues.values()].flat());
-      const name = this.stats
+      const ar = this.stats
         .govs()
         .flatMap((g) => g.wils)
-        .find((w) => w.id === id)?.name;
-      this._results.update((m) => new Map(m).set(id, interimOf(id, value, name)));
+        .find((w) => w.id === id)?.ar;
+      this._results.update((m) => new Map(m).set(id, interimOf(id, value, ar)));
     } catch (e) {
       if (ctrl !== this.ctrl || ctrl.signal.aborted) return;
       log.warn('intermediate/result failed', id, e);

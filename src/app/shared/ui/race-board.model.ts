@@ -1,4 +1,5 @@
 import { CCand, CWil } from '../../domain/count/count';
+import { PhotoPaths } from '../../domain/photo/photo-path';
 import { Gain, raceOf, VoteHistory } from '../../domain/count/leading';
 import { name } from '../../domain/format';
 
@@ -13,8 +14,7 @@ export interface ResCand {
   id: string;
   name: string;
   ini: string;
-  photo: string | null;
-  thumb: string | null;
+  pics: PhotoPaths | null;
   v: number;
   share: number | null;
   w: string;
@@ -54,8 +54,7 @@ export function raceCand(c: CCand, top: number): ResCand {
     id: c.id,
     name: name(c),
     ini: c.ini,
-    photo: c.photo ?? null,
-    thumb: c.thumb ?? null,
+    pics: c.pics ?? null,
     v: c.v,
     share: c.vP,
     w: Math.min(1, c.v / (top || 1)).toFixed(3),

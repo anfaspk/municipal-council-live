@@ -15,6 +15,7 @@
   @include meta.load-css('styles/controls');
   @include meta.load-css('styles/components/odometer');
   @include meta.load-css('styles/components/kpi');
+  @include meta.load-css('styles/components/screen-links');
   @include meta.load-css('styles/components/gauge');
   @include meta.load-css('styles/components/gender-split');
   @include meta.load-css('styles/components/portrait');

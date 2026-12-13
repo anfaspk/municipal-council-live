@@ -6,6 +6,7 @@ import {
   DOCUMENT,
   effect,
   inject,
+  Injector,
   ViewEncapsulation,
 } from '@angular/core';
 import { API_BASE } from './core/api/api-base';
@@ -25,7 +26,7 @@ import { prefetchScreens } from './features/screens/screen-chunks';
 import { ScreensComponent } from './features/screens/screens.component';
 import { IconSpriteComponent } from './shared/ui/icon.component';
 import { TPipe } from './shared/ui/t.pipe';
-import { dirOf, lang } from './domain/locale';
+import { asLang, dirOf, lang } from './domain/locale';
 
 @Component({
   selector: 'app-root',
@@ -42,38 +43,47 @@ import { dirOf, lang } from './domain/locale';
     @switch (clock.phase()) {
       @case ('loading') {
         @if (clock.connecting()) {
-          <p class="mj-connecting" role="status" [attr.dir]="pageDir">{{ 'connecting' | t }}</p>
+          @for (k of langKey(); track k.l) {
+            <p class="mj-connecting" role="status" [attr.dir]="pageDir()">{{ 'connecting' | t }}</p>
+          }
         }
       }
       @case ('before') {
         @if (screen.is('voters')) {
           <app-screens />
         } @else {
-          @defer (on immediate) {
-            <app-countdown />
-          } @error {
-            <i hidden [mjRecover]="'dashboard'"></i>
+          @for (k of langKey(); track k.l) {
+            @defer (on immediate) {
+              <app-countdown />
+            } @error {
+              <i hidden [mjRecover]="'dashboard'"></i>
+            }
           }
         }
       }
       @case ('live') {
         @if (stats.ready() || clock.counting() || screen.is('voters')) {
           <app-screens />
-          @defer (when !!screen.auto()) {
-            <div mjAutoToast [attr.dir]="pageDir" [attr.lang]="pageLang"></div>
+          @for (k of langKey(); track k.l) {
+            @defer (when !!screen.auto()) {
+              <div mjAutoToast [attr.dir]="pageDir()" [attr.lang]="pageLang()"></div>
+            }
           }
         }
       }
     }
     @if (skeleton()) {
-      <div flSkel></div>
+      @for (k of langKey(); track k.l) {
+        <div flSkel></div>
+      }
     }`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly pageDir = dirOf();
-  protected readonly pageLang = lang();
+  protected readonly pageDir = computed(() => dirOf());
+  protected readonly pageLang = computed(() => lang());
+  protected readonly langKey = computed(() => [{ l: lang() }]);
   readonly clock = inject(ServerClock);
   readonly stats = inject(TurnoutStore);
 
@@ -90,6 +100,12 @@ export class App {
 
   constructor() {
     inject(InstallOffer);
+    if (typeof ngDevMode !== 'undefined' && ngDevMode) {
+      const injector = inject(Injector),
+        ready = import('./core/i18n/live-switch');
+      (window as unknown as { mjSetLang?: (l: string) => void }).mjSetLang = (l) =>
+        void ready.then((m) => m.liveSwitch(injector, asLang(l) ?? 'ar'));
+    }
     effect(() => {
       if (this.viewport.form() === 'flow' && FLOW_READY.has(this.screen.screen()))
         this.stats.release(this);

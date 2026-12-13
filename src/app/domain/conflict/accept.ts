@@ -1,5 +1,6 @@
-import { bigPhoto } from '../winners/winners';
 import { candInitials } from '../count/count';
+import { PhotoPaths } from '../photo/photo-path';
+import { cleanPics } from '../photo/photo-pics';
 import { num } from '../stats/stats';
 import { cleanText } from '../validate/text';
 import { digits, pad2 } from '../format';
@@ -110,7 +111,7 @@ export type AcceptRead = { info: ConflictInfoResp } | { fail: 'nodraw' | 'error'
 export interface AcceptPerson {
   id: string;
   name: string;
-  photo: string | null;
+  pics: PhotoPaths | null;
   initials: string;
   ack: TieAck | null;
   me: boolean;
@@ -165,7 +166,7 @@ function person(
   return {
     id: String(x.c.i),
     name,
-    photo: bigPhoto(x.c),
+    pics: cleanPics(x.c),
     initials: candInitials(name),
     ack: tieAck(x.notificationAcceptStatus),
     me,

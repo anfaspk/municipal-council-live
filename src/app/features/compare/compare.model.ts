@@ -13,7 +13,7 @@ import {
   turnoutOf,
   voteGrowth,
 } from '../../domain/compare/compare';
-import { digits, hourStr } from '../../domain/format';
+import { digits, hourStr, shape } from '../../domain/format';
 import { stampOf } from '../../domain/stats/stamp';
 import { lang } from '../../domain/locale';
 
@@ -95,7 +95,7 @@ export function electionViews(els: readonly CmpElection[]): ElView[] {
       delta: prev ? change(turnoutOf(prev), t) : null,
       vs: prev ? labelOf(prev) : null,
       peak: peak ? hourStr(peak.h) : null,
-      lastVote: (e.has && stampOf(e.lastVote)) || '',
+      lastVote: shape((e.has && stampOf(e.lastVote)) || ''),
     };
   });
 }

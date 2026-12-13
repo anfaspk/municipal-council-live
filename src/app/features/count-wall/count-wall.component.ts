@@ -38,7 +38,6 @@ import { WallPlayback } from './wall-playback';
 import { WallScreens } from './wall-screens';
 import { wallAction, wallKey, wallRemote } from './wall-input';
 import { handOffToWinners } from './wall-handoff';
-import { watchPortraits } from '../../shared/ui/portrait';
 import { dirOf, lang } from '../../domain/locale';
 import { name } from '../../domain/format';
 
@@ -187,12 +186,12 @@ export class CountWallComponent implements AfterViewInit {
   constructor() {
     handOffToWinners();
     wallRemote(this.input);
-    this.destroyRef.onDestroy(watchPortraits(this.root));
     effect(() => {
       const on = this.screen.is('wall');
       untracked(() => (on ? this.openWall(this.theme()) : this.closeWall()));
     });
     this.destroyRef.onDestroy(() => {
+      if (this.tvOn()) this.screens.keep(this.tvList[this.tvK]!, this.play.paused);
       document.removeEventListener('keydown', this.onKey);
       window.removeEventListener('resize', this.onResize);
       this.play.destroy();
@@ -220,8 +219,10 @@ export class CountWallComponent implements AfterViewInit {
     }
     this.state.done = this.feed.done();
     this.state.res = this.feed.done() && SHOW_WINNERS;
-    this.mount(this.regionK(this.screens.fromDraw() ?? this.screens.fromLink()));
+    const again = this.screens.fromSwitch();
+    this.mount(this.regionK(again?.key ?? this.screens.fromDraw() ?? this.screens.fromLink()));
     this.feed.start(this, true);
+    if (again?.paused) this.tvToggle(true);
   }
   private closeWall(): void {
     const tv = this.tvEl();

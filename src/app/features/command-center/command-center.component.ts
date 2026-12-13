@@ -22,7 +22,6 @@ import { TurnoutStore } from '../../data/turnout.store';
 import { govShade } from '../../shared/ui/gov-shade';
 import { ScreenEvent, ScreenUpdates } from '../screens/screen-updates';
 import { name, pct } from '../../domain/format';
-import { HOSTING } from '../../domain/hosting';
 import { boot, BootFlag } from '../../shared/motion/boot';
 import { reducedMotion } from '../../shared/motion/reduced-motion';
 import { RemoteNav } from '../../shared/motion/remote-nav';
@@ -45,7 +44,7 @@ import { cueWait } from './interim/interim-cue.model';
 import { InsightsComponent } from './insights/insights.component';
 import { KpisComponent } from './kpis/kpis.component';
 import { MapFocusComponent } from './map/map-focus.component';
-import { MapFullComponent } from './map-full/map-full.component';
+import { MAP_FULL, mapFullReady, MapFullSlotDirective } from './map-full-slot.directive';
 import { offIn } from './offset-in';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { OmanMapComponent } from './map/oman-map.component';
@@ -80,7 +79,7 @@ import { DetailRecoverDirective } from './detail/detail-recover.directive';
     InterimCountComponent,
     ConfettiComponent,
     IconComponent,
-    MapFullComponent,
+    MapFullSlotDirective,
   ],
   host: {
     '[class.cc-mapfull-on]': 'mapFull()',
@@ -105,7 +104,7 @@ export class CommandCenterComponent implements AfterViewInit {
   private readonly clock = inject(ServerClock);
   protected readonly cueNear = signal(false);
   protected readonly mapFull = signal(false);
-  protected readonly mapFullOffered = HOSTING.mode === 'internal';
+  protected readonly mapFullOffered = MAP_FULL;
   private readonly root: HTMLElement = inject(ElementRef).nativeElement;
   private readonly frame = inject(SCREEN_FRAME);
   private readonly screen = inject(ScreenState);
@@ -290,7 +289,7 @@ export class CommandCenterComponent implements AfterViewInit {
   }
 
   openMapFull(): void {
-    this.mapFull.set(true);
+    void mapFullReady().then((ok) => this.mapFull.set(ok && this.screen.is('dashboard')));
   }
   closeMapFull(): void {
     this.mapFull.set(false);

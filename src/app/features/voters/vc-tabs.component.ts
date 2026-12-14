@@ -37,11 +37,6 @@ import { vc } from './voters-strings';
           }
         </small>
       </span>
-      <span class="vc-tab-mix" aria-hidden="true">
-        @for (s of t.mix; track s.id) {
-          <i [style.--k]="s.k" [style.--c]="s.color"></i>
-        }
-      </span>
     </button>
   }`,
   encapsulation: ViewEncapsulation.None,

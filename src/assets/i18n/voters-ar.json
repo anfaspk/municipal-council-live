@@ -63,5 +63,20 @@
   "vcShrT": "نصيب كل فئة من المصوّتين",
   "vcShrS": "الدائرة كاملة تمثّل جميع المصوّتين · اضغط على فئة لعرض تفاصيلها",
   "vcShrAria": "نصيب كل فئة من المصوّتين: {list}",
-  "vcShrItem": "{g} {p}"
+  "vcShrItem": "{g} {p}",
+  "vcTipVotes": "الأصوات",
+  "vcTipShare": "النسبة من جميع المصوّتين",
+  "vcTipAhead": "متقدّمة على {g} بفارق {n|vote}",
+  "vcTipBehind": "متأخّرة عن {g} بفارق {n|vote}",
+  "vcTipLevel": "متساوية مع {g}",
+  "vcTipPress": "اضغط لعرض تفاصيلها",
+  "vcTipTen": "من كل {t} مصوّتين هنا: {m} من الذكور و{f} من الإناث",
+  "vcTipMenLead": "يتقدّم الذكور بفارق {n|vote}",
+  "vcTipWomenLead": "تتقدّم الإناث بفارق {n|vote}",
+  "vcTipSexLevel": "الذكور والإناث متساوون",
+  "vcTipHour": "الساعة {h}",
+  "vcTipHourShare": "{p} من أصوات هذه الفئة",
+  "vcTipHourSay": "الساعة {h}: {n|vote}، {p} من أصوات هذه الفئة",
+  "vcHrsAria": "عدد المصوّتين من هذه الفئة في كل ساعة. استخدم مفاتيح الأسهم لقراءة كل ساعة.",
+  "vcShrVotes": "{n|vote}"
 }

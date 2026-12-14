@@ -18,7 +18,8 @@
       .vc-gr-b i,
       .vc-mf i,
       .vc-fact-bar i,
-      .vc-col
+      .vc-col,
+      .vc-tip
     ) {
     transition: none;
   }
@@ -47,7 +48,7 @@
     ) {
     forced-color-adjust: none;
   }
-  .vc-root :is(.vc-fact, .vc-card, .vc-tab, .vc-pop, .vc-top, .vc-pill) {
+  .vc-root :is(.vc-fact, .vc-card, .vc-tab, .vc-pop, .vc-top, .vc-pill, .vc-tip) {
     border: 1px solid canvastext;
   }
   .vc-root

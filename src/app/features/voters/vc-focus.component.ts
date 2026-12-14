@@ -4,9 +4,11 @@ import {
   computed,
   inject,
   input,
+  signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { digits, fmt, hourStr, name } from '../../domain/format';
+import { digits, fmt, hourStr, name, pctOf } from '../../domain/format';
+import { dirOf } from '../../domain/locale';
 import { Voters, VtList } from '../../domain/voters/voters';
 import { axisOf, VtSex } from '../../domain/voters/voters-view';
 import { CountUpDirective, CountUpGroup } from '../../shared/motion/count-up.directive';
@@ -49,15 +51,35 @@ import { colorOf, columnsOf, hoursOf, shareOf, VcCategory, VcGroup } from './vot
     <div class="vc-fo-hrs">
       <p class="vc-fo-t">{{ 'vcFocHrsT' | vcT }}</p>
       @if (cols().length) {
-        <ol class="vc-cols" dir="ltr">
-          @for (c of cols(); track c.h) {
-            <li [class.pk]="c.peak" [style.--k]="c.k" [style.--i]="$index">
-              <b class="vc-col-v" [attr.aria-hidden]="!c.peak">{{ fmtN(c.n) }}</b>
-              <span class="vc-col" aria-hidden="true"></span>
-              <span class="vc-col-h" [class.hide]="!c.label">{{ hour(c.h) }}</span>
-            </li>
+        <div class="vc-plot" dir="ltr">
+          <ol class="vc-cols" tabindex="0" [class.has-at]="at() !== null" [attr.aria-label]="'vcHrsAria' | vcT"
+            (pointermove)="point($event)" (pointerdown)="point($event)" (pointerleave)="out($event)" (keydown)="key($event)"
+            (blur)="at.set(null)">
+            @for (c of cols(); track c.h) {
+              <li [class.pk]="c.peak" [class.at]="$index === at()" [style.--k]="c.k" [style.--i]="$index" [attr.data-i]="$index">
+                <b class="vc-col-v" aria-hidden="true">{{ fmtN(c.n) }}</b>
+                <span class="vc-col" aria-hidden="true"></span>
+                <span class="vc-col-h" [class.hide]="!c.label">{{ hour(c.h) }}</span>
+              </li>
+            }
+          </ol>
+          @if (tip(); as t) {
+            <div class="vc-tip vc-ctip" [class.end]="t.end" [style.--x]="t.x" aria-hidden="true">
+              <div [attr.dir]="dir()">
+                <span class="vc-tip-h"><i></i>{{ t.title }}</span>
+                <span class="vc-tip-r">{{ 'vcTipVotes' | vcT }}<b>{{ t.n }}</b></span>
+                <span class="vc-tip-n">{{ t.share }}</span>
+                @if (t.peak) {
+                  <span class="vc-tip-n pk">{{ 'vcPeakT' | vcT }}</span>
+                }
+                @if (t.note) {
+                  <span class="vc-tip-n">{{ t.note }}</span>
+                }
+              </div>
+            </div>
           }
-        </ol>
+        </div>
+        <p class="mj-sr">{{ said() }}</p>
         @if (peak(); as p) {
           <p class="vc-fo-say">{{ p }}</p>
         }
@@ -104,6 +126,56 @@ export class VcFocusComponent {
     const d = this.data();
     return columnsOf(axisOf(d), hoursOf(d, this.list(), this.sex(), this.group().type.id));
   });
+  protected readonly at = signal<number | null>(null);
+  protected readonly dir = computed(() => dirOf());
+  protected readonly tip = computed(() => {
+    const cs = this.cols(),
+      i = this.at(),
+      c = i === null ? undefined : cs[i];
+    if (i === null || !c) return null;
+    const sum = cs.reduce((t, x) => t + x.n, 0),
+      p = pctOf(c.n, sum);
+    const after = (i + 0.5) / cs.length <= 0.6;
+    return {
+      x: after ? (i + 1) / cs.length : i / cs.length,
+      end: !after,
+      title: vc('vcTipHour', { h: hourStr(c.h) }),
+      n: fmt(c.n),
+      share: vc('vcTipHourShare', { p }),
+      peak: c.peak,
+      note: c.h === 8 ? vc('vcPeakNote', { h: hourStr(8) }) : '',
+      say: vc('vcTipHourSay', { h: hourStr(c.h), n: fmt(c.n), p }),
+    };
+  });
+  protected readonly said = computed(() => this.tip()?.say ?? '');
+
+  protected point(e: PointerEvent): void {
+    const li = (e.target as Element | null)?.closest?.('[data-i]');
+    if (li) this.at.set(Number(li.getAttribute('data-i')));
+  }
+  protected out(e: PointerEvent): void {
+    if (e.pointerType === 'mouse') this.at.set(null);
+  }
+  protected key(e: KeyboardEvent): void {
+    const n = this.cols().length,
+      i = this.at();
+    const to =
+      e.key === 'ArrowRight'
+        ? Math.min(n - 1, (i ?? -1) + 1)
+        : e.key === 'ArrowLeft'
+          ? Math.max(0, (i ?? n) - 1)
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? n - 1
+              : e.key === 'Escape' && i !== null
+                ? null
+                : undefined;
+    if (to === undefined || !n) return;
+    e.preventDefault();
+    this.at.set(to);
+  }
+
   protected readonly peak = computed(() => {
     const c = this.cols().find((x) => x.peak);
     return c ? vc('vcFocPeak', { h: hourStr(c.h), n: fmt(c.n) }) : '';

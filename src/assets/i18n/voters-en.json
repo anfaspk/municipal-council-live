@@ -63,5 +63,20 @@
   "vcShrT": "Each group's share of voters",
   "vcShrS": "The full circle is all voters · press a group to see its details",
   "vcShrAria": "Each group's share of voters: {list}",
-  "vcShrItem": "{g} {p}"
+  "vcShrItem": "{g} {p}",
+  "vcTipVotes": "Votes",
+  "vcTipShare": "Share of all voters",
+  "vcTipAhead": "{n|vote} ahead of {g}",
+  "vcTipBehind": "{n|vote} behind {g}",
+  "vcTipLevel": "Level with {g}",
+  "vcTipPress": "Press to see its details",
+  "vcTipTen": "Of every {t} voters here: {m} men, {f} women",
+  "vcTipMenLead": "Men lead by {n|vote}",
+  "vcTipWomenLead": "Women lead by {n|vote}",
+  "vcTipSexLevel": "Men and women are level",
+  "vcTipHour": "At {h}",
+  "vcTipHourShare": "{p} of this group's votes",
+  "vcTipHourSay": "{h}: {n|vote}, {p} of this group's votes",
+  "vcHrsAria": "This group's voters in each hour. Use the arrow keys to read each hour.",
+  "vcShrVotes": "{n|vote}"
 }

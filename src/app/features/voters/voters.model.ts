@@ -49,10 +49,33 @@ export function smallestOf(c: VcCategory): VcGroup | null {
   return real.length > 1 ? real.at(-1)! : null;
 }
 
+export interface VcGap {
+  other: VcGroup;
+  n: number;
+  lead: 'ahead' | 'behind' | 'level';
+}
+export function gapOf(c: VcCategory, id: number): VcGap | null {
+  const i = c.groups.findIndex((x) => x.type.id === id),
+    g = c.groups[i],
+    other = c.groups[i === 0 ? 1 : i - 1];
+  if (!g || !other || g.x === null || other.x === null) return null;
+  const n = g.x - other.x;
+  return { other, n: Math.abs(n), lead: n > 0 ? 'ahead' : n < 0 ? 'behind' : 'level' };
+}
+export const perTen = (part: number): number => Math.round(part * 10);
+
 export interface VcSlice {
   id: number;
   a: number;
   l: number;
+}
+export function sliceAt(slices: readonly VcSlice[], x: number, y: number): number | null {
+  const d = Math.hypot(x, y) * 120;
+  if (d < 34 || d > 64) return null;
+  const at = ((Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1) * 100;
+  let hit: number | null = null;
+  for (const s of slices) if (at >= s.a) hit = s.id;
+  return hit;
 }
 export function slicesOf(c: VcCategory): VcSlice[] {
   const voted = c.groups.filter((g) => (g.x ?? 0) > 0),

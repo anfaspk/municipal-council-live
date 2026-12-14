@@ -19,11 +19,14 @@
 .mf-deep > .mf-wils {
   animation-delay: $t-180;
 }
-.mf-deep > .mf-sex {
+.mf-deep > .mf-hrs {
   animation-delay: $t-250;
 }
-.mf-deep > .mf-ages {
+.mf-deep > .mf-sex {
   animation-delay: $t-320;
+}
+.mf-deep > .mf-ages {
+  animation-delay: $t-400;
 }
 .cc-mapfull > .mf-map {
   animation: mf-rise $t-900 var(--ease-expo) backwards;
@@ -77,19 +80,6 @@
   from {
     opacity: 0;
     transform: translateY(10px);
-  }
-}
-.mf-w {
-  animation: mf-swap $t-500 var(--ease-expo) backwards;
-  animation-delay: calc($t-250 + var(--j) * $t-45);
-}
-.mf-w .b i {
-  animation: mf-grow $t-900 var(--ease-expo) backwards;
-  animation-delay: calc($t-350 + var(--j) * $t-45);
-}
-@keyframes mf-grow {
-  from {
-    transform: scaleX(0);
   }
 }
 

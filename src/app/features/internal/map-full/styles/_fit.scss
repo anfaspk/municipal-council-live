@@ -46,7 +46,10 @@
       grid-template-rows: auto auto minmax(0, 1fr);
     }
     .mf-wils {
-      grid-area: 1 / 2 / -1;
+      grid-area: 1 / 2;
+    }
+    .mf-hrs {
+      grid-area: 2 / 2 / -1;
     }
   }
 }
@@ -91,11 +94,6 @@
     .mf-ch > span {
       font-size: $fs-11;
     }
-    .mf-w {
-      grid-template-columns: 18px minmax(0, 1fr) 72px 54px;
-      gap: $sp-8;
-      padding-inline: $sp-4;
-    }
   }
 
   /* a stage shorter than the design: the deep dive gives up air first, then the ages */
@@ -123,9 +121,6 @@
     }
     .mf-pods .mj-pod .blk .r {
       font-size: $fs-17;
-    }
-    .mf-rest {
-      margin-top: $sp-8;
     }
     .mf-acol .t {
       height: 34px;

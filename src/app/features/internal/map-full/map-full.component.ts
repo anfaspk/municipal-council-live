@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
 import { Fullscreen } from '../../../core/screen/fullscreen';
-import { ScreenState } from '../../../core/screen/screen.state';
 import { name } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { projector, Size } from '../../../domain/geo/projection';
@@ -95,9 +94,7 @@ export class MapFullComponent {
   protected readonly label = t('railTitle');
   protected readonly playing = signal(false);
   protected readonly state = inject(CommandCenterState);
-  protected readonly screen = inject(ScreenState);
   protected readonly full = inject(Fullscreen);
-  protected readonly liveCount = t('cLiveCount');
   protected readonly night = computed(() => this.state.theme() === 'night');
   protected readonly moi = MOI_LOGO;
   protected readonly moiDark = MOI_LOGO_DARK;

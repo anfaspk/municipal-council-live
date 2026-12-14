@@ -8,26 +8,6 @@
   </div>
   <span class="cc-gap"></span>
   <button mjLang class="mj-btn cc-lang"></button>
-  <button class="mj-btn icon theme" type="button" [title]="'theme' | t" [attr.aria-label]="'theme' | t"
-    (click)="state.toggleTheme()">
-    <svg [mjIcon]="night() ? 'sun' : 'moon'"></svg>
-  </button>
-  <button class="mj-btn icon tvb" type="button" [title]="'tv' | t" [attr.aria-label]="'tv' | t"
-    (click)="screen.show('tv')">
-    <svg [mjIcon]="'tv'"></svg>
-  </button>
-  <button class="mj-btn icon ctvb" type="button" [title]="liveCount" [attr.aria-label]="liveCount"
-    (click)="screen.show('wall')">
-    <svg [mjIcon]="'ballot'"></svg>
-  </button>
-  <button class="mj-btn icon wnb" type="button" [title]="'winners' | t" [attr.aria-label]="'winners' | t"
-    (click)="screen.show('winners')">
-    <svg [mjIcon]="'medal'"></svg>
-  </button>
-  <button class="mj-btn icon cmpb" type="button" [title]="'compare' | t" [attr.aria-label]="'compare' | t"
-    (click)="screen.show('compare')">
-    <svg [mjIcon]="'trend'"></svg>
-  </button>
   @if (full.offered()) {
   <button class="mj-btn icon full" type="button" [title]="(full.on() ? 'fullOff' : 'full') | t"
     [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">

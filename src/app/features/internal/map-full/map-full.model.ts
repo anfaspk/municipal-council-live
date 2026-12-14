@@ -43,9 +43,6 @@ export function navRows(
     }));
 }
 
-/** How many wilayats are named when no governorate is chosen, the podium's three included. */
-const NAT_WILS = 9;
-
 export interface DeepWil {
   key: string;
   gov: string;
@@ -73,7 +70,6 @@ export interface DeepView {
   wilCount: number;
   /** Second, first, third: the podium's order on the page. */
   pods: (DeepWil | null)[];
-  rest: DeepWil[];
   votes: GenderRow;
   turnoutBy: TextPart[];
   ages: AgeView;
@@ -127,7 +123,6 @@ export function deepView(
     wilTitle: t(g ? 'byWil' : 'ixWilT'),
     wilCount: wils.length,
     pods: [wils[1] ?? null, wils[0] ?? null, wils[2] ?? null],
-    rest: wils.slice(3, g ? undefined : NAT_WILS),
     votes,
     turnoutBy: f.turnoutBy,
     ages: ageView({

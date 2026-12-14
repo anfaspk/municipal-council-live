@@ -90,8 +90,6 @@
 
 /* the wilayats: the first three on the podium, the rest as bars; the card takes what is left */
 .mf-wils {
-  flex: 1 1 0;
-  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -119,7 +117,7 @@
   padding-bottom: $sp-6;
 }
 .mf-pods .mj-pod .blk {
-  --top: calc(var(--base, 84px) + var(--free, 0) * 30px);
+  --top: var(--base, 84px);
   height: var(--top);
 }
 .mf-pods .p2 .blk {
@@ -135,81 +133,6 @@
 .mf-pods .mj-pod.is-on .who b {
   color: var(--gold-ink);
 }
-.mf-rest {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: $sp-2;
-  margin-top: $sp-12;
-  overflow: hidden auto;
-  overscroll-behavior: contain;
-}
-.mf-w {
-  flex: 1 0 max(24px, var(--hit));
-  max-height: max(40px, var(--hit));
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) 112px 58px;
-  align-items: center;
-  gap: $sp-10;
-  padding: 0 $sp-8;
-  border: 0;
-  border-radius: $r-9;
-  background: none;
-  color: var(--ink);
-  font: 600 #{$fs-13}/ 1.4 var(--font-arabic);
-  text-align: start;
-  cursor: pointer;
-  transition: background var(--dur-micro);
-}
-@include mixins.hover {
-  .mf-w:hover {
-    background: var(--glass-fill);
-  }
-}
-.mf-w:focus-visible {
-  outline-offset: -2px;
-}
-.mf-w.is-on {
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 60%, transparent);
-}
-.mf-w .k {
-  color: var(--ink-muted);
-  text-align: center;
-}
-.mf-w .n {
-  @include mixins.ellipsis;
-}
-.mf-w .n b {
-  font-weight: 600;
-}
-.mf-w .n span {
-  margin-inline-start: $sp-6;
-  font-size: $fs-11;
-  font-weight: 500;
-  color: var(--ink-muted);
-}
-.mf-w .b {
-  height: 6px;
-  border-radius: $r-6;
-  background: var(--hairline);
-  overflow: hidden;
-}
-.mf-w .b i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--band);
-  transform: scaleX(var(--k));
-  transform-origin: var(--start-x);
-  transition: transform $t-1000 var(--ease-expo);
-}
-.mf-w .p {
-  text-align: end;
-  color: var(--band-ink);
-}
-
 .mf-split {
   display: flex;
   align-items: center;

@@ -6,6 +6,8 @@
   --to-start-deg: 90deg;
   --start-x: 100%;
   --end-x: 0%;
+  --safe-start: var(--safe-right);
+  --safe-end: var(--safe-left);
 }
 
 :root[dir='ltr'] {
@@ -16,4 +18,6 @@
   --to-start-deg: 270deg;
   --start-x: 0%;
   --end-x: 100%;
+  --safe-start: var(--safe-left);
+  --safe-end: var(--safe-right);
 }

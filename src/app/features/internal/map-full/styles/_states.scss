@@ -6,8 +6,8 @@
   .mf-row,
   .mf-ring .v,
   .mf-swap,
-  .mf-w,
-  .mf-w .b i,
+  .mf-hv[open],
+  .mf-hv::backdrop,
   .mf-live .hs-live::after,
   .mf-pods :is(.blk, .who),
   .mf-map .mj-omap .rg .edge {
@@ -20,13 +20,21 @@
 @media (forced-colors: active) {
   .mf-ring .v,
   .mf-kpi::before,
-  .mf-w .b i,
   .mf-sbar i,
-  .mf-acol .t i {
+  .mf-acol .t i,
+  .mf-hvb,
+  .mf-hvw,
+  .mf-hvbadge,
+  .mf-hvleg i,
+  .mf-hvkey .tick,
+  .mf-hvkpi .l i,
+  .mf-hvtip .row i,
+  .mf-hvlog .pill {
     forced-color-adjust: none;
   }
   .mf-row.is-on,
-  .mf-w.is-on {
+  .mf-hvg.on,
+  .mf-hvlog button.on {
     outline: 2px solid highlight;
     outline-offset: -2px;
   }

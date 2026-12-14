@@ -1,0 +1,45 @@
+@let v = x();
+<header class="mf-ch">
+  <h3>{{ mf('hvTitle') }}</h3>
+  @if (mini()?.badge; as b) {
+    <b class="mf-hvbadge mj-num" [class]="b.e">{{ b.text }}</b>
+  }
+</header>
+@if (v && v.series.length) {
+  <ul class="mf-hvleg" dir="ltr" aria-hidden="true">
+    @for (l of legend(); track l.e) {
+      <li class="mj-num" [class]="l.e"><i></i>{{ l.label }}</li>
+    }
+  </ul>
+  <div mfHvChart [cols]="cols()" [at]="v.last"></div>
+  @if (mini()?.foot; as f) {
+    <p class="mf-hvfoot">{{ f }}</p>
+  }
+} @else {
+  <p class="mf-hvnote">
+    {{
+      mf(store.load() === 'failed' ? 'hvFailed' : store.load() === 'ready' ? 'hvNone' : 'hvLoading')
+    }}
+  </p>
+}
+<button
+  type="button"
+  class="mf-hvopen"
+  [title]="mf('hvOpen')"
+  [attr.aria-label]="mf('hvTitle') + ' · ' + mf('hvOpen')"
+  (click)="openBig()"
+>
+  <svg [mjIcon]="'expand'"></svg>
+</button>
+<dialog
+  mfHvDialog
+  [(open)]="big"
+  [(region)]="region"
+  [els]="els()"
+  [load]="store.load()"
+  [year]="year()"
+  [clock]="dayClock()"
+  [place]="bigPlace()"
+  [updatedAt]="store.updatedAt()"
+  [voting]="voting()"
+></dialog>

@@ -12,11 +12,21 @@ import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../../command-center/command-center.state';
+import { HourlyCardComponent } from './hourly/hourly-card.component';
 import { DeepWil, deepView } from './map-full.model';
 
 @Component({
   selector: 'aside[mfDeep]',
-  imports: [CountUpDirective, DigitsPipe, FmtPipe, GaugeComponent, GlyphComponent, PctPipe, TPipe],
+  imports: [
+    CountUpDirective,
+    DigitsPipe,
+    FmtPipe,
+    GaugeComponent,
+    GlyphComponent,
+    HourlyCardComponent,
+    PctPipe,
+    TPipe,
+  ],
   providers: [CountUpGroup],
   host: { class: 'mf-deep', '[attr.aria-label]': 'view().name' },
   templateUrl: './map-deep.component.html',
@@ -37,8 +47,10 @@ export class MapDeepComponent {
     );
   });
 
-  /* few wilayats under it: the podium stands taller (_deep.scss) */
-  protected readonly free = computed(() => Math.max(0, 6 - this.view().rest.length));
+  protected readonly gov = computed(() => {
+    const id = this.state.side();
+    return (id ? this.stats.gov(id)?.apiId : null) ?? null;
+  });
 
   constructor() {
     /* figures count on from what is shown, from one governorate to the next */

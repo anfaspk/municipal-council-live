@@ -13,17 +13,17 @@
   .mj-countdown .cdn-full {
     position: absolute;
     inset-block-start: calc(var(--safe-top) + #{$sp-16});
-    inset-inline-end: calc(var(--safe-left) + #{$sp-16});
+    inset-inline-end: calc(var(--safe-end) + #{$sp-16});
     z-index: $z-2;
   }
   .mj-countdown .cdn-lang {
     position: absolute;
     inset-block-start: calc(var(--safe-top) + #{$sp-16});
-    inset-inline-end: calc(var(--safe-left) + #{$sp-16});
+    inset-inline-end: calc(var(--safe-end) + #{$sp-16});
     z-index: $z-2;
   }
   .mj-countdown .cdn-full ~ .cdn-lang {
-    inset-inline-end: calc(var(--safe-left) + #{$sp-16} + #{$sp-36} + #{$sp-8});
+    inset-inline-end: calc(var(--safe-end) + #{$sp-16} + #{$sp-36} + #{$sp-8});
   }
   .mj-countdown .cdn-in {
     position: relative;
@@ -64,7 +64,6 @@
   .mj-countdown .cdn-clock {
     display: flex;
     gap: clamp($sp-8, 1.6vw, $sp-24);
-    direction: ltr;
     justify-content: center;
   }
   .mj-countdown .cdn-u {
@@ -93,7 +92,7 @@
     overflow-y: auto;
     place-items: safe center;
     padding-block: var(--safe-top) var(--safe-bottom);
-    padding-inline: var(--safe-right) var(--safe-left);
+    padding-inline: var(--safe-start) var(--safe-end);
   }
   .cdn-flow .cdn-in {
     gap: $sp-14;
@@ -129,7 +128,6 @@
     gap: $sp-10;
     width: 100%;
     max-width: 520px;
-    direction: rtl;
   }
   .cdn-flow .cdn-u {
     width: auto;

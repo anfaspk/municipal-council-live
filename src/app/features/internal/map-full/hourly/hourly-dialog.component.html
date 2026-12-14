@@ -1,0 +1,160 @@
+@let x = shown();
+<div class="mf-hvin">
+  <header class="mf-hvhd">
+    <div class="mf-hvtt">
+      <p class="mf-hvk">{{ place() }}</p>
+      <h2 class="mf-hvt">{{ title() }}</h2>
+      <p class="mf-hvs">{{ mf('hvSub') }}</p>
+    </div>
+    <div class="mf-hvend">
+      <label class="mf-hvrgn">
+        <span>{{ mf('hvRegion') }}</span>
+        <select (change)="pickRegion($event)">
+          @for (r of regions; track r.id) {
+            <option [value]="r.id" [selected]="r.id === regionKey()">{{ r.name }}</option>
+          }
+        </select>
+      </label>
+      @if (voting()) {
+        <span class="mf-hvlive"><i></i>{{ mf('hvLive') }}</span>
+      }
+      @if (updatedAt(); as u) {
+        <span class="mf-hvat">{{ mf('hvAt', { t: u }) }}</span>
+      }
+      <button
+        class="mj-btn icon mf-hvx-b"
+        type="button"
+        [title]="closeL"
+        [attr.aria-label]="closeL"
+        (click)="close()"
+      >
+        <svg [mjIcon]="'close'"></svg>
+      </button>
+    </div>
+  </header>
+
+  @if (x.series.length) {
+    <div class="mf-hvbar">
+      <div class="mf-hvseg" role="radiogroup" [attr.aria-label]="mf('hvMode')">
+        <button type="button" role="radio" [attr.aria-checked]="!cum()" (click)="setCum(false)">
+          {{ mf('hvPerHour') }}
+        </button>
+        <button type="button" role="radio" [attr.aria-checked]="cum()" (click)="setCum(true)">
+          {{ mf('hvCum') }}
+        </button>
+      </div>
+      <div class="mf-hvkeys" dir="ltr" role="group" [attr.aria-label]="mf('hvSeries')">
+        @for (s of legend(); track s.code) {
+          <button
+            type="button"
+            class="mf-hvkey"
+            [attr.dir]="dir"
+            [class]="s.e"
+            [class.last]="s.last"
+            [attr.aria-pressed]="s.on"
+            [attr.aria-disabled]="s.last || null"
+            [title]="s.hint"
+            (click)="toggle(s.code)"
+          >
+            <i class="tick" aria-hidden="true"
+              ><svg viewBox="0 0 20 20"><path pathLength="1" d="M5.5 10.5l3 3 6-6.5" /></svg></i
+            ><span class="tx"
+              ><b class="mj-num">{{ s.label }}</b>
+              @if (s.term) {
+                <small>{{ s.term }}</small>
+              }
+            </span>
+            @if (s.live) {
+              <em class="lv">{{ mf('hvLive') }}</em>
+            }
+          </button>
+        }
+        @if (hidden()) {
+          <button type="button" class="mf-hvall" (click)="showAll()">{{ mf('hvAll') }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="mf-hvkpis" dir="ltr">
+      @for (k of kpis(); track k.e) {
+        <div class="mf-hvkpi" [attr.dir]="dir" [class]="k.e" [class.live]="k.live">
+          <span class="l"><i aria-hidden="true"></i>{{ k.label }}</span>
+          <b class="v mj-num">{{ k.value }}</b>
+          <span class="s">{{ k.sub }}</span>
+          @if (k.delta; as d) {
+            <span class="d mj-num" [class.up]="d.up" [class.down]="!d.up">{{ d.text }}</span>
+          }
+          @if (k.led) {
+            <span class="s">{{ k.led }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mf-hvbody">
+      <div
+        class="mf-hvplot"
+        dir="ltr"
+        tabindex="0"
+        role="group"
+        data-keys
+        [attr.aria-label]="mf('hvChart')"
+        (keydown)="key($event)"
+        (pointermove)="point($event)"
+        (pointerleave)="leave()"
+        (click)="point($event)"
+      >
+        <div
+          mfHvChart
+          [cols]="cols()"
+          [at]="lit()"
+          [lines]="lines()"
+          [ticks]="ticks()"
+          [big]="true"
+        ></div>
+        @if (tip(); as tp) {
+          <div
+            class="mf-hvtip"
+            aria-hidden="true"
+            [class.end]="tipEnd()"
+            [style.--x]="tipX()"
+            [attr.data-tone]="tp.tone"
+          >
+            <div [attr.dir]="dir">
+              <h4>{{ tp.range }}</h4>
+              @for (r of tp.rows; track r.e) {
+                <div class="row" [class]="r.e">
+                  <i></i>{{ r.label }}<b class="mj-num">{{ r.value }}</b>
+                </div>
+              }
+              @if (tp.say) {
+                <p class="say">{{ tp.say }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <section class="mf-hvlog" [attr.aria-label]="mf('hvLog')">
+        <h3>{{ mf('hvLog') }}</h3>
+        <ol>
+          @for (r of log(); track r.i) {
+            <li>
+              <button type="button" [class.on]="r.i === at()" (click)="pick(r.i)">
+                <span class="pill mj-num" [class]="r.e">{{ r.pill }}</span
+                ><b class="mj-num">{{ r.range }}</b
+                ><small>{{ r.say }}</small>
+              </button>
+            </li>
+          } @empty {
+            <li class="none">{{ mf('hvWait') }}</li>
+          }
+        </ol>
+      </section>
+    </div>
+  } @else {
+    <p class="mf-hvnote">
+      {{ mf(load() === 'failed' ? 'hvFailed' : load() === 'ready' ? 'hvNone' : 'hvLoading') }}
+    </p>
+  }
+  <span class="mj-sr" aria-live="polite">{{ sr() }}</span>
+</div>

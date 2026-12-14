@@ -56,7 +56,7 @@
       <h3>{{ v.wilTitle }}</h3>
       <span>{{ 'wilCount' | t: { n: v.wilCount } }}</span>
     </header>
-    <div class="mj-podium pd-in mf-pods" [style.--free]="free()">
+    <div class="mj-podium pd-in mf-pods">
       <div class="mj-pods" dir="ltr">
         @for (w of v.pods; track w?.key ?? 'empty-' + $index) {
           @let i = [1, 0, 2][$index]!;
@@ -84,29 +84,9 @@
         }
       </div>
     </div>
-    <div class="mf-rest">
-      @for (w of v.rest; track w.key; let i = $index) {
-        <button
-          type="button"
-          class="mf-w"
-          [class]="w.band"
-          [class.is-on]="lit(w)"
-          [style.--j]="i"
-          (pointerenter)="over(w)"
-          (pointerleave)="over(null)"
-          (click)="pick(w)"
-        >
-          <span class="k">{{ w.rank | digits }}</span
-          ><span class="n" [title]="w.sub ? w.name + ' · ' + w.sub : w.name"
-            ><b>{{ w.name }}</b
-            >@if (w.sub) {<span>{{ w.sub }}</span>}</span
-          ><span class="b" aria-hidden="true"><i [style.--k]="w.t / 100"></i></span
-          ><b class="p mj-num">{{ w.t | pct }}</b>
-        </button>
-      }
-    </div>
   }
 </section>
+<section mfHours [gov]="gov()" [place]="v.name"></section>
 <section class="mf-card mj-glass mf-sex">
   <header class="mf-ch">
     <h3>{{ 'gender' | t }}</h3>

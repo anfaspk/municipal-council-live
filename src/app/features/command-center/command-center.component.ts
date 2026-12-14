@@ -44,7 +44,7 @@ import { cueWait } from './interim/interim-cue.model';
 import { InsightsComponent } from './insights/insights.component';
 import { KpisComponent } from './kpis/kpis.component';
 import { MapFocusComponent } from './map/map-focus.component';
-import { MAP_FULL, mapFullReady, MapFullSlotDirective } from './map-full-slot.directive';
+import { MAP_FULL, mapFullReady, MapFullSlotDirective, mapAtBoot } from './map-full-slot.directive';
 import { offIn } from './offset-in';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { OmanMapComponent } from './map/oman-map.component';
@@ -124,6 +124,7 @@ export class CommandCenterComponent implements AfterViewInit {
   constructor() {
     inject(RemoteNav).zone({ root: this.frame, on: () => this.screen.is('dashboard') });
     inject(TickerStore);
+    mapAtBoot(this.screen, () => this.openMapFull());
     effect((onCleanup) => {
       const wait = cueWait(this.clock);
       if (wait === null || this.cueNear()) return;

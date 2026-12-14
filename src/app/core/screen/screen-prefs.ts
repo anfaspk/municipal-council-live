@@ -13,6 +13,7 @@ export interface ScreenBoot {
   screen?: Screen;
   region?: string;
   wil?: number;
+  map?: string | null;
 }
 export const SCREEN_DEFAULTS: ScreenPrefs = { region: NAT, rotation: 'auto' };
 
@@ -26,6 +27,7 @@ const URL_NAMES: Partial<Record<Screen, string>> = {
   voters: 'voters',
 };
 const ALL = 'all';
+const MAP = 'map';
 function screenOfName(v: string | null): Screen | null {
   if (v === null) return null;
   const s = (Object.keys(URL_NAMES) as Screen[]).find((k) => URL_NAMES[k] === v);
@@ -68,6 +70,10 @@ export function parseScreenBoot(
   const out: ScreenBoot = {},
     screen = q.get('screen'),
     region = q.get('region');
+  if (screen === MAP) {
+    out.map = isRegion(region, govs) && region !== NAT ? region : null;
+    return out;
+  }
   const named = screenOfName(screen);
   if (named) out.screen = named;
   if (region === ALL) out.region = NAT;
@@ -91,9 +97,12 @@ export function screenSearch(
   wil: number | null = null,
   own: Readonly<Record<string, string>> = {},
   lang?: Lang,
+  map?: string | null,
 ): string {
+  const mapOn = screen === 'dashboard' && map !== undefined;
+  if (mapOn) region = map;
   const q = new URLSearchParams(search),
-    name = URL_NAMES[screen],
+    name = mapOn ? MAP : URL_NAMES[screen],
     detail = !name && q.has('gov');
   q.delete('screen');
   q.delete('region');

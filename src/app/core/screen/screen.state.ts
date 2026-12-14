@@ -79,7 +79,9 @@ export class ScreenState {
 
   private origin: Element | null = null;
   private wallShown = false;
-  private readonly _chosen = signal(!!(this.reload?.screen ?? this.boot.screen));
+  private readonly _chosen = signal(
+    !!(this.reload?.screen ?? this.boot.screen) || this.boot.map !== undefined,
+  );
   readonly chosen = this._chosen.asReadonly();
   private handoff: string | null = null;
 
@@ -107,7 +109,8 @@ export class ScreenState {
       moved ||= l !== loaded;
       const s = this._screen(),
         at = s === 'compare' ? this._cmpAt() : s === 'voters' ? this._vcAt() : null,
-        r = s === 'winners' ? this._winRegion() : at !== null ? at?.region : this._region();
+        r = s === 'winners' ? this._winRegion() : at !== null ? at?.region : this._region(),
+        map = s === 'dashboard' ? this._mapAt() : undefined;
       if (r !== undefined)
         untracked(() =>
           this.address(
@@ -118,6 +121,7 @@ export class ScreenState {
               at?.wil ?? null,
               at?.own ?? {},
               moved ? l : undefined,
+              map,
             ),
           ),
         );
@@ -172,6 +176,27 @@ export class ScreenState {
   private readonly _vcAt = signal<PlaceAt | undefined>(undefined);
   votersAddress(region: string | null, wil: number | null, own: Record<string, string>): void {
     if (this.is('voters')) this._vcAt.set({ region, wil, own });
+  }
+  private readonly _mapAt = signal<string | null | undefined>(this.boot.map);
+  readonly mapAt = this._mapAt.asReadonly();
+  private mapGone = false;
+  private mapPin = this.boot.map ?? null;
+  mapAddress(region: string | null | undefined): void {
+    if (region === undefined) {
+      this.mapGone = true;
+      queueMicrotask(() => {
+        if (this.mapGone) this._mapAt.set(undefined);
+        this.mapGone = false;
+      });
+      return;
+    }
+    this.mapGone = false;
+    if (this.is('dashboard')) this._mapAt.set(region);
+  }
+  takeMapPin(): string | null {
+    const g = this.mapPin;
+    this.mapPin = null;
+    return g;
   }
   private address(search: string): void {
     if (search === location.search) return;

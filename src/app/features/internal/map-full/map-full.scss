@@ -50,6 +50,9 @@
   @include meta.load-css('styles/map');
   @include meta.load-css('styles/nav');
   @include meta.load-css('styles/deep');
+  @include meta.load-css('styles/hours');
+  @include meta.load-css('styles/hours-dlg');
+  @include meta.load-css('styles/hours-keys');
   @include meta.load-css('styles/motion');
   @include meta.load-css('styles/fit');
 }

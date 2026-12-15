@@ -1,7 +1,18 @@
 import { Injectable } from '@angular/core';
 import { API_BASE } from './api-base';
 import { Endpoint } from './endpoints';
-import { Envelope, unwrap } from './envelope';
+import { Envelope, HttpError, messageOf, unwrap } from './envelope';
+
+export { ApiError, HttpError } from './envelope';
+
+async function errorMessage(res: Response): Promise<string | null> {
+  try {
+    const text = await res.text();
+    return text ? messageOf(JSON.parse(text)) : null;
+  } catch {
+    return null;
+  }
+}
 
 const TIMEOUT = 9500;
 
@@ -12,6 +23,7 @@ export interface GetOptions {
   signal?: AbortSignal;
   timeout?: number;
   onMeta?: (m: { age: number; at: number }) => void;
+  onMessage?: (m: string) => void;
 }
 
 function either(a: AbortSignal, b: AbortSignal): AbortSignal {
@@ -41,9 +53,11 @@ export class ApiClient {
     const res = await this.fetcher((route.base ?? this.base) + '/' + route.path, {
       signal,
       ...(post ? { method: 'POST', body: JSON.stringify(route.body) } : {}),
-      headers: post
-        ? { Accept: 'application/json', 'Content-Type': 'application/json' }
-        : { Accept: 'application/json' },
+      headers: {
+        Accept: 'application/json',
+        ...(post ? { 'Content-Type': 'application/json' } : {}),
+        ...route.headers,
+      },
       ...(route.fresh ? { cache: 'no-store' as const } : {}),
     });
     if (opts.onMeta) {
@@ -51,12 +65,17 @@ export class ApiClient {
       opts.onMeta({ age: age > 0 ? age : 0, at: performance.now() });
     }
     if (!res.ok)
-      throw new Error(
-        (route.bare ? route.path.split('/')[0] : route.path) + ': HTTP ' + res.status,
+      throw new HttpError(
+        route.bare ? (route.path.split('/')[0] ?? '') : route.path,
+        res.status,
+        await errorMessage(res),
+        res.headers?.get('X-Trace-Id') ?? null,
       );
     const body: unknown = await res.json();
-    return route.bare
-      ? (body as T)
-      : unwrap(route.path, body as Envelope<T>, route.list ? 'l' : 'i');
+    if (route.bare) return body as T;
+    const env = body as Envelope<T>,
+      value = unwrap(route.path, env, route.list ? 'l' : 'i');
+    opts.onMessage?.(env.resp?.m ?? '');
+    return value;
   }
 }

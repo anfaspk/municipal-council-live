@@ -21,6 +21,7 @@ export interface Endpoint<T> {
   readonly body?: unknown;
   readonly bare?: boolean;
   readonly list?: boolean;
+  readonly headers?: Readonly<Record<string, string>>;
   readonly payload?: T;
 }
 

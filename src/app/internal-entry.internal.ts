@@ -1,5 +1,7 @@
 import type { Type } from '@angular/core';
 import type { InternalPart } from './domain/hosting.model';
+import internalAr from '../assets/i18n/internal-ar.json';
+import internalEn from '../assets/i18n/internal-en.json';
 
 /**
  * Internal build (Angular configuration "internal"): the root component of an internal route, or null for a
@@ -12,3 +14,13 @@ export const loadInternal: ((route: string) => Promise<Type<unknown> | null>) | 
 
 export const loadInternalPart: ((part: InternalPart) => Promise<Type<unknown>>) | null = (part) =>
   import('./features/internal/internal.parts').then((m) => m.internalPart(part));
+
+export interface InternalLink {
+  readonly path: string;
+  readonly label: { readonly ar: string; readonly en: string };
+}
+
+export const REVIEW_LINK: InternalLink | null = {
+  path: '/internal/review',
+  label: { ar: internalAr['intReviewLink'], en: internalEn['intReviewLink'] },
+};

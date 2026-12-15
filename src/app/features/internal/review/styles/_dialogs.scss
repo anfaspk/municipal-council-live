@@ -1,0 +1,131 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.rv-dlg {
+  box-sizing: border-box;
+  max-width: min(960px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: $sp-20;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--canvas-1);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+.rv-dlg::backdrop {
+  background: var(--scrim);
+}
+.rv-detail {
+  width: 960px;
+}
+.rv-confirm {
+  width: 440px;
+}
+.rv-dlg-head,
+.rv-dlg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-8;
+}
+.rv-dlg-head {
+  margin-block-end: $sp-12;
+}
+.rv-dlg-foot {
+  justify-content: flex-end;
+  margin-block-start: $sp-16;
+}
+.rv-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-16;
+  margin-block-end: $sp-16;
+}
+.rv-fig {
+  display: grid;
+  justify-items: center;
+  gap: $sp-6;
+  margin: 0;
+  font-size: $fs-12;
+  color: var(--ink-muted);
+}
+.rv-fig .rv-img {
+  width: 120px;
+  height: 144px;
+  object-fit: contain;
+  border-radius: $r-8;
+  background: var(--glass-fill);
+}
+.rv-fig .rv-photo {
+  min-width: 120px;
+  min-height: 144px;
+}
+.rv-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $sp-8 $sp-16;
+  margin: 0;
+}
+.rv-field {
+  display: grid;
+  gap: $sp-2;
+  padding: $sp-6 $sp-8;
+  border-radius: $r-8;
+  background: var(--glass-fill);
+}
+.rv-field.flag {
+  box-shadow: inset 0 0 0 1px var(--tie);
+}
+.rv-field dt {
+  color: var(--ink-muted);
+  font-size: $fs-12;
+}
+.rv-field dd {
+  margin: 0;
+  font-size: $fs-14;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.rv-field dd.rv-raw {
+  white-space: normal;
+}
+.rv-key-name {
+  margin-inline-start: $sp-6;
+  font-size: $fs-11;
+  opacity: 0.75;
+}
+
+.rv-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-6 $sp-16;
+  padding: $sp-10 $sp-16;
+  border-radius: var(--radius-tile);
+  box-shadow: inset 0 0 0 1px var(--stat-voted);
+}
+.rv-outcome.bad {
+  box-shadow: inset 0 0 0 1px var(--tie);
+}
+.rv-outcome p,
+.rv-fail p {
+  margin: 0;
+}
+.rv-fail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-6 $sp-16;
+}
+.rv-fail-l {
+  font-weight: 700;
+}
+.rv-fail-m,
+.rv-fail-t {
+  font-family: var(--font-sans);
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}
+.rv-dismiss {
+  margin-inline-start: auto;
+}

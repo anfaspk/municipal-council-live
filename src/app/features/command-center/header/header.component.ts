@@ -15,6 +15,7 @@ import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../command-center.state';
 import { DetailState } from '../detail/detail.state';
 import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
+import { reviewLink } from '../review-link';
 
 @Component({
   selector: 'header.cc-bar',
@@ -28,6 +29,7 @@ export class HeaderComponent {
   protected readonly screen = inject(ScreenState);
   protected readonly full = inject(Fullscreen);
   protected readonly liveCount = t('cLiveCount');
+  protected readonly review = reviewLink();
   private readonly viewport = inject(ViewportState);
   private readonly detail = inject(DetailState);
   protected readonly covered = computed(() => this.state.drilled() && !this.detail.at());

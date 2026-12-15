@@ -18,6 +18,19 @@
   [attr.aria-label]="'theme' | t" (click)="state.toggleTheme()">
   <svg [mjIcon]="state.theme() === 'night' ? 'sun' : 'moon'"></svg>
 </button>
+@if (review; as r) {
+  <a
+    class="mj-btn icon cc-review"
+    [href]="r.href"
+    target="_blank"
+    rel="noopener"
+    [inert]="covered()"
+    [title]="r.label"
+    [attr.aria-label]="r.label"
+  >
+    <svg mjIcon="badge"></svg>
+  </a>
+}
 @if (full.offered()) {
 <button class="mj-btn icon full" type="button" [inert]="covered()" [title]="(full.on() ? 'fullOff' : 'full') | t"
   [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">

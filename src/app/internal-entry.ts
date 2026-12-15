@@ -10,3 +10,10 @@ import type { InternalPart } from './domain/hosting.model';
 export const loadInternal: ((route: string) => Promise<Type<unknown> | null>) | null = null;
 
 export const loadInternalPart: ((part: InternalPart) => Promise<Type<unknown>>) | null = null;
+
+export const REVIEW_LINK: InternalLink | null = null;
+
+export interface InternalLink {
+  readonly path: string;
+  readonly label: { readonly ar: string; readonly en: string };
+}

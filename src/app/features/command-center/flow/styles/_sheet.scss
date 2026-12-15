@@ -252,6 +252,9 @@
 
   @include mixins.touch-control;
 }
+a.fl-menu-row {
+  text-decoration: none;
+}
 .fl-menu-l {
   display: flex;
   flex: 1;

@@ -4,14 +4,36 @@ export interface Envelope<T> {
   resp?: { s?: number; m?: string };
 }
 
-class ApiError extends Error {
+export class ApiError extends Error {
+  readonly status = 200;
+  readonly traceId = null;
   constructor(
     readonly path: string,
     reason: string,
+    readonly serverMessage: string | null = null,
   ) {
     super(path + ': ' + reason);
     this.name = 'ApiError';
   }
+}
+
+export class HttpError extends Error {
+  constructor(
+    label: string,
+    readonly status: number,
+    readonly serverMessage: string | null,
+    readonly traceId: string | null,
+  ) {
+    super(label + ': HTTP ' + status);
+    this.name = 'HttpError';
+  }
+}
+
+export function messageOf(body: unknown): string | null {
+  if (!body || typeof body !== 'object') return null;
+  const b = body as { resp?: { m?: unknown }; m?: unknown; title?: unknown };
+  for (const v of [b.resp?.m, b.m, b.title]) if (typeof v === 'string' && v !== '') return v;
+  return null;
 }
 
 export function unwrap<T>(
@@ -26,6 +48,6 @@ export function unwrap<T>(
     typeof v !== 'object' ||
     (key === 'l' && !Array.isArray(v))
   )
-    throw new ApiError(path, body?.resp?.m || 'failure answer');
+    throw new ApiError(path, body?.resp?.m || 'failure answer', body?.resp?.m || null);
   return v;
 }

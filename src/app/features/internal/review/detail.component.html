@@ -1,0 +1,63 @@
+@if (cand() || vill()) {
+  <div class="rv-dlg-head">
+    <h2 class="rv-h" id="rv-detail-h" lang="ar">
+      {{ cand()?.fullNameAr ?? vill()?.nameAr }}
+    </h2>
+    <span class="rv-gap"></span>
+    <button class="mj-btn rv-close" type="button" (click)="view.open.set(null)">
+      {{ 'rvClose' | rvT }}
+    </button>
+  </div>
+  @if (cand(); as c) {
+    <div class="rv-photos">
+      @for (
+        p of [
+          { key: 'rvSmall', src: c.photo?.small ?? null },
+          { key: 'rvMedium', src: c.photo?.medium ?? null },
+          { key: 'rvLarge', src: c.photo?.large ?? null },
+        ];
+        track p.key
+      ) {
+        <figure class="rv-fig" [attr.data-size]="p.key">
+          <span
+            [rvPhoto]="p.src"
+            [alt]="c.fullNameAr"
+            [none]="photoState(c) === 'noguid' ? 'noguid' : 'nourl'"
+          ></span>
+          <figcaption>{{ p.key | rvT }}</figcaption>
+        </figure>
+      }
+    </div>
+  }
+  <dl class="rv-fields">
+    @for (f of fields(); track f.key) {
+      @let s = shown(f);
+      <div class="rv-field" [class.flag]="f.flag" [attr.data-key]="f.key">
+        <dt>
+          {{ 'rvF.' + f.key | rvT }}
+          <code class="rv-key-name" lang="en" dir="ltr">{{ f.key }}</code>
+        </dt>
+        <dd [class]="s.cls" [attr.dir]="s.dir">{{ s.text }}</dd>
+        @if (f.flag) {
+          <dd class="rv-flag">{{ flagText(f) }}</dd>
+        }
+      </div>
+    }
+  </dl>
+  <div class="rv-dlg-foot">
+    @if (store.busy()) {
+      <span class="rv-note" role="status">{{ 'rvBusy' | rvT }}</span>
+    }
+    <button class="mj-btn rv-approve" type="button" [disabled]="store.busy()" (click)="ask(true)">
+      {{ 'rvApprove' | rvT }}
+    </button>
+    <button
+      class="mj-btn rv-disapprove"
+      type="button"
+      [disabled]="store.busy()"
+      (click)="ask(false)"
+    >
+      {{ 'rvDisapprove' | rvT }}
+    </button>
+  </div>
+}

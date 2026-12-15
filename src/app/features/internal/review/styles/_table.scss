@@ -1,0 +1,137 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.rv-scroll {
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: var(--radius-tile);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.rv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $fs-13;
+}
+.rv-table th,
+.rv-table td {
+  padding: $sp-6 $sp-10;
+  border-block-end: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: middle;
+}
+.rv-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: $z-1;
+  background: var(--canvas-1);
+  color: var(--ink-muted);
+  font-size: $fs-12;
+  white-space: nowrap;
+}
+.rv-table tbody tr.on {
+  background: var(--row-lit);
+}
+@include mixins.hover {
+  .rv-table tbody tr:hover {
+    background: var(--glass-fill);
+  }
+}
+.rv-sort {
+  @include mixins.hit;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-4;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rv-sort-i {
+  min-width: 1em;
+  font-size: $fs-10;
+}
+.rv-open {
+  @include mixins.hit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rv-check {
+  @include mixins.hit-min;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.rv-c-sel {
+  width: 1%;
+}
+.rv-n {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rv-raw {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+.rv-unset {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.rv-empty {
+  padding: $sp-24;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.rv-st {
+  font-weight: 700;
+  color: var(--stat-pending);
+  white-space: nowrap;
+}
+.rv-st.yes {
+  color: var(--stat-voted);
+}
+.rv-flag {
+  color: var(--tie);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rv-photo {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+.rv-c-ph .rv-img {
+  width: 40px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: $r-6;
+  background: var(--glass-fill);
+}
+.rv-miss {
+  max-width: 110px;
+  padding: $sp-2 $sp-6;
+  border-radius: $r-6;
+  color: var(--tie);
+  font-size: $fs-11;
+  font-weight: 700;
+  line-height: $lh-label;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--tie);
+}

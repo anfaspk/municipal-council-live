@@ -36,6 +36,18 @@ const votesAt = (e: CmpElection, h: number): number =>
 export const byYear = (els: readonly CmpElection[]): CmpElection[] =>
   [...els].sort((a, b) => a.year - b.year);
 
+export const HV_RECENT: readonly number[] = [2022, 2026];
+const isRecent = (e: CmpElection) => HV_RECENT.includes(e.year);
+
+export function recentOf(els: readonly CmpElection[]): readonly CmpElection[] {
+  const r = els.filter(isRecent);
+  return r.length ? r : els;
+}
+
+export function olderOf(els: readonly CmpElection[]): ReadonlySet<CmpCode> {
+  return new Set(els.some(isRecent) ? els.filter((e) => !isRecent(e)).map((e) => e.code) : []);
+}
+
 export function liveIndex(els: readonly CmpElection[], year: number): number {
   const i = els.findIndex((e) => e.year === year);
   return i >= 0 || year > 0 ? i : els.findIndex((e) => e.code === 'MC4');

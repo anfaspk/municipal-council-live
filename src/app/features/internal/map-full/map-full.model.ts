@@ -19,6 +19,16 @@ export interface NavRow {
   rank: number;
   voted: number;
   reg: number;
+  m: number | null;
+  f: number | null;
+  pm: number | null;
+  pf: number | null;
+}
+
+function shares(m: number | null, f: number | null): { pm: number | null; pf: number | null } {
+  const both = (m ?? 0) + (f ?? 0),
+    part = (n: number | null) => (n === null || !both ? null : (n / both) * 100);
+  return { pm: part(m), pf: part(f) };
 }
 
 export function navRows(
@@ -32,15 +42,22 @@ export function navRows(
       (a, b) =>
         (sort === 'name' ? a.name.localeCompare(b.name, lang()) : b.p - a.p) || a.order - b.order,
     )
-    .map(({ g, name, p }) => ({
-      id: g.id,
-      name,
-      p,
-      band: band(p),
-      rank: rankOf(g.id),
-      voted: g.voted,
-      reg: g.reg,
-    }));
+    .map(({ g, name, p }) => {
+      const m = g.sexUnread ? null : g.votedM,
+        f = g.sexUnread ? null : g.votedF;
+      return {
+        id: g.id,
+        name,
+        p,
+        band: band(p),
+        rank: rankOf(g.id),
+        voted: g.voted,
+        reg: g.reg,
+        m,
+        f,
+        ...shares(m, f),
+      };
+    });
 }
 
 export interface DeepWil {
@@ -57,7 +74,6 @@ export interface DeepWil {
 }
 export interface DeepView {
   key: string;
-  kicker: string;
   name: string;
   t: number;
   band: Band;
@@ -111,7 +127,6 @@ export function deepView(
     wils = wilsOf(g ? [g] : govs, !g);
   return {
     key: f.key,
-    kicker: f.micro,
     name: f.name,
     t: f.t,
     band: f.band,

@@ -18,7 +18,7 @@ import { IconComponent } from '../../../../shared/ui/icon.component';
 import { mfT } from '../map-full-strings';
 import { HourlyChartComponent } from './hourly-chart.component';
 import { HourlyDialogComponent } from './hourly-dialog.component';
-import { byYear, hourlyOf, liveIndex } from './hourly.model';
+import { byYear, hourlyOf, liveIndex, recentOf } from './hourly.model';
 import { colsOf, legendOf, miniOf } from './hourly.view';
 import { LiveCompareStore } from './live-compare.store';
 
@@ -59,8 +59,9 @@ export class HourlyCardComponent {
     return this.clock.closed() ? 24 : omanHours(this.clock.now());
   });
   protected readonly els = computed(() => byYear(this.store.data()?.elections ?? []));
+  private readonly recent = computed(() => recentOf(this.els()));
   protected readonly x = computed(() => {
-    const els = this.els();
+    const els = this.recent();
     return els.length ? hourlyOf(els, liveIndex(els, this.year()), this.dayClock()) : null;
   });
   protected readonly cols = computed(() => {

@@ -12,14 +12,16 @@ import { t } from '../../../core/i18n/i18n';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
+import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../../command-center/command-center.state';
+import { MapClockComponent } from './map-clock.component';
 import { navRows } from './map-full.model';
 
 /** The full-screen map's navigator: every governorate, ranked; a row drives the map's choice. */
 @Component({
   selector: 'aside[mfNav]',
-  imports: [DigitsPipe, FmtPipe, PctPipe, TPipe],
+  imports: [DigitsPipe, FmtPipe, GlyphComponent, MapClockComponent, PctPipe, TPipe],
   host: { class: 'mf-nav mj-glass', '[attr.aria-label]': 'label' },
   templateUrl: './map-nav.component.html',
   encapsulation: ViewEncapsulation.None,

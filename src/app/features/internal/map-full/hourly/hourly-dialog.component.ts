@@ -20,7 +20,7 @@ import { keyOf } from '../../../../shared/motion/screen-keys';
 import { IconComponent } from '../../../../shared/ui/icon.component';
 import { mfT } from '../map-full-strings';
 import { HourlyChartComponent } from './hourly-chart.component';
-import { axisOf, hourlyOf, liveIndex } from './hourly.model';
+import { axisOf, hourlyOf, liveIndex, olderOf } from './hourly.model';
 import { colsOf, kpisOf, legendOf, linesOf, logOf, termOf, tipOf } from './hourly.view';
 import { LiveLoad } from './live-compare.store';
 
@@ -61,7 +61,8 @@ export class HourlyDialogComponent {
   private readonly el: HTMLDialogElement = inject(ElementRef).nativeElement;
 
   protected readonly cum = signal(false);
-  private readonly off = signal<ReadonlySet<CmpCode>>(new Set());
+  private readonly picked = signal<ReadonlySet<CmpCode> | null>(null);
+  private readonly off = computed(() => this.picked() ?? olderOf(this.els()));
   private readonly focus = signal(-1);
   private readonly reading = signal(false);
   protected readonly sr = signal('');
@@ -123,6 +124,7 @@ export class HourlyDialogComponent {
 
   private show(): void {
     if (this.el.open) return;
+    this.picked.set(null);
     this.focus.set(-1);
     this.reading.set(false);
     this.el.showModal();
@@ -160,11 +162,11 @@ export class HourlyDialogComponent {
     const off = new Set(this.off());
     if (off.has(code)) off.delete(code);
     else if (this.els().length - off.size > 1) off.add(code);
-    this.off.set(off);
+    this.picked.set(off);
   }
 
   protected showAll(): void {
-    this.off.set(new Set());
+    this.picked.set(new Set());
   }
 
   protected point(e: PointerEvent | MouseEvent): void {

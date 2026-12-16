@@ -10,15 +10,21 @@
   .mf-hv::backdrop,
   .mf-live .hs-live::after,
   .mf-pods :is(.blk, .who),
-  .mf-map .mj-omap .rg .edge {
+  .mf-map .mj-omap .rg .edge,
+  .mf-clk-fill,
+  .mf-clk-fill::before,
+  .mf-clk-fill::after {
     animation: none;
   }
 }
-:where([data-fx='lite']) .mf-map .mj-omap .rg .edge {
+:where([data-fx='lite']) .mf-map .mj-omap .rg .edge,
+:where([data-fx='lite']) .mf-clk-fill::before,
+:where([data-fx='lite']) .mf-clk-fill::after {
   animation-play-state: paused;
 }
 @media (forced-colors: active) {
   .mf-ring .v,
+  .mf-clk-fill,
   .mf-kpi::before,
   .mf-sbar i,
   .mf-acol .t i,

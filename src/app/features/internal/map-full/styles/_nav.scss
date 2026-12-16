@@ -27,7 +27,7 @@
 }
 .mf-list {
   --gap: #{$sp-6};
-  --row: max(40px, var(--hit));
+  --row: max(76px, var(--hit));
   flex: 1;
   min-height: 0;
   overflow: hidden auto;
@@ -45,7 +45,9 @@
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr) auto;
   align-items: center;
-  gap: $sp-12;
+  align-content: center;
+  gap: $sp-3 $sp-12;
+  padding-block: $sp-5;
   padding-inline: $sp-10 $sp-14;
   border-radius: $r-16;
   cursor: pointer;
@@ -123,6 +125,32 @@
   font: 500 #{$fs-12}/ 1.4 var(--font-display);
   color: var(--ink-muted);
   white-space: nowrap;
+}
+.mf-row .mf-ring {
+  grid-row: 1 / span 3;
+}
+.mf-row .mf-split {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  gap: $sp-8;
+}
+.mf-row .mf-s {
+  gap: $sp-4;
+  font-size: $fs-11;
+  line-height: 1.3;
+}
+.mf-row .mf-s b {
+  font-size: $fs-12;
+}
+.mf-row .mf-s .mj-sex {
+  width: 14px;
+  height: 14px;
+}
+.mf-row .mf-sbar {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  height: 5px;
+  margin-top: 0;
 }
 .mf-pct {
   font: 700 #{$fs-19}/ 1 var(--font-display);

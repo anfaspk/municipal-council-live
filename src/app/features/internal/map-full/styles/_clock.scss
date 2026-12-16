@@ -1,0 +1,144 @@
+@use '../../../../../styles/scales' as *;
+
+.mf-clk {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: $sp-8;
+  padding: $sp-12 $sp-14;
+  border-radius: $r-16;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--gold) 16%, transparent),
+    color-mix(in srgb, var(--gold) 4%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.mf-clk-l {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  font: 600 #{$fs-14}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-clk.is-open .mf-clk-l {
+  color: var(--ink);
+}
+.mf-clk-units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-8;
+}
+.mf-clk-u {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-4;
+  padding: $sp-10 $sp-6 $sp-8;
+  border-radius: $r-12;
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline),
+    inset 0 1px 0 var(--glass-stroke);
+}
+.mf-clk-u b {
+  font-size: $fs-34;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+.mf-clk-u span {
+  font: 600 #{$fs-12}/ 1.3 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-clk.is-closed .mf-clk-u b {
+  color: var(--ink-muted);
+}
+.mf-clk > :not(.mf-clk-fill) {
+  position: relative;
+}
+.mf-clk-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--gold) 6%, transparent),
+    color-mix(in srgb, var(--gold) 26%, transparent)
+  );
+  transform: translateX(calc(var(--flip) * (var(--p, 0) - 1) * 100%));
+  transition: transform $t-1000 linear;
+  animation: mf-clk-grow $t-1600 var(--ease-expo) $t-300 backwards;
+}
+.mf-clk-fill::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 40%;
+  background: linear-gradient(var(--to-end), transparent, var(--sheen), transparent);
+  transform: translateX(calc(var(--flip) * -100%));
+}
+.mf-clk.is-open .mf-clk-fill::before {
+  animation: mf-clk-sheen $t-3000 ease-in-out infinite;
+}
+.mf-clk-fill::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 2px;
+  background: var(--gold-glow);
+  box-shadow: 0 0 12px var(--gold-glow);
+  opacity: 0;
+  transition: opacity $t-600 var(--ease-std);
+}
+.mf-clk.is-open .mf-clk-fill::after {
+  opacity: 1;
+  animation: mf-clk-edge $t-2400 ease-in-out infinite;
+}
+.mf-clk.is-closed .mf-clk-fill {
+  transition: transform $t-1200 var(--ease-expo);
+}
+.mf-clk.is-closed .mf-clk-fill::before {
+  width: 60%;
+  animation: mf-clk-sheen $t-1600 var(--ease-std) $t-1200 both;
+}
+@keyframes mf-clk-grow {
+  from {
+    transform: translateX(calc(var(--flip) * -100%));
+  }
+}
+@keyframes mf-clk-sheen {
+  to {
+    transform: translateX(calc(var(--flip) * 260%));
+  }
+}
+@keyframes mf-clk-edge {
+  50% {
+    opacity: 0.45;
+  }
+}
+.mf-clk-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: $sp-12;
+  margin: 0;
+}
+.mf-clk-at {
+  display: flex;
+  align-items: baseline;
+  gap: $sp-6;
+}
+.mf-clk-at dt {
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-clk-at dd {
+  margin: 0;
+  font: 700 #{$fs-15}/ 1 var(--font-display);
+  color: var(--ink);
+}

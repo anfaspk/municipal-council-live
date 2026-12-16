@@ -40,7 +40,7 @@ import { listSep } from '../../../domain/locale';
   selector: '.map-stage',
   host: { class: 'mj-map mj-omap' },
   template:
-    '<div class="om-hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="om-tilt"></div><div class="om-labels" aria-hidden="true"></div><div class="om-wlabels" aria-hidden="true"></div>',
+    '<div class="om-tilt"></div><div class="om-labels" aria-hidden="true"></div><div class="om-wlabels" aria-hidden="true"></div>',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

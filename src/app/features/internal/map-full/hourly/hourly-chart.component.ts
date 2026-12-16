@@ -38,9 +38,6 @@ import { HvCol, HvLine } from './hourly.view';
                 [style.--k]="b.k ?? 0"
               ></span>
             }
-            @if (c.lead) {
-              <i class="mf-hvw" [class]="c.lead" aria-hidden="true"></i>
-            }
           </li>
         }
       </ol>

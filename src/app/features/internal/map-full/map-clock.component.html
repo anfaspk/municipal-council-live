@@ -1,0 +1,27 @@
+<span class="mf-clk-fill" aria-hidden="true" [style.--p]="clock().done"></span>
+<span class="mf-clk-l">
+  @if (clock().phase === 'open') {
+    <i class="hs-live"></i>
+  }
+  {{ label() }}
+</span>
+@if (units(); as us) {
+  <div class="mf-clk-units" role="timer" [attr.aria-label]="label() + ' ' + (time() ?? '')">
+    @for (u of us; track u.k) {
+      <div class="mf-clk-u" aria-hidden="true">
+        <b class="mj-num">{{ u.v }}</b
+        ><span>{{ u.l }}</span>
+      </div>
+    }
+  </div>
+}
+<dl class="mf-clk-ends">
+  <div class="mf-clk-at">
+    <dt>{{ s.from }}</dt>
+    <dd class="mj-num">{{ from() }}</dd>
+  </div>
+  <div class="mf-clk-at">
+    <dt>{{ s.to }}</dt>
+    <dd class="mj-num">{{ to() }}</dd>
+  </div>
+</dl>

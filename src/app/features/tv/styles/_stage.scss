@@ -85,6 +85,11 @@
   width: 88%;
   height: 93%;
 }
+.tv-shape:not(.tv-oman) {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .tv-sh-halo {
   fill: var(--rg);
   opacity: 0;
@@ -299,12 +304,9 @@
   border-radius: $r-18;
   background: color-mix(in srgb, var(--canvas-1) 55%, transparent);
   box-shadow: inset 0 0 0 1px var(--hairline);
-  backdrop-filter: blur(10px);
   opacity: 0;
 
-  @include mixins.lite {
-    backdrop-filter: none;
-  }
+  @include mixins.frost(10px);
 }
 .tv-face.on .tv-locw {
   animation: tv-fade $t-800 var(--ease-std) $t-1400 forwards;

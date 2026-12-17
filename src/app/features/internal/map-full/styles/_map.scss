@@ -129,8 +129,10 @@
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
-/* the map: placed and sized to the stage it has (centring in map-full.component.ts);
-   inside a governorate the drill frames itself */
+.mf-map .om-scan {
+  display: none;
+}
+
 .mf-map .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
   translate: var(--mf-dx, 0) var(--mf-dy, 0);
   scale: var(--mf-k, 1);

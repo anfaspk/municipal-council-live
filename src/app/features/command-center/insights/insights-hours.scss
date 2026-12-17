@@ -136,7 +136,7 @@
   .ix-hg.soon .ix-hb.a {
     opacity: 0.4;
   }
-  .ix-hcols:has(.on) .ix-hg:not(.on, .soon) .ix-hb {
+  .ix-hcols:has(.on) .ix-hg:where(:not(.on, .soon)) .ix-hb {
     opacity: 0.55;
   }
   .ix-hrs:not(.ix-hin) .ix-hb {
@@ -153,7 +153,7 @@
     inset-inline-start: 50%;
     width: 8px;
     height: 8px;
-    margin-inline-start: -4px;
+    margin-inline-start: -$sp-4;
     border-radius: $radius-round;
     background: var(--ink-muted);
     box-shadow: 0 0 0 2px var(--canvas-1);

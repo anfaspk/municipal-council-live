@@ -54,10 +54,6 @@
       </div>
     </dl>
     <div class="mf-tools">
-      <button class="mj-btn icon mf-layers" type="button" [title]="mf(bands() ? 'mfByGov' : 'mfByBand')"
-        [attr.aria-label]="mf(bands() ? 'mfByGov' : 'mfByBand')" (click)="bands.set(!bands())">
-        <svg [mjIcon]="'layers'"></svg>
-      </button>
       <button class="mj-btn icon mf-play" type="button" [class.gold]="playing()"
         [title]="mf(playing() ? 'mfPause' : 'mfPlay')" [attr.aria-label]="mf(playing() ? 'mfPause' : 'mfPlay')"
         [attr.aria-pressed]="playing()" (click)="toggle()">
@@ -83,11 +79,6 @@
       <b aria-current="true">{{ 'tvOman' | t }}</b>
       }
     </nav>
-    @if (stats.staleAt(); as at) {
-    <span class="mf-live stale">{{ 'figuresAt' | t: { t: at } }}</span>
-    } @else if (!stats.done()) {
-    <span class="mf-live"><i class="hs-live"></i>{{ 'live' | t }}</span>
-    }
   </div>
   <div class="map-wrap">
     <div class="map-stage" dir="ltr"></div>

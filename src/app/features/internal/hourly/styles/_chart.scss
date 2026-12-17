@@ -1,0 +1,181 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+:is(.mf-hv, .mf-hvm) {
+  --hv-e1: var(--c-violet-300);
+  --hv-e2: var(--c-teal-400);
+  --hv-e3: var(--c-sky-300);
+  --hv-e4: var(--c-gold-300);
+}
+:where([data-theme='daylight']) :is(.mf-hv, .mf-hvm) {
+  --hv-e1: var(--c-violet-600);
+  --hv-e2: var(--c-teal-700);
+  --hv-e3: var(--c-sky-600);
+  --hv-e4: var(--c-gold-700);
+}
+:is(.mf-hv, .mf-hvm) :is(.e1, .e2, .e3, .e4, .lv, .run) {
+  --hv-c: var(--hv-e1);
+}
+:is(.mf-hv, .mf-hvm) .e2 {
+  --hv-c: var(--hv-e2);
+}
+:is(.mf-hv, .mf-hvm) .e3 {
+  --hv-c: var(--hv-e3);
+}
+:is(.mf-hv, .mf-hvm) .e4 {
+  --hv-c: var(--hv-e4);
+}
+:is(.mf-hv, .mf-hvm) .lv {
+  --hv-c: var(--ink-muted);
+}
+:is(.mf-hv, .mf-hvm) .run {
+  --hv-c: var(--live);
+}
+
+.mf-hvnote {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+  text-align: center;
+}
+.mf-hvc {
+  --hv-y: 0px;
+  --hv-top: #{$sp-12};
+  position: relative;
+  flex: 1;
+  min-height: 64px;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / var(--hv-y) minmax(0, 1fr);
+  gap: $sp-4 0;
+}
+.mf-hvy {
+  grid-area: 1 / 1;
+  position: relative;
+  margin-top: var(--hv-top);
+}
+.mf-hvy span {
+  position: absolute;
+  inset-inline-end: $sp-10;
+  bottom: calc(var(--f) * 100%);
+  transform: translateY(50%);
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1 var(--font-display);
+  white-space: nowrap;
+}
+.mf-hvp {
+  grid-area: 1 / 2;
+  position: relative;
+  min-height: 0;
+}
+.mf-hvgrid {
+  position: absolute;
+  inset: var(--hv-top) 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.mf-hvgrid i {
+  height: 1px;
+  background: var(--hairline);
+}
+.mf-hvgrid i:last-child {
+  background: var(--glass-stroke);
+}
+.mf-hvcols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: $sp-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mf-hvg {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: $sp-1;
+  padding: var(--hv-top) $sp-1 0;
+  border-radius: $r-6 $r-6 0 0;
+  transition: background-color $t-300 var(--ease-std);
+}
+.mf-hvg.on {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.mf-hvb {
+  flex: 1 1 0;
+  max-width: 9px;
+  height: 100%;
+  border-radius: $r-2 $r-2 0 0;
+  background: var(--hv-c);
+  transform: scaleY(var(--k));
+  transform-origin: 50% 100%;
+  transition:
+    transform $t-900 var(--ease-expo),
+    opacity $t-300 var(--ease-std);
+}
+.mf-hvb.nil {
+  visibility: hidden;
+}
+.mf-hvb.run {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--hv-e4) 0 3px,
+    color-mix(in srgb, var(--hv-e4) 35%, transparent) 3px 6px
+  );
+}
+.mf-hvg.soon .mf-hvb {
+  opacity: 0.4;
+}
+.mf-hvw {
+  position: absolute;
+  top: $sp-2;
+  inset-inline: 0;
+  width: 7px;
+  height: 7px;
+  margin-inline: auto;
+  border-radius: $radius-round;
+  background: var(--hv-c);
+  box-shadow: 0 0 0 2px var(--canvas-1);
+}
+.mf-hvc.cum .mf-hvb {
+  opacity: 0.2;
+}
+.mf-hvc.cum .mf-hvw {
+  visibility: hidden;
+}
+.mf-hvl {
+  position: absolute;
+  inset: var(--hv-top) 0 0;
+  width: 100%;
+  height: calc(100% - var(--hv-top));
+  overflow: visible;
+  pointer-events: none;
+}
+.mf-hvl polyline {
+  fill: none;
+  stroke: var(--hv-c);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mf-hvx {
+  grid-area: 2 / 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  color: var(--ink-muted);
+  font: 500 #{$fs-10}/ 1.2 var(--font-display);
+}
+.mf-hvx span {
+  text-align: center;
+}
+.mf-hvx span.on {
+  color: var(--ink);
+  font-weight: 700;
+}

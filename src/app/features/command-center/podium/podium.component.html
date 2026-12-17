@@ -1,10 +1,9 @@
 <span class="mj-crenel"></span>
 <div class="mj-panel-head">
-  <div class="mj-ph-l pd-head" [class.pd-hin]="hin()">
+  <div class="mj-ph-l pd-head">
     @for (v of [view()]; track v.key) {
       @if (v.gov; as g) {
-        <span class="mj-micro gold"
-          ><span class="pd-dot" [class]="g.band"></span>{{ 'turnoutIn' | t: { g: g.name } }}</span
+        <span class="mj-micro gold">{{ 'turnoutIn' | t: { g: g.name } }}</span
         ><span class="mj-panel-title">{{ 'podiumW' | t }}</span>
       } @else {
         <span class="mj-micro gold">{{ 'shareAll' | t }}</span>
@@ -12,7 +11,7 @@
     }
   </div>
 </div>
-<div class="pod mj-z mj-podium" [class.pd-in]="view().animate">
+<div class="pod mj-z mj-podium">
   @for (v of [view()]; track v.key) {
     <div class="mj-pods" dir="ltr">
       @for (it of pods(); track it?.id ?? 'empty-' + $index) {
@@ -29,8 +28,8 @@
               ><span>{{ it.sub }}</span>
             </div>
             <div class="blk" [style.height.px]="heights[i]">
-              <i class="pd-sh"></i><span class="r">{{ i + 1 | digits }}</span
-              ><span class="s mj-num" [attr.data-pv]="it.v">{{ pct(it.v) }}</span>
+              <span class="r">{{ i + 1 | digits }}</span
+              ><span class="s mj-num">{{ pct(it.v) }}</span>
             </div>
           </div>
         } @else {

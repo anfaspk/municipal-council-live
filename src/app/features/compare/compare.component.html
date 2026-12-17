@@ -37,6 +37,7 @@
     <h1>{{ 'cmpTitle' | cmpT }}</h1>
     <span>{{ 'cmpSub' | cmpT }}</span>
   </div>
+  <div class="mj-stabs mj-stabs-top" on="compare" (pick)="tab($event)"></div>
   <span class="cmp-gap"></span>
   @if (store.stale() && store.updatedAt(); as at) {
     <span class="cmp-chip stale" role="status"><i></i>{{ 'cmpStale' | cmpT: { t: at } }}</span>
@@ -64,6 +65,7 @@
   </button>
 </header>
 <div class="cmp-page">
+  <div class="mj-stabs mj-stabs-page" on="compare" (pick)="tab($event)"></div>
   <div class="cmp-bar">
     <nav class="cmp-crumbs" [attr.aria-label]="'cmpPlace' | cmpT">
       @if (gov() !== null) {

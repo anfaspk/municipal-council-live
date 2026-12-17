@@ -1,0 +1,127 @@
+<div class="mj-icons"></div>
+@for (k of langKey(); track k.l) {
+  @let d = state.data();
+  @let store = state.store;
+  <div class="st">
+    <header class="st-bar">
+      <a class="mj-btn st-back" [href]="backHref()" (click)="back($event)">
+        <svg class="mj-turn" [mjIcon]="'next'"></svg><span>{{ 'stBack' | stT }}</span>
+      </a>
+      <img class="st-logo" [src]="logo()" alt="" />
+      <div class="st-brand">
+        <p class="st-kick">{{ 'stBrand' | stT }}</p>
+        <h1 class="st-h1">{{ 'stPage' | stT }}</h1>
+      </div>
+      <span class="st-gap"></span>
+      @if (state.voting()) {
+        <span class="st-live"><i aria-hidden="true"></i>{{ 'stLive' | stT }}</span>
+      }
+      @if (updatedAt(); as u) {
+        <span class="st-at mj-num" [class.stale]="stale()">{{
+          (stale() ? 'stStale' : 'stAt') | stT: { t: u }
+        }}</span>
+      }
+      <button mjLang class="mj-btn st-lang"></button>
+      <button
+        class="mj-btn icon st-theme"
+        type="button"
+        [title]="'stTheme' | stT"
+        [attr.aria-label]="'stTheme' | stT"
+        (click)="toggleTheme()"
+      >
+        <svg [mjIcon]="theme() === 'night' ? 'sun' : 'moon'"></svg>
+      </button>
+      <img class="st-moi" [src]="moi()" alt="" />
+    </header>
+
+    <section class="st-hero">
+      <nav class="st-crumbs" [attr.aria-label]="'stWhere' | stT">
+        <ol>
+          @for (c of crumbs(); track c.level; let last = $last) {
+            <li>
+              @if (last) {
+                <span aria-current="page">{{ c.name }}</span>
+              } @else {
+                <button type="button" (click)="crumb(c.level)">{{ c.name }}</button>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+      <div class="st-head">
+        <div class="st-ttl">
+          <h2 class="st-title">{{ title() }}</h2>
+          <p class="st-sub">{{ subs[state.tab()] | stT }}</p>
+        </div>
+        <div class="st-ctl">
+          <div class="st-tabs" role="tablist" [attr.aria-label]="'stTabs' | stT">
+            @for (t of tabs; track t) {
+              <button
+                type="button"
+                role="tab"
+                class="st-tab"
+                [id]="'st-tab-' + t"
+                [attr.aria-selected]="state.tab() === t"
+                aria-controls="st-panel"
+                [attr.tabindex]="state.tab() === t ? 0 : -1"
+                (click)="pickTab(t)"
+                (keydown)="tabKey($event)"
+              >
+                <svg [mjIcon]="tabIcon[t]"></svg>
+                <span>{{ tabName[t] | stT }}</span>
+              </button>
+            }
+          </div>
+          <label class="st-sel">
+            <span>{{ 'stGov' | stT }}</span>
+            <select (change)="pickGov($event)">
+              <option value="" [selected]="govKey() === ''">{{ 'stOman' | stT }}</option>
+              @for (g of govs(); track g.id) {
+                <option [value]="g.id" [selected]="g.id === govKey()">{{ g.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="st-sel">
+            <span>{{ 'stWil' | stT }}</span>
+            <select (change)="pickWil($event)" [disabled]="!wils().length || state.hours()">
+              <option value="" [selected]="wilKey() === ''">{{ 'stAllWils' | stT }}</option>
+              @for (w of wils(); track w.id) {
+                <option [value]="w.id" [selected]="w.id === wilKey()">{{ w.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <main
+      class="st-main"
+      id="st-panel"
+      role="tabpanel"
+      [attr.aria-labelledby]="'st-tab-' + state.tab()"
+    >
+      @if (state.hours()) {
+        <div mfHvPanel [gov]="state.gov()"></div>
+      } @else if (d) {
+        <div stOverview></div>
+        <div class="st-grid">
+          <section stList></section>
+          <section stRank></section>
+          <section stHours></section>
+          <section stSexes></section>
+          <section stPlaces></section>
+        </div>
+        <p class="st-foot">{{ 'stFootNote' | stT }}</p>
+      } @else {
+        <div class="st-wait" aria-live="polite">
+          <p>{{ (store.load() === 'failed' ? 'stFailed' : 'stLoading') | stT }}</p>
+          @if (store.load() === 'failed') {
+            <button type="button" class="mj-btn st-retry" (click)="store.retry()">
+              {{ 'stRetry' | stT }}
+            </button>
+          }
+        </div>
+      }
+    </main>
+  </div>
+}

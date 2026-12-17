@@ -2,42 +2,6 @@
 <div class="ghost"><svg [mjIcon]="kpi().icon"></svg></div>
 <div class="top">
   <div class="mj-kpi-header">{{ kpi().label }}</div>
-  <svg
-    class="mj-ring"
-    role="img"
-    [attr.width]="ring().size"
-    [attr.height]="ring().size"
-    [attr.viewBox]="'0 0 ' + ring().size + ' ' + ring().size"
-    [attr.aria-label]="pct(kpi().ring)"
-  >
-    <circle
-      [attr.cx]="ring().half"
-      [attr.cy]="ring().half"
-      [attr.r]="ring().r"
-      fill="none"
-      class="mj-track"
-      stroke-width="3.5"
-    />
-    <circle
-      [attr.cx]="ring().half"
-      [attr.cy]="ring().half"
-      [attr.r]="ring().r"
-      fill="none"
-      [style.stroke]="kpi().ringColor || 'var(--gold)'"
-      stroke-width="3.5"
-      stroke-linecap="round"
-      [attr.stroke-dasharray]="ring().dash"
-      [attr.transform]="ring().rot"
-    />
-    <text
-      text-anchor="middle"
-      dominant-baseline="central"
-      [attr.x]="ring().half"
-      [attr.y]="ring().half"
-    >
-      {{ ring().text }}
-    </text>
-  </svg>
 </div>
 <div class="val mj-num" [attr.data-fig]="fig()">
   @if (value() === null) {

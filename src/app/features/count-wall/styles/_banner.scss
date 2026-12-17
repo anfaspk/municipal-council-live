@@ -17,16 +17,13 @@
     inset 0 0 0 1.5px var(--gold),
     0 0 60px -10px color-mix(in srgb, var(--gold-glow) 50%, transparent),
     var(--shadow-raised);
-  backdrop-filter: blur(14px);
   animation: ctv-ban-in $t-900 var(--ease-spring) backwards;
   white-space: nowrap;
   overflow: hidden;
   padding-block: $sp-14;
   padding-inline: $sp-14 $sp-26;
 
-  @include mixins.lite {
-    backdrop-filter: none;
-  }
+  @include mixins.frost(14px);
 }
 .ctv-banner.out {
   animation: ctv-ban-out $t-800 var(--ease-std) forwards;

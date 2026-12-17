@@ -27,7 +27,6 @@ import { colorOf, columnsOf, hoursOf, shareOf, VcCategory, VcGroup } from './vot
     <header class="vc-fo-h">
       <span class="vc-fo-sw" aria-hidden="true"></span>
       <div>
-        <span class="vc-kick">{{ 'vcFocK' | vcT }}</span>
         <h3 class="vc-fo-n" data-fig="vc.focus">{{ label() }}</h3>
       </div>
       <span class="vc-fo-rk">{{ 'vcFocRank' | vcT: { r: rank(), n: count() } }}</span>

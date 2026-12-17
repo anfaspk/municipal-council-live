@@ -38,6 +38,7 @@
     <h1>{{ 'vcTitle' | vcT }}</h1>
     <span>{{ 'vcSub' | vcT }}</span>
   </div>
+  <div class="mj-stabs mj-stabs-top" on="voters" (pick)="tab($event)"></div>
   <span class="vc-gap"></span>
   @if (store.updatedAt(); as at) {
     @if (store.stale()) {
@@ -69,6 +70,7 @@
   </button>
 </header>
 <div class="vc-page">
+  <div class="mj-stabs mj-stabs-page" on="voters" (pick)="tab($event)"></div>
   <div class="vc-hero">
     <div vcPlace [place]="place()" [vilName]="data()?.vil?.ar ?? ''" (go)="go($event)"></div>
     <div class="vc-sexes" role="group" [attr.aria-label]="'vcSex' | vcT">

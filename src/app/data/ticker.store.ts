@@ -59,7 +59,6 @@ export class TickerStore {
         .govs()
         .filter((g) => g.voted > 0)
         .sort((a, b) => b.voted - a.voted)
-        .slice(0, 5)
         .map((g) => ({ kind: 'counted', at, gov: govOf(g), votes: g.voted })),
     );
   }

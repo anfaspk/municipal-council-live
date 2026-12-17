@@ -1,0 +1,28 @@
+@media (prefers-reduced-motion: reduce) {
+  .st-root :is(.st-card, .st-tile, .st-tip) {
+    animation: none;
+  }
+  .st-root :is(.st-tile .m i, .st-steps .bar i, .st-ring path, .st-row .bar i, .st-ranks .bar i),
+  .st-root :is(.st-split .sb i, .st-bfly i, .st-hcols .stack, .st-tbl .bar i, .st-tab) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .st-root
+    :is(.st-tile .l i, .st-tile .m i, .st-steps .bar i, .st-ring path, .st-legend i, .st-key i),
+  .st-root :is(.st-row .n i, .st-row .bar i, .st-ranks i, .st-split .sb i, .st-bfly i),
+  .st-root :is(.st-hcols .stack i, .st-tbl .bar i, .st-tip .parts i, .st-live i) {
+    forced-color-adjust: none;
+  }
+  .st-root
+    :is(
+      .st-row.on,
+      .st-hcols li.on .t,
+      .st-tbl tr.here,
+      .st-legend .on button,
+      .st-ranks .on button
+    ) {
+    outline: 2px solid highlight;
+    outline-offset: -2px;
+  }
+}

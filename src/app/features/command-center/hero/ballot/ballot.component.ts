@@ -46,8 +46,6 @@ export class BallotComponent {
   private readonly viewport = inject(ViewportState);
   protected readonly logo = computed(() => logoFor(LOGO_DARK, this.viewport.form() === 'flow'));
   protected readonly s = {
-    election: bt('election'),
-    start: bt('mvStart'),
     step: STEPS.map((_, i) => bt('mvStep', { n: i + 1, t: STEPS.length })),
     civil: bt('mvCivil'),
     tap: bt('mvTap'),
@@ -114,7 +112,6 @@ interface Parts {
 function paint(host: HTMLElement, p: Parts, f: BallotFrame): void {
   p.scr.dataset['s'] = f.screen;
   if (f.screen !== 'home') p.scr.style.setProperty('--seg', OK[f.screen] + 'ms');
-  p.scr.classList.toggle('tapped', f.tapped);
   p.views.forEach((v, i) => {
     v.classList.toggle('run', f.run[i]!);
     v.classList.toggle('ok', f.ok[i]!);

@@ -28,7 +28,6 @@ export const START: Record<Step, number> = (() => {
   return s;
 })();
 export const LOOP = START.send + DUR.send;
-const TAP: readonly [number, number] = [1100, 1800];
 const HOLD = 1200;
 const BEAM: readonly [number, number] = [START.send + 300, START.send + 500 + 2 * 300 + 1200];
 
@@ -37,7 +36,6 @@ export interface BallotFrame {
   run: readonly boolean[];
   ok: readonly boolean[];
   seg: readonly Seg[];
-  tapped: boolean;
   beam: boolean;
   fly: boolean;
 }
@@ -58,7 +56,6 @@ export function ballotAt(t: number, first: boolean): BallotFrame {
     run,
     ok,
     seg,
-    tapped: t >= TAP[0] && t < TAP[1],
     beam: t >= BEAM[0] && t < BEAM[1],
     fly: t >= START.send,
   };
@@ -69,7 +66,6 @@ export const BALLOT_STILL: BallotFrame = {
   run: STEPS.map(() => true),
   ok: STEPS.map(() => true),
   seg: STEPS.map((): Seg => 'done'),
-  tapped: false,
   beam: false,
   fly: false,
 };
@@ -80,7 +76,6 @@ export function frameKey(f: BallotFrame): string {
     f.run.map(Number).join(''),
     f.ok.map(Number).join(''),
     f.seg.join(','),
-    +f.tapped,
     +f.beam,
     +f.fly,
   ].join('|');

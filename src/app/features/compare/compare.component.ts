@@ -32,6 +32,7 @@ import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand'
 import { trapTab } from '../../shared/ui/focus-trap';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { StatTab, StatTabsComponent } from '../../shared/ui/stat-tabs.component';
 import { CmpAgesComponent } from './cmp-ages.component';
 import { CmpCardsComponent } from './cmp-cards.component';
 import { CmpGenderComponent } from './cmp-gender.component';
@@ -51,6 +52,7 @@ const OMAN: CmpPlace = { scope: 'overall', id: 0 };
   imports: [
     IconComponent,
     LangSwitchComponent,
+    StatTabsComponent,
     CmpTPipe,
     CmpCardsComponent,
     CmpMetricsComponent,
@@ -180,6 +182,10 @@ export class CompareComponent {
   }
   private shut(): void {
     this.isOpen.set(false);
+  }
+
+  protected tab(k: StatTab): void {
+    this.screen.show(k);
   }
 
   protected close(): void {

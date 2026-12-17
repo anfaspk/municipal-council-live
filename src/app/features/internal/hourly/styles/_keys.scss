@@ -1,0 +1,137 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-hvkeys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-8;
+}
+.mf-hvkey {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-10;
+  min-height: 44px;
+  padding-block: $sp-4;
+  padding-inline: $sp-8 $sp-14;
+  border: 1.5px solid color-mix(in srgb, var(--hv-c) 70%, transparent);
+  border-radius: $r-14;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--hv-c) 26%, transparent),
+    color-mix(in srgb, var(--hv-c) 8%, transparent)
+  );
+  box-shadow: 0 8px 22px -14px var(--hv-c);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color $t-200 var(--ease-std),
+    border-color $t-200 var(--ease-std),
+    box-shadow $t-200 var(--ease-std),
+    opacity $t-200 var(--ease-std),
+    transform $t-150 var(--ease-std);
+  @include mixins.hit;
+}
+.mf-hvkey:active {
+  transform: scale(0.97);
+}
+.mf-hvkey .tick {
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: $r-6;
+  background: var(--hv-c);
+  box-shadow: inset 0 0 0 2px var(--hv-c);
+  transition: background-color $t-200 var(--ease-std);
+}
+.mf-hvkey .tick svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--canvas-0);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset $t-300 var(--ease-expo);
+}
+.mf-hvkey .tx {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-1;
+}
+.mf-hvkey .tx b {
+  font: 700 #{$fs-15}/ 1.15 var(--font-display);
+}
+.mf-hvkey .tx small {
+  color: var(--ink-muted);
+  font: 500 #{$fs-11}/ 1.2 var(--font-arabic);
+}
+.mf-hvkey .lv {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-5;
+  padding: $sp-2 $sp-8;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--live) 18%, transparent);
+  color: var(--live-ink);
+  font: 700 #{$fs-11}/ 1.4 var(--font-arabic);
+  font-style: normal;
+}
+.mf-hvkey .lv::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-round;
+  background: var(--live);
+}
+
+.mf-hvkey[aria-pressed='false'] {
+  border-style: dashed;
+  border-color: var(--glass-stroke);
+  background: none;
+  box-shadow: none;
+  color: var(--ink-muted);
+}
+.mf-hvkey[aria-pressed='false'] .tick {
+  background: none;
+}
+.mf-hvkey[aria-pressed='false'] .tick svg {
+  stroke-dashoffset: 1;
+}
+.mf-hvkey.last {
+  cursor: not-allowed;
+}
+@include mixins.hover {
+  .mf-hvkey:hover {
+    border-color: var(--hv-c);
+    box-shadow: 0 10px 26px -12px var(--hv-c);
+  }
+  .mf-hvkey[aria-pressed='false']:hover {
+    border-color: color-mix(in srgb, var(--hv-c) 70%, transparent);
+    background: var(--glass-fill);
+  }
+}
+
+.mf-hvall {
+  min-height: 34px;
+  padding: 0 $sp-14;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--gold-ink);
+  font: 600 #{$fs-13}/ 1 var(--font-arabic);
+  cursor: pointer;
+  transition: background-color $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+@include mixins.hover {
+  .mf-hvall:hover {
+    background: var(--glass-fill);
+  }
+}

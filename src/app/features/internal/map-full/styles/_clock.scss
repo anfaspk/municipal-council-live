@@ -5,15 +5,13 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  gap: $sp-8;
+  gap: $sp-10;
   padding: $sp-12 $sp-14;
   border-radius: $r-16;
-  background: linear-gradient(
-    var(--to-end),
-    color-mix(in srgb, var(--gold) 16%, transparent),
-    color-mix(in srgb, var(--gold) 4%, transparent)
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent);
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent),
+    0 0 26px -12px var(--gold-glow);
 }
 .mf-clk-l {
   min-width: 0;
@@ -28,23 +26,24 @@
 }
 .mf-clk-units {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $sp-8;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $sp-6;
 }
 .mf-clk-u {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: $sp-4;
-  padding: $sp-10 $sp-6 $sp-8;
+  padding: $sp-10 $sp-4 $sp-8;
   border-radius: $r-12;
-  background: var(--glass-fill);
+  background: var(--glass-solid);
   box-shadow:
     inset 0 0 0 1px var(--hairline),
-    inset 0 1px 0 var(--glass-stroke);
+    inset 0 1px 0 var(--glass-stroke),
+    var(--shadow-panel);
 }
 .mf-clk-u b {
-  font-size: $fs-34;
+  font-size: $fs-30;
   font-weight: 600;
   line-height: 1;
   color: var(--gold-ink);
@@ -52,9 +51,6 @@
 }
 .mf-clk-u span {
   font: 600 #{$fs-12}/ 1.3 var(--font-arabic);
-  color: var(--ink-muted);
-}
-.mf-clk.is-closed .mf-clk-u b {
   color: var(--ink-muted);
 }
 .mf-clk > :not(.mf-clk-fill) {
@@ -66,8 +62,8 @@
   overflow: hidden;
   background: linear-gradient(
     var(--to-end),
-    color-mix(in srgb, var(--gold) 6%, transparent),
-    color-mix(in srgb, var(--gold) 26%, transparent)
+    color-mix(in srgb, var(--gold) 3%, transparent),
+    color-mix(in srgb, var(--gold) 16%, transparent)
   );
   transform: translateX(calc(var(--flip) * (var(--p, 0) - 1) * 100%));
   transition: transform $t-1000 linear;
@@ -123,22 +119,37 @@
   }
 }
 .mf-clk-ends {
-  display: flex;
-  justify-content: space-between;
-  gap: $sp-12;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $sp-6;
   margin: 0;
 }
 .mf-clk-at {
+  min-width: 0;
   display: flex;
-  align-items: baseline;
-  gap: $sp-6;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-2;
+  text-align: center;
 }
 .mf-clk-at dt {
-  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+  font: 500 #{$fs-12}/ 1.3 var(--font-arabic);
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 .mf-clk-at dd {
   margin: 0;
-  font: 700 #{$fs-15}/ 1 var(--font-display);
+  font: 700 #{$fs-15}/ 1.2 var(--font-display);
   color: var(--ink);
+  white-space: nowrap;
+}
+.mf-clk-at dd.mf-clk-d {
+  font: 500 #{$fs-11}/ 1.3 var(--font-arabic);
+  color: var(--ink-muted);
+}
+.mf-clk-at.now {
+  border-inline: 1px solid var(--hairline);
+}
+.mf-clk-at.now dd:not(.mf-clk-d) {
+  color: var(--gold-ink);
 }

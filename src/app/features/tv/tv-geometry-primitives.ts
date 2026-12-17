@@ -61,6 +61,7 @@ export interface TvBox {
   bleed: number;
   keep?: { x: number; y: number; w: number; h: number };
   labels?: false;
+  fig?: number;
 }
 
 export interface LayoutItem {

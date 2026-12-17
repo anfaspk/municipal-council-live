@@ -18,10 +18,17 @@
 <dl class="mf-clk-ends">
   <div class="mf-clk-at">
     <dt>{{ s.from }}</dt>
-    <dd class="mj-num">{{ from() }}</dd>
+    <dd class="mj-num">{{ from().t }}</dd>
+    <dd class="mf-clk-d">{{ from().d }}</dd>
+  </div>
+  <div class="mf-clk-at now">
+    <dt>{{ s.now }}</dt>
+    <dd class="mj-num">{{ nowAt().t }}</dd>
+    <dd class="mf-clk-d">{{ nowAt().d }}</dd>
   </div>
   <div class="mf-clk-at">
     <dt>{{ s.to }}</dt>
-    <dd class="mj-num">{{ to() }}</dd>
+    <dd class="mj-num">{{ to().t }}</dd>
+    <dd class="mf-clk-d">{{ to().d }}</dd>
   </div>
 </dl>

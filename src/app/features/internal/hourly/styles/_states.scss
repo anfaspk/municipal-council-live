@@ -1,0 +1,17 @@
+@media (forced-colors: active) {
+  .mf-hvb,
+  .mf-hvw,
+  .mf-hvbadge,
+  .mf-hvleg i,
+  .mf-hvkey .tick,
+  .mf-hvkpi .l i,
+  .mf-hvtip .row i,
+  .mf-hvlog .pill {
+    forced-color-adjust: none;
+  }
+  .mf-hvg.on,
+  .mf-hvlog button.on {
+    outline: 2px solid highlight;
+    outline-offset: -2px;
+  }
+}

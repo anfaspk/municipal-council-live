@@ -29,6 +29,7 @@ import { trapTab } from '../../shared/ui/focus-trap';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { StatTab, StatTabsComponent } from '../../shared/ui/stat-tabs.component';
 import { VcFocusComponent } from './vc-focus.component';
 import { VcGenderComponent } from './vc-gender.component';
 import { VcPlace, VcPlaceComponent } from './vc-place.component';
@@ -48,6 +49,7 @@ const OMAN: VcPlace = { gov: null, wil: null, vil: null };
     IconComponent,
     GlyphComponent,
     LangSwitchComponent,
+    StatTabsComponent,
     VcTPipe,
     VcPlaceComponent,
     VcTabsComponent,
@@ -156,6 +158,10 @@ export class VotersComponent {
         this.place.set({ gov: +boot, wil: null, vil: null });
     }
     afterNextRender(() => this.host.focus({ preventScroll: true }), { injector: this.injector });
+  }
+
+  protected tab(k: StatTab): void {
+    this.screen.show(k);
   }
 
   protected close(): void {

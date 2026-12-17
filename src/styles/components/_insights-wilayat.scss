@@ -123,7 +123,9 @@
   width: 36%;
   background: linear-gradient(var(--to-start-deg), transparent, var(--shine), transparent);
   opacity: 0.55;
-  animation: ix-sheen $t-3600 var(--ease-std) infinite;
+}
+.ix-slide.on .ix-wf::after {
+  animation: ix-sheen $t-3600 var(--ease-std) both;
   animation-delay: calc(var(--i) * $t-250 + $t-1600);
 }
 @keyframes ix-sheen {

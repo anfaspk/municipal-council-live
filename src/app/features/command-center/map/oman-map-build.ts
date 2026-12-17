@@ -65,7 +65,6 @@ export function buildMap(
   const W = GEO.w + 20,
     H = GEO.h + 20;
   el('rect', { x: -10, y: -10, width: W, height: H, fill: url('grid'), class: 'om-grid' }, gTex);
-  el('rect', { x: -10, y: -60, width: W, height: 60, fill: url('scan'), class: 'om-scan' }, gTex);
   const gLead = el('g', { class: 'om-leads' }, svg);
   const gWil = el('g', { class: 'om-wils' }, svg);
 

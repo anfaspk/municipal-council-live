@@ -18,7 +18,6 @@ import { colorOf, perTen, sexRows, shareOf, VcCategory } from './voters.model';
   imports: [VcTPipe, GlyphComponent],
   host: { class: 'vc-card vc-gen' },
   template: `<header class="vc-ch">
-      <span class="vc-kick">{{ 'vcGenK' | vcT }}</span>
       <h3 class="vc-h">{{ 'vcGenT' | vcT }}</h3>
       <p class="vc-s">{{ 'vcGenS' | vcT }}</p>
     </header>

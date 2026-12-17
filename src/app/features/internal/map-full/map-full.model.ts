@@ -3,7 +3,7 @@ import { name } from '../../../domain/format';
 import { lang } from '../../../domain/locale';
 import { regionOrder, wilOrder } from '../../../domain/places/places';
 import { ranksOf } from '../../../domain/rank';
-import { Gov } from '../../../domain/stats/stats';
+import { Gov, WilRow } from '../../../domain/stats/stats';
 import { Band, band, National, turnout, yetOf } from '../../../domain/stats/turnout';
 import { AgeView, agesOf, ageView } from '../../command-center/insights/insights.model';
 import { focusView, GenderRow } from '../../command-center/map/map-focus.model';
@@ -12,7 +12,9 @@ import { focusView, GenderRow } from '../../command-center/map/map-focus.model';
 
 export type NavSort = 'turnout' | 'name';
 export interface NavRow {
+  key: string;
   id: string;
+  fig: string;
   name: string;
   p: number;
   band: Band;
@@ -30,6 +32,11 @@ function shares(m: number | null, f: number | null): { pm: number | null; pf: nu
     part = (n: number | null) => (n === null || !both ? null : (n / both) * 100);
   return { pm: part(m), pf: part(f) };
 }
+function split(x: Gov | WilRow): Pick<NavRow, 'm' | 'f' | 'pm' | 'pf'> {
+  const m = x.sexUnread ? null : x.votedM,
+    f = x.sexUnread ? null : x.votedF;
+  return { m, f, ...shares(m, f) };
+}
 
 export function navRows(
   ranked: readonly Gov[],
@@ -42,22 +49,37 @@ export function navRows(
       (a, b) =>
         (sort === 'name' ? a.name.localeCompare(b.name, lang()) : b.p - a.p) || a.order - b.order,
     )
-    .map(({ g, name, p }) => {
-      const m = g.sexUnread ? null : g.votedM,
-        f = g.sexUnread ? null : g.votedF;
-      return {
-        id: g.id,
-        name,
-        p,
-        band: band(p),
-        rank: rankOf(g.id),
-        voted: g.voted,
-        reg: g.reg,
-        m,
-        f,
-        ...shares(m, f),
-      };
-    });
+    .map(({ g, name, p }) => ({
+      key: g.id,
+      id: g.id,
+      fig: 'gov.' + g.id,
+      name,
+      p,
+      band: band(p),
+      rank: rankOf(g.id),
+      voted: g.voted,
+      reg: g.reg,
+      ...split(g),
+    }));
+}
+
+export function wilNavRows(g: Gov): NavRow[] {
+  const rows = g.wils
+    .map((w) => ({ w, p: turnout(w) }))
+    .sort((a, b) => b.p - a.p || wilOrder(a.w.id) - wilOrder(b.w.id));
+  const ranks = ranksOf(rows, (r) => r.p);
+  return rows.map(({ w, p }, i) => ({
+    key: g.id + ':' + w.id,
+    id: w.name,
+    fig: 'wil.' + w.id,
+    name: w.name,
+    p,
+    band: band(p),
+    rank: ranks[i]!,
+    voted: w.voted,
+    reg: w.reg,
+    ...split(w),
+  }));
 }
 
 export interface DeepWil {

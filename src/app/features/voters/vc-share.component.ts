@@ -22,7 +22,6 @@ import { colorOf, shareOf, sliceAt, slicesOf, VcCategory } from './voters.model'
     '[class.has-hov]': 'over() !== null',
   },
   template: `<header class="vc-ch">
-      <span class="vc-kick">{{ 'vcShrK' | vcT }}</span>
       <h3 class="vc-h">{{ 'vcShrT' | vcT }}</h3>
       <p class="vc-s">{{ 'vcShrS' | vcT }}</p>
     </header>

@@ -1,0 +1,235 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+
+.st-key {
+  display: flex;
+  gap: $sp-12;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1 var(--font-arabic);
+}
+.st-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-5;
+}
+.st-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: $r-3;
+}
+.st-key .b i,
+.st-row .bar .b {
+  background: color-mix(in srgb, var(--st-c) 30%, transparent);
+}
+.st-key .r i,
+.st-row .bar .r {
+  background: color-mix(in srgb, var(--st-r) 60%, transparent);
+}
+.st-key .v i {
+  background: var(--st-v);
+}
+.st-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 72px;
+  gap: $sp-14;
+  padding: 0 $sp-12 $sp-6;
+  color: var(--ink-muted);
+  font: 600 #{$fs-11}/ 1.3 var(--font-arabic);
+}
+.st-cols span + span {
+  text-align: end;
+}
+.st-rows {
+  max-height: 620px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.st-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 72px;
+  align-items: baseline;
+  gap: $sp-6 $sp-14;
+  padding: $sp-8 $sp-12;
+  border: 0;
+  border-radius: $r-12;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color $t-200 var(--ease-std),
+    box-shadow $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+.st-row.on {
+  background: var(--row-lit);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent);
+}
+@include mixins.hover {
+  .st-row:hover {
+    background: var(--glass-fill);
+  }
+  .st-row.on:hover {
+    background: var(--row-lit);
+  }
+}
+.st-row .n {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  font: 600 #{$fs-14}/ 1.4 var(--font-arabic);
+}
+.st-row .n i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: $r-3;
+  background: var(--tone);
+}
+.st-row.on .n {
+  color: var(--gold-ink);
+}
+.st-row .fig {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: $sp-4;
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-display);
+  white-space: nowrap;
+}
+.st-row .fig b {
+  color: var(--ink);
+  font-size: $fs-15;
+}
+.st-row .pc {
+  color: var(--gold-ink);
+  font: 700 #{$fs-14}/ 1.4 var(--font-display);
+  text-align: end;
+}
+.st-row .bar {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 8px;
+  border-radius: $r-10;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.st-row .bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x);
+  transition: transform $t-1000 var(--ease-expo);
+  transition-delay: calc(var(--j) * $t-40);
+}
+.st-row .bar .v {
+  background: linear-gradient(var(--to-end), var(--gold), var(--gold-glow));
+}
+
+.st-rank .avg {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  margin-inline-start: auto;
+  color: var(--ink);
+  font-weight: 600;
+}
+.st-rank .avg i {
+  width: 2px;
+  height: 14px;
+  background: var(--ink);
+}
+.st-ranks {
+  position: relative;
+  max-height: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden auto;
+}
+.st-ranks button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: $sp-10;
+  padding: $sp-5 $sp-8;
+  border: 0;
+  border-radius: $r-8;
+  background: none;
+  color: var(--ink);
+  font: 500 #{$fs-13}/ 1.3 var(--font-arabic);
+  text-align: start;
+  cursor: pointer;
+  @include mixins.hit;
+}
+.st-ranks .on button {
+  background: var(--row-lit);
+}
+@include mixins.hover {
+  .st-ranks button:hover {
+    background: var(--glass-fill);
+  }
+}
+.st-ranks .n {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  @include mixins.ellipsis;
+}
+.st-ranks .n i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: var(--tone);
+}
+.st-ranks .bar {
+  position: relative;
+  height: 14px;
+  border-radius: $r-4;
+  background: var(--glass-tint-faint);
+}
+.st-ranks .bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--tone) 55%, transparent),
+    var(--tone)
+  );
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x);
+  transition: transform $t-1000 var(--ease-expo);
+}
+.st-ranks .bar::after {
+  content: '';
+  position: absolute;
+  inset-block: -$sp-3;
+  inset-inline-start: calc(var(--a) * 100%);
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.7;
+}
+.st-ranks b {
+  color: var(--ink-muted);
+  font: 700 #{$fs-13}/ 1 var(--font-display);
+  text-align: end;
+}
+.st-ranks .up b {
+  color: var(--gold-ink);
+}

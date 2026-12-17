@@ -1,23 +1,46 @@
 <span class="lab"><svg [mjIcon]="'trend'"></svg>{{ 'ticker' | t }}</span>
 <div class="vp" aria-hidden="true">
-  <div class="track">
-    @for (c of runs(); track c; let ci = $index) {
-      <span class="tk-run">
-        @for (it of items(); track it.tick) {
-          <span class="mj-tk" [class.new]="ci === 0 && fresh() && $index === 0">
-            <span>
-              @for (p of it.parts; track $index) {
-                @if (p.bold) {
-                  <b>{{ p.text }}</b>
-                } @else {
-                  <ng-container>{{ p.text }}</ng-container>
-                }
-              }</span
-            ><svg class="star" viewBox="0 0 24 24" aria-hidden="true">
-              <polygon [attr.points]="star" /></svg
+  @for (s of slots(); track s.key) {
+    <div class="tk-page" [class.in]="s.move === 'in'" [class.out]="s.move === 'out'">
+      @for (it of s.lines; track it.tick; let first = $first, last = $last) {
+        <span class="mj-tk" [class.new]="first && s.key === flash()"
+          ><span class="tx">
+            @for (p of it.parts; track $index) {
+              @if (p.bold) {
+                <b>{{ p.text }}</b>
+              } @else {
+                <ng-container>{{ p.text }}</ng-container>
+              }
+            }
+          </span></span
+        >
+        @if (!last) {
+          <span class="tk-sep"
+            ><svg class="star" viewBox="0 0 24 24"><polygon [attr.points]="star" /></svg
           ></span>
         }
-      </span>
+      }
+    </div>
+  }
+  <div class="tk-ruler">
+    <span class="tk-sep"
+      ><svg class="star" viewBox="0 0 24 24"><polygon [attr.points]="star" /></svg
+    ></span>
+    @for (it of lines(); track it.tick) {
+      <span class="mj-tk"
+        ><span class="tx">
+          @for (p of it.parts; track $index) {
+            @if (p.bold) {
+              <b>{{ p.text }}</b>
+            } @else {
+              <ng-container>{{ p.text }}</ng-container>
+            }
+          }
+        </span></span
+      >
     }
   </div>
 </div>
+@if (count() > 1) {
+  <span class="tk-num" aria-hidden="true">{{ page() + 1 | digits }} / {{ count() | digits }}</span>
+}

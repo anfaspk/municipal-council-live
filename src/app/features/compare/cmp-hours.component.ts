@@ -133,9 +133,6 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
           }
         </ul>
       }
-      @if (has8()) {
-        <p class="cmp-note cmp-h8-note"><i aria-hidden="true">i</i>{{ 'cmpHour8' | cmpT: { h: h8 } }}</p>
-      }
     </footer>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

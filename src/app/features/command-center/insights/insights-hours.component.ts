@@ -105,7 +105,7 @@ const TOAST_MS = 8000;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InsightsHoursComponent {
-  readonly scope = input<Scope | null>(null);
+  readonly shownScope = input<Scope | null>(null);
   private readonly stats = inject(TurnoutStore);
   private readonly clock = inject(ServerClock);
   private readonly base = inject(HourBaseStore);
@@ -116,9 +116,9 @@ export class InsightsHoursComponent {
 
   protected readonly then = RACE_THEN;
   protected readonly yNow = computed(() => Number(this.stats.year()) || 2026);
-  private readonly gid = computed(() => this.scope()?.g?.apiId ?? null);
+  private readonly gid = computed(() => this.shownScope()?.g?.apiId ?? null);
   private readonly race = computed<Race | null>(() => {
-    const s = this.scope();
+    const s = this.shownScope();
     return s ? raceOf(s.hours, this.base.hours(this.gid()), this.dayClock()) : null;
   });
   protected readonly view = computed(() => {
@@ -143,7 +143,7 @@ export class InsightsHoursComponent {
     this.base.want(null);
     effect(() => {
       const g = this.gid();
-      if (this.scope()) untracked(() => this.base.want(g));
+      if (this.shownScope()) untracked(() => this.base.want(g));
     });
     const walk = setInterval(() => this.step(), STEP);
     inject(DestroyRef).onDestroy(() => clearInterval(walk));

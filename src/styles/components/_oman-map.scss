@@ -122,17 +122,6 @@ html.mj-remote .mj-omap :focus-visible {
 .mj-omap .om-grid {
   opacity: 0.14;
 }
-.mj-omap .om-scan {
-  animation: om-scan $t-7000 linear infinite;
-}
-@keyframes om-scan {
-  from {
-    transform: translateY(-20px);
-  }
-  to {
-    transform: translateY(900px);
-  }
-}
 .mj-omap .om-lead {
   fill: none;
   stroke: var(--ink-muted);
@@ -193,17 +182,12 @@ html.mj-remote .mj-omap :focus-visible {
   padding: $sp-3 $sp-8 $sp-4;
   border-radius: $r-10;
   background: color-mix(in srgb, var(--canvas-0) 62%, transparent);
-  backdrop-filter: blur(6px);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg, var(--band)) 60%, transparent);
   white-space: nowrap;
   transition:
     transform var(--dur-ui) var(--ease-spring),
     opacity var(--dur-ui),
     box-shadow var(--dur-ui);
-
-  @include mixins.lite {
-    backdrop-filter: none;
-  }
 }
 .om-lab .nm {
   font: 600 #{$fs-9}/ 1.25 var(--font-sans);
@@ -245,7 +229,4 @@ html.mj-remote .mj-omap :focus-visible {
 }
 .om-dot {
   fill: var(--data-cyan);
-}
-.om-scan-s {
-  stop-color: var(--data-cyan);
 }

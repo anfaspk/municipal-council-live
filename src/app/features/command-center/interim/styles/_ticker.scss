@@ -12,9 +12,6 @@
 :where(.cc-grid:has(> .ir-tk.open)) > .cc-ticker > * {
   visibility: hidden;
 }
-:where(.cc-grid:has(> .ir-tk.open)) > .cc-ticker .track {
-  animation-play-state: paused;
-}
 
 .ir-halo {
   position: absolute;

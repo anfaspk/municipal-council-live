@@ -29,6 +29,7 @@ import { TvSlideComponent } from './slide/tv-slide.component';
 
 import type { GovSlide, TvSlide } from './tv-slide.model';
 import { stageBoxes } from './tv-boxes';
+import { lang } from '../../domain/locale';
 import { buildSlide, refreshSlide, slideKeys, SPLIT_GOV } from './tv-slide.model';
 import { ViewportState } from '../../core/screen/viewport.state';
 
@@ -89,7 +90,7 @@ export class TvComponent extends TvControls {
   private shownInter = false;
   private walkJobs: ClockJob[] = [];
   private readonly view = inject(ViewportState);
-  private readonly boxes = computed(() => stageBoxes(this.view.layout()), {
+  private readonly boxes = computed(() => stageBoxes(this.view.layout(), lang() === 'en'), {
     equal: (a, b) => JSON.stringify(a) === JSON.stringify(b),
   });
   private order: readonly number[] = [];

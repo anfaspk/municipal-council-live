@@ -62,9 +62,6 @@ import { colorOf, shareOf, smallestOf, VcCategory, VcGroup } from './voters.mode
       @if (peak().n; as n) {
         <small class="vc-fact-n">{{ 'vcPeakSay' | vcT: { n: fmtN(n) } }}</small>
       }
-      @if (peak().note; as n) {
-        <small class="vc-fact-n note">{{ n }}</small>
-      }
     </article>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,77 @@
+@use '../mixins';
+@use '../scales' as *;
+
+.mj-stabs {
+  display: inline-flex;
+  flex: none;
+  gap: $sp-4;
+  padding: $sp-4;
+  border-radius: var(--radius-pill);
+  @include mixins.glass-fill;
+}
+.mj-stabs .mj-stab {
+  block-size: 40px;
+  padding-inline: $sp-20;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-muted);
+  font: 600 #{$fs-16}/ 1 var(--font-sans);
+  font-family: var(--font-arabic);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-ui) var(--ease-std),
+    background-color var(--dur-ui) var(--ease-std);
+  @include mixins.hit;
+}
+.mj-stabs .mj-stab[aria-selected='true'] {
+  color: var(--on-gold);
+  background: var(--gold);
+  box-shadow: var(--glow-gold);
+  cursor: default;
+}
+.mj-stabs .mj-stab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@include mixins.hover {
+  .mj-stabs .mj-stab:not([aria-selected='true']):hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+  }
+}
+
+.mj-stabs.mj-stabs-page {
+  display: none;
+}
+.mj-stabs.mj-stabs-top {
+  @include mixins.form(flow) {
+    display: none;
+  }
+}
+.mj-stabs.mj-stabs-page {
+  @include mixins.form(flow) {
+    display: flex;
+  }
+}
+.mj-stabs-page .mj-stab {
+  @include mixins.form(flow) {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-inline: $sp-10;
+    font-size: $fs-14;
+    @include mixins.ellipsis;
+  }
+}
+.cmp-page > .mj-stabs-page {
+  @include mixins.form(flow) {
+    margin-block-start: $sp-16;
+  }
+}
+
+@media (forced-colors: active) {
+  .mj-stabs .mj-stab[aria-selected='true'] {
+    border: 1px solid ButtonText;
+  }
+}

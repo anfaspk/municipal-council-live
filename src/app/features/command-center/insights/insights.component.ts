@@ -23,6 +23,7 @@ import { IconComponent } from '../../../shared/ui/icon.component';
 import { FrameHandle, FrameLoop } from '../../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { flushStyle, restartAnimation } from '../../../shared/motion/restart-animation';
+import { SlideClock } from '../../../shared/motion/slide-clock';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { uid } from '../../../shared/ui/uid';
 import { name } from '../../../domain/format';
@@ -54,8 +55,8 @@ const ALL_SLIDES = [
 ] as const;
 const SLIDES = ALL_SLIDES.filter((s) => HOURS || s.k !== 'hrs');
 const SLIDE_COUNT = SLIDES.length,
-  EVERY = 10000,
-  EVERY_FILL: KeyframeAnimationOptions = { duration: EVERY, fill: 'forwards' };
+  EVERY = 10000;
+
 @Component({
   selector: 'div.ixw',
   imports: [
@@ -110,7 +111,7 @@ export class InsightsComponent implements AfterViewInit {
   private clock: FrameHandle | null = null;
   private ro?: ResizeObserver;
   private onVis = () => this.sync();
-  private bar: Animation | null = null;
+  private readonly turn = new SlideClock();
   private covered = false;
   private hover = false;
   private focusIn = false;
@@ -132,7 +133,7 @@ export class InsightsComponent implements AfterViewInit {
       this.dead = true;
       this.ro?.disconnect();
       this.clock?.stop();
-      this.bar?.cancel();
+      this.turn.reset();
       clearTimeout(this.swapT);
       document.removeEventListener('visibilitychange', this.onVis);
     });
@@ -337,26 +338,18 @@ export class InsightsComponent implements AfterViewInit {
     );
   }
   private startClock(): void {
-    this.bar?.cancel();
-    const prog = this.tabEls[this.cur]!.querySelector('.ix-prog b')!,
-      bar = prog.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], EVERY_FILL);
-    bar.onfinish = () => {
-      if (bar === this.bar && !this.dead) this.go(this.cur + 1, false);
-    };
-    this.bar = bar;
+    this.turn.reset();
+    this.turn.at(EVERY, () => {
+      if (!this.dead) this.go(this.cur + 1, false);
+    });
     this.sync();
   }
   private sync(): void {
-    const bar = this.bar;
-    if (this.dead || !bar) return;
+    if (this.dead) return;
     const run = this.running();
     this.el.classList.toggle('ix-held', !run && !this.busy);
-    if (run && bar.playState === 'paused') bar.play();
-    else if (!run && bar.playState === 'running') {
-      const at = bar.currentTime;
-      bar.pause();
-      bar.currentTime = at;
-    }
+    if (run) this.turn.start();
+    else this.turn.stop();
   }
   private setGov(id: string | null): void {
     const v = id || 'all';

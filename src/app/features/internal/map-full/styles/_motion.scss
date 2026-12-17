@@ -19,7 +19,7 @@
 .mf-deep > .mf-wils {
   animation-delay: $t-180;
 }
-.mf-deep > .mf-hrs {
+.mf-deep > .mf-dsx {
   animation-delay: $t-250;
 }
 .mf-deep > .mf-sex {
@@ -61,6 +61,43 @@
 @keyframes mf-arc {
   from {
     stroke-dasharray: 0 100;
+  }
+}
+.mf-list.is-out .mf-row {
+  animation: mf-row-out $t-250 var(--ease-std) forwards;
+  animation-delay: calc(var(--j) * $t-14);
+}
+.mf-list.is-out .mf-hl {
+  opacity: 0;
+}
+.mf-list.is-in .mf-row {
+  animation: mf-row-in $t-600 var(--ease-expo) backwards;
+  animation-delay: calc(var(--j) * $t-40);
+}
+.mf-list.is-in .mf-ring .v {
+  animation: mf-arc $t-1000 var(--ease-expo) backwards;
+  animation-delay: calc($t-150 + var(--j) * $t-40);
+}
+.mf-h.is-wil .mf-back {
+  animation: mf-back-in $t-500 var(--ease-spring) backwards;
+  animation-delay: $t-250;
+}
+@keyframes mf-back-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--flip) * 10px)) scale(0.94);
+  }
+}
+@keyframes mf-row-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--flip) * var(--ro) * 32px));
+  }
+}
+@keyframes mf-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--flip) * var(--ro) * -32px));
   }
 }
 .mf-kpi {

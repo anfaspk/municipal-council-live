@@ -31,11 +31,8 @@
     inset 0 0 0 1px color-mix(in srgb, var(--rg) 28%, var(--hairline)),
     0 30px 70px -36px var(--shadow-ink-50),
     0 0 64px -32px color-mix(in srgb, var(--rg) 45%, transparent);
-  backdrop-filter: blur(14px);
 
-  @include mixins.lite {
-    backdrop-filter: none;
-  }
+  @include mixins.frost(14px);
 }
 .tv-ih::before {
   content: '';

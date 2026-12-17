@@ -35,20 +35,6 @@
   overflow: hidden;
   font-size: $fs-20;
 }
-.ix-live {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: $radius-round;
-  background: var(--data-cyan);
-  box-shadow: 0 0 8px var(--data-cyan);
-  animation: ix-blink $t-2400 ease-in-out infinite;
-}
-@keyframes ix-blink {
-  50% {
-    opacity: 0.35;
-  }
-}
 .ix-scope {
   display: inline-block;
   transition: color $t-400;
@@ -76,18 +62,15 @@
   gap: $sp-8;
   opacity: 0;
   transform: translateY(12px);
-  filter: blur(6px);
   pointer-events: none;
   white-space: nowrap;
   transition:
     opacity $t-500 var(--ease-std),
-    transform $t-800 var(--ease-expo),
-    filter $t-500 var(--ease-std);
+    transform $t-800 var(--ease-expo);
 }
 .ix-tt.on {
   opacity: 1;
   transform: none;
-  filter: none;
   transition-delay: $t-280;
 }
 .ix-tt.was {
@@ -259,28 +242,4 @@
 .ix-tl {
   min-width: 0;
   text-overflow: ellipsis;
-}
-.ix-prog {
-  position: absolute;
-  inset-inline: $sp-16;
-  bottom: $sp-2;
-  height: 2px;
-  border-radius: $r-2;
-  overflow: hidden;
-  transition: background $t-400;
-}
-.ix-tab.on .ix-prog {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-}
-.ix-prog b {
-  display: block;
-  height: 100%;
-  border-radius: $r-2;
-  background: linear-gradient(var(--to-start-deg), var(--gold), var(--gold-glow));
-  box-shadow: 0 0 6px var(--gold-glow);
-  transform: scaleX(0);
-  transform-origin: var(--start-x);
-}
-.ix-held .ix-tab.on .ix-prog b {
-  opacity: 0.45;
 }

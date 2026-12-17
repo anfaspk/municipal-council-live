@@ -26,37 +26,61 @@
 }
 .mj-ticker .vp {
   flex: 1;
+  align-self: stretch;
   overflow: hidden;
   position: relative;
   z-index: $z-3;
-  mask: linear-gradient(
-    var(--to-start-deg),
-    transparent,
-    #000 40px,
-    #000 calc(100% - 40px),
-    transparent
-  );
 }
-.mj-ticker .track {
+
+.mj-ticker .tk-page {
+  position: absolute;
+  inset: 0;
   display: flex;
-  width: max-content;
-  animation: mj-marquee-rtl var(--tk-dur, 60s) linear infinite;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: $sp-20;
 }
-.mj-ticker .tk-run {
+.mj-ticker .tk-page.in {
+  animation: mj-tk-page-in $t-600 var(--ease-expo) both;
+}
+.mj-ticker .tk-page.out {
+  animation: mj-tk-page-out $t-600 var(--ease-std) both;
+}
+
+.mj-ticker .tk-ruler {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
   display: flex;
+  padding-inline: $sp-20;
+  visibility: hidden;
+  pointer-events: none;
 }
-@include mixins.hover {
-  .mj-ticker:hover .track {
-    animation-play-state: paused;
-  }
+.mj-ticker .tk-ruler > * {
+  flex: none;
+}
+.mj-ticker .tk-sep {
+  display: flex;
+  flex: none;
+  padding-inline: $sp-14;
+}
+.mj-ticker .tk-num {
+  flex: none;
+  padding-inline: $sp-8 $sp-16;
+  color: var(--ink-muted);
+  font: 600 $fs-11 var(--font-display);
+  white-space: nowrap;
+  z-index: $z-3;
 }
 .mj-tk {
   display: inline-flex;
   align-items: center;
-  gap: $sp-14;
-  padding-inline-end: $sp-14;
+  min-width: 0;
   white-space: nowrap;
   font-size: $fs-13;
+}
+.mj-tk .tx {
+  @include mixins.ellipsis;
 }
 .mj-tk b {
   font-family: var(--font-display);
@@ -66,25 +90,29 @@
   font: 600 $fs-11 var(--font-display);
   color: var(--ink-muted);
 }
-.mj-tk svg.star {
+.mj-ticker svg.star {
   width: 12px;
   height: 12px;
   fill: var(--gold);
   flex: none;
 }
 .mj-tk.new {
-  animation: mj-tk-in $t-800 var(--ease-expo);
+  animation: mj-tk-new $t-1600 var(--ease-std);
 }
-@keyframes mj-tk-in {
+@keyframes mj-tk-new {
+  from {
+    color: var(--gold);
+  }
+}
+@keyframes mj-tk-page-in {
   from {
     opacity: 0;
+    transform: translateY(100%);
   }
 }
-@keyframes mj-marquee-rtl {
-  from {
-    transform: translateX(0);
-  }
+@keyframes mj-tk-page-out {
   to {
-    transform: translateX(calc(var(--tk-shift, 50%) * -1 * var(--flip)));
+    opacity: 0;
+    transform: translateY(-100%);
   }
 }

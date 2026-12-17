@@ -22,7 +22,7 @@
 }
 @keyframes tv-plinth {
   to {
-    opacity: 0.42;
+    opacity: 0.78;
   }
 }
 .tv-face.on .tv-sh-pin {
@@ -232,6 +232,9 @@
   stroke: color-mix(in srgb, var(--band) 70%, var(--ink));
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+}
+.tv-wl .dt {
+  fill: color-mix(in srgb, var(--band) 70%, var(--ink));
 }
 .tv-face.on .tv-wl .ld {
   animation: tv-draw $t-600 var(--ease-std) calc(var(--sp) + $t-1350 + var(--j) * $t-90) forwards;

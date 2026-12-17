@@ -14,11 +14,10 @@ export interface PodItem {
 export interface PodView {
   key: string;
   items: PodItem[];
-  animate: boolean;
   lead: number;
   gov: { name: string; band: Band } | null;
 }
-export function podiumView(govs: readonly Gov[], g: Gov | null, animate: boolean): PodView {
+export function podiumView(govs: readonly Gov[], g: Gov | null): PodView {
   const items: PodItem[] = g
     ? g.wils
         .slice()
@@ -50,7 +49,6 @@ export function podiumView(govs: readonly Gov[], g: Gov | null, animate: boolean
   return {
     key: g?.id ?? 'nat',
     items,
-    animate,
     lead: items[0]?.v || 1,
     gov: g ? { name: name(g), band: band(turnout(g)) } : null,
   };

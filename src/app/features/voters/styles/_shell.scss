@@ -111,7 +111,14 @@
   inset-inline: 0;
   inset-block-end: 0;
   block-size: 1px;
-  background: linear-gradient(var(--to-start-deg), transparent, color-mix(in srgb, var(--gold) 55%, transparent) 30%, color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%, color-mix(in srgb, var(--gold) 55%, transparent) 70%, transparent);
+  background: linear-gradient(
+    var(--to-start-deg),
+    transparent,
+    color-mix(in srgb, var(--gold) 55%, transparent) 30%,
+    color-mix(in srgb, var(--gold-pale) 70%, transparent) 50%,
+    color-mix(in srgb, var(--gold) 55%, transparent) 70%,
+    transparent
+  );
 }
 .vc-brand {
   display: flex;

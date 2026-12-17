@@ -1,0 +1,154 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-dsx {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+.mf-dsx .mf-ch {
+  align-items: center;
+  margin-bottom: $sp-6;
+}
+.mf-dsx .mf-ch h3 {
+  flex: 0 1 auto;
+  min-width: 0;
+  @include mixins.ellipsis;
+}
+.mf-dsx .mf-ch > span {
+  flex: 1 1 0;
+  text-align: end;
+}
+.mf-dsseg {
+  flex: none;
+  display: flex;
+  margin-bottom: $sp-8;
+  padding: $sp-2;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.mf-dsseg button {
+  flex: 1;
+  min-height: 26px;
+  padding: 0 $sp-10;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-muted);
+  font: 600 #{$fs-11-5}/ 1 var(--font-arabic);
+  cursor: pointer;
+  transition:
+    background-color $t-200 var(--ease-std),
+    color $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+.mf-dsseg button[aria-checked='true'] {
+  background: var(--gold);
+  color: var(--canvas-0);
+}
+@include mixins.hover {
+  .mf-dsseg button[aria-checked='false']:hover {
+    color: var(--ink);
+  }
+}
+.mf-dshead {
+  flex: none;
+  margin: 0 0 $sp-8;
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+  @include mixins.ellipsis;
+}
+.mf-dsbars {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: start;
+  gap: $sp-4;
+  margin: 0;
+  padding: 0 0 $sp-14;
+  list-style: none;
+}
+.mf-dsbars li {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 8fr) 58px;
+  align-items: center;
+  gap: $sp-10;
+  font: 500 #{$fs-12-5}/ 1.2 var(--font-arabic);
+}
+.mf-dsbars.many {
+  gap: $sp-2;
+}
+.mf-dsbars.many li {
+  grid-template-columns: 64px minmax(0, 1fr) 58px;
+  font-size: $fs-12;
+}
+.mf-dsbars .n {
+  min-width: 0;
+  color: var(--ink);
+  @include mixins.ellipsis;
+}
+.mf-dsbars .bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-tint-faint);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  overflow: hidden;
+}
+.mf-dsbars .bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--data-cyan) 45%, transparent),
+    var(--data-cyan)
+  );
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) center;
+  transition: transform $t-700 var(--ease-expo);
+}
+.mf-dsbars b {
+  font: 700 #{$fs-12-5}/ 1 var(--font-display);
+  text-align: end;
+}
+.mf-dsbars li.top .n,
+.mf-dsbars li.top b {
+  color: var(--gold-ink);
+}
+.mf-dsbars li.top .bar i {
+  background: linear-gradient(
+    var(--to-end),
+    color-mix(in srgb, var(--gold) 45%, transparent),
+    var(--gold-glow)
+  );
+}
+.mf-dsnote {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+  text-align: center;
+}
+.mf-dsx {
+  cursor: pointer;
+}
+.mf-dsx .mf-dsseg {
+  cursor: default;
+}
+.mf-dsgo {
+  color: inherit;
+  text-decoration: none;
+  transition: color $t-200 var(--ease-std);
+}
+@include mixins.hover {
+  .mf-dsx:hover .mf-dsgo {
+    color: var(--gold-ink);
+  }
+}

@@ -1,3 +1,5 @@
+@use 'scales' as *;
+
 @media (prefers-reduced-motion: reduce) {
   .mj-av.wait::before {
     animation: none;
@@ -37,10 +39,26 @@
 :where([data-fx='lite']) .mj-boot .mj-lattice {
   animation-play-state: running, paused;
 }
-:where([data-fx='lite']) .mj-gauge .sparks circle,
-:where([data-fx='lite']) .mj-kpi :is(.holo, .ghost),
-:where([data-fx='lite']) .mj-kpi .holo::before,
-:where([data-fx='lite']) .mj-omap :is(.om-halo-layer, .om-scan),
-:where([data-fx='lite']) .mj-pod .pd-sh::after {
+:is(.cc-dash, .mj-countdown) .mj-lattice,
+.mj-countdown > .mj-ambient .mj-breathe {
   animation-play-state: paused;
+}
+:is(.cc-dash, .mj-countdown) .mj-lattice {
+  animation-delay: -$t-2250;
+}
+.mj-countdown > .mj-ambient .mj-breathe {
+  animation-delay: -$t-9000;
+}
+.mj-boot :is(.cc-dash, .mj-countdown) .mj-lattice {
+  animation-play-state: running, paused;
+  animation-delay:
+    0s,
+    -$t-2250;
+}
+:where([data-fx='lite']) .mj-gauge .sparks circle,
+:where([data-fx='lite']) .mj-omap .om-halo-layer {
+  animation-play-state: paused;
+}
+:where([data-fx='lite']) .mj-ticker .tk-page {
+  animation-duration: $t-1;
 }

@@ -6,15 +6,16 @@
   .mf-row,
   .mf-ring .v,
   .mf-swap,
-  .mf-hv[open],
-  .mf-hv::backdrop,
+  .mf-back,
   .mf-live .hs-live::after,
-  .mf-pods :is(.blk, .who),
   .mf-map .mj-omap .rg .edge,
   .mf-clk-fill,
   .mf-clk-fill::before,
   .mf-clk-fill::after {
     animation: none;
+  }
+  .mf-dsbars .bar i {
+    transition: none;
   }
 }
 :where([data-fx='lite']) .mf-map .mj-omap .rg .edge,
@@ -27,20 +28,12 @@
   .mf-clk-fill,
   .mf-kpi::before,
   .mf-sbar i,
+  .mf-rbar i,
   .mf-acol .t i,
-  .mf-hvb,
-  .mf-hvw,
-  .mf-hvbadge,
-  .mf-hvleg i,
-  .mf-hvkey .tick,
-  .mf-hvkpi .l i,
-  .mf-hvtip .row i,
-  .mf-hvlog .pill {
+  .mf-dsbars .bar i {
     forced-color-adjust: none;
   }
-  .mf-row.is-on,
-  .mf-hvg.on,
-  .mf-hvlog button.on {
+  .mf-row.is-on {
     outline: 2px solid highlight;
     outline-offset: -2px;
   }

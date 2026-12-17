@@ -62,7 +62,6 @@ type Who = 't' | 'm' | 'f';
           <span [style.--c]="color(e)"><i></i>{{ label(e) }}</span>
         }
       </div>
-      <p class="cmp-note">{{ 'cmpAgeNote' | cmpT }}</p>
     </footer>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

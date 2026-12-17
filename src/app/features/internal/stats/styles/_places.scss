@@ -1,0 +1,109 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.st-tblw {
+  max-height: 640px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.st-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 #{$fs-13}/ 1.4 var(--font-arabic);
+}
+.st-tbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: $z-1;
+  padding: 0;
+  background: var(--glass-solid);
+  text-align: start;
+  white-space: nowrap;
+}
+.st-tbl thead button {
+  width: 100%;
+  padding: $sp-8 $sp-10;
+  border: 0;
+  border-block-end: 1px solid var(--hairline);
+  background: none;
+  color: var(--ink-muted);
+  font: 600 #{$fs-12}/ 1.3 var(--font-arabic);
+  text-align: inherit;
+  cursor: pointer;
+  @include mixins.hit;
+}
+.st-tbl thead th.num {
+  text-align: end;
+}
+.st-tbl thead button.on {
+  color: var(--gold-ink);
+}
+.st-tbl .ar {
+  margin-inline-start: $sp-4;
+}
+@include mixins.hover {
+  .st-tbl thead button:hover {
+    color: var(--ink);
+  }
+  .st-tbl tbody tr:hover {
+    background: var(--glass-fill);
+  }
+}
+.st-tbl tbody tr {
+  border-block-end: 1px solid var(--hairline);
+}
+.st-tbl tbody tr.here {
+  background: var(--row-lit);
+}
+.st-tbl tbody tr.none {
+  opacity: 0.55;
+}
+.st-tbl tbody th {
+  padding: 0;
+  text-align: start;
+}
+.st-tbl tbody th button {
+  width: 100%;
+  padding: $sp-8 $sp-10;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 #{$fs-14}/ 1.3 var(--font-arabic);
+  text-align: start;
+  cursor: pointer;
+  @include mixins.hit;
+}
+.st-tbl tbody tr.here th button {
+  color: var(--gold-ink);
+}
+.st-tbl td {
+  padding: $sp-8 $sp-10;
+  font: 600 #{$fs-13}/ 1.3 var(--font-display);
+  white-space: nowrap;
+}
+.st-tbl .num {
+  text-align: end;
+}
+.st-tbl .turn {
+  min-width: 120px;
+}
+.st-tbl .turn .mj-num {
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+.st-tbl .turn .bar {
+  display: block;
+  height: 4px;
+  margin-block-start: $sp-4;
+  border-radius: $r-2;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.st-tbl .turn .bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x);
+  transition: transform $t-1000 var(--ease-expo);
+}

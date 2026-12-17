@@ -106,6 +106,14 @@
   }
 }
 
+@mixin frost($radius) {
+  backdrop-filter: blur($radius);
+
+  @include lite {
+    backdrop-filter: none;
+  }
+}
+
 @mixin ltr {
   :where(:root[dir='ltr']) & {
     @content;

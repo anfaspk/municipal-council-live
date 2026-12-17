@@ -1,0 +1,47 @@
+@use 'sass:math';
+
+.st-root {
+  --st-c: var(--ink-muted);
+  --st-r: var(--data-cyan);
+  --st-v: var(--gold);
+  --st-n: var(--live);
+  --st-k0: var(--c-violet-300);
+  --st-k1: var(--c-teal-400);
+  --st-k2: var(--c-sky-400);
+  --st-k3: var(--c-amber-500);
+  --st-k4: var(--c-rose-300);
+  --st-k5: var(--c-magenta-400);
+  --st-k6: var(--c-bronze-200);
+  --st-k7: var(--c-silver-400);
+  --st-y0: var(--c-sky-400);
+  --st-y1: var(--c-gold-300);
+}
+:where([data-theme='daylight']) .st-root {
+  --st-k0: var(--c-violet-600);
+  --st-k1: var(--c-teal-700);
+  --st-k2: var(--c-sky-600);
+  --st-k3: var(--c-amber-700);
+  --st-k4: var(--c-rose-600);
+  --st-k5: var(--c-magenta-700);
+  --st-k6: var(--c-bronze-500);
+  --st-k7: var(--c-stone-600);
+  --st-y0: var(--c-sky-600);
+  --st-y1: var(--c-gold-800);
+}
+@for $i from 0 through 7 {
+  .st-root .k#{$i} {
+    --tone: var(--st-k#{$i});
+  }
+}
+@for $i from 0 through 11 {
+  .st-root .y#{$i} {
+    --tone: color-mix(
+      in oklab,
+      var(--st-y1) #{math.div(math.round(math.div($i * 1000, 11)), 10)}%,
+      var(--st-y0)
+    );
+  }
+}
+.st-root .yn {
+  --tone: var(--ink-muted);
+}

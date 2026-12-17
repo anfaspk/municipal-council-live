@@ -16,6 +16,7 @@ export type InternalScreen = () => Promise<Type<unknown>>;
 export const INTERNAL_ROUTES: Readonly<Record<string, InternalScreen>> = {
   '': () => import('./internal-home.component').then((m) => m.InternalHomeComponent),
   review: () => import('./review/review.component').then((m) => m.ReviewComponent),
+  statistics: () => import('./stats/stats.component').then((m) => m.StatsComponent),
 };
 
 /** The root component of a route, or null when INTERNAL_ROUTES has no such route (main.ts then shows 404.html). */

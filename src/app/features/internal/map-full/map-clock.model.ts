@@ -24,3 +24,13 @@ export function hmsOf(secs: number): { h: number; m: number; s: number } {
   const t = Math.max(0, Math.floor(secs));
   return { h: Math.floor(t / 3600), m: Math.floor(t / 60) % 60, s: t % 60 };
 }
+
+export function dhmsOf(secs: number): { d: number; h: number; m: number; s: number } {
+  const p = hmsOf(secs);
+  return { d: Math.floor(p.h / 24), h: p.h % 24, m: p.m, s: p.s };
+}
+
+export function omanHms(ms: number): { h: number; m: number; s: number } {
+  const o = new Date(ms + 4 * 3600 * 1000);
+  return { h: o.getUTCHours(), m: o.getUTCMinutes(), s: o.getUTCSeconds() };
+}

@@ -21,7 +21,6 @@ import { colorOf, gapOf, shareOf, VcCategory } from './voters.model';
   providers: [CountUpGroup],
   host: { class: 'vc-card vc-rank' },
   template: `<header class="vc-ch">
-      <span class="vc-kick">{{ 'vcRankK' | vcT }}</span>
       <h3 class="vc-h">{{ 'vcRankT' | vcT: { c: (list() === 'work' ? 'vcWork' : 'vcEdu') | vcT } }}</h3>
       <p class="vc-s">{{ 'vcRankS' | vcT }}</p>
     </header>

@@ -1,0 +1,289 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.mf-hv {
+  min-width: 0;
+  border-radius: var(--radius-tile);
+  background: var(--glass-solid);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink);
+}
+.mf-hvin {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  padding: $sp-20 $sp-22 $sp-22;
+  @include mixins.vp(1100px) {
+    height: clamp(640px, calc(100vh - 280px), 940px);
+  }
+}
+
+.mf-hvbar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-12 $sp-20;
+}
+.mf-hvseg {
+  display: inline-flex;
+  padding: $sp-3;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.mf-hvseg button {
+  min-height: 34px;
+  padding: 0 $sp-16;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-muted);
+  font: 600 #{$fs-13}/ 1 var(--font-arabic);
+  cursor: pointer;
+  transition:
+    background-color $t-200 var(--ease-std),
+    color $t-200 var(--ease-std),
+    opacity $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+.mf-hvseg button[aria-checked='true'] {
+  background: var(--gold);
+  color: var(--canvas-0);
+}
+.mf-hvkpi .l i,
+.mf-hvtip .row i {
+  width: 10px;
+  height: 10px;
+  border-radius: $r-3;
+  background: var(--hv-c);
+}
+@include mixins.hover {
+  .mf-hvseg button:hover {
+    background: var(--glass-fill);
+  }
+  .mf-hvseg button[aria-checked='true']:hover {
+    background: var(--gold);
+  }
+}
+.mf-hvkpis {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $sp-12;
+}
+.mf-hvkpi {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  padding: $sp-12 $sp-16;
+  border-radius: $r-16;
+  background: color-mix(in srgb, var(--canvas-0) 45%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--hairline),
+    inset 0 3px 0 var(--hv-c);
+}
+.mf-hvkpi.live {
+  background: color-mix(in srgb, var(--hv-c) 12%, transparent);
+}
+.mf-hvkpi .l {
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  color: var(--ink-muted);
+  font: 600 #{$fs-13}/ 1.4 var(--font-arabic);
+}
+.mf-hvkpi .v {
+  font: 700 #{$fs-26}/ 1.25 var(--font-display);
+}
+.mf-hvkpi .s {
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+}
+.mf-hvkpi .d {
+  font: 700 #{$fs-13}/ 1.4 var(--font-display);
+}
+.mf-hvkpi .d.up {
+  color: var(--declared);
+}
+.mf-hvkpi .d.down {
+  color: var(--live-ink);
+}
+
+.mf-hvbody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: 380px 240px / minmax(0, 1fr);
+  gap: $sp-18;
+  @include mixins.vp(1100px) {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 320px;
+  }
+}
+.mf-hvplot {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  padding-block: $sp-16 $sp-10;
+  padding-inline: 0 $sp-16;
+  border-radius: $r-16;
+  background: color-mix(in srgb, var(--canvas-0) 45%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  cursor: crosshair;
+}
+.mf-hvplot:focus-visible {
+  outline-offset: $sp-2;
+}
+.mf-hvc.big {
+  --hv-y: 72px;
+  --hv-top: #{$sp-26};
+}
+.mf-hvc.big .mf-hvcols {
+  gap: $sp-8;
+}
+.mf-hvc.big .mf-hvg {
+  gap: $sp-3;
+  padding-inline: $sp-4;
+}
+.mf-hvc.big .mf-hvb {
+  max-width: 24px;
+  border-radius: $r-5 $r-5 0 0;
+}
+.mf-hvc.big .mf-hvw {
+  top: $sp-6;
+  width: 12px;
+  height: 12px;
+}
+.mf-hvc.big .mf-hvx {
+  padding-top: $sp-6;
+  font-size: $fs-13;
+}
+.mf-hvc.big .mf-hvl polyline {
+  stroke-width: 3;
+}
+
+.mf-hvtip {
+  --hv-y: 72px;
+  position: absolute;
+  top: $sp-20;
+  inset-inline-start: calc(var(--hv-y) + (100% - var(--hv-y) - #{$sp-16}) * var(--x));
+  min-width: 250px;
+  padding: $sp-12 $sp-14;
+  border-radius: $r-14;
+  background: var(--glass-solid);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-stroke),
+    var(--shadow-raised);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+  transform: translateX(#{$sp-28});
+  pointer-events: none;
+  transition: inset-inline-start $t-450 var(--ease-expo);
+}
+.mf-hvtip.end {
+  transform: translateX(calc(-100% - #{$sp-28}));
+}
+.mf-hvtip h4 {
+  margin: 0 0 $sp-6;
+  font: 700 #{$fs-14}/ 1.4 var(--font-display);
+}
+.mf-hvtip .row {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  margin: $sp-3 0;
+}
+.mf-hvtip .row b {
+  margin-inline-start: auto;
+  font: 700 #{$fs-14}/ 1.4 var(--font-display);
+}
+.mf-hvtip .say {
+  margin: $sp-8 0 0;
+  padding-top: $sp-8;
+  border-top: 1px solid var(--hairline);
+  font-weight: 700;
+}
+.mf-hvtip[data-tone='run'] .say {
+  color: var(--live-ink);
+}
+.mf-hvtip[data-tone='soon'] .say {
+  color: var(--ink-muted);
+}
+
+.mf-hvlog {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-block: $sp-14;
+  padding-inline: $sp-14 $sp-8;
+  border-radius: $r-16;
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.mf-hvlog h3 {
+  flex: none;
+  margin: 0 0 $sp-10;
+  color: var(--gold-ink);
+  font: 600 #{$fs-15}/ 1.4 var(--font-arabic);
+}
+.mf-hvlog ol {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.mf-hvlog button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: $sp-2 $sp-10;
+  padding: $sp-8 $sp-10;
+  border: 0;
+  border-radius: $r-10;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+.mf-hvlog button.on {
+  background: var(--row-lit);
+}
+.mf-hvlog button.on small {
+  color: var(--ink);
+}
+@include mixins.hover {
+  .mf-hvlog button:hover {
+    background: var(--glass-fill);
+  }
+}
+.mf-hvlog .pill {
+  grid-row: span 2;
+  min-width: 52px;
+  padding: $sp-3 $sp-6;
+  border-radius: $r-8;
+  background: var(--hv-c);
+  color: var(--canvas-0);
+  font: 700 #{$fs-12}/ 1.3 var(--font-display);
+  text-align: center;
+}
+:where([data-theme='daylight']) .mf-hvlog .pill {
+  background: color-mix(in srgb, var(--hv-c) 75%, var(--ink));
+}
+.mf-hvlog b {
+  font: 600 #{$fs-13}/ 1.4 var(--font-display);
+}
+.mf-hvlog small {
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+  @include mixins.ellipsis;
+}
+.mf-hvlog .none {
+  padding: $sp-10;
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+}

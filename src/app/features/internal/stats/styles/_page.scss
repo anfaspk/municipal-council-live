@@ -1,0 +1,327 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.st-root {
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--row-lit), transparent 70%), var(--canvas-0);
+  color: var(--ink);
+  font-family: var(--font-arabic);
+}
+.st {
+  box-sizing: border-box;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: $sp-16 $sp-24 $sp-40;
+  display: grid;
+  gap: $sp-20;
+}
+.st-gap {
+  flex: 1;
+}
+
+.st-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-10 $sp-14;
+  padding-block-end: $sp-14;
+  border-block-end: 1px solid var(--hairline);
+}
+.st-logo,
+.st-moi {
+  height: 44px;
+  width: auto;
+}
+.st-brand {
+  display: grid;
+  gap: $sp-2;
+}
+.st-kick {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 600 #{$fs-12}/ 1.3 var(--font-arabic);
+}
+.st-h1 {
+  margin: 0;
+  font: 700 #{$fs-20}/ 1.3 var(--font-arabic);
+}
+.st-live {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  padding: $sp-4 $sp-12;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--live) 16%, transparent);
+  color: var(--live-ink);
+  font: 700 #{$fs-13}/ 1.4 var(--font-arabic);
+}
+.st-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: var(--live);
+  box-shadow: var(--glow-live);
+}
+.st-at {
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1.4 var(--font-arabic);
+}
+.st-at.stale {
+  color: var(--live-ink);
+}
+.st-back {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.st-hero {
+  display: grid;
+  gap: $sp-10;
+}
+.st-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 #{$fs-13}/ 1.4 var(--font-arabic);
+}
+.st-crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+.st-crumbs li + li::before {
+  content: '›';
+  margin-inline: $sp-8;
+  color: var(--ink-muted);
+}
+.st-crumbs [aria-current] {
+  color: var(--gold-ink);
+}
+.st-crumbs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  @include mixins.hit;
+}
+@include mixins.hover {
+  .st-crumbs button:hover {
+    color: var(--ink);
+  }
+}
+.st-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $sp-14 $sp-24;
+}
+.st-ttl {
+  display: grid;
+  gap: $sp-4;
+  max-width: 760px;
+}
+.st-title {
+  margin: 0;
+  font: 700 #{$fs-32}/ 1.25 var(--font-arabic);
+}
+.st-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 500 #{$fs-15}/ 1.5 var(--font-arabic);
+}
+.st-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $sp-12 $sp-14;
+}
+.st-tabs {
+  display: inline-flex;
+  gap: $sp-4;
+  padding: $sp-4;
+  border-radius: $r-16;
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.st-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  min-height: 44px;
+  padding: 0 $sp-20;
+  border: 0;
+  border-radius: $r-12;
+  background: none;
+  color: var(--ink-muted);
+  font: 600 #{$fs-15}/ 1 var(--font-arabic);
+  cursor: pointer;
+  transition:
+    background-color $t-200 var(--ease-std),
+    color $t-200 var(--ease-std);
+  @include mixins.hit;
+}
+.st-tab svg {
+  width: 20px;
+  height: 20px;
+}
+.st-tab[aria-selected='true'] {
+  background: var(--gold);
+  color: var(--canvas-0);
+  box-shadow: var(--glow-gold);
+}
+@include mixins.hover {
+  .st-tab:hover {
+    color: var(--ink);
+  }
+  .st-tab[aria-selected='true']:hover {
+    color: var(--canvas-0);
+  }
+}
+.st-sel {
+  display: grid;
+  gap: $sp-4;
+  color: var(--ink-muted);
+  font: 600 #{$fs-12}/ 1 var(--font-arabic);
+}
+.st-sel select {
+  @include mixins.field;
+  block-size: 44px;
+  min-inline-size: 200px;
+  padding-inline: $sp-12;
+  border: 0;
+  border-radius: $r-12;
+  @include mixins.glass-fill;
+  color: var(--ink);
+  font: 600 #{$fs-14}/ 1 var(--font-arabic);
+  cursor: pointer;
+}
+.st-sel select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.st-sel option {
+  background: var(--canvas-1);
+  color: var(--ink);
+}
+
+.st-main {
+  display: grid;
+  gap: $sp-18;
+}
+.st-grid,
+.st-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-18;
+  @include mixins.vp(1100px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+@include mixins.vp(1100px) {
+  .st-tiles {
+    grid-column: 1 / -1;
+  }
+  .st-funnel,
+  .st-donut,
+  .st-facts {
+    grid-column: span 4;
+  }
+  .st-list {
+    grid-column: span 7;
+  }
+  .st-rank {
+    grid-column: span 5;
+  }
+  .st-hours {
+    grid-column: 1 / -1;
+  }
+  .st-sexes {
+    grid-column: span 5;
+  }
+  .st-places {
+    grid-column: span 7;
+  }
+}
+.st-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: $sp-16 $sp-18;
+  border-radius: var(--radius-tile);
+  background: var(--glass-solid);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.st-ch {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $sp-4 $sp-12;
+  margin-block-end: $sp-12;
+}
+.st-ch h3 {
+  margin: 0;
+  color: var(--gold-ink);
+  font: 700 #{$fs-16}/ 1.4 var(--font-arabic);
+}
+.st-ch > span {
+  min-width: 0;
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-arabic);
+}
+.st-none {
+  margin: 0;
+  padding: $sp-10;
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+  list-style: none;
+}
+.st-foot {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.5 var(--font-arabic);
+}
+.st-wait {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-14;
+  color: var(--ink-muted);
+  font: 500 #{$fs-15}/ 1.5 var(--font-arabic);
+}
+.st-wait p {
+  margin: 0;
+}
+
+.st-tile,
+.st-card {
+  animation: st-up $t-500 var(--ease-expo) both;
+}
+.st-card:nth-child(2) {
+  animation-delay: $t-60;
+}
+.st-card:nth-child(3) {
+  animation-delay: $t-120;
+}
+.st-card:nth-child(n + 4) {
+  animation-delay: $t-180;
+}
+@keyframes st-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

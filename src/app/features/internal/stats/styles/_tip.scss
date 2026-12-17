@@ -1,0 +1,126 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.st-plot,
+.st-list {
+  position: relative;
+}
+
+.st-tip {
+  position: absolute;
+  z-index: $z-4;
+  width: 290px;
+  padding: $sp-12 $sp-14;
+  border-radius: $r-14;
+  background: var(--glass-solid);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-stroke),
+    var(--shadow-raised);
+  color: var(--ink);
+  font: 500 #{$fs-13}/ 1.5 var(--font-arabic);
+  text-align: start;
+  pointer-events: none;
+  animation: st-tip-in $t-200 var(--ease-std);
+}
+@keyframes st-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+.st-tip.hour {
+  top: 0;
+  inset-inline-start: calc(var(--x) * 100%);
+  transform: translateX(#{$sp-18});
+}
+.st-card:has(.st-tip) {
+  z-index: $z-2;
+}
+.st-tip.hour.end {
+  transform: translateX(calc(-100% - #{$sp-18}));
+}
+.st-tip.row {
+  top: var(--y);
+  inset-inline-end: $sp-24;
+  margin-top: $sp-4;
+}
+.st-tip.row.up {
+  margin-top: -$sp-4;
+  transform: translateY(-100%);
+}
+.st-tip h4 {
+  margin: 0;
+  font: 700 #{$fs-15}/ 1.4 var(--font-display);
+}
+.st-tip .sub {
+  margin: 0 0 $sp-6;
+  color: var(--gold-ink);
+  font: 600 #{$fs-12}/ 1.4 var(--font-arabic);
+}
+.st-tip .ln {
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  padding-block: $sp-3;
+  border-top: 1px solid var(--hairline);
+}
+.st-tip .ln .l {
+  color: var(--ink-muted);
+}
+.st-tip .ln b {
+  margin-inline-start: auto;
+  font: 700 #{$fs-14}/ 1.4 var(--font-display);
+}
+.st-tip .ln.lead b {
+  color: var(--gold-ink);
+  font-size: $fs-16;
+}
+.st-tip .ln .mj-sex {
+  width: 16px;
+  height: 16px;
+}
+.st-tip .ln.m :is(.mj-sex, b) {
+  color: var(--male-neon);
+}
+.st-tip .ln.f :is(.mj-sex, b) {
+  color: var(--female);
+}
+.st-tip .parts {
+  margin: $sp-8 0 0;
+  padding: $sp-8 0 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+.st-tip .parts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 56px;
+  align-items: baseline;
+  gap: $sp-2 $sp-8;
+  padding-block: $sp-2;
+  font-size: $fs-12;
+}
+.st-tip .parts .l {
+  @include mixins.ellipsis;
+}
+.st-tip .parts b {
+  font: 700 #{$fs-13}/ 1.4 var(--font-display);
+}
+.st-tip .parts small {
+  color: var(--ink-muted);
+  font: 500 #{$fs-12}/ 1.4 var(--font-display);
+  text-align: end;
+}
+.st-tip .parts i {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: $r-2;
+  background: linear-gradient(var(--to-end), var(--st-r), var(--st-v));
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x);
+}
+.st-tip .note {
+  margin: $sp-8 0 0;
+  padding-top: $sp-6;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  font-size: $fs-12;
+}

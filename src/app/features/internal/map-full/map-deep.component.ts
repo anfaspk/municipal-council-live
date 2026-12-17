@@ -12,7 +12,7 @@ import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../../command-center/command-center.state';
-import { HourlyCardComponent } from './hourly/hourly-card.component';
+import { DsChartComponent } from './ds-chart.component';
 import { DeepWil, deepView } from './map-full.model';
 
 @Component({
@@ -23,7 +23,7 @@ import { DeepWil, deepView } from './map-full.model';
     FmtPipe,
     GaugeComponent,
     GlyphComponent,
-    HourlyCardComponent,
+    DsChartComponent,
     PctPipe,
     TPipe,
   ],

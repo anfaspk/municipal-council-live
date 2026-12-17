@@ -49,7 +49,7 @@ import { asLang, dirOf, lang } from './domain/locale';
         }
       }
       @case ('before') {
-        @if (screen.is('voters')) {
+        @if (statsPage()) {
           <app-screens />
         } @else {
           @for (k of langKey(); track k.l) {
@@ -62,7 +62,7 @@ import { asLang, dirOf, lang } from './domain/locale';
         }
       }
       @case ('live') {
-        @if (stats.ready() || clock.counting() || screen.is('voters')) {
+        @if (stats.ready() || clock.counting() || statsPage()) {
           <app-screens />
           @for (k of langKey(); track k.l) {
             @defer (when !!screen.auto()) {
@@ -89,6 +89,9 @@ export class App {
 
   protected readonly viewport = inject(ViewportState);
   protected readonly screen = inject(ScreenState);
+  protected readonly statsPage = computed(
+    () => this.screen.is('voters') || this.screen.is('compare'),
+  );
   protected readonly skeleton = computed(
     () =>
       this.viewport.dashForm() === 'flow' &&
@@ -121,7 +124,7 @@ export class App {
     effect((onCleanup) => {
       if (this.stats.ready()) return forgetDown();
       if (this.clock.counting() && !this.screen.is('dashboard') && !this.screen.is('tv')) return;
-      if (this.screen.is('voters')) return;
+      if (this.statsPage()) return;
       if (this.clock.phase() === 'live')
         onCleanup(watchDown(API_BASE + '/' + endpoints.statsOverall.path));
     });

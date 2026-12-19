@@ -40,13 +40,6 @@
   </div>
   <div class="mj-stabs mj-stabs-top" on="voters" (pick)="tab($event)"></div>
   <span class="vc-gap"></span>
-  @if (store.updatedAt(); as at) {
-    @if (store.stale()) {
-      <span class="vc-live stale" role="status"><i></i>{{ 'vcStale' | vcT: { t: at } }}</span>
-    } @else if (store.load() === 'ready') {
-      <span class="vc-live"><i></i>{{ 'vcLive' | vcT: { t: at } }}</span>
-    }
-  }
   <button mjLang class="mj-btn vc-btn vc-lang"></button>
   @if (full.offered()) {
     <button

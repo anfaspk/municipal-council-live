@@ -1,18 +1,34 @@
 <header class="cc-bar mj-glass mf-bar">
   <div class="ttl">
-    <img class="mf-logo before" [src]="night() ? moiDark : moi" width="790" height="875" decoding="async"
-      [alt]="'moiLogoAlt' | t" />
+    <img
+      class="mf-logo before"
+      [src]="night() ? moiDark : moi"
+      width="790"
+      height="875"
+      decoding="async"
+      [alt]="'moiLogoAlt' | t"
+    />
     <div class="t">{{ mf('mfTitle') }}</div>
-    <img class="mf-logo after" [src]="night() ? electionDark : election" width="1000" height="1082" decoding="async"
-      [alt]="'elecLogoAlt' | t" />
+    <img
+      class="mf-logo after"
+      [src]="night() ? electionDark : election"
+      width="1000"
+      height="1082"
+      decoding="async"
+      [alt]="'elecLogoAlt' | t"
+    />
   </div>
   <span class="cc-gap"></span>
-  <button mjLang class="mj-btn cc-lang"></button>
   @if (full.offered()) {
-  <button class="mj-btn icon full" type="button" [title]="(full.on() ? 'fullOff' : 'full') | t"
-    [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t" (click)="full.toggle()">
-    <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
-  </button>
+    <button
+      class="mj-btn icon full"
+      type="button"
+      [title]="(full.on() ? 'fullOff' : 'full') | t"
+      [attr.aria-label]="(full.on() ? 'fullOff' : 'full') | t"
+      (click)="full.toggle()"
+    >
+      <svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg>
+    </button>
   }
 </header>
 <aside mfNav></aside>
@@ -24,9 +40,9 @@
         <dt>{{ 'registered' | t }}</dt>
         <dd class="mj-num" data-fig="nat.registered">
           @if (regKnown()) {
-          <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
+            <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
           } @else {
-          —
+            —
           }
         </dd>
       </div>
@@ -40,9 +56,9 @@
         <dt>{{ 'yetToVote' | t }}</dt>
         <dd class="mj-num">
           @if (regKnown()) {
-          <span [mjCountUp]="yet()" [countDuration]="1200"></span>
+            <span [mjCountUp]="yet()" [countDuration]="1200"></span>
           } @else {
-          —
+            —
           }
         </dd>
       </div>
@@ -54,13 +70,24 @@
       </div>
     </dl>
     <div class="mf-tools">
-      <button class="mj-btn icon mf-play" type="button" [class.gold]="playing()"
-        [title]="mf(playing() ? 'mfPause' : 'mfPlay')" [attr.aria-label]="mf(playing() ? 'mfPause' : 'mfPlay')"
-        [attr.aria-pressed]="playing()" (click)="toggle()">
+      <button
+        class="mj-btn icon mf-play"
+        type="button"
+        [class.gold]="playing()"
+        [title]="mf(playing() ? 'mfPause' : 'mfPlay')"
+        [attr.aria-label]="mf(playing() ? 'mfPause' : 'mfPlay')"
+        [attr.aria-pressed]="playing()"
+        (click)="toggle()"
+      >
         <svg [mjIcon]="playing() ? 'pause' : 'play'"></svg>
       </button>
-      <button class="mj-btn icon mf-close" type="button" [title]="('fullOff' | t) + ' (Esc)'"
-        [attr.aria-label]="'fullOff' | t" (click)="leave()">
+      <button
+        class="mj-btn icon mf-close"
+        type="button"
+        [title]="('fullOff' | t) + ' (Esc)'"
+        [attr.aria-label]="'fullOff' | t"
+        (click)="leave()"
+      >
         <svg [mjIcon]="'shrink'"></svg>
       </button>
     </div>
@@ -68,15 +95,15 @@
   <div class="mf-sub">
     <nav class="mf-crumbs" [attr.aria-label]="'crumbsL' | t">
       @if (focused(); as g) {
-      <button class="mf-crumb" type="button" [disabled]="!state.pinned()" (click)="state.close()">
-        {{ 'tvOman' | t }}
-      </button>
-      <span class="sep" aria-hidden="true">›</span>
-      @for (n of [g]; track n) {
-      <b class="mf-swap" aria-current="true">{{ n }}</b>
-      }
+        <button class="mf-crumb" type="button" [disabled]="!state.pinned()" (click)="state.close()">
+          {{ 'tvOman' | t }}
+        </button>
+        <span class="sep" aria-hidden="true">›</span>
+        @for (n of [g]; track n) {
+          <b class="mf-swap" aria-current="true">{{ n }}</b>
+        }
       } @else {
-      <b aria-current="true">{{ 'tvOman' | t }}</b>
+        <b aria-current="true">{{ 'tvOman' | t }}</b>
       }
     </nav>
   </div>

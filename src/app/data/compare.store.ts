@@ -4,7 +4,7 @@ import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
 import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
-import { CmpRequest, CmpScope, Comparison } from '../domain/compare/compare';
+import { CMP_CODES, CmpRequest, CmpScope, Comparison } from '../domain/compare/compare';
 import { clockStr } from '../domain/format';
 import { checkComparison } from '../domain/validate/compare-answers';
 import { IssueLog } from './issue-log';
@@ -19,10 +19,10 @@ export interface CmpPlace {
 export const keyOf = (p: CmpPlace): string => p.scope + ':' + p.id;
 export const requestOf = (p: CmpPlace): CmpRequest =>
   p.scope === 'overall'
-    ? { scope: 'overall' }
+    ? { scope: 'overall', elections: [...CMP_CODES] }
     : p.scope === 'region'
-      ? { scope: 'region', regionId: p.id }
-      : { scope: 'wilayat', wilayatId: p.id };
+      ? { scope: 'region', regionId: p.id, elections: [...CMP_CODES] }
+      : { scope: 'wilayat', wilayatId: p.id, elections: [...CMP_CODES] };
 
 export type CompareLoad = 'idle' | 'loading' | 'ready' | 'failed';
 

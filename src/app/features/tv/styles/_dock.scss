@@ -232,16 +232,7 @@
   transition: opacity $t-350 var(--ease-std) !important;
 }
 :is(.mj-tv.tva-still, .tv-face.tva-settled)
-  :is(
-    .tv-shock,
-    .tv-wl .ar,
-    .tv-next i,
-    .tv-col .ar,
-    .tv-sh-comet,
-    .tv-sh-scan,
-    .tv-pt .ring,
-    .tv-sh-pin .ring
-  ) {
+  :is(.tv-shock, .tv-wl .ar, .tv-next i, .tv-col .ar, .tv-sh-comet, .tv-sh-scan) {
   display: none;
 }
 :is(.mj-tv.tva-still, .tv-face.tva-settled) .tv-hud::before,
@@ -265,9 +256,7 @@
     .tv-locw,
     .tv-hud,
     .tv-curve .area,
-    .tv-curve .hd,
-    .tv-pt .core,
-    .tv-sh-pin .core
+    .tv-curve .hd
   ) {
   opacity: 1 !important;
   transform: none !important;
@@ -292,8 +281,6 @@
   .tv-col .ar,
   .tv-sh-comet,
   .tv-sh-scan,
-  .tv-pt .ring,
-  .tv-sh-pin .ring,
   .tv-hud::before,
   .tv-hud::after {
     display: none;
@@ -314,9 +301,7 @@
   .tv-locw,
   .tv-hud,
   .tv-curve .area,
-  .tv-curve .hd,
-  .tv-pt .core,
-  .tv-sh-pin .core {
+  .tv-curve .hd {
     opacity: 1 !important;
     transform: none !important;
   }

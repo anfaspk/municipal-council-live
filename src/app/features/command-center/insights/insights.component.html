@@ -111,7 +111,8 @@
   (keydown)="tabKey($event)"
 >
   <div class="ix-inks" [style.filter]="'url(#' + u + '-goo)'" aria-hidden="true">
-    <i class="ix-ink"></i><i class="ix-drop d1"></i><i class="ix-drop d2"></i>
+    <i class="ix-ink"></i><i class="ix-ink"></i><i class="ix-ink"></i><i class="ix-drop d1"></i
+    ><i class="ix-drop d2"></i>
   </div>
   @for (s of slides; track s.k; let i = $index) {
     <button

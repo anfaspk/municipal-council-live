@@ -1,8 +1,11 @@
-<div class="wn-sky" wnSky [deep]="!!gov()"></div>
+<div class="mj-ambient" aria-hidden="true">
+  <div class="mj-breathe"></div>
+  <svg mjLattice></svg>
+</div>
 <header class="wn-top">
   <img
     class="wn-logo"
-    [src]="moiDark"
+    [src]="logos().moi"
     [alt]="'moiLogoAlt' | wnT"
     decoding="async"
     width="790"
@@ -11,7 +14,7 @@
   <i class="wn-sep"></i>
   <img
     class="wn-logo"
-    [src]="logoDark"
+    [src]="logos().el"
     [alt]="'elecLogoAlt' | wnT"
     decoding="async"
     width="1000"
@@ -31,6 +34,15 @@
     </button>
   }
   <button mjLang class="mj-btn wn-lang"></button>
+  <button
+    type="button"
+    class="mj-btn icon wn-theme"
+    [title]="'theme' | wnT"
+    [attr.aria-label]="'theme' | wnT"
+    (click)="themeToggle.emit()"
+  >
+    <svg [mjIcon]="theme() === 'night' ? 'sun' : 'moon'"></svg>
+  </button>
   @if (full.offered()) {
     <button
       type="button"

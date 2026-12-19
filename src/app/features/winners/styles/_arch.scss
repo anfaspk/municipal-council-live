@@ -1,0 +1,25 @@
+@use '../../../../styles/scales' as *;
+
+$tall: 1.14;
+$rise: 0.35;
+$crown: 4.5%;
+$side: 5.75%;
+
+@mixin photo {
+  box-sizing: border-box;
+  padding: $crown $side 0;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: var(--photo-ground);
+}
+
+@mixin veil {
+  background: linear-gradient(
+    90deg,
+    var(--photo-ground) $side,
+    transparent #{$side + 8%} #{100% - $side - 8%},
+    var(--photo-ground) #{100% - $side}
+  );
+  -webkit-mask-image: linear-gradient(transparent 34%, var(--ink) 52%);
+  mask-image: linear-gradient(transparent 34%, var(--ink) 52%);
+}

@@ -10,6 +10,7 @@
     --wn-bar: 104px;
     --wn-top: 128px;
     --wn-rail-h: max(404px, 28%);
+    --wn-rail-h-in: max(404px, calc(var(--fit-h, 1440px) * 0.28));
   }
   @include mixins.ultra {
     --wn-pair: 540px;
@@ -144,5 +145,13 @@
 .wn-cards {
   @include mixins.tall {
     gap: $sp-48;
+  }
+}
+.wn-card {
+  @include mixins.tall {
+    --room: calc(652px + var(--wn-rail-h-in));
+  }
+  @include mixins.ultra {
+    --room: 520px;
   }
 }

@@ -195,32 +195,6 @@
     stroke-dashoffset: -1;
   }
 }
-.tv-pt .core {
-  fill: var(--paper);
-  opacity: 0;
-  filter: drop-shadow(0 0 3px var(--rg));
-}
-.tv-pt .ring {
-  fill: none;
-  stroke: var(--rg);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.tv-face.on .tv-pt .core {
-  animation: tv-pop $t-500 var(--ease-expo) var(--d) forwards;
-}
-.tv-face.on .tv-pt .ring {
-  animation: tv-ping var(--p) var(--ease-std) var(--d) infinite;
-}
-@keyframes tv-pop {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.95;
-  }
-}
 @keyframes tv-ping {
   0% {
     transform: scale(0.2);
@@ -230,27 +204,6 @@
     transform: scale(1.4);
     opacity: 0;
   }
-}
-.tv-sh-pin .core {
-  fill: var(--gold);
-  filter: drop-shadow(0 0 6px var(--gold));
-  opacity: 0;
-}
-.tv-sh-pin .ring {
-  fill: none;
-  stroke: var(--gold);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.tv-face.on .tv-sh-pin .core {
-  animation: tv-fade $t-400 $t-2200 forwards;
-}
-.tv-face.on .tv-sh-pin .ring {
-  animation: tv-ping $t-2800 var(--ease-std) $t-2200 infinite;
-}
-.tv-face.on .tv-sh-pin .r2 {
-  animation-delay: $t-3600;
 }
 
 .tv-rg {

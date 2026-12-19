@@ -71,9 +71,6 @@
 [data-theme='daylight'] .tv-rg .tv-bs:last-child {
   stop-opacity: 0.62;
 }
-[data-theme='daylight'] .tv-rg .tv-pt .core {
-  fill: var(--rg);
-}
 
 [data-theme='daylight'] .tv-own {
   --tv-band-low: color-mix(in oklab, var(--rg) 55%, var(--paper));

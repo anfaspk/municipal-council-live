@@ -1,22 +1,20 @@
 import { rng } from '../../../../shared/ui/ornament';
 
-export const STEPS = ['civil', 'face', 'swipe', 'send'] as const;
+export const STEPS = ['civil', 'face', 'swipe'] as const;
 export type Step = (typeof STEPS)[number];
 export type Screen = 'home' | Step;
 export type Seg = '' | 'on' | 'done';
 
 const DUR: Record<Screen, number> = {
   home: 1800,
-  civil: 2800,
-  face: 3000,
-  swipe: 2800,
-  send: 3400,
+  civil: 4000,
+  face: 4000,
+  swipe: 5000,
 };
 export const OK: Record<Step, number> = {
-  civil: 2000,
-  face: 2200,
-  swipe: 2100,
-  send: 2700,
+  civil: 1200,
+  face: 1300,
+  swipe: 1300,
 };
 export const START: Record<Step, number> = (() => {
   const s = {} as Record<Step, number>;
@@ -27,25 +25,30 @@ export const START: Record<Step, number> = (() => {
   }
   return s;
 })();
-export const LOOP = START.send + DUR.send;
-const HOLD = 1200;
-const BEAM: readonly [number, number] = [START.send + 300, START.send + 500 + 2 * 300 + 1200];
+export const REST = START.swipe + DUR.swipe;
+export const LOOP = REST + 25_000 - DUR.home;
+const HOLD = 600;
+const CUES: readonly number[] = [
+  ...STEPS.flatMap((k) => [START[k], START[k] + OK[k]]),
+  REST,
+  REST + HOLD,
+  LOOP,
+];
+export const nextCue = (t: number): number => CUES.find((c) => c > t) ?? LOOP;
 
 export interface BallotFrame {
   screen: Screen;
   run: readonly boolean[];
   ok: readonly boolean[];
   seg: readonly Seg[];
-  beam: boolean;
-  fly: boolean;
 }
 
-export function ballotAt(t: number, first: boolean): BallotFrame {
-  const left = !first && t < HOLD;
+export function ballotAt(t: number): BallotFrame {
+  const over = t >= REST + HOLD;
   let screen: Screen = 'home';
-  for (const k of STEPS) if (t >= START[k]) screen = k;
-  const run = STEPS.map((k) => left || t >= START[k]);
-  const ok = STEPS.map((k) => left || t >= START[k] + OK[k]);
+  for (const k of STEPS) if (t >= START[k] && t < REST) screen = k;
+  const run = STEPS.map((k) => !over && t >= START[k]);
+  const ok = STEPS.map((k) => !over && t >= START[k] + OK[k]);
   const at = screen === 'home' ? -1 : STEPS.indexOf(screen);
   const seg = STEPS.map((_, i): Seg => {
     if (at < 0 || i > at) return '';
@@ -56,30 +59,15 @@ export function ballotAt(t: number, first: boolean): BallotFrame {
     run,
     ok,
     seg,
-    beam: t >= BEAM[0] && t < BEAM[1],
-    fly: t >= START.send,
   };
 }
 
 export const BALLOT_STILL: BallotFrame = {
-  screen: 'send',
+  screen: 'swipe',
   run: STEPS.map(() => true),
   ok: STEPS.map(() => true),
   seg: STEPS.map((): Seg => 'done'),
-  beam: false,
-  fly: false,
 };
-
-export function frameKey(f: BallotFrame): string {
-  return [
-    f.screen,
-    f.run.map(Number).join(''),
-    f.ok.map(Number).join(''),
-    f.seg.join(','),
-    +f.beam,
-    +f.fly,
-  ].join('|');
-}
 
 export interface Spot {
   x: string;

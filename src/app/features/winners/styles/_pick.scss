@@ -108,7 +108,7 @@
 .wn-gov-n {
   font: 700 #{$fs-28}/ 1 var(--font-sans);
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--gold) 70%, transparent);
+  color: color-mix(in srgb, var(--wn-mark) 70%, transparent);
   min-width: 40px;
 }
 .wn-gov-t {
@@ -161,7 +161,7 @@
 .wn-gov-go {
   width: 26px;
   height: 26px;
-  color: var(--gold);
+  color: var(--wn-mark);
   opacity: 0.5;
   transition:
     transform $t-400 var(--ease-expo),
@@ -185,16 +185,6 @@
   min-height: 0;
   aspect-ratio: 600 / 805.4;
 }
-.wn-om-box::before {
-  content: '';
-  position: absolute;
-  inset: -10%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--gold) 14%, transparent),
-    transparent
-  );
-}
 .wn-om {
   position: relative;
   width: 100%;
@@ -203,13 +193,13 @@
 }
 .wn-om-outline {
   fill: none;
-  stroke: color-mix(in srgb, var(--gold) 55%, transparent);
+  stroke: color-mix(in srgb, var(--wn-mark) 55%, transparent);
   stroke-width: 6;
   opacity: 0.25;
 }
 .wn-om-gov {
   fill: color-mix(in srgb, var(--gold) 7%, transparent);
-  stroke: color-mix(in srgb, var(--gold) 45%, transparent);
+  stroke: color-mix(in srgb, var(--wn-mark) 45%, transparent);
   stroke-width: 1.2;
   cursor: pointer;
   transition:
@@ -219,7 +209,7 @@
 }
 .wn-om-gov.hot {
   fill: color-mix(in srgb, var(--gold) 42%, transparent);
-  stroke: var(--gold-glow);
+  stroke: var(--wn-gold-text);
   stroke-width: 2.4;
 }
 .wn-om-pt {

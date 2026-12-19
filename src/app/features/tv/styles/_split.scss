@@ -25,9 +25,6 @@
     opacity: 0.78;
   }
 }
-.tv-face.on .tv-sh-pin {
-  animation: tv-gone $t-500 var(--sp) forwards;
-}
 
 .tv-col .gl {
   fill: var(--band);
@@ -120,14 +117,6 @@
   filter: brightness(1.25) drop-shadow(0 0 10px var(--band));
 }
 
-.tv-wd circle {
-  fill: color-mix(in srgb, var(--ink) 85%, transparent);
-  opacity: 0;
-}
-.tv-face.on .tv-wd circle {
-  animation: tv-pop $t-500 var(--ease-expo)
-    calc(var(--sp) + $t-800 + var(--k) * $t-60 + var(--q) * $t-30) forwards;
-}
 .tv-shock {
   fill: none;
   stroke: var(--band);

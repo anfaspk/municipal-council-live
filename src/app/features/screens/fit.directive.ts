@@ -48,6 +48,7 @@ export class FitDirective {
       setLiteFx(fx === 'lite');
       st.setProperty('--fit-scale', String(l.scale));
       if (flow) {
+        st.removeProperty('--fit-h');
         for (const p of [
           'position',
           'left',
@@ -73,6 +74,7 @@ export class FitDirective {
       st.margin = '0';
       st.width = l.frameW.toFixed(1) + 'px';
       st.height = (l.frameH ?? 0).toFixed(1) + 'px';
+      st.setProperty('--fit-h', st.height);
       st.transformOrigin = l.scroll && rtl ? '100% 0' : '0 0';
       st.transform = 'scale(' + l.scale.toFixed(5) + ')';
     });

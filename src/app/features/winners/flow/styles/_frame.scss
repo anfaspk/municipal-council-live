@@ -1,16 +1,18 @@
 @use '../../../../../styles/scales' as *;
 @use '../../../../../styles/mixins';
+@use '../../styles/theme';
 
 .wf {
+  @include theme.vars;
   position: fixed;
   inset: 0;
   z-index: $z-screen;
   display: none;
   color: var(--ink);
-  background: var(--wn-sky-0);
+  background: var(--canvas-0);
   font-size: $fs-15;
   line-height: $lh-body;
-  --wf-g1: var(--gold-pale);
+  --wf-g1: var(--wn-star);
   --wf-g2: var(--gold);
   --wf-g3: var(--gold-ink);
 }
@@ -28,14 +30,6 @@
   overscroll-behavior: contain;
   scroll-padding-block: calc(56px + var(--safe-top)) calc(#{$sp-88} + var(--safe-bottom));
   padding-block-end: calc(#{$sp-88} + var(--safe-bottom));
-  background:
-    radial-gradient(
-      110% 40% at 50% 100%,
-      color-mix(in srgb, var(--wn-amber) 12%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(120% 60% at 50% 0%, var(--wn-sky-1), var(--wn-sky-0) 70%);
-  background-attachment: fixed;
 }
 .wf-main {
   box-sizing: border-box;

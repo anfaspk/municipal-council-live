@@ -4,4 +4,13 @@
 
 @layer app {
   @include meta.load-css('styles/wide');
+  @include meta.load-css('styles/wide-motion');
+}
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .wf :is(.wf-name, .wf-chips, .wf-card, .wf-seal),
+    .wf .wf-name-n::after {
+      animation: none;
+    }
+  }
 }

@@ -8,9 +8,6 @@
   .wf-story {
     padding-block: calc(#{$sp-6} + var(--safe-top)) calc(#{$sp-8} + var(--safe-bottom));
   }
-  .wf-scene img {
-    inline-size: 100%;
-  }
   .wf-show {
     flex-direction: row;
     align-items: flex-end;
@@ -30,6 +27,7 @@
     font-size: $fs-30;
   }
   .wf-cards {
+    --wf-room: 236px;
     flex: 1;
   }
   .wf-card.two {
@@ -38,11 +36,9 @@
   .wf-card.one {
     inline-size: 176px;
   }
-  .wf-por {
-    aspect-ratio: 1;
-  }
   .wf-plate {
-    margin-block-start: $sp-16;
+    position: static;
+    margin-block-start: $sp-20;
     padding: $sp-8;
   }
   .wf-cname {
@@ -51,6 +47,10 @@
   }
   .wf-card.one .wf-cname {
     padding-inline: $sp-18;
+  }
+  .wf-card:is(.one, .two) .wf-cshare {
+    inset-block-start: 0;
+    inset-inline-end: -$sp-12;
   }
   .wf-fig {
     flex-direction: column;

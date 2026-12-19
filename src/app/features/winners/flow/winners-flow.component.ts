@@ -8,6 +8,8 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
+  output,
   signal,
   untracked,
   ViewEncapsulation,
@@ -34,7 +36,6 @@ import { warmWinners } from '../winners-warm';
 import { WinnersMemo } from '../winners-memo';
 import {
   placeholders,
-  SCENE_IMG,
   stepIndex,
   titled,
   titleParts,
@@ -43,7 +44,6 @@ import {
 } from '../winners.model';
 import { WinnersView } from '../winners.view';
 import { WfCardComponent } from './wf-card.component';
-import { WfFxComponent } from './wf-fx.component';
 import { WfIconComponent } from './wf-icon.component';
 import { WfPickComponent } from './wf-pick.component';
 import { shareWinner } from './wf-share';
@@ -54,6 +54,7 @@ import { WfWilsComponent } from './wf-wils.component';
 import { BAR, cardSize, govKey, govOfKey, segStates } from './winners-flow.model';
 import { isRtl, listSep } from '../../../domain/locale';
 import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
+import { LatticeComponent } from '../../../shared/ui/lattice.component';
 
 const TOAST_MS = 3000;
 
@@ -64,13 +65,13 @@ const TOAST_MS = 3000;
     SheetComponent,
     SwipeDirective,
     WfCardComponent,
-    WfFxComponent,
     WfIconComponent,
     WfPickComponent,
     WfTPipe,
     WfWideComponent,
     WfWilsComponent,
     LangSwitchComponent,
+    LatticeComponent,
   ],
   providers: [WinnersView, { provide: FRAME_SCOPE, useValue: 'winners' }],
   host: {
@@ -78,7 +79,7 @@ const TOAST_MS = 3000;
     role: 'dialog',
     'aria-modal': 'true',
     tabindex: '-1',
-    'data-theme': 'night',
+    '[attr.data-theme]': 'theme()',
     '[attr.aria-label]': 'label',
     '[class.on]': 'isOpen()',
     '[class.still]': 'still',
@@ -105,9 +106,10 @@ export class WinnersFlowComponent {
   protected readonly counting = inject(ServerClock).counting;
   protected readonly comp = injectScreenComp();
 
+  readonly theme = input<'night' | 'daylight'>('night');
+  readonly themeToggle = output<void>();
   protected readonly label = wf('wfLabel');
   protected readonly bar = BAR;
-  protected readonly scene = SCENE_IMG;
   protected readonly step = WIL_STEP;
   protected readonly still = reducedMotion();
   protected readonly isOpen = signal(false);
@@ -180,7 +182,7 @@ export class WinnersFlowComponent {
     effect(() => {
       const g = this.gov(),
         pair = this.isOpen() && g ? [this.wil(), this.next()] : [];
-      untracked(() => warmWinners(this.photos, !!g, pair));
+      untracked(() => warmWinners(this.photos, pair));
     });
     effect(() => {
       const run = this.isOpen() && !!this.gov() && !this.stopped();

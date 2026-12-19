@@ -1,46 +1,15 @@
 @use '../../../../../../styles/scales' as *;
 
-.mv-fx {
-  position: absolute;
-  inset-inline: 0;
-  top: $sp-112;
-  block-size: 0;
-  direction: ltr;
-  pointer-events: none;
-  z-index: $z-3;
-}
-.mv-pk {
-  position: absolute;
-  inset-inline-start: 50%;
-  top: 0;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: $r-2;
-  background: linear-gradient(135deg, var(--mv-white), var(--mv-c) 70%);
-  box-shadow:
-    0 0 12px var(--mv-c),
-    0 0 3px var(--mv-white);
-  opacity: 0;
-
-  &:nth-child(1) {
-    --w: -7px;
-    --at: #{$t-500};
-  }
-  &:nth-child(2) {
-    --w: 0px;
-    --at: #{$t-800};
-  }
-  &:nth-child(3) {
-    --w: 7px;
-    --at: #{$t-1100};
-  }
+.mv-won {
+  position: relative;
+  flex: 1;
+  inline-size: 100%;
+  display: grid;
+  place-items: center;
 }
 .mv-plus {
-  position: absolute;
-  inset-inline-start: 50%;
-  top: -$sp-108;
   unicode-bidi: isolate;
-  font: 800 #{$fs-13} var(--font-display);
+  font: 800 #{$fs-18}/ 1 var(--font-display);
   color: var(--mv-c);
   text-shadow: 0 0 10px color-mix(in srgb, var(--mv-c) 70%, transparent);
   white-space: nowrap;
@@ -48,61 +17,30 @@
 }
 .mv-sparks {
   position: absolute;
-  inset-inline-start: 50%;
-  top: -$sp-88;
+  inset: 0;
+  margin: auto;
   inline-size: 3px;
   block-size: 3px;
-  margin-inline-start: -$sp-1-5;
   border-radius: $radius-round;
   box-shadow: var(--sp);
   opacity: 0;
 }
-.mv.fly {
-  .mv-pk {
-    animation: mv-pk $t-1200 cubic-bezier(0.45, 0, 0.25, 1) var(--at) both;
-  }
+.mv-swipe.ok {
   .mv-plus {
-    animation: mv-plus $t-1800 var(--mv-e) $t-1700 both;
+    animation: mv-plus $t-700 var(--mv-e) both;
   }
   .mv-sparks {
-    animation: mv-sparks $t-1400 var(--mv-e) $t-1700 forwards;
-  }
-}
-@keyframes mv-pk {
-  0% {
-    transform: translate(-50%, -50%) rotate(45deg) scale(0.3);
-    opacity: 0;
-  }
-  18% {
-    transform: translate(-50%, -50%) translate(calc(var(--w) * 0.3), -13px) rotate(70deg) scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(-50%, -50%) translate(var(--w), -41px) rotate(140deg) scale(0.95);
-    opacity: 1;
-  }
-  82% {
-    transform: translate(-50%, -50%) translate(calc(var(--w) * 0.4), -71px) rotate(200deg)
-      scale(0.7);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(-50%, -50%) translate(0, -88px) rotate(225deg) scale(0.25);
-    opacity: 0;
+    animation: mv-sparks $t-900 var(--mv-e) $t-100 forwards;
   }
 }
 @keyframes mv-plus {
-  0% {
-    transform: translate(-50%, 6px);
+  from {
+    transform: translateY(20px) scale(0.6);
     opacity: 0;
   }
-  25%,
-  60% {
+  to {
+    transform: none;
     opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -24px);
-    opacity: 0;
   }
 }
 @keyframes mv-sparks {

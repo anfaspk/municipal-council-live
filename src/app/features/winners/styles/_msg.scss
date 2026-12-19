@@ -16,7 +16,7 @@
   background: color-mix(in srgb, var(--wn-sky-0) 82%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent),
-    0 30px 80px -30px var(--shadow-ink-80);
+    0 30px 80px -30px var(--wn-shade);
   text-align: center;
   animation: wn-rise $t-700 var(--ease-expo) both;
 }
@@ -41,7 +41,7 @@
     transparent
   );
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent);
-  color: var(--gold);
+  color: var(--wn-mark);
 }
 .wn-msg-i svg {
   width: 46px;

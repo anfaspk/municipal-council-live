@@ -17,5 +17,4 @@ import { CountryMap } from '../tv-geometry';
 })
 export class TvCountryMapComponent {
   readonly map = input.required<CountryMap>();
-  readonly dots = input<ReadonlyMap<number, string> | null>(null);
 }

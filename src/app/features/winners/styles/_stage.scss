@@ -1,6 +1,23 @@
 @use '../../../../styles/mixins';
 @use '../../../../styles/scales' as *;
 
+.wn-stage {
+  position: absolute;
+  inset-block: calc(var(--wn-bar) + #{$sp-20}) var(--wn-foot);
+  inset-inline: calc(var(--tv-action-x) + var(--wn-rail-w) + var(--wn-rail-gap)) var(--tv-action-x);
+  z-index: $z-2;
+  animation: wn-fade $t-900 var(--ease-std) both;
+}
+.wn-stage::before {
+  content: '';
+  @include mixins.cover;
+  background: radial-gradient(
+    55% 60% at 50% 60%,
+    color-mix(in srgb, var(--gold) 15%, transparent),
+    transparent 75%
+  );
+  pointer-events: none;
+}
 .wn-show {
   @include mixins.cover;
   z-index: $z-2;
@@ -9,88 +26,9 @@
   pointer-events: none;
 }
 
-.wn-fx {
-  @include mixins.cover;
-  pointer-events: none;
-}
-.wn-rays {
-  position: absolute;
-  inset-block-start: calc(56% - var(--wn-beams) / 2);
-  inset-inline-start: calc(50% - var(--wn-beams) / 2);
-  width: var(--wn-beams);
-  height: var(--wn-beams);
-  border-radius: $radius-round;
-  background: repeating-conic-gradient(
-    from 0deg,
-    color-mix(in srgb, var(--gold) 15%, transparent) 0deg 3deg,
-    transparent 3deg 12deg
-  );
-  -webkit-mask-image: radial-gradient(closest-side, var(--ink) 6%, transparent 62%);
-  mask-image: radial-gradient(closest-side, var(--ink) 6%, transparent 62%);
-  opacity: 0.2;
-  animation:
-    wn-fade $t-1500 var(--ease-std) both,
-    wn-spin $t-120000 linear infinite;
-}
-.wn-show.done .wn-rays {
-  opacity: 0.7;
-}
-.wn-burst {
-  position: absolute;
-  inset-block-start: calc(58% - var(--wn-burst) / 2);
-  inset-inline-start: calc(50% - var(--wn-burst) / 2);
-  width: var(--wn-burst);
-  height: var(--wn-burst);
-  border-radius: $radius-round;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--gold-glow) 70%, transparent),
-    transparent
-  );
-  opacity: 0;
-}
-.wn-show.done .wn-burst {
-  animation: wn-burst $t-1600 var(--ease-expo) $t-700 both;
-}
-.wn-sweep {
-  position: absolute;
-  inset-block: -10%;
-  inset-inline-start: 0;
-  width: 34%;
-  direction: ltr;
-  background: linear-gradient(
-    100deg,
-    transparent,
-    color-mix(in srgb, var(--gold-pale) 16%, transparent) 45%,
-    color-mix(in srgb, var(--gold-pale) 22%, transparent) 50%,
-    color-mix(in srgb, var(--gold-pale) 16%, transparent) 55%,
-    transparent
-  );
-  transform: translate3d(-130%, 0, 0) skewX(-16deg);
-  animation: wn-sweep $t-1400 var(--ease-std) both;
-}
-.wn-motes {
-  --w: 920px;
-  position: absolute;
-  inset-block-start: 30%;
-  inset-inline-start: calc(50% - var(--w) / 2);
-  width: 2px;
-  height: 2px;
-  border-radius: $radius-round;
-  direction: ltr;
-  color: var(--gold-glow);
-  box-shadow: var(--motes);
-  opacity: 0;
-  animation: wn-motes $t-10000 linear $t-1200 infinite;
-}
-.wn-motes.m2 {
-  animation-duration: $t-11000;
-  animation-delay: $t-6000;
-}
-
 .wn-head {
   position: absolute;
-  inset-block-start: $sp-24;
+  inset-block-start: $sp-12;
   inset-inline: $sp-112;
   z-index: $z-2;
   display: flex;
@@ -190,14 +128,14 @@
 .wn-seats {
   background: color-mix(in srgb, var(--gold) 12%, var(--wn-sky-0));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 60%, transparent);
-  color: var(--gold-pale);
+  color: var(--wn-g1);
   animation-delay: $t-700;
 }
 
 .wn-cards {
   position: absolute;
   inset-inline: 0;
-  inset-block-end: calc(var(--wn-floor) + #{$sp-4});
+  inset-block-end: $sp-48;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -211,7 +149,7 @@
 .wn-foot {
   position: absolute;
   inset-inline: 0;
-  inset-block-end: calc(var(--wn-floor) / 2 - #{$sp-12});
+  inset-block-end: $sp-16;
   z-index: $z-4;
   display: flex;
   align-items: center;
@@ -219,8 +157,7 @@
   gap: $sp-8;
   margin: 0;
   font: 600 #{$fs-16}/ 1 var(--font-sans);
-  color: var(--wn-plate-hi);
-  text-shadow: 0 1px 8px var(--shadow-ink-80);
+  color: var(--ink-muted);
   animation: wn-fade $t-900 var(--ease-std) $t-1800 both;
 }
 .wn-foot .wn-chk {
@@ -236,48 +173,9 @@
   animation: wn-away $t-250 var(--ease-std) both;
 }
 .wn-out .wn-lift {
-  animation: wn-sink $t-600 cubic-bezier(0.5, 0, 0.75, 0) both;
-  animation-delay: calc(var(--k, 0) * #{$t-80});
-}
-.wn-out .wn-beam,
-.wn-out .wn-fx {
   animation: wn-away $t-400 var(--ease-std) both;
 }
 
-@keyframes wn-burst {
-  0% {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
-  }
-}
-@keyframes wn-motes {
-  0% {
-    transform: translate3d(0, 60px, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  75% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translate3d(0, -180px, 0);
-    opacity: 0;
-  }
-}
-@keyframes wn-sweep {
-  from {
-    transform: translate3d(300%, 0, 0) skewX(-16deg);
-  }
-}
 @keyframes wn-line {
   from {
     transform: scaleX(0);
@@ -304,10 +202,5 @@
   to {
     transform: translate3d(0, -20px, 0);
     opacity: 0;
-  }
-}
-@keyframes wn-sink {
-  to {
-    transform: translate3d(0, 108%, 0);
   }
 }

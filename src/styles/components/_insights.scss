@@ -172,18 +172,19 @@
 }
 .ix-inks {
   @include mixins.cover;
+  direction: ltr;
   pointer-events: none;
 }
 .ix-ink,
 .ix-drop {
   position: absolute;
+  inset-inline-start: 0;
   background: color-mix(in srgb, var(--gold) 24%, var(--canvas-1));
   border-radius: var(--radius-pill);
 }
 .ix-ink {
   top: $sp-3;
   bottom: $sp-3;
-  inset-inline: 75% $sp-3;
 }
 .ix-drop {
   top: 50%;

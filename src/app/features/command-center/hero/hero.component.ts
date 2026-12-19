@@ -10,7 +10,6 @@ import { CommandCenterState } from '../command-center.state';
 import { yetOf } from '../../../domain/stats/turnout';
 import { fmt } from '../../../domain/format';
 import { BootFlag } from '../../../shared/motion/boot';
-import { IncenseDirective } from '../../../shared/motion/incense.directive';
 import { OdometerComponent } from '../../../shared/motion/odometer.component';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { LatticeComponent } from '../../../shared/ui/lattice.component';
@@ -18,14 +17,7 @@ import { TPipe } from '../../../shared/ui/t.pipe';
 import { BallotComponent } from './ballot/ballot.component';
 @Component({
   selector: 'section.cc-hero',
-  imports: [
-    BallotComponent,
-    GaugeComponent,
-    IncenseDirective,
-    LatticeComponent,
-    OdometerComponent,
-    TPipe,
-  ],
+  imports: [BallotComponent, GaugeComponent, LatticeComponent, OdometerComponent, TPipe],
   templateUrl: './hero.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

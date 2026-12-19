@@ -8,8 +8,5 @@
   "mvFaceOk": "Identity verified",
   "mvApp": "Cast your vote",
   "mvSwipe": "Swipe to vote",
-  "mvDc": "Data centre",
-  "mvSending": "Sending securely",
-  "mvRecorded": "Vote recorded",
-  "mvSecure": "Encrypted"
+  "mvRecorded": "Vote recorded"
 }

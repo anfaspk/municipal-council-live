@@ -26,7 +26,6 @@ import { band, bandFill, turnout } from '../../../domain/stats/turnout';
 import { CommandCenterState } from '../command-center.state';
 import { guard } from '../../../core/log/log';
 import { easeExpo } from '../../../shared/motion/easing';
-import { MapSparks } from './oman-map-sparks';
 import { MapWilayat } from './oman-map-wilayat';
 import { buildMap, MapDom, MapNode } from './oman-map-build';
 import { MapExtrusion } from './oman-map-motion';
@@ -67,10 +66,7 @@ export class OmanMapComponent implements AfterViewInit {
   private labels!: HTMLElement;
   private gReg!: SVGElement;
   private built = false;
-  private dead = false;
   private ro?: ResizeObserver;
-  private io?: IntersectionObserver;
-  private visible = true;
   private readonly tags = new MapLabels(this.host);
   private readonly VB0 = M.mapViewBox0(GEO.w, GEO.h);
   private vb: M.MapViewBox = [...this.VB0];
@@ -79,7 +75,6 @@ export class OmanMapComponent implements AfterViewInit {
   private zoomTw: FrameHandle | null = null;
   private wil!: MapWilayat;
   private grid!: MapDom['grid'];
-  private sparks!: MapSparks;
 
   constructor() {
     effect(() => {
@@ -110,9 +105,7 @@ export class OmanMapComponent implements AfterViewInit {
       });
     });
     this.destroyRef.onDestroy(() => {
-      this.dead = true;
       this.ro?.disconnect();
-      this.io?.disconnect();
     });
   }
 
@@ -155,10 +148,6 @@ export class OmanMapComponent implements AfterViewInit {
     this.ro = new ResizeObserver((entries) => this.resized(entries));
     this.ro.observe(host);
     this.order.forEach((g) => this.ro!.observe(this.nodes[g.id]!.lab));
-    this.io = new IntersectionObserver(([e]) => {
-      this.visible = e!.isIntersecting;
-    });
-    this.io.observe(host);
     this.layout();
     hoverWiring(svg, {
       drilled: () => !!this.drillId,
@@ -172,15 +161,6 @@ export class OmanMapComponent implements AfterViewInit {
     if (this.state.hot()) this.setHot(this.state.hot(), false);
     if (this.state.pinned()) this.drill(this.state.pinned());
     if (this.state.pinned()) this.setPinned(this.state.pinned());
-    this.sparks = new MapSparks({
-      frames: this.frames,
-      targets: this.nodes,
-      govs: () => this.govs,
-      current: () => this.current,
-      visible: () => this.visible,
-      dead: () => this.dead,
-    });
-    this.sparks.activity();
   }
 
   private paint(g: Gov): void {
@@ -374,7 +354,6 @@ export class OmanMapComponent implements AfterViewInit {
   private pulse(gid: string): void {
     const n = this.nodes[gid];
     if (!n || reducedMotion()) return;
-    this.sparks.burst(gid);
     restartAnimation(n.top, 'flash');
     restartAnimation(n.lab, 'flash');
   }

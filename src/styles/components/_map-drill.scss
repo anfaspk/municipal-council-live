@@ -11,7 +11,7 @@
 .mj-omap .rg {
   transition: opacity $t-600 var(--ease-std);
 }
-.mj-omap :is(.om-shadow, .om-leads, .om-tex, .act) {
+.mj-omap :is(.om-shadow, .om-leads, .om-tex) {
   transition: opacity $t-500 var(--ease-std);
 }
 .mj-omap .om-svg.is-drill .rg:not(.is-pinned) {
@@ -22,11 +22,11 @@
     opacity: 0.3;
   }
 }
-.mj-omap .om-svg.is-drill :is(.om-shadow, .om-leads, .act) {
+.mj-omap .om-svg.is-drill :is(.om-shadow, .om-leads) {
   opacity: 0;
 }
 .mj-omap .om-halo-layer.is-drill {
-  opacity: 0 !important;
+  opacity: 0;
 }
 .mj-omap .om-svg.is-drill .om-tex {
   opacity: 0.45;

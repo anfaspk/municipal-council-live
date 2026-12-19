@@ -11,9 +11,9 @@ import { sharePct } from '../../domain/format';
 import { WCand } from '../../domain/winners/winners';
 import { CountUpDirective } from '../../shared/motion/count-up.directive';
 import { PhotoImgDirective } from '../../shared/ui/photo/photo-img.directive';
-import { posKey, sparks } from './winners.model';
+import { posKey } from './winners.model';
 import { WnTPipe } from './wn-t.pipe';
-const SPARKS = sparks(18);
+
 @Component({
   selector: 'article.wn-card[wnCard]',
   imports: [CountUpDirective, PhotoImgDirective, WnTPipe],
@@ -31,7 +31,6 @@ export class WinnerCardComponent {
   readonly cand = input.required<WCand>();
   readonly priority = input(false, { transform: booleanAttribute });
   private readonly ph = viewChild(PhotoImgDirective);
-  protected readonly sparks = SPARKS;
   protected readonly posKey = posKey;
   protected readonly state = computed(() => this.ph()?.state() ?? 'wait');
   protected readonly early = computed(() => !!this.ph()?.now());

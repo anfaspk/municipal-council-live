@@ -151,6 +151,7 @@
   --c-sand-100: #f7f1e6;
   --c-sand-200: #efe6d4;
   --c-ivory: #fffaf0;
+  --c-cream: #f8f4e8;
   --c-white: #fff;
   --c-slate-300: #b8bfd3;
   --c-stone-600: #5b5446;
@@ -225,13 +226,7 @@
 :root {
   --gold: var(--c-gold-400);
   --on-gold: var(--c-brown-950);
-  --wn-sky-0: var(--c-navy-950);
-  --wn-sky-1: var(--c-indigo-900);
-  --wn-sky-2: var(--c-navy-800);
-  --wn-dune-1: var(--c-indigo-800);
-  --wn-dune-2: var(--c-indigo-900);
-  --wn-dune-3: var(--c-brown-950);
-  --wn-star: var(--c-gold-50);
+  --photo-ground: var(--c-cream);
   --wn-amber: var(--c-amber-500);
   --wn-plate-hi: var(--c-ivory);
   --wn-plate-lo: var(--c-sand-200);

@@ -13,44 +13,6 @@
   flex: none;
 }
 
-.mv-beam {
-  position: absolute;
-  inset-inline: 0;
-  top: $sp-44;
-  inline-size: 84px;
-  block-size: 52px;
-  margin-inline: auto;
-  z-index: $z-1;
-  pointer-events: none;
-  clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%);
-  background: linear-gradient(
-    0deg,
-    color-mix(in srgb, var(--mv-cy) 50%, transparent),
-    color-mix(in srgb, var(--mv-cy) 4%, transparent)
-  );
-  opacity: 0.4;
-  transition: opacity $t-800 var(--mv-e);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--mv-c) 70%, transparent),
-      transparent
-    );
-    opacity: 0;
-    transition: opacity $t-800 var(--mv-e);
-  }
-  &.on {
-    opacity: 1;
-  }
-  &.on::after {
-    opacity: 0.75;
-  }
-}
-
 .mv-pad {
   position: absolute;
   inset-inline: 0;
@@ -81,12 +43,5 @@
     inset: 26%;
     border-style: dashed;
     border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-    animation: mv-spin $t-36000 linear infinite;
-  }
-}
-
-@keyframes mv-spin {
-  to {
-    transform: rotate(360deg);
   }
 }

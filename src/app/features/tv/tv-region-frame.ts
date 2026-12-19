@@ -76,12 +76,11 @@ export function regionFrame(
   box: TvBox,
   room: number,
   band: RingBand = { x: 0, y: 0 },
-): { geo: { i: number; c: Pt }[]; r0: Pt[][]; g0: { d: string; c: Pt }; px: (p: Pt) => Pt } {
+): { geo: { i: number; c: Pt }[]; r0: Pt[][]; px: (p: Pt) => Pt } {
   const W = box.w,
     H = box.h;
   const geo = (GEO.wilPt[id] || []).filter((x) => ids.has(x.i));
-  const g0 = GEO.g[id]!,
-    r0 = geoRings(g0.d),
+  const r0 = geoRings(GEO.g[id]!.d),
     b0 = geoBox(r0),
     s0 = Math.max(b0[2] - b0[0], b0[3] - b0[1]),
     pad0 = s0 * 0.1;
@@ -98,7 +97,6 @@ export function regionFrame(
   return {
     geo,
     r0,
-    g0: g0 as { d: string; c: Pt },
     px: (p: Pt): Pt => [p[0] * k + ex, p[1] * k + ey],
   };
 }

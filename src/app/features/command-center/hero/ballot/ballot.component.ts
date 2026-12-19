@@ -18,9 +18,8 @@ import {
   ballotArt,
   ballotAt,
   type BallotFrame,
-  frameKey,
   LOOP,
-  OK,
+  nextCue,
   STEPS,
 } from './ballot.model';
 import { DigitsPipe } from '../../../../shared/ui/format.pipes';
@@ -55,10 +54,7 @@ export class BallotComponent {
     faceOk: bt('mvFaceOk'),
     app: bt('mvApp'),
     swipe: bt('mvSwipe'),
-    dc: bt('mvDc'),
-    sending: bt('mvSending'),
     recorded: bt('mvRecorded'),
-    secure: bt('mvSecure'),
   };
 
   constructor() {
@@ -69,35 +65,36 @@ export class BallotComponent {
         scr,
         views: STEPS.map((k) => scr.querySelector<HTMLElement>('.mv-' + k)!),
         segs: Array.from(scr.querySelectorAll<HTMLElement>('.mv-steps i')),
-        beam: this.host.querySelector<HTMLElement>('.mv-beam'),
       };
       if (!ornaments()) {
-        paint(this.host, parts, BALLOT_STILL);
+        paint(parts, BALLOT_STILL);
         return;
       }
-      let key = '',
-        at = 0,
-        last: number | null = null,
-        first = true;
-      const handle = this.frames.add(
-        {
-          write: (now) => {
-            at += last === null ? 0 : Math.min(now - last, 100);
-            last = now;
-            if (at >= LOOP) {
-              at %= LOOP;
-              first = false;
-            }
-            const f = ballotAt(at, first),
-              k = frameKey(f);
-            if (k !== key) paint(this.host, parts, f);
-            key = k;
+      let at = 0,
+        since = 0,
+        timer: ReturnType<typeof setTimeout> | undefined;
+      const play = () => {
+        paint(parts, ballotAt(at));
+        since = performance.now();
+        timer = setTimeout(
+          () => {
+            at = nextCue(at);
+            if (at >= LOOP) at = 0;
+            play();
           },
-          paused: () => (last = null),
-        },
-        this.scope,
-      );
-      destroyRef.onDestroy(() => handle.stop());
+          nextCue(at) - at,
+        );
+      };
+      const hold = () => {
+        clearTimeout(timer);
+        at = Math.min(at + performance.now() - since, nextCue(at) - 1);
+      };
+      const handle = this.frames.add({ paused: hold, resumed: play }, this.scope);
+      if (!this.frames.isPaused(this.scope)) play();
+      destroyRef.onDestroy(() => {
+        clearTimeout(timer);
+        handle.stop();
+      });
     });
   }
 }
@@ -106,17 +103,13 @@ interface Parts {
   scr: HTMLElement;
   views: HTMLElement[];
   segs: HTMLElement[];
-  beam: HTMLElement | null;
 }
 
-function paint(host: HTMLElement, p: Parts, f: BallotFrame): void {
+function paint(p: Parts, f: BallotFrame): void {
   p.scr.dataset['s'] = f.screen;
-  if (f.screen !== 'home') p.scr.style.setProperty('--seg', OK[f.screen] + 'ms');
   p.views.forEach((v, i) => {
     v.classList.toggle('run', f.run[i]!);
     v.classList.toggle('ok', f.ok[i]!);
   });
   p.segs.forEach((g, i) => (g.className = f.seg[i]!));
-  p.beam?.classList.toggle('on', f.beam);
-  host.classList.toggle('fly', f.fly);
 }

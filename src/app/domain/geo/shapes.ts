@@ -25,19 +25,6 @@ export function insideRings(x: number, y: number, rs: readonly Pt[][]): boolean 
   return c;
 }
 
-export function randomIn(
-  rs: readonly Pt[][],
-  b: Readonly<Box>,
-  random: () => number = Math.random,
-): Pt | null {
-  for (let i = 0; i < 60; i++) {
-    const x = b[0] + random() * (b[2] - b[0]),
-      y = b[1] + random() * (b[3] - b[1]);
-    if (insideRings(x, y, rs)) return [x, y];
-  }
-  return null;
-}
-
 export function boundsOf(points: Iterable<Readonly<Pt>>): Box {
   const b: Box = [1e9, 1e9, -1e9, -1e9];
   for (const p of points) {

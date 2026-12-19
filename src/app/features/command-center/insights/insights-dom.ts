@@ -1,44 +1,31 @@
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { flushStyle } from '../../../shared/motion/restart-animation';
 
-export function moveInk(
-  dock: HTMLElement,
-  tb: HTMLElement,
-  prev: HTMLElement | null,
-  instant: boolean,
-): void {
-  const ink0 = dock.querySelector<HTMLElement>('.ix-ink')!,
+const INK = 'transform .62s cubic-bezier(.7,0,.25,1) ';
+export function moveInk(dock: HTMLElement, tb: HTMLElement, instant: boolean): void {
+  const pills = [...dock.querySelectorAll<HTMLElement>('.ix-ink')],
     d0 = dock.querySelector<HTMLElement>('.ix-drop.d1')!,
-    d1 = dock.querySelector<HTMLElement>('.ix-drop.d2')!;
-  const Wd = dock.clientWidth,
-    l = tb.offsetLeft,
+    d1 = dock.querySelector<HTMLElement>('.ix-drop.d2')!,
+    all = [...pills, d0, d1];
+  const l = tb.offsetLeft,
     w = tb.offsetWidth,
-    r = Wd - l - w,
-    cx = l + w / 2;
-  const right = prev ? tb.offsetLeft > prev.offsetLeft : true;
-  const all = [ink0, d0, d1];
-  if (instant || reducedMotion() || !prev)
-    all.forEach((e) => {
-      e.style.transition = 'none';
-    });
+    cx = l + w / 2,
+    still = instant || reducedMotion();
+  if (still) all.forEach((e) => (e.style.transition = 'none'));
   else {
-    ink0.style.transition =
-      'left .62s cubic-bezier(.7,0,.25,1) ' +
-      (right ? '.14s' : '0s') +
-      ',right .62s cubic-bezier(.7,0,.25,1) ' +
-      (right ? '0s' : '.14s');
-    d0.style.transition = 'left .8s cubic-bezier(.6,0,.2,1) .06s';
-    d1.style.transition = 'left .95s cubic-bezier(.6,0,.2,1) .12s';
+    pills.forEach((e, i) => (e.style.transition = INK + i * 0.07 + 's'));
+    d0.style.transition = 'transform .8s cubic-bezier(.6,0,.2,1) .06s';
+    d1.style.transition = 'transform .95s cubic-bezier(.6,0,.2,1) .12s';
   }
-  ink0.style.left = l + 'px';
-  ink0.style.right = r + 'px';
-  d0.style.left = cx - 7 + 'px';
-  d1.style.left = cx - 5 + 'px';
-  if (instant || !prev) {
-    flushStyle(ink0);
-    all.forEach((e) => {
-      e.style.transition = '';
-    });
+  pills.forEach((e) => {
+    e.style.width = w + 'px';
+    e.style.transform = `translateX(${l}px)`;
+  });
+  d0.style.transform = `translateX(${cx - 7}px)`;
+  d1.style.transform = `translateX(${cx - 5}px)`;
+  if (still) {
+    flushStyle(dock);
+    all.forEach((e) => (e.style.transition = ''));
   }
 }
 

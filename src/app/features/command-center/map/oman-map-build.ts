@@ -1,6 +1,5 @@
 import { GEO } from '../../../domain/geo/geo.data';
 import { ViewBox } from '../../../domain/geo/projection';
-import { Pt } from '../../../domain/geo/shapes';
 import { Gov } from '../../../domain/stats/stats';
 import { setMarkup, svgEl as el } from '../../../shared/ui/markup';
 import { mapDefs } from './oman-map-defs';
@@ -21,14 +20,12 @@ export interface MapNode {
   walls: SVGElement;
   wall: MapWall[];
   top: SVGElement;
-  act: SVGElement;
   edge: SVGElement;
   raised: SVGElement[];
   lead?: SVGElement | undefined;
   lab: HTMLElement;
   nm: HTMLElement;
   pc: HTMLElement;
-  rs: Pt[][];
 }
 export interface MapDom {
   svg: SVGElement;
@@ -82,7 +79,6 @@ export function buildMap(
       return { el: w, e: r.e };
     });
     const top = el('use', { ...shape, class: 'top' }, grp);
-    const act = el('g', { class: 'act', 'clip-path': url('c-' + g.id) }, grp);
     const edge = el('use', { ...shape, class: 'edge' }, grp);
     const [cx, cy] = GEO.g[g.id]!.c;
     const hit = el('circle', { class: 'hit', cx, cy }, grp);
@@ -98,7 +94,7 @@ export function buildMap(
     top.style.fillOpacity = '1.00';
     grp.style.setProperty('--rg', fill);
     lab.style.setProperty('--rg', fill);
-    const raised = [top, edge, act, hit];
+    const raised = [top, edge, hit];
     nodes[g.id] = {
       ax: 0,
       ay: 0,
@@ -106,14 +102,12 @@ export function buildMap(
       walls,
       wall,
       top,
-      act,
       edge,
       raised,
       lead,
       lab,
       nm,
       pc,
-      rs,
     };
   });
   return { svg, layers: [ground, halo, svg], grid, gReg, gWil, nodes };

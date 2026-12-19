@@ -54,9 +54,7 @@
     .tv-locw,
     .tv-hud,
     .tv-curve .area,
-    .tv-curve .hd,
-    .tv-pt .core,
-    .tv-sh-pin .core
+    .tv-curve .hd
   ) {
   animation: none;
 }
@@ -83,9 +81,7 @@
   .tv-locw,
   .tv-hud,
   .tv-curve .area,
-  .tv-curve .hd,
-  .tv-pt .core,
-  .tv-sh-pin .core {
+  .tv-curve .hd {
     animation: none;
   }
 }

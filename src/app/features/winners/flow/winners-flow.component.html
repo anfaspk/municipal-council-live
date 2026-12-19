@@ -1,11 +1,11 @@
 @if (isOpen()) {
+  <div class="mj-ambient" aria-hidden="true"><div class="mj-breathe"></div><svg mjLattice></svg></div>
   @if (comp() !== 'phone') {@defer (on immediate) {<i wfWide></i>} @error {}}
   @if (card(); as c) {
     @if (comp() === 'tab') {
       <aside class="wf-rail" [attr.aria-label]="'wfWils' | wfT"><div wfWils [card]="c" [govs]="view.cards()" [wils]="wils()" [cur]="cur()" [tally]="view.tally()" (choose)="choose($event)" (pickGov)="pick($event, 'side')"></div></aside>
     }
     <div class="wf-story" mjSwipe="x" (swipeNext)="move(1)" (swipePrev)="move(-1)" (swipeDown)="back()" (holdStart)="hold(true)" (holdEnd)="hold(false)">
-      <div class="wf-scene" aria-hidden="true"><img [src]="scene" alt="" decoding="async" width="1448" height="1086">@if (comp() === 'sign' && !still) {@defer (on immediate) {<div wfFx [wil]="wil()"></div>} @error {}}</div>
       <header class="wf-chrome" [class.held]="stopped()">
         @if (walking()) {<ol class="wf-prog" aria-hidden="true">@for (s of segs(); track $index) {<li [class]="s">@if (s === 'on') {@for (l of [lap()]; track l) {<i [style.--seg-ms]="step + 'ms'"></i>}} @else {<i></i>}</li>}</ol>}
         <div class="wf-row">
@@ -67,7 +67,7 @@
     }
   } @else {
     <div class="wf-page">
-      <div mjAppbar [heading]="'wnTitle' | wfT" [sub]="'wnSub' | wfT" [stamp]="view.stamp() ?? ('wnOfficial' | wfT)" [stale]="view.stale()" (menu)="sheet.set('menu')"></div>
+      <div mjAppbar [theme]="theme()" [heading]="'wnTitle' | wfT" [sub]="'wnSub' | wfT" [stamp]="view.stamp() ?? ('wnOfficial' | wfT)" [stale]="view.stale()" (menu)="sheet.set('menu')"></div>
       <main class="wf-main"><section wfPick [cards]="view.cards()" [sums]="view.sums()" [wait]="!counting()" [map]="comp() === 'sign'" (pick)="pick($event)"></section></main>
     </div>
     <nav class="wf-bar" [attr.aria-label]="'wfBar' | wfT">
@@ -81,6 +81,7 @@
       <div wfWils [card]="c" [govs]="view.cards()" [wils]="wils()" [cur]="cur()" [tally]="view.tally()" (choose)="choose($event, true)" (pickGov)="pick($event, 'side')"></div>
     } @else if (sheet() === 'menu') {
       <div class="wf-menu">
+        <button type="button" class="wf-opt wf-theme" (click)="themeToggle.emit()"><svg [wfIcon]="theme() === 'night' ? 'sun' : 'moon'"></svg><b>{{ 'theme' | wfT }}</b></button>
         <button mjLang="wf-lang-l" class="wf-opt"><svg wfIcon="globe"></svg></button>
         @if (full.offered()) {<button type="button" class="wf-opt" (click)="sheet.set(null); full.toggle()"><svg [wfIcon]="full.on() ? 'unfull' : 'full'"></svg><b>{{ (full.on() ? 'fullOff' : 'wnFull') | wfT }}</b></button>}
         <button type="button" class="wf-opt" (click)="show('dashboard')"><svg wfIcon="grid"></svg><b>{{ 'wfDash' | wfT }}</b></button>

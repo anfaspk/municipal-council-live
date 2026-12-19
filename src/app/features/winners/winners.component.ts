@@ -8,6 +8,8 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
+  output,
   signal,
   untracked,
   ViewEncapsulation,
@@ -21,21 +23,21 @@ import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
 import { RemoteNav } from '../../shared/motion/remote-nav';
 import { watchStageSwipe } from '../../shared/motion/stage-swipe';
 import { SlideClock } from '../../shared/motion/slide-clock';
-import { LOGO_DARK, MOI_LOGO_DARK } from '../../shared/ui/brand';
+import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { trapTab } from '../../shared/ui/focus-trap';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { Photos } from '../../core/photo/photos.service';
-import { preloadScene, warmWinners } from './winners-warm';
+import { warmWinners } from './winners-warm';
 import { WinnersMemo } from './winners-memo';
 import { WinnersPickerComponent } from './winners-picker.component';
 import { WinnersRegionComponent } from './winners-region.component';
-import { WinnersSkyComponent } from './winners-sky.component';
 import { wt } from './winners-strings';
 import { stepIndex, WIL_STEP, winnersKey } from './winners.model';
 import { WinnersView } from './winners.view';
 import { WnTPipe } from './wn-t.pipe';
 import { listSep } from '../../domain/locale';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { LatticeComponent } from '../../shared/ui/lattice.component';
 
 @Component({
   selector: 'div.wn-root',
@@ -43,14 +45,14 @@ import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
     IconComponent,
     WinnersPickerComponent,
     WinnersRegionComponent,
-    WinnersSkyComponent,
+    LatticeComponent,
     WnTPipe,
     LangSwitchComponent,
   ],
   providers: [{ provide: FRAME_SCOPE, useValue: 'winners' }, WinnersView],
   host: {
     tabindex: '-1',
-    'data-theme': 'night',
+    '[attr.data-theme]': 'theme()',
     '[class.on]': 'isOpen()',
     '[class.wn-held]': 'held()',
     '[class.wn-in-reg]': '!!gov()',
@@ -71,8 +73,11 @@ export class WinnersComponent {
   private readonly memo = inject(WinnersMemo);
   protected readonly counting = inject(ServerClock).counting;
 
-  protected readonly logoDark = LOGO_DARK;
-  protected readonly moiDark = MOI_LOGO_DARK;
+  readonly theme = input<'night' | 'daylight'>('night');
+  readonly themeToggle = output<void>();
+  protected readonly logos = computed(() =>
+    this.theme() === 'night' ? { moi: MOI_LOGO_DARK, el: LOGO_DARK } : { moi: MOI_LOGO, el: LOGO },
+  );
   protected readonly step = WIL_STEP;
 
   protected readonly isOpen = signal(false);
@@ -127,12 +132,9 @@ export class WinnersComponent {
     });
     const photos = inject(Photos);
     effect(() => {
-      if (this.isOpen()) untracked(() => preloadScene());
-    });
-    effect(() => {
       const ws = this.wils(),
         i = this.cur();
-      untracked(() => warmWinners(photos, false, [ws[i], ws[(i + 1) % ws.length]]));
+      untracked(() => warmWinners(photos, [ws[i], ws[(i + 1) % ws.length]]));
     });
     this.memo.follow(
       this.isOpen,

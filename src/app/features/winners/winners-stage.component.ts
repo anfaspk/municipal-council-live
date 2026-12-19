@@ -20,18 +20,16 @@ import { reducedMotion } from '../../shared/motion/reduced-motion';
 import { ornaments } from '../../shared/motion/effects-tier';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { WinnerCardComponent } from './winner-card.component';
-import { WinnersSceneComponent } from './winners-scene.component';
 import { wt } from './winners-strings';
-import { layoutOf, placeholders, SCENE_IMG, starfield, titled, titleParts } from './winners.model';
+import { layoutOf, placeholders, titled, titleParts } from './winners.model';
 import { WnTPipe } from './wn-t.pipe';
 const COUNT_AT = 1150;
-const LEAVE = 640;
-const MOTES = [starfield(28, 61, 2.2, 920, 520, 0.7), starfield(18, 67, 3, 920, 520, 0.6)];
+const LEAVE = 480;
+
 @Component({
   selector: 'div.wn-stage[wnStage]',
-  imports: [IconComponent, WinnerCardComponent, WinnersSceneComponent, WnTPipe],
+  imports: [IconComponent, WinnerCardComponent, WnTPipe],
   providers: [CountUpGroup],
-  host: { '[class.lit]': 'lit()' },
   templateUrl: './winners-stage.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,8 +41,6 @@ export class WinnersStageComponent {
   readonly empty = input(false);
   readonly retry = output<void>();
   private readonly group = inject(CountUpGroup);
-  protected readonly img = SCENE_IMG;
-  protected readonly ready = signal(false);
   protected readonly lit = computed(() => !!this.wil()?.published);
   protected readonly gone = signal<WWil | null>(null);
   protected readonly shown = computed(() => {
@@ -59,7 +55,7 @@ export class WinnersStageComponent {
     layoutOf(w.published ? w.winners.length : (w.seats ?? 1));
   protected readonly seatsOf = placeholders;
   protected readonly skeleton = [0, 1];
-  protected readonly motes = MOTES;
+
   private timer?: ReturnType<typeof setTimeout>;
   private leaveTimer?: ReturnType<typeof setTimeout>;
   constructor() {
@@ -96,23 +92,19 @@ export class WinnersStageComponent {
   private parallax(): void {
     const host: HTMLElement = inject(ElementRef).nativeElement,
       tracker = inject(PointerTracker);
-    let at: [number, number] | null = null;
+    let at: number | null = null;
     const tracking = tracker.track(host, {
       read: ({ move, last }) => {
         if (!ornaments()) return;
-        if (last.type === 'pointerleave') at = [0, 0];
+        if (last.type === 'pointerleave') at = 0;
         else if (move) {
           const r = tracker.rect(host);
-          at = [
-            Math.max(-1, Math.min(1, ((move.clientX - r.left) / r.width) * 2 - 1)),
-            Math.max(-1, Math.min(1, ((move.clientY - r.top) / r.height) * 2 - 1)),
-          ];
+          at = Math.max(-1, Math.min(1, ((move.clientX - r.left) / r.width) * 2 - 1));
         }
       },
       write: () => {
-        if (!at) return;
-        host.style.setProperty('--px', at[0].toFixed(3));
-        host.style.setProperty('--py', at[1].toFixed(3));
+        if (at === null) return;
+        host.style.setProperty('--px', at.toFixed(3));
         at = null;
       },
     });

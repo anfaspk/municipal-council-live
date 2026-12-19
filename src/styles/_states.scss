@@ -55,10 +55,6 @@
     0s,
     -$t-2250;
 }
-:where([data-fx='lite']) .mj-gauge .sparks circle,
-:where([data-fx='lite']) .mj-omap .om-halo-layer {
-  animation-play-state: paused;
-}
 :where([data-fx='lite']) .mj-ticker .tk-page {
   animation-duration: $t-1;
 }

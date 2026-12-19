@@ -17,16 +17,6 @@
       />
       <i class="wn-shine" aria-hidden="true"></i>
     </div>
-    <span class="wn-sparks" aria-hidden="true">
-      @for (s of sparks; track $index) {
-        <i
-          [style.--a]="s.a + 'deg'"
-          [style.--d]="s.d + 'px'"
-          [style.--s]="s.s + 'px'"
-          [style.--t]="s.t + 'ms'"
-        ></i>
-      }
-    </span>
   </div>
   <span class="wn-elect"
     ><span class="wn-medal" aria-hidden="true"
@@ -36,7 +26,11 @@
   <div class="wn-plate">
     <h3 class="wn-cname" lang="ar" [style.--len]="cand().name.length">{{ cand().name }}</h3>
     <p class="wn-fig">
-      <span class="wn-votes" [attr.data-fig]="'win.' + cand().id + '.votes'">
+      <span
+        class="wn-votes"
+        [class.long]="(cand().votes ?? 0) >= 10000"
+        [attr.data-fig]="'win.' + cand().id + '.votes'"
+      >
         @if (cand().votes !== null) {
           <b [mjCountUp]="cand().votes ?? 0" countGroup="wn" [countDuration]="1600"></b>
         } @else {

@@ -1,0 +1,28 @@
+@mixin vars {
+  --wn-sky-0: var(--c-navy-950);
+  --wn-sky-1: var(--c-indigo-900);
+  --wn-sky-2: var(--c-navy-800);
+  --wn-star: var(--gold-pale);
+  --wn-mark: var(--gold);
+  --wn-gold-text: var(--gold-glow);
+  --wn-g1: var(--gold-pale);
+  --wn-g2: var(--gold);
+  --wn-g3: var(--gold-ink);
+  --wn-shade: var(--shadow-ink-80);
+  --wn-seal-hi: var(--c-indigo-900);
+  --wn-seal-lo: var(--c-navy-950);
+  --wn-seal-ink: var(--c-sand-50);
+
+  @at-root [data-theme='daylight']#{&} {
+    --wn-sky-0: var(--c-ivory);
+    --wn-sky-1: var(--c-white);
+    --wn-sky-2: var(--c-white);
+    --wn-star: var(--gold-glow);
+    --wn-mark: var(--gold-ink);
+    --wn-gold-text: var(--gold-ink);
+    --wn-g1: var(--c-gold-700);
+    --wn-g2: var(--gold-ink);
+    --wn-g3: var(--gold-ink);
+    --wn-shade: var(--map-shadow);
+  }
+}

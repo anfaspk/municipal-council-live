@@ -2,27 +2,13 @@ import { uid } from '../../shared/ui/uid';
 import { GEO } from '../../domain/geo/geo.data';
 import { Gov } from '../../domain/stats/stats';
 import { Band, band, turnout } from '../../domain/stats/turnout';
-import {
-  f2,
-  geoRings,
-  geoBox,
-  geoPts,
-  layoutLabels,
-  LayoutItem,
-  lifts,
-  Lift,
-  Ping,
-  Spot,
-  TvBox,
-} from './tv-geometry-primitives';
+import { f2, layoutLabels, LayoutItem, lifts, Lift, Spot, TvBox } from './tv-geometry-primitives';
 import { name } from '../../domain/format';
 export interface CountryRegion {
   id: string;
   k: number;
   band: Band;
   d: string;
-  wil: { id: number; cx: number; cy: number; q: number }[];
-  pts: Ping[];
 }
 export interface CountryLabel {
   id: string;
@@ -70,21 +56,12 @@ export function countryMap(ranked: readonly Gov[], box: TvBox = COUNTRY_STAGE): 
     boxes: LayoutItem[] = [];
   ranked.forEach((g, k) => {
     const geo = GEO.g[g.id]!,
-      t = turnout(g),
-      rs = geoRings(geo.d);
-    const pts = geoPts(rs, geoBox(rs), Math.max(2, Math.min(7, Math.round(Math.sqrt(g.reg) / 70))));
+      t = turnout(g);
     regions.push({
       id: g.id,
       k,
       band: band(t),
       d: geo.d,
-      wil: (GEO.wilPt[g.id] || []).map((x, q) => ({ id: x.i, cx: x.c[0], cy: x.c[1], q })),
-      pts: pts.map((p, i) => ({
-        cx: f2(p[0]),
-        cy: f2(p[1]),
-        d: (2 + k * 0.1 + i * 0.07).toFixed(2) + 's',
-        p: (2.4 + (i % 4) * 0.5).toFixed(2) + 's',
-      })),
     });
     labels.push({
       id: g.id,

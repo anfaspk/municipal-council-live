@@ -6,10 +6,8 @@ import {
   f2,
   geoRings,
   geoBox,
-  geoPts,
   lifts,
   Lift,
-  Ping,
   Rect,
   Ellipse,
   Spot,
@@ -89,15 +87,12 @@ export interface RegionShape {
   viewBox: string;
   d: string;
   ext: Lift[];
-  dots: Ping[];
-  dot: { ring: string; ringSw: string; core: string };
   grid: Rect;
   scan: Rect & { sy: string };
   pattern: { step: string; d: string; sw: string };
   blur: string;
   traceSw: string;
   cometSw: string;
-  pin: Spot & { r: string; sw: string; core: string };
   shock: (Spot & { r: string; sw: string }) | null;
   columns: RegionColumns | null;
 }
@@ -138,7 +133,7 @@ export function regionBase(
 ): { shape: RegionShape; points: RegionPoint[] } {
   const W = box.w,
     H = box.h;
-  const { geo, r0, g0, px } = regionFrame(id, ids, box, room, band);
+  const { geo, r0, px } = regionFrame(id, ids, box, room, band);
   const d = r0
     .map(
       (r) =>
@@ -152,27 +147,18 @@ export function regionBase(
         'Z',
     )
     .join('');
-  const c = px(g0.c),
-    rs = geoRings(d),
+  const rs = geoRings(d),
     b = geoBox(rs),
     w = b[2] - b[0],
     h = b[3] - b[1],
     s = Math.max(w, h);
   const step = s / 26,
     sw = s * 0.0042;
-  const dots = geoPts(rs, b, 16).map((p, i): Ping => ({
-    cx: f2(p[0]),
-    cy: f2(p[1]),
-    d: (1.6 + i * 0.09).toFixed(2) + 's',
-    p: (2.2 + (i % 5) * 0.45).toFixed(2) + 's',
-  }));
   const shape: RegionShape = {
     id: uid('tvs'),
     viewBox: [0, 0, W, H].map(f2).join(' '),
     d,
     ext: lifts(9, s * 0.045),
-    dots,
-    dot: { ring: f2(s * 0.022), ringSw: f2(sw * 0.7), core: f2(s * 0.0065) },
     grid: { x: f2(b[0]), y: f2(b[1]), w: f2(w), h: f2(h) },
     scan: {
       x: f2(b[0]),
@@ -185,7 +171,6 @@ export function regionBase(
     blur: f2(s * 0.03),
     traceSw: f2(sw),
     cometSw: f2(sw * 2.2),
-    pin: { cx: f2(c[0]), cy: f2(c[1]), r: f2(s * 0.05), sw: f2(sw), core: f2(s * 0.014) },
     shock: geo.length
       ? { cx: f2((b[0] + b[2]) / 2), cy: f2((b[1] + b[3]) / 2), r: f2(s * 0.62), sw: f2(sw * 1.4) }
       : null,

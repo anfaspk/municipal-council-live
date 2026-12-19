@@ -247,7 +247,7 @@ export class InsightsComponent implements AfterViewInit {
     }
   }
   private ink(k: number, instant?: boolean): void {
-    moveInk(this.dock, this.tabEls[k]!, this.inkK < 0 ? null : this.tabEls[this.inkK]!, !!instant);
+    moveInk(this.dock, this.tabEls[k]!, !!instant || this.inkK < 0);
     this.inkK = k;
   }
   protected tabClick(e: Event): void {

@@ -28,30 +28,6 @@ export function geoBox(rs: Rings): Box {
   });
   return b;
 }
-export function geoIn(x: number, y: number, rs: Rings): boolean {
-  let c = false;
-  rs.forEach((r) => {
-    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-      const p = r[i]!,
-        q = r[j]!;
-      if (p[1] > y !== q[1] > y && x < ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) + p[0]) c = !c;
-    }
-  });
-  return c;
-}
-export function geoPts(rs: Rings, b: Box, want: number, rand: () => number = Math.random): Pt[] {
-  const pts: Pt[] = [],
-    gap = Math.sqrt(((b[2] - b[0]) * (b[3] - b[1])) / want) * 0.55;
-  let tries = 0;
-  while (pts.length < want && tries < 1500) {
-    tries++;
-    const x = b[0] + rand() * (b[2] - b[0]),
-      y = b[1] + rand() * (b[3] - b[1]);
-    if (!geoIn(x, y, rs) || pts.some((q) => Math.hypot(q[0] - x, q[1] - y) < gap)) continue;
-    pts.push([x, y]);
-  }
-  return pts;
-}
 
 export interface TvBox {
   w: number;
@@ -119,12 +95,6 @@ export function layoutLabels(items: LayoutItem[], width: number, height: number,
 export interface Lift {
   transform: string;
   i: number;
-}
-export interface Ping {
-  cx: string;
-  cy: string;
-  d: string;
-  p: string;
 }
 export interface Rect {
   x: string;

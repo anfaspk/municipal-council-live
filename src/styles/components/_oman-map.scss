@@ -25,7 +25,6 @@
 .mj-omap .om-halo-layer {
   pointer-events: none;
   opacity: 0.55;
-  animation: om-halo $t-4500 ease-in-out infinite;
 }
 .mj-omap .om-shadow {
   fill: var(--map-shadow);
@@ -35,11 +34,6 @@
   fill: none;
   stroke: var(--data-cyan);
   stroke-width: 6;
-}
-@keyframes om-halo {
-  50% {
-    opacity: 0.22;
-  }
 }
 .mj-omap .om-rim {
   fill: none;

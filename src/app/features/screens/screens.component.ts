@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { FLOW_READY } from '../../core/screen/layout.model';
 import { SCREEN_FRAME, ScreenState } from '../../core/screen/screen.state';
-import { TvTheme } from '../../core/screen/tv-theme';
+import { TvTheme, WinnersTheme } from '../../core/screen/tv-theme';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { browserWakeHost, WakeKeeper } from '../../core/screen/wake-lock';
 import { TurnoutStore } from '../../data/turnout.store';
@@ -75,7 +75,7 @@ import { dirOf, lang } from '../../domain/locale';
   template: `@for (k of langKey(); track k.l) {@if (screen.built() && stats()) {@if (flowShell()) {@defer (on immediate) {<div ccFlow></div>} @error {<i hidden [mjRecover]="'dashboard'"></i>}} @else {@defer (on immediate) {<app-command-center class="cc-dash" />} @error {<i hidden [mjRecover]="'dashboard'"></i>}}}
     @if (!stats()) {@if (waiting()) {<p class="mj-connecting" role="status">{{ 'connecting' | t }}</p>}} @else if (tvFlow()) {@defer (when screen.is('tv')) {<div tvFlow role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}} @else {@defer (when screen.is('tv')) {<div class="mj-tv" role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}}
     @if (wallFlow()) {@defer (when screen.is('wall')) {<div countFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}} @else {@defer (when screen.is('wall')) {<div class="ct-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}}
-    @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
+    @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersFlow [theme]="winnersTheme.look()" (themeToggle)="winnersTheme.toggle()"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" [theme]="winnersTheme.look()" (themeToggle)="winnersTheme.toggle()" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
     @if (drawFlow()) {@defer (when screen.is('draw')) {<div drawFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}} @else {@defer (when screen.is('draw')) {<div class="cxd-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}}
     @defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}
     @defer (when screen.is('voters')) {<div class="vc-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'voters'"></i>}}`,
@@ -91,13 +91,13 @@ export class ScreensComponent {
   protected readonly state = inject(CommandCenterState);
   protected readonly detail = inject(DetailState);
   private readonly tvTheme = inject(TvTheme);
-  protected readonly look = computed(() =>
-    this.screen.is('dashboard') || this.screen.is('compare') || this.screen.is('voters')
-      ? this.state.theme()
-      : this.screen.is('tv')
-        ? this.tvTheme.look()
-        : 'night',
-  );
+  protected readonly winnersTheme = inject(WinnersTheme);
+  protected readonly look = computed(() => {
+    const on = this.screen.screen();
+    if (['dashboard', 'compare', 'voters'].includes(on)) return this.state.theme();
+    if (on === 'tv') return this.tvTheme.look();
+    return on === 'winners' ? this.winnersTheme.look() : 'night';
+  });
   private readonly viewport = inject(ViewportState);
   protected readonly stats = inject(TurnoutStore).ready;
   protected readonly flowShell = computed(
@@ -151,11 +151,10 @@ export class ScreensComponent {
       frames = inject(FrameLoop),
       meta = doc.querySelector('meta[name="theme-color"]');
     effect(() => {
-      const el = this.screen.is('winners') ? doc.documentElement : frame;
       void this.look();
       let color = '';
       frames.once({
-        read: () => (color = getComputedStyle(el).getPropertyValue('--canvas-0').trim()),
+        read: () => (color = getComputedStyle(frame).getPropertyValue('--canvas-0').trim()),
         write: () => color && meta?.setAttribute('content', color),
       });
     });

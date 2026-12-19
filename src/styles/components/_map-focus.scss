@@ -117,35 +117,7 @@
 .mj-omap.compact .om-lab.is-hot .nm {
   display: block;
 }
-.mj-omap .act {
-  pointer-events: none;
-}
-.mj-omap .pc {
-  fill: var(--gold-glow);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: om-pc $t-2600 ease-in-out infinite;
-}
-@keyframes om-pc {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.mj-omap .vp {
-  fill: var(--map-point);
-  filter: drop-shadow(0 0 3px var(--gold-glow));
-}
-.mj-omap .vr {
-  fill: none;
-  stroke: var(--gold-glow);
-  stroke-width: 1.2;
-  transform-box: fill-box;
-  transform-origin: center;
-}
+
 .mj-focus .fc-big {
   margin: $sp-8 0 $sp-6;
 }

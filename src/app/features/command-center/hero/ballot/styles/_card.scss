@@ -96,31 +96,26 @@
 }
 .mv-civil.run {
   .mv-nfc i {
-    animation: mv-nfc $t-1400 ease-in-out $t-600 infinite;
+    animation: mv-nfc $t-900 ease-in-out $t-100;
   }
   .mv-nfc i:nth-child(2) {
-    animation-delay: $t-800;
+    animation-delay: $t-200;
   }
   .mv-nfc i:nth-child(3) {
-    animation-delay: $t-1000;
+    animation-delay: $t-300;
   }
   .mv-cardw {
-    animation: mv-cin $t-1000 var(--mv-e) both;
+    animation: mv-cin $t-600 var(--mv-e) both;
   }
   .mv-cscan {
-    animation: mv-cscan $t-1000 var(--mv-io) $t-850 both;
+    animation: mv-cscan $t-700 var(--mv-io) $t-400 both;
   }
   .mv-cglint {
-    animation: mv-cglint $t-1000 var(--mv-io) $t-400 both;
+    animation: mv-cglint $t-700 var(--mv-io) $t-200 both;
   }
 }
-.mv-civil.ok {
-  .mv-nfc i {
-    animation: none;
-  }
-  .mv-cardw {
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mv-c) 45%, transparent));
-  }
+.mv-civil.ok .mv-cardw {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mv-c) 45%, transparent));
 }
 
 @keyframes mv-nfc {

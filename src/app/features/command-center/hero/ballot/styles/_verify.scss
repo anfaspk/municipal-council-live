@@ -91,19 +91,19 @@
 }
 .mv-face.run .mv-fid {
   .mv-fprg {
-    animation: mv-draw $t-2000 var(--mv-io) $t-150 forwards;
+    animation: mv-draw $t-1000 var(--mv-io) $t-150 forwards;
   }
   .mv-mesh g {
-    animation: mv-dot $t-1000 ease-out calc(#{$t-450} + var(--d)) forwards;
+    animation: mv-dot $t-500 ease-out calc(#{$t-200} + var(--d) * 0.6) forwards;
   }
   .mv-fc {
-    animation: mv-draw $t-1100 var(--mv-io) $t-200 forwards;
+    animation: mv-draw $t-700 var(--mv-io) $t-100 forwards;
   }
   .mv-fc2 {
-    animation-delay: $t-750;
+    animation-delay: $t-400;
   }
   .mv-fline {
-    animation: mv-fline $t-1000 var(--mv-io) $t-300 2 alternate both;
+    animation: mv-fline $t-500 var(--mv-io) $t-200 2 alternate both;
   }
 }
 .mv-face.ok .mv-fid {

@@ -57,39 +57,10 @@
         [attr.fill]="url('s')"
         [style.--sy]="m.scan.sy"
       />
-      @for (p of m.dots; track $index) {
-        <svg:g class="tv-pt" [style.--d]="p.d" [style.--p]="p.p">
-          <svg:circle
-            class="ring"
-            [attr.cx]="p.cx"
-            [attr.cy]="p.cy"
-            [attr.r]="m.dot.ring"
-            [attr.stroke-width]="m.dot.ringSw"
-          />
-          <svg:circle class="core" [attr.cx]="p.cx" [attr.cy]="p.cy" [attr.r]="m.dot.core" />
-        </svg:g>
-      }
     </svg:g>
   </svg:g>
   <svg:path class="tv-sh-trace" [attr.d]="m.d" pathLength="1" [attr.stroke-width]="m.traceSw" />
   <svg:path class="tv-sh-comet" [attr.d]="m.d" pathLength="1" [attr.stroke-width]="m.cometSw" />
-  <svg:g class="tv-sh-pin">
-    <svg:circle
-      class="ring"
-      [attr.cx]="m.pin.cx"
-      [attr.cy]="m.pin.cy"
-      [attr.r]="m.pin.r"
-      [attr.stroke-width]="m.pin.sw"
-    />
-    <svg:circle
-      class="ring r2"
-      [attr.cx]="m.pin.cx"
-      [attr.cy]="m.pin.cy"
-      [attr.r]="m.pin.r"
-      [attr.stroke-width]="m.pin.sw"
-    />
-    <svg:circle class="core" [attr.cx]="m.pin.cx" [attr.cy]="m.pin.cy" [attr.r]="m.pin.core" />
-  </svg:g>
 </svg:g>
 @if (m.shock; as s) {
   <svg:circle

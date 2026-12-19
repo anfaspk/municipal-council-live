@@ -11,15 +11,3 @@
   @include meta.load-css('styles/vote');
   @include meta.load-css('styles/fx');
 }
-@layer motion {
-  @media (prefers-reduced-motion: reduce) {
-    .mv .mv-view {
-      filter: none;
-    }
-  }
-}
-@layer states {
-  :where([data-fx='lite']) .mv :is(.mv-pad i, .mv-float, .mv-sheen) {
-    animation-play-state: paused;
-  }
-}

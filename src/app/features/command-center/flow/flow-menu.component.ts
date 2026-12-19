@@ -17,7 +17,6 @@ import { FlIconComponent } from './fl-icon.component';
 import { FlTPipe } from './fl-t.pipe';
 import { fl } from './flow-strings';
 import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
-import { reviewLink } from '../review-link';
 
 @Component({
   selector: 'div[flMenu]',
@@ -32,7 +31,6 @@ import { reviewLink } from '../review-link';
       @case ('ios') {<p class="fl-menu-row fl-install"><svg flIcon="add"></svg><span class="fl-menu-l">{{ 'flInstall' | flT }}<small>{{ 'flInstallIos' | flT }}</small></span></p>}
     }
     <button type="button" class="fl-menu-row" (click)="share()"><svg flIcon="share"></svg><span class="fl-menu-l">{{ 'flSharePage' | flT }}</span></button>
-    @if (review; as r) {<a class="fl-menu-row fl-review" [href]="r.href" target="_blank" rel="noopener"><svg flIcon="out"></svg><span class="fl-menu-l">{{ r.label }}</span></a>}
     <h3 class="fl-menu-sub">{{ 'flScreens' | flT }}</h3>
     @for (s of screens(); track s.screen) {<button type="button" class="fl-menu-row" (click)="screen.show(s.screen)"><svg [flIcon]="s.icon"></svg><span class="fl-menu-l">{{ s.key | flT }}<small>{{ s.line | flT }}</small></span></button>}`,
   encapsulation: ViewEncapsulation.None,
@@ -45,7 +43,6 @@ export class FlowMenuComponent {
   readonly shared = output<Shared>();
   protected readonly full = inject(Fullscreen);
   protected readonly install = inject(InstallOffer);
-  protected readonly review = reviewLink();
   protected readonly screens = computed(() =>
     this.view
       .bar()

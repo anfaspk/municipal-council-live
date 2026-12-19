@@ -49,49 +49,53 @@
   }
 
   .ix-build .ix-apill {
-    transition-delay: $t-200;
+    transition-delay: $t-100;
   }
   .ix-build .ix-apill::after {
-    transition-delay: $t-1000;
+    transition-duration: $t-800;
+    transition-delay: $t-500;
   }
   .ix-build .ix-aleg {
-    transition-delay: $t-350;
+    transition-delay: $t-200;
   }
   .ix-build .ix-agrid i {
-    transition-delay: calc(var(--j) * $t-50 + $t-150);
+    transition-delay: calc(var(--j) * $t-30 + $t-80);
   }
   .ix-build .ix-aaxis span {
-    transition-delay: calc(var(--j) * $t-50 + $t-300);
+    transition-delay: calc(var(--j) * $t-30 + $t-150);
   }
   .ix-build :is(.ix-abar, .ix-alift) {
-    transition: transform $t-1100 var(--ease-spring);
-    transition-delay: calc(var(--i) * $t-80 + $t-350);
+    transition: transform $t-900 var(--ease-spring);
+    transition-delay: calc(var(--i) * $t-50 + $t-150);
   }
   .ix-build .ix-ac.f :is(.ix-abar, .ix-alift) {
-    transition-delay: calc(var(--i) * $t-80 + $t-450);
+    transition-delay: calc(var(--i) * $t-50 + $t-220);
   }
   .ix-build .ix-abar::after {
-    transition-delay: calc(var(--i) * $t-80 + $t-1100);
+    transition-duration: $t-700;
+    transition-delay: calc(var(--i) * $t-50 + $t-600);
   }
   .ix-build .ix-alift b {
-    transition-delay: calc(var(--i) * $t-80 + $t-900);
+    transition-delay: calc(var(--i) * $t-50 + $t-500);
   }
   .ix-build .ix-aspot {
     transition:
-      transform $t-800 var(--ease-expo) $t-1000,
-      opacity $t-400 var(--ease-std) $t-1000;
+      transform $t-800 var(--ease-expo) $t-500,
+      opacity $t-400 var(--ease-std) $t-500;
   }
   .ix-build .ix-aspot i {
-    transition-delay: $t-1500;
+    transition-duration: $t-800;
+    transition-delay: $t-700;
   }
   .ix-build .ix-axs span {
-    transition-delay: calc(var(--i) * $t-60 + $t-450);
+    transition-delay: calc(var(--i) * $t-40 + $t-200);
   }
   .ix-build .ix-acell {
-    transition-delay: calc(var(--i) * $t-60 + $t-800);
+    transition-delay: calc(var(--i) * $t-40 + $t-400);
   }
   .ix-build .ix-acell i {
-    transition-delay: calc(var(--i) * $t-60 + $t-1100);
+    transition-duration: $t-700;
+    transition-delay: calc(var(--i) * $t-40 + $t-600);
   }
 }
 

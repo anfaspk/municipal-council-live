@@ -125,14 +125,13 @@
   opacity: 0.55;
 }
 .ix-slide.on .ix-wf::after {
-  animation: ix-sheen $t-3600 var(--ease-std) both;
-  animation-delay: calc(var(--i) * $t-250 + $t-1600);
+  animation: ix-sheen $t-1100 var(--ease-std) both;
+  animation-delay: calc(var(--i) * $t-70 + $t-900);
 }
 @keyframes ix-sheen {
   0% {
     transform: translateX(calc(var(--flip) * 124.444%));
   }
-  60%,
   100% {
     transform: translateX(calc(var(--flip) * -302.222%));
   }

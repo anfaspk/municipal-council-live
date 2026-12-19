@@ -10,8 +10,6 @@ import { WWil } from '../../domain/winners/winners';
 
 export type MapSource = Pick<Geo, 'w' | 'h' | 'g' | 'wilPt' | 'outline'>;
 
-export const SCENE_IMG = 'assets/winners/stage-night.avif';
-
 export const cardFaces = (
   wils: readonly (WWil | null | undefined)[],
 ): { pics: PhotoPaths | null; role: 'card' }[] =>
@@ -135,50 +133,6 @@ export const placeholders = (seats: number | null): number[] =>
 
 export const stepIndex = (i: number, n: number, step: number): number =>
   n <= 0 ? 0 : (((i + step) % n) + n) % n;
-
-export interface Spark {
-  a: number;
-  d: number;
-  s: number;
-  t: number;
-}
-export function sparks(n: number, seed = 7): Spark[] {
-  let x = seed;
-  const next = () => {
-    x = (x * 16807) % 2147483647;
-    return (x - 1) / 2147483646;
-  };
-  return Array.from({ length: n }, (_, i) => ({
-    a: Math.round((360 / n) * i + next() * 18),
-    d: Math.round(150 + next() * 170),
-    s: Math.round(4 + next() * 7),
-    t: Math.round(next() * 260),
-  }));
-}
-
-function seeded(seed: number): () => number {
-  let x = Math.max(1, Math.floor(seed) % 2147483647);
-  return () => {
-    x = (x * 16807) % 2147483647;
-    return (x - 1) / 2147483646;
-  };
-}
-export function starfield(
-  n: number,
-  seed: number,
-  size: number,
-  w = 1920,
-  h = 760,
-  lean = 1.4,
-): string {
-  const rnd = seeded(seed);
-  return Array.from({ length: n }, () => {
-    const x = Math.round(rnd() * w),
-      y = Math.round(Math.pow(rnd(), lean) * h),
-      s = (rnd() * size).toFixed(1);
-    return x + 'px ' + y + 'px 0 ' + s + 'px';
-  }).join(',');
-}
 
 export type WinnersKey =
   | { type: 'tab' }

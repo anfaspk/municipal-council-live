@@ -21,24 +21,7 @@
         <svg:stop class="tv-bs" offset="1" stop-opacity=".46" />
       </svg:radialGradient>
       <svg:path class="fill" [attr.d]="r.d" [attr.fill]="'url(#' + m.id + '-g' + r.id + ')'" />
-      <svg:g class="tv-wd">
-        @for (w of r.wil; track w.q) {
-          <svg:circle
-            [attr.cx]="w.cx"
-            [attr.cy]="w.cy"
-            r="2.4"
-            [style.--q]="w.q"
-            [attr.class]="dots()?.get(w.id) ?? null"
-          />
-        }
-      </svg:g>
       <svg:path class="tv-sh-trace" [attr.d]="r.d" pathLength="1" stroke-width="1.1" />
-      @for (p of r.pts; track $index) {
-        <svg:g class="tv-pt" [style.--d]="p.d" [style.--p]="p.p">
-          <svg:circle class="ring" [attr.cx]="p.cx" [attr.cy]="p.cy" r="7" stroke-width="1" />
-          <svg:circle class="core" [attr.cx]="p.cx" [attr.cy]="p.cy" r="2.2" />
-        </svg:g>
-      }
     </svg:g>
   }
   <svg:path class="tv-sh-comet" [attr.d]="m.outline" pathLength="1" stroke-width="2.6" />

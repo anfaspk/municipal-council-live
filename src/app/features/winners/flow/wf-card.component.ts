@@ -25,7 +25,7 @@ import { CardSize } from './winners-flow.model';
   template: `<div class="wf-por">
       <div class="wf-frame mj-av" [class.wait]="state() === 'wait'" [class.late]="state() === 'late'">
         <span class="wf-ini" aria-hidden="true">{{ cand().ini }}</span>
-        <img class="wf-img" [mjPhotoImg]="cand().pics" card [priority]="first()" [class.on]="shown()" alt="" width="300" height="360">
+        <img class="wf-img" [mjPhotoImg]="cand().pics" card [priority]="first()" [class.on]="shown()" alt="" width="300" height="342">
       </div>
       <span class="wf-seal"><span class="wf-medal" aria-hidden="true"><svg wfIcon="check"></svg></span>{{ posKey(cand().pos) | wfT: { n: cand().pos } }}</span>
     </div>

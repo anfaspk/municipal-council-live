@@ -108,50 +108,22 @@
             >
             <span class="mv-opt on"><i></i><b></b></span><span class="mv-opt"><i></i><b></b></span
             ><span class="mv-opt"><i></i><b></b></span>
+            <span class="mv-won"
+              ><b class="mv-plus">{{ '+1' | digits }}</b
+              ><i class="mv-sparks" [style.--sp]="art.sparks"></i
+            ></span>
             <span class="mv-sw"
               ><span class="mv-swf"></span><span class="mv-swl">{{ s.swipe }}</span
+              ><span class="mv-swd">{{ s.recorded }}</span
               ><span class="mv-thumb"
                 ><svg viewBox="0 0 12 12">
                   <path class="mv-chev" d="M4.5 3l3 3-3 3" />
                   <path class="mv-tck" d="M3 6.3l2 2 4-4.4" /></svg></span
             ></span>
           </div>
-          <div class="mv-view mv-send">
-            <span class="mv-h"
-              ><em>{{ s.step[3] }}</em
-              >{{ s.dc }}</span
-            >
-            <span class="mv-up"
-              ><svg viewBox="0 0 40 40">
-                <circle class="mv-ur1" cx="20" cy="20" r="17" />
-                <circle class="mv-ur2" cx="20" cy="20" r="12" />
-                <path class="mv-ua" d="M20 26V14M15 18.5l5-5 5 5" />
-                <path class="mv-uk" pathLength="100" d="M13.5 20.5l4.5 4.5 8.5-9" /></svg
-            ></span>
-            <span class="mv-bar"><i></i></span>
-            <span class="mv-cap"
-              ><span class="mv-ca">{{ s.sending }}</span
-              ><span class="mv-cb"
-                ><svg class="mv-ck" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" /></svg
-                >{{ s.recorded }}</span
-              ></span
-            >
-            <span class="mv-lock"
-              ><svg viewBox="0 0 24 24">
-                <rect x="5" y="11" width="14" height="9" rx="2" />
-                <path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
-              >{{ s.secure }}</span
-            >
-          </div>
           <span class="mv-glare"></span>
         </div>
       </div>
-      <span class="mv-sheen"></span>
     </div>
   </div>
-</div>
-<div class="mv-fx">
-  <i class="mv-pk"></i><i class="mv-pk"></i><i class="mv-pk"></i>
-  <span class="mv-plus">{{ '+1' | digits }}</span>
-  <i class="mv-sparks" [style.--sp]="art.sparks"></i>
 </div>

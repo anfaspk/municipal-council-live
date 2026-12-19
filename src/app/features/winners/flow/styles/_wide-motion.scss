@@ -1,0 +1,62 @@
+@use '../../../../../styles/scales' as *;
+
+:where(.wf[data-comp='sign']) {
+  .wf-name {
+    animation: wf-in-name $t-1100 var(--ease-expo) $t-250 both;
+  }
+  .wf-name-n {
+    position: relative;
+    display: inline-block;
+  }
+  .wf-name-n::after {
+    content: attr(data-n);
+    position: absolute;
+    inset: 0;
+    color: var(--wn-star);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--gold-glow) 80%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    animation: wf-gleam $t-2400 var(--ease-std) $t-900 both;
+  }
+  .wf-chips {
+    animation: wf-rise $t-700 var(--ease-expo) $t-600 both;
+  }
+  .wf-card {
+    animation: wf-rise $t-900 var(--ease-expo) both;
+    animation-delay: $t-500;
+  }
+  .wf-card + .wf-card {
+    animation-delay: $t-700;
+  }
+  .wf-card:not(.wait) .wf-seal {
+    animation: wf-stamp $t-700 var(--ease-spring) $t-1200 both;
+  }
+}
+
+@keyframes wf-in-name {
+  from {
+    transform: translate3d(calc(var(--flip) * -48px), 0, 0);
+    opacity: 0;
+  }
+}
+@keyframes wf-gleam {
+  40% {
+    opacity: 0.9;
+  }
+}
+@keyframes wf-rise {
+  from {
+    transform: translate3d(0, 40px, 0);
+    opacity: 0;
+  }
+}
+@keyframes wf-stamp {
+  0% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.94);
+    opacity: 1;
+  }
+}

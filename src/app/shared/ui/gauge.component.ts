@@ -11,12 +11,10 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FRAME_SCOPE, FrameHandle, FrameLoop } from '../motion/frame-loop.service';
-import { reducedMotion } from '../motion/reduced-motion';
 import { tween } from '../motion/tween';
 import { easeExpo } from '../motion/easing';
 import { pct, pctNum, pctSign } from '../../domain/format';
 
-const SVGNS = 'http://www.w3.org/2000/svg';
 const f2 = (n: number) => n.toFixed(2),
   f1 = (n: number) => n.toFixed(1);
 @Component({
@@ -46,16 +44,11 @@ export class GaugeComponent implements AfterViewInit {
   private val!: SVGPathElement;
   private glow!: SVGPathElement;
   private num!: HTMLElement;
-  private sparks!: SVGGElement;
   private cur = 0;
   private tw: FrameHandle | null = null;
-  private sparkHold: FrameHandle | null = null;
   private drawn = false;
   constructor() {
-    inject(DestroyRef).onDestroy(() => {
-      this.tw?.stop();
-      this.sparkHold?.stop();
-    });
+    inject(DestroyRef).onDestroy(() => this.tw?.stop());
     afterRenderEffect(() => {
       const p = this.value();
       untracked(() => {
@@ -164,8 +157,6 @@ export class GaugeComponent implements AfterViewInit {
     this.val = q('.val');
     this.glow = q('.glow');
     this.num = q('.n');
-    this.sparks = q('.sparks');
-    if (!reducedMotion()) this.startSparks();
   }
   private set(p: number, dur: number): void {
     const from = this.cur;
@@ -180,40 +171,11 @@ export class GaugeComponent implements AfterViewInit {
       this.scope,
     );
     this.el.setAttribute('aria-label', pct(p));
-    this.el.style.setProperty('--gp', p.toFixed(2));
   }
   private draw(p: number): void {
     const d = p.toFixed(2) + ' 100';
     this.val.setAttribute('stroke-dasharray', d);
     this.glow.setAttribute('stroke-dasharray', d);
     this.num.textContent = pctNum(p);
-  }
-  private startSparks(): void {
-    const mk = (attrs: Record<string, string>) => {
-      const c = document.createElementNS(SVGNS, 'circle');
-      Object.entries(attrs).forEach(([k, v]) => c.setAttribute(k, v));
-      this.sparks.appendChild(c);
-      return c;
-    };
-    [0, 1, 2].forEach((i) =>
-      mk({
-        r: String(2.4 - i * 0.5),
-        class: 'sg',
-        style: '--i:' + i + ';--o:.9',
-        filter: 'url(#' + this.id + 'f)',
-      }),
-    );
-    [0, 1, 2].forEach((i) =>
-      mk({ r: String(1.4 - i * 0.3), class: 'sw', style: '--i:' + i + ';--o:1' }),
-    );
-    this.sparks.style.setProperty('--arc', 'path("' + this.arc + '")');
-    this.sparks.classList.toggle('held', this.frames.isPaused(this.scope));
-    this.sparkHold = this.frames.add(
-      {
-        paused: () => this.sparks.classList.add('held'),
-        resumed: () => this.sparks.classList.remove('held'),
-      },
-      this.scope,
-    );
   }
 }

@@ -178,7 +178,7 @@ export function refreshSlide(old: TvSlide, next: TvSlide): TvSlide {
       map: {
         ...next.map,
         id: old.map.id,
-        regions: old.map.regions.map((o) => ({ ...(regions.get(o.id) ?? o), k: o.k, pts: o.pts })),
+        regions: old.map.regions.map((o) => ({ ...(regions.get(o.id) ?? o), k: o.k })),
         labels: old.map.labels.map((o) => {
           const n = labels.get(o.id) ?? o;
           return { ...o, t: n.t, name: n.name, wilCount: n.wilCount };
@@ -196,7 +196,6 @@ export function refreshSlide(old: TvSlide, next: TvSlide): TvSlide {
       region: {
         ...next.region,
         id: old.region.id,
-        dots: old.region.dots,
         columns: cols && oldCols ? { ...cols, id: oldCols.id } : cols,
       },
     };

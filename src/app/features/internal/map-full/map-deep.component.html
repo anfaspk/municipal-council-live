@@ -91,15 +91,6 @@
 <section class="mf-card mj-glass mf-sex">
   <header class="mf-ch">
     <h3>{{ 'gender' | t }}</h3>
-    <span>
-      @for (p of v.turnoutBy; track $index) {
-        @if (p.bold) {
-          <b class="mj-num" [class]="p.key === 'm' ? 'm-t' : 'f-t'">{{ p.text }}</b>
-        } @else {
-          <ng-container>{{ p.text }}</ng-container>
-        }
-      }
-    </span>
   </header>
   <div class="mf-split">
     <span class="mf-s m"

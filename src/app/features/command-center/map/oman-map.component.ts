@@ -147,7 +147,11 @@ export class OmanMapComponent implements AfterViewInit {
     this.tags.size = { width: host.offsetWidth, height: host.offsetHeight };
     this.ro = new ResizeObserver((entries) => this.resized(entries));
     this.ro.observe(host);
-    this.order.forEach((g) => this.ro!.observe(this.nodes[g.id]!.lab));
+    this.order.forEach((g) => {
+      const n = this.nodes[g.id]!;
+      this.ro!.observe(n.lab);
+      if (n.ex) this.ro!.observe(n.ex.lab);
+    });
     this.layout();
     hoverWiring(svg, {
       drilled: () => !!this.drillId,
@@ -172,6 +176,7 @@ export class OmanMapComponent implements AfterViewInit {
       pinned = g.id === this.pin;
     n.g.setAttribute('class', M.regionClass(b, hot, pinned));
     n.lab.className = M.labelClass(b, hot, pinned, !!M.LABEL_OFFSET[g.id]);
+    if (n.ex) n.ex.lab.className = M.labelClass(b, hot, pinned, true) + ' om-ex';
     /* the full-screen map paints by turnout band from this (map-full/styles/_map.scss) */
     const fill = bandFill(p);
     n.g.style.setProperty('--bf', fill);
@@ -192,9 +197,14 @@ export class OmanMapComponent implements AfterViewInit {
       const off = M.labelOffset(g.id);
       n.ax = c[0] + off[0];
       n.ay = c[1] + off[1] - h;
+      if (n.ex) {
+        const { at, off } = n.ex.at;
+        n.ex.ax = at[0] + off[0];
+        n.ex.ay = at[1] + off[1] - h;
+      }
       if (h === n.h) return;
-      if (n.h === undefined || h > 0.4 !== n.h > 0.4)
-        n.walls.style.display = h > 0.4 ? '' : 'none';
+      if (n.ex) n.ex.lead.setAttribute('d', M.leadPath(n.ex.at.at, h, n.ex.ax, n.ex.ay));
+      if (n.h === undefined || h > 0.4 !== n.h > 0.4) n.walls.style.display = h > 0.4 ? '' : 'none';
       n.h = h;
       if (h > 0.4) for (const w of n.wall) w.el.setAttribute('d', wallPath(w.e, h));
       const top = 'translate(0 ' + (-h).toFixed(2) + ')';
@@ -262,7 +272,8 @@ export class OmanMapComponent implements AfterViewInit {
       host.classList.add('is-drill');
       this.raise(gid);
     }
-    this.layers.forEach((l) => l.classList.toggle('is-drill', !!gid));
+    if (gid) this.layers.forEach((l) => l.classList.add('is-drill'));
+    else this.svg.classList.remove('is-drill');
     this.labels.classList.toggle('is-drill', !!gid);
     host.classList.remove('wil-on');
     this.wil.build(gid);
@@ -280,6 +291,7 @@ export class OmanMapComponent implements AfterViewInit {
         if (this.drillId) host.classList.add('wil-on');
         else {
           host.classList.remove('is-drill');
+          this.layers.forEach((l) => l.classList.remove('is-drill'));
           this.restack();
         }
         this.layout();
@@ -356,5 +368,6 @@ export class OmanMapComponent implements AfterViewInit {
     if (!n || reducedMotion()) return;
     restartAnimation(n.top, 'flash');
     restartAnimation(n.lab, 'flash');
+    if (n.ex) restartAnimation(n.ex.lab, 'flash');
   }
 }

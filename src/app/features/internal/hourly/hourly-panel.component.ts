@@ -19,7 +19,7 @@ import { hourlyClock } from './hourly-clock';
 import { hvT } from './hourly-strings';
 import { axisOf, byYear, hourlyOf, liveIndex, olderOf } from './hourly.model';
 import { colsOf, kpisOf, legendOf, linesOf, logOf, termOf, tipOf } from './hourly.view';
-import { LiveCompareStore } from './live-compare.store';
+import { LiveCompareStore, livePlace } from './live-compare.store';
 
 @Component({
   selector: 'div[mfHvPanel]',
@@ -31,6 +31,7 @@ import { LiveCompareStore } from './live-compare.store';
 })
 export class HourlyPanelComponent {
   readonly gov = input<number | null>(null);
+  readonly wil = input<number | null>(null);
 
   protected readonly mf = hvT;
   protected readonly store = inject(LiveCompareStore);
@@ -98,11 +99,11 @@ export class HourlyPanelComponent {
 
   constructor() {
     effect(() => {
-      const g = this.gov();
+      const at = livePlace(this.gov(), this.wil());
       untracked(() => {
         this.focus.set(-1);
         this.reading.set(false);
-        this.store.watch(g);
+        this.store.watch(at);
       });
     });
     inject(DestroyRef).onDestroy(() => this.store.watch(undefined));

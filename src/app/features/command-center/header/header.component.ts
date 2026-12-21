@@ -6,6 +6,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
+import { TurnoutStore } from '../../../data/turnout.store';
+import { stampStr } from '../../../domain/format';
 import { Fullscreen } from '../../../core/screen/fullscreen';
 import { ScreenState } from '../../../core/screen/screen.state';
 import { ViewportState } from '../../../core/screen/viewport.state';
@@ -30,7 +32,12 @@ export class HeaderComponent {
   protected readonly liveCount = t('cLiveCount');
   private readonly viewport = inject(ViewportState);
   private readonly detail = inject(DetailState);
+  private readonly stats = inject(TurnoutStore);
   protected readonly covered = computed(() => this.state.drilled() && !this.detail.at());
+  protected readonly updated = computed(() => {
+    const s = this.stats.lastVote();
+    return s ? stampStr(s) : null;
+  });
   protected readonly logos = computed(() => {
     const flow = this.viewport.form() === 'flow',
       night = this.state.theme() === 'night';

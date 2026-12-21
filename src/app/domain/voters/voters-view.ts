@@ -1,4 +1,4 @@
-import { Voters, VtCount, VtHour, VtList, VtType } from './voters';
+import { catchAllRank, Voters, VtCount, VtHour, VtList, VtType } from './voters';
 
 export type VtSex = 'all' | 'm' | 'f';
 export type VtShow = 'count' | 'pct';
@@ -70,7 +70,7 @@ export function typesView(
     return { type, x: pickSex(c, sex), m: c.m, f: c.f, k: 0 };
   });
   if (sort === 'most')
-    rows.sort((a, b) => +(a.type.id === 0) - +(b.type.id === 0) || (b.x ?? -1) - (a.x ?? -1));
+    rows.sort((a, b) => catchAllRank(a.type) - catchAllRank(b.type) || (b.x ?? -1) - (a.x ?? -1));
   const max = Math.max(0, ...rows.map((x) => x.x ?? 0));
   for (const x of rows) x.k = max && x.x ? x.x / max : 0;
   return { rows, total: pickSex(totalIn(v, r), sex) };

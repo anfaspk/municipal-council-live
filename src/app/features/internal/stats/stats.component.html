@@ -83,7 +83,7 @@
           </label>
           <label class="st-sel">
             <span>{{ 'stWil' | stT }}</span>
-            <select (change)="pickWil($event)" [disabled]="!wils().length || state.hours()">
+            <select (change)="pickWil($event)" [disabled]="!wils().length">
               <option value="" [selected]="wilKey() === ''">{{ 'stAllWils' | stT }}</option>
               @for (w of wils(); track w.id) {
                 <option [value]="w.id" [selected]="w.id === wilKey()">{{ w.name }}</option>
@@ -101,7 +101,7 @@
       [attr.aria-labelledby]="'st-tab-' + state.tab()"
     >
       @if (state.hours()) {
-        <div mfHvPanel [gov]="state.gov()"></div>
+        <div mfHvPanel [gov]="state.gov()" [wil]="state.wil()"></div>
       } @else if (d) {
         <div stOverview></div>
         <div class="st-grid">

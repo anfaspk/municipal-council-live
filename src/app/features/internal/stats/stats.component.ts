@@ -73,9 +73,7 @@ export class StatsComponent {
     return g === null ? [] : regionWils(g).map((w) => ({ id: String(w.id), name: name(w) }));
   });
   protected readonly govKey = computed(() => String(this.state.gov() ?? ''));
-  protected readonly wilKey = computed(() =>
-    this.state.hours() ? '' : String(this.state.wil() ?? ''),
-  );
+  protected readonly wilKey = computed(() => String(this.state.wil() ?? ''));
   protected readonly crumbs = computed(() => {
     this.state.lang();
     const g = this.state.gov(),
@@ -83,9 +81,7 @@ export class StatsComponent {
     return [
       { level: 0, name: stT('stOman') },
       ...(g === null ? [] : [{ level: 1, name: placeName({ scope: 'region', id: g }) }]),
-      ...(w === null || this.state.hours()
-        ? []
-        : [{ level: 2, name: placeName({ scope: 'wilayat', id: w }) }]),
+      ...(w === null ? [] : [{ level: 2, name: placeName({ scope: 'wilayat', id: w }) }]),
     ];
   });
   private readonly titles = {

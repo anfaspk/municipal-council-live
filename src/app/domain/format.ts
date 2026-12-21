@@ -1,11 +1,10 @@
-import { intlTag, lang } from './locale';
+import { lang } from './locale';
 
 export interface Named {
   ar: string;
   en?: string | undefined;
 }
 const WHOLE = new Intl.NumberFormat('en-US');
-const CLOCKS = new Map<string, Intl.DateTimeFormat>();
 
 export const ALM = '\u061C';
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
@@ -24,7 +23,20 @@ export function unshape(s: string): string {
     .replace(/٪/g, '%');
 }
 export const pad2 = (n: number): string => shape(String(n).padStart(2, '0'));
-export const hourStr = (h: number, m = 0): string => pad2(h % 24) + ':' + pad2(m);
+const NBSP = '\u00A0';
+export const dayHalf = (h: number): string => {
+  const pm = ((h % 24) + 24) % 24 >= 12;
+  return lang() === 'ar' ? (pm ? 'م' : 'ص') : pm ? 'PM' : 'AM';
+};
+const dial = (h: number): number => (((h % 24) + 24) % 24) % 12 || 12;
+export const hourStr = (h: number, m = 0): string =>
+  digits(dial(h)) + ':' + pad2(m) + NBSP + dayHalf(h);
+export const hourNum = (h: number): string => digits(dial(h));
+export const hourTick = (h: number): string => hourNum(h) + NBSP + dayHalf(h);
+export function stampStr(s: string): string {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s);
+  return m ? hourStr(+m[1]!, +m[2]!) : shape(s);
+}
 export const dirIso = (s: string): string => (lang() === 'ar' ? '\u2067' : '\u2066') + s + '\u2069';
 export const pctSign = (): string => (lang() === 'ar' ? '٪' : '%');
 export const digits = (n: number): string => shape(String(Math.round(n)));
@@ -68,19 +80,8 @@ export function sharePct(x: number | string | null | undefined): string {
   return percent(String(+m[1]!) + (d === '00' ? '' : '.' + d));
 }
 export function clockStr(ms: number): string {
-  const tag = intlTag('number');
-  let f = CLOCKS.get(tag);
-  if (!f)
-    CLOCKS.set(
-      tag,
-      (f = new Intl.DateTimeFormat(tag, {
-        timeZone: 'Asia/Muscat',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      })),
-    );
-  return f.format(ms);
+  const o = new Date(ms + 4 * 3600 * 1000);
+  return hourStr(o.getUTCHours(), o.getUTCMinutes());
 }
 
 const ESC: Record<string, string> = {

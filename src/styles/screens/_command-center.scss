@@ -129,6 +129,30 @@ html.mj-fit.mj-zoomed body {
 .cc-gap {
   flex: 1;
 }
+.cc-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  height: 36px;
+  padding-inline: $sp-12;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-muted);
+  font: 500 #{$fs-13}/ 1 var(--font-arabic);
+  white-space: nowrap;
+}
+.cc-updated::before {
+  content: '';
+  width: $sp-6;
+  height: $sp-6;
+  border-radius: $radius-round;
+  background: var(--gold);
+}
+.cc-updated b {
+  color: var(--ink);
+  font-weight: 600;
+}
 .cc-hero {
   grid-column: span 6;
   overflow: hidden;

@@ -3,7 +3,8 @@ import { ViewBox } from '../../../domain/geo/projection';
 import { Gov } from '../../../domain/stats/stats';
 import { setMarkup, svgEl as el } from '../../../shared/ui/markup';
 import { mapDefs } from './oman-map-defs';
-import { LABEL_OFFSET, regionFill, wallFill } from './oman-map.model';
+import { EXCLAVE_LABEL, ExclaveLabel, LABEL_OFFSET, regionFill, wallFill } from './oman-map.model';
+import { wilayatName } from '../../../domain/places/places';
 import { wallRuns } from './oman-map-walls';
 import { partsOf } from './oman-map-isles';
 
@@ -12,6 +13,15 @@ export interface MapWall {
   el: SVGElement;
   e: number[];
 }
+
+export interface MapExclave {
+  at: ExclaveLabel;
+  ax: number;
+  ay: number;
+  lab: HTMLElement;
+  lead: SVGElement;
+}
+
 export interface MapNode {
   h?: number;
   ax: number;
@@ -26,6 +36,7 @@ export interface MapNode {
   lab: HTMLElement;
   nm: HTMLElement;
   pc: HTMLElement;
+  ex?: MapExclave | undefined;
 }
 export interface MapDom {
   svg: SVGElement;
@@ -95,6 +106,7 @@ export function buildMap(
     grp.style.setProperty('--rg', fill);
     lab.style.setProperty('--rg', fill);
     const raised = [top, edge, hit];
+    const ex = exclave(g.id, gLead, labels, fill);
     nodes[g.id] = {
       ax: 0,
       ay: 0,
@@ -108,7 +120,28 @@ export function buildMap(
       lab,
       nm,
       pc,
+      ex,
     };
   });
   return { svg, layers: [ground, halo, svg], grid, gReg, gWil, nodes };
+}
+
+function exclave(
+  id: string,
+  gLead: SVGElement,
+  labels: HTMLElement,
+  fill: string,
+): MapExclave | undefined {
+  const at = EXCLAVE_LABEL[id];
+  if (!at) return undefined;
+  const lead = el('path', { class: 'om-lead' }, gLead),
+    lab = document.createElement('div'),
+    nm = document.createElement('span');
+  lab.className = 'om-lab om-ex';
+  nm.className = 'nm';
+  nm.textContent = wilayatName(at.wil);
+  lab.append(nm);
+  lab.style.setProperty('--rg', fill);
+  labels.appendChild(lab);
+  return { at, ax: 0, ay: 0, lab, lead };
 }

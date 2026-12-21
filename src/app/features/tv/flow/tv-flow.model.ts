@@ -1,5 +1,5 @@
 import { GEO } from '../../../domain/geo/geo.data';
-import { pad2, pctNum } from '../../../domain/format';
+import { hourStr, pctNum } from '../../../domain/format';
 import { everyHour } from '../../../domain/stats/hours';
 import { Band } from '../../../domain/stats/turnout';
 import { sparkGeom } from '../../../shared/ui/marks';
@@ -130,5 +130,5 @@ export function hoursSpark(
   let acc = 0;
   const cum = rows.map((x) => (acc += x.v)),
     g = sparkGeom(cum, w, h, { min: 0 });
-  return { d: g.d, area: g.area, from: pad2(rows[0]!.h) + ':' + pad2(0) };
+  return { d: g.d, area: g.area, from: hourStr(rows[0]!.h) };
 }

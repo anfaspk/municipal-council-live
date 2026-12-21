@@ -74,6 +74,14 @@ export interface Voters {
   hours: readonly VtHour[];
 }
 
+const OTHER_EN = /^(not applicable|n\/a|other|others)$/i;
+const OTHER_AR = new Set(['غير ذلك', 'لا ينطبق', 'أخرى', 'اخرى']);
+export function catchAllRank(t: VtType): number {
+  if (t.id === 0) return 2;
+  return OTHER_EN.test(t.en.trim()) || OTHER_AR.has(t.ar.trim()) ? 1 : 0;
+}
+export const isCatchAll = (t: VtType): boolean => catchAllRank(t) > 0;
+
 export interface VtAt {
   scope: VtScope;
   id: number;

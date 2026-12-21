@@ -13,6 +13,11 @@
   <!-- <div class="cc-subtitle">{{ 'sub' | t }}</div> -->
 </div>
 <span class="cc-gap"></span>
+@if (updated(); as u) {
+  <span class="cc-updated"
+    >{{ 'lastUpdate' | t }} <b class="mj-num">{{ u }}</b></span
+  >
+}
 <button mjLang class="mj-btn cc-lang" [inert]="covered()"></button>
 <button class="mj-btn icon theme" type="button" [inert]="covered()" [title]="'theme' | t"
   [attr.aria-label]="'theme' | t" (click)="state.toggleTheme()">

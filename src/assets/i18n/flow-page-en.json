@@ -37,7 +37,7 @@
   "flPgPeak": "The busiest hour was {h}, with {n|vote}",
   "flPgHours0": "No hour has arrived yet",
   "flPgHoursL": "Votes in each hour; touch a column to read its figure",
-  "flPgHourRest": ":00, {n|vote}",
+  "flPgHourRest": "{t}, {n|vote}",
   "flPgAgeTop": "Ages {b} are the largest group of voters: {p}",
   "flPgAges0": "The voters’ ages have not arrived yet",
   "flPgAgesT": "Voters’ ages",

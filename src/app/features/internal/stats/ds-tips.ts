@@ -68,7 +68,7 @@ export function hourTip(x: DsStats, s: DsSex, id: number | null, i: number): DsT
       share: share(p.n, v),
       k: top ? p.n / top : 0,
     })),
-    note: hour.h === 8 ? stT('stEight') : '',
+    note: hour.h === 8 ? stT('stEight', { h: hourStr(8) }) : '',
   };
 }
 

@@ -22,6 +22,15 @@ interface Entry {
   at: number;
 }
 
+export type LivePlace =
+  { scope: 'overall' } | { scope: 'region'; id: number } | { scope: 'wilayat'; id: number };
+const keyOf = (p: LivePlace): string =>
+  p.scope === 'overall' ? 'o' : (p.scope === 'region' ? 'r' : 'w') + p.id;
+export function livePlace(gov: number | null, wil: number | null = null): LivePlace {
+  if (wil !== null) return { scope: 'wilayat', id: wil };
+  return gov === null ? { scope: 'overall' } : { scope: 'region', id: gov };
+}
+
 @Injectable({ providedIn: 'root' })
 export class LiveCompareStore {
   private readonly api = inject(ApiClient);
@@ -29,14 +38,16 @@ export class LiveCompareStore {
   private readonly polls = inject(PollScheduler);
   private readonly issueLog = new IssueLog('comparison/live');
   private readonly leaving = new Leaving<'watch'>();
-  private readonly place = signal<number | null | undefined>(undefined);
+  private readonly place = signal<LivePlace | undefined>(undefined, {
+    equal: (a, b) => (a && keyOf(a)) === (b && keyOf(b)),
+  });
   private readonly cache = signal<ReadonlyMap<string, Entry>>(new Map());
   private readonly fails = signal(0);
   private poll: Poll | null = null;
 
   private readonly entry = computed(() => {
     const p = this.place();
-    return p === undefined ? undefined : this.cache().get(String(p));
+    return p === undefined ? undefined : this.cache().get(keyOf(p));
   });
   readonly data = computed<Comparison | null>(() => this.entry()?.value ?? null);
   readonly load = computed<LiveLoad>(() =>
@@ -55,7 +66,7 @@ export class LiveCompareStore {
     inject(DestroyRef).onDestroy(() => this.stop());
   }
 
-  watch(p: number | null | undefined): void {
+  watch(p: LivePlace | undefined): void {
     if (p === undefined) return this.leaving.go('watch', () => this.place.set(undefined));
     this.leaving.stay('watch');
     this.place.set(p);
@@ -70,7 +81,7 @@ export class LiveCompareStore {
     this.poll?.stop();
     this.poll = null;
   }
-  private restart(p: number | null | undefined): void {
+  private restart(p: LivePlace | undefined): void {
     this.stop();
     this.fails.set(0);
     if (p === undefined) return;
@@ -92,17 +103,20 @@ export class LiveCompareStore {
     poll.start();
   }
 
-  private async fetch(p: number | null, signal: AbortSignal): Promise<void> {
-    const body: CmpRequest =
-      p === null
-        ? { scope: 'overall', elections: [...CMP_CODES], hPSL: true }
-        : { scope: 'region', regionId: p, elections: [...CMP_CODES], hPSL: true };
+  private async fetch(p: LivePlace, signal: AbortSignal): Promise<void> {
+    const elections = [...CMP_CODES],
+      body: CmpRequest =
+        p.scope === 'overall'
+          ? { scope: 'overall', elections, hPSL: true }
+          : p.scope === 'region'
+            ? { scope: 'region', regionId: p.id, elections, hPSL: true }
+            : { scope: 'wilayat', wilayatId: p.id, elections, hPSL: true };
     try {
       const r = await this.api.get(liveComparison(body), { signal });
       if (signal.aborted) return;
       const { value, issues } = checkComparison(r);
       this.issueLog.report(issues);
-      const key = String(p),
+      const key = keyOf(p),
         old = this.cache().get(key)?.value;
       const same = !!old && JSON.stringify(old) === JSON.stringify(value);
       this.cache.update((m) =>
@@ -110,7 +124,7 @@ export class LiveCompareStore {
       );
     } catch (e) {
       if (signal.aborted) return;
-      log.warn('statistics/comparison/live failed', String(p), e);
+      log.warn('statistics/comparison/live failed', keyOf(p), e);
       throw e;
     }
   }

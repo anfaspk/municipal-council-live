@@ -6,7 +6,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { fmt, hourStr, name, shape } from '../../domain/format';
+import { fmt, hourStr, name, stampStr } from '../../domain/format';
 import { stampOf } from '../../domain/stats/stamp';
 import { Voters } from '../../domain/voters/voters';
 import { pickSex, VtSex } from '../../domain/voters/voters-view';
@@ -14,7 +14,7 @@ import { CountUpDirective, CountUpGroup } from '../../shared/motion/count-up.dir
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { VcTPipe } from './vc-t.pipe';
 import { vc } from './voters-strings';
-import { colorOf, shareOf, smallestOf, VcCategory, VcGroup } from './voters.model';
+import { latestOf, mostWomenOf, shareOf, VcCategory } from './voters.model';
 
 @Component({
   selector: 'section[vcSummary]',
@@ -39,21 +39,19 @@ import { colorOf, shareOf, smallestOf, VcCategory, VcGroup } from './voters.mode
         <small class="vc-fact-n">{{ 'vcLastVote' | vcT: { t } }}</small>
       }
     </article>
-    @if (top(); as g) {
-      <article class="vc-fact top" [style.--c]="color(g)" [style.--i]="1">
-        <em class="vc-fact-k">{{ 'vcTopT' | vcT }}</em>
-        <b class="vc-fact-t" data-fig="vc.top">{{ label(g) }}</b>
-        <span class="vc-fact-p">{{ 'vcOfVoters' | vcT: { p: share(g) } }}</span>
-        <small class="vc-fact-n">{{ 'vcPerTen' | vcT: { n: tens(g), t: 10 } }}</small>
-        <span class="vc-fact-bar" aria-hidden="true"><i [style.--k]="g.part ?? 0"></i></span>
+    @if (latest(); as l) {
+      <article class="vc-fact now" [style.--i]="1">
+        <em class="vc-fact-k">{{ 'vcNowT' | vcT: { h: hour(l.h) } }}</em>
+        <b class="vc-fact-v" data-fig="vc.now" [mjCountUp]="l.n" [countDuration]="900"></b>
+        <small class="vc-fact-n">{{ 'vcNowAvg' | vcT: { n: fmtN(l.avg) } }}</small>
       </article>
     }
-    @if (low(); as g) {
-      <article class="vc-fact low" [style.--c]="color(g)" [style.--i]="2">
-        <em class="vc-fact-k">{{ 'vcLowT' | vcT }}</em>
-        <b class="vc-fact-t" data-fig="vc.low">{{ label(g) }}</b>
-        <span class="vc-fact-p">{{ 'vcOfVoters' | vcT: { p: share(g) } }}</span>
-        <span class="vc-fact-bar" aria-hidden="true"><i [style.--k]="g.part ?? 0"></i></span>
+    @if (women(); as w) {
+      <article class="vc-fact fem" [style.--i]="2">
+        <em class="vc-fact-k">{{ 'vcFemT' | vcT }}</em>
+        <b class="vc-fact-t" data-fig="vc.fem">{{ label(w.group.type) }}</b>
+        <span class="vc-fact-p">{{ 'vcFemSay' | vcT: { p: womenShare(w.group) } }}</span>
+        <span class="vc-fact-bar" aria-hidden="true"><i [style.--k]="w.part"></i></span>
       </article>
     }
     <article class="vc-fact peak" [style.--i]="3" [attr.title]="peak().note">
@@ -75,11 +73,11 @@ export class VcSummaryComponent {
     inject(CountUpGroup).live = true;
   }
 
-  protected readonly color = (g: VcGroup) => colorOf(g.type.id);
   protected readonly fmtN = fmt;
-  protected readonly label = (g: VcGroup) => name(g.type);
-  protected readonly share = (g: VcGroup) => shareOf(g.x, this.cat().total);
-  protected readonly tens = (g: VcGroup) => Math.max(1, Math.round((g.part ?? 0) * 10));
+  protected readonly hour = hourStr;
+  protected readonly label = name;
+  protected readonly womenShare = (g: { m: number | null; f: number | null }) =>
+    shareOf(g.f, g.m === null || g.f === null ? null : g.m + g.f);
 
   protected readonly totalKey = computed(() =>
     this.sex() === 'm' ? 'vcTotalM' : this.sex() === 'f' ? 'vcTotalF' : 'vcTotal',
@@ -95,11 +93,11 @@ export class VcSummaryComponent {
       fp: shareOf(t.f, whole),
     };
   });
-  protected readonly top = computed(() => this.cat().groups.find((g) => (g.x ?? 0) > 0) ?? null);
-  protected readonly low = computed(() => smallestOf(this.cat()));
+  protected readonly latest = computed(() => latestOf(this.data(), this.sex()));
+  protected readonly women = computed(() => mostWomenOf(this.cat()));
   protected readonly stamp = computed(() => {
     const s = stampOf(this.data().lastVote);
-    return s && shape(s);
+    return s && stampStr(s);
   });
   protected readonly peak = computed(() => {
     let at: number | null = null,

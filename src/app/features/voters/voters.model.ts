@@ -1,6 +1,6 @@
 import { pctOf } from '../../domain/format';
-import { Voters, VtList, VtType } from '../../domain/voters/voters';
-import { axisOf, hourCols, VtSex, VtTypesView } from '../../domain/voters/voters-view';
+import { catchAllRank, isCatchAll, Voters, VtList, VtType } from '../../domain/voters/voters';
+import { axisOf, hourCols, pickSex, VtSex, VtTypesView } from '../../domain/voters/voters-view';
 
 export const colorOf = (id: number): string =>
   'var(--vc-' + (id >= 0 && id <= 6 ? id : ((((id - 1) % 6) + 6) % 6) + 1) + ')';
@@ -21,31 +21,31 @@ export interface VcCategory {
   groups: readonly VcGroup[];
   total: number | null;
 }
-export function categoryOf(view: VtTypesView): VcCategory {
+export function categoryOf(view: VtTypesView, order?: readonly VtType[]): VcCategory {
   const t = view.total;
-  return {
-    total: t,
-    groups: view.rows.map((r, i) => ({
-      type: r.type,
-      x: r.x,
-      m: r.m,
-      f: r.f,
-      k: r.k,
-      part: r.x === null || !t ? null : r.x / t,
-      rank: i + 1,
-    })),
-  };
+  const groups = view.rows.map((r, i): VcGroup => ({
+    type: r.type,
+    x: r.x,
+    m: r.m,
+    f: r.f,
+    k: r.k,
+    part: r.x === null || !t ? null : r.x / t,
+    rank: i + 1,
+  }));
+  if (order) {
+    const at = (g: VcGroup) => order.findIndex((x) => x.id === g.type.id);
+    groups.sort((a, b) => catchAllRank(a.type) - catchAllRank(b.type) || at(a) - at(b));
+  }
+  return { total: t, groups };
 }
+export const byRank = (c: VcCategory): VcGroup[] => [...c.groups].sort((a, b) => a.rank - b.rank);
+export const largestOf = (c: VcCategory): VcGroup | null =>
+  byRank(c).find((g) => (g.x ?? 0) > 0) ?? null;
 export function focusOf(c: VcCategory, id: number | null): VcGroup | null {
-  return (
-    c.groups.find((g) => g.type.id === id) ??
-    c.groups.find((g) => (g.x ?? 0) > 0) ??
-    c.groups[0] ??
-    null
-  );
+  return c.groups.find((g) => g.type.id === id) ?? largestOf(c) ?? c.groups[0] ?? null;
 }
 export function smallestOf(c: VcCategory): VcGroup | null {
-  const real = c.groups.filter((g) => g.type.id !== 0 && (g.x ?? 0) > 0);
+  const real = byRank(c).filter((g) => !isCatchAll(g.type) && (g.x ?? 0) > 0);
   return real.length > 1 ? real.at(-1)! : null;
 }
 
@@ -55,9 +55,10 @@ export interface VcGap {
   lead: 'ahead' | 'behind' | 'level';
 }
 export function gapOf(c: VcCategory, id: number): VcGap | null {
-  const i = c.groups.findIndex((x) => x.type.id === id),
-    g = c.groups[i],
-    other = c.groups[i === 0 ? 1 : i - 1];
+  const ranked = byRank(c),
+    i = ranked.findIndex((x) => x.type.id === id),
+    g = ranked[i],
+    other = ranked[i === 0 ? 1 : i - 1];
   if (!g || !other || g.x === null || other.x === null) return null;
   const n = g.x - other.x;
   return { other, n: Math.abs(n), lead: n > 0 ? 'ahead' : n < 0 ? 'behind' : 'level' };
@@ -102,6 +103,28 @@ export function sexRows(c: VcCategory): VcSexRow[] {
     f: g.f,
     mPart: g.m === null || g.f === null || !(g.m + g.f) ? null : g.m / (g.m + g.f),
   }));
+}
+
+export interface VcLatest {
+  h: number;
+  n: number;
+  avg: number;
+}
+export function latestOf(v: Voters, sex: VtSex): VcLatest | null {
+  const last = v.hours.at(-1),
+    hours = axisOf(v).length;
+  if (!last || !hours) return null;
+  const sum = v.hours.reduce((t, h) => t + (pickSex(h.c, sex) ?? 0), 0);
+  return { h: last.h, n: pickSex(last.c, sex) ?? 0, avg: Math.round(sum / hours) };
+}
+export function mostWomenOf(c: VcCategory): { group: VcGroup; part: number } | null {
+  let best: { group: VcGroup; part: number } | null = null;
+  for (const g of c.groups) {
+    if (isCatchAll(g.type) || g.m === null || g.f === null || !(g.m + g.f)) continue;
+    const part = g.f / (g.m + g.f);
+    if (!best || part > best.part) best = { group: g, part };
+  }
+  return best;
 }
 
 export function hoursOf(v: Voters, list: VtList, sex: VtSex, id: number): number[] {

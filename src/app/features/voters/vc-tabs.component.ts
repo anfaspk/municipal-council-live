@@ -11,7 +11,7 @@ import {
 import { name } from '../../domain/format';
 import { VtList } from '../../domain/voters/voters';
 import { VcTPipe } from './vc-t.pipe';
-import { colorOf, VcCategory } from './voters.model';
+import { colorOf, largestOf, VcCategory } from './voters.model';
 import { vc } from './voters-strings';
 
 @Component({
@@ -53,7 +53,7 @@ export class VcTabsComponent {
   protected readonly tabs = computed(() =>
     (['work', 'edu'] as const).map((list) => {
       const c = list === 'work' ? this.work() : this.edu(),
-        top = c?.groups.find((g) => (g.x ?? 0) > 0);
+        top = c && largestOf(c);
       return {
         list,
         on: this.by() === list,

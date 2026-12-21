@@ -14,6 +14,15 @@ export const LABEL_OFFSET: Readonly<Record<string, readonly [number, number]>> =
   6: [-22, 26],
 };
 
+export interface ExclaveLabel {
+  wil: number;
+  at: Pt;
+  off: Pt;
+}
+export const EXCLAVE_LABEL: Readonly<Record<string, ExclaveLabel>> = {
+  3: { wil: 22, at: [328, 100], off: [62, 4] },
+};
+
 export type MapViewBox = [x: number, y: number, width: number, height: number];
 export const mapViewBox0 = (w: number, h: number): MapViewBox => [-24, -56, w + 48, h + 90];
 export function lerpViewBox(out: MapViewBox, a: ViewBox, b: ViewBox, t: number): void {

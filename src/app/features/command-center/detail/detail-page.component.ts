@@ -18,7 +18,7 @@ import { FRAME_SCOPE } from '../../../shared/motion/frame-loop.service';
 import { keyOf } from '../../../shared/motion/screen-keys';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { DetailAt, sameAt, upOf } from './detail-url';
-import { fmt, shape } from '../../../domain/format';
+import { fmt, stampStr } from '../../../domain/format';
 import { forwardArrow } from '../../../domain/locale';
 import { band, turnout } from '../../../domain/stats/turnout';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
@@ -89,7 +89,7 @@ export class DetailPageComponent {
         : at.wil !== undefined
           ? this.stats.wilayat(at.wil)?.at
           : this.stats.gov(at.gov)?.at;
-    return s ? shape(s) : null;
+    return s ? stampStr(s) : null;
   });
   protected readonly figs = computed(() => {
     const at = this.detail.at();

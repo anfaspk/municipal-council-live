@@ -27,6 +27,7 @@
 }
 .mj-omap .om-halo-layer.is-drill {
   opacity: 0;
+  transition: none;
 }
 .mj-omap .om-svg.is-drill .om-tex {
   opacity: 0.45;

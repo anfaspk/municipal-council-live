@@ -22,7 +22,7 @@ import { colorOf, gapOf, shareOf, VcCategory } from './voters.model';
   host: { class: 'vc-card vc-rank' },
   template: `<header class="vc-ch">
       <h3 class="vc-h">{{ 'vcRankT' | vcT: { c: (list() === 'work' ? 'vcWork' : 'vcEdu') | vcT } }}</h3>
-      <p class="vc-s">{{ 'vcRankS' | vcT }}</p>
+      <p class="vc-s">{{ (list() === 'work' ? 'vcRankSApi' : 'vcRankS') | vcT }}</p>
     </header>
     <ol class="vc-rk-l">
       @for (r of rows(); track r.id) {

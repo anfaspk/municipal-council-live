@@ -39,13 +39,17 @@ export class MapLabels {
   ): void {
     const { width: W, height: H } = this.size,
       project = projector(vb, this.size);
+    const one = (lab: HTMLElement, ax: number, ay: number) => {
+      const p = project(ax, ay),
+        { width, height } = this.labSize.get(lab) ?? { width: 0, height: 0 },
+        x = clampLabelX(p.x, width, W);
+      return { lab, x, y: p.y, width, height, held: Math.abs(x - p.x) > 1 };
+    };
     const labs = govs.flatMap((g) => {
       const n = nodes[g.id];
       if (!n) return [];
-      const p = project(n.ax, n.ay),
-        { width, height } = this.labSize.get(n.lab) ?? { width: 0, height: 0 },
-        x = clampLabelX(p.x, width, W);
-      return [{ lab: n.lab, x, y: p.y, width, height, held: Math.abs(x - p.x) > 1 }];
+      const own = one(n.lab, n.ax, n.ay);
+      return n.ex ? [own, one(n.ex.lab, n.ex.ax, n.ex.ay)] : [own];
     });
     stepOff(labs).forEach((l, i) => this.move(labs[i]!.lab, l.x, l.y));
     if (COARSE?.matches)

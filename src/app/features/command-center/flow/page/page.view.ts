@@ -1,6 +1,6 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { TurnoutStore } from '../../../../data/turnout.store';
-import { fmt, pct, shape } from '../../../../domain/format';
+import { fmt, pct, stampStr } from '../../../../domain/format';
 import type { VillageDetail } from '../../../../domain/stats/place';
 import { type Registered, registered, registeredOf } from '../../../../domain/stats/registered';
 import type { Counts, Figures } from '../../../../domain/stats/stats';
@@ -92,7 +92,7 @@ export class PageView {
         : a.wil !== undefined
           ? this.stats.wilayat(a.wil)?.at
           : this.stats.gov(a.gov)?.at;
-    return s ? { stale: false, text: fp('flPgVote', { t: shape(s) }) } : null;
+    return s ? { stale: false, text: fp('flPgVote', { t: stampStr(s) }) } : null;
   });
 
   readonly counts = computed((): PlaceCounts | null => {

@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { ServerClock } from '../../../core/clock/server-clock.service';
-import { clockStr, pad2 } from '../../../domain/format';
+import { clockStr, dayHalf, hourNum, pad2 } from '../../../domain/format';
 import { intlTag } from '../../../domain/locale';
 import { mfT } from './map-full-strings';
 import { dhmsOf, omanHms, votingClock } from './map-clock.model';
@@ -75,7 +75,10 @@ export class MapClockComponent {
   protected readonly nowAt = computed(() => {
     const ms = this.now(),
       p = omanHms(ms);
-    return { t: [p.h, p.m, p.s].map(pad2).join(':'), d: this.day.format(ms) };
+    return {
+      t: hourNum(p.h) + ':' + pad2(p.m) + ':' + pad2(p.s) + '\u00A0' + dayHalf(p.h),
+      d: this.day.format(ms),
+    };
   });
   private timer?: ReturnType<typeof setTimeout>;
 

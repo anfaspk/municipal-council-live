@@ -117,8 +117,15 @@
   font-weight: 700;
 }
 .fl-pg-col em {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-size: $fs-12;
   font-style: normal;
+  line-height: 1.2;
+}
+.fl-pg-col em .ap {
+  font-size: $fs-10;
 }
 
 .fl-pg-bfh {

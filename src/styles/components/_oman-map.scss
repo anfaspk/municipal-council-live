@@ -25,6 +25,7 @@
 .mj-omap .om-halo-layer {
   pointer-events: none;
   opacity: 0.55;
+  transition: opacity $t-500 var(--ease-std);
 }
 .mj-omap .om-shadow {
   fill: var(--map-shadow);

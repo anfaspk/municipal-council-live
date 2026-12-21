@@ -1,5 +1,5 @@
 import { t } from '../../../core/i18n/i18n';
-import { fmt, hourStr, pad2, pct } from '../../../domain/format';
+import { fmt, hourStr, hourTick, pct } from '../../../domain/format';
 import { Race, RACE_THEN, raceChange, RaceHour } from '../../../domain/stats/hour-race';
 
 export interface HrsCol {
@@ -37,7 +37,7 @@ export function hrsView(race: Race, yNow: number): HrsView {
     kb: (x.now ?? 0) / top,
     state: x.state,
     win: x.win,
-    tick: i % 2 === 0 ? pad2(x.h) : '',
+    tick: i % 2 === 0 ? hourTick(x.h) : '',
     aria: t('ixHrsAria', {
       a: range(x.h),
       o: RACE_THEN,

@@ -21,7 +21,7 @@ import { hoursView } from './page.model';
   host: { class: 'fl-pg-chart' },
   template: `@if (model().peak; as p) {
       <p class="fl-say">@for (x of say(); track $index) {@if (x.bold) {<b>{{ x.text }}</b>} @else {{{ x.text }}}}</p>
-      <div class="fl-pg-cols" dir="ltr" role="group" data-keys [attr.aria-label]="'flPgHoursL' | fpT" (keydown)="key($event)">@for (c of cols(); track c.h) {<button type="button" class="fl-pg-col" [class.peak]="c.peak" [class.on]="c.h === on()" [attr.aria-pressed]="c.h === on()" [tabIndex]="c.h === on() ? 0 : -1" (click)="on.set(c.h)"><small aria-hidden="true">{{ c.h === on() ? c.v : '' }}</small><span class="bar" aria-hidden="true"><i [style.--k]="c.k"></i></span><em>{{ c.hh }}<span class="mj-sr">{{ c.rest }}</span></em></button>}</div>
+      <div class="fl-pg-cols" dir="ltr" role="group" data-keys [attr.aria-label]="'flPgHoursL' | fpT" (keydown)="key($event)">@for (c of cols(); track c.h) {<button type="button" class="fl-pg-col" [class.peak]="c.peak" [class.on]="c.h === on()" [attr.aria-pressed]="c.h === on()" [tabIndex]="c.h === on() ? 0 : -1" (click)="on.set(c.h)"><small aria-hidden="true">{{ c.h === on() ? c.v : '' }}</small><span class="bar" aria-hidden="true"><i [style.--k]="c.k"></i></span><em><span aria-hidden="true">{{ c.n }}</span><span class="ap" aria-hidden="true">{{ c.ap }}</span><span class="mj-sr">{{ c.rest }}</span></em></button>}</div>
     } @else {
       <p class="fl-say small">{{ 'flPgHours0' | fpT }}</p>
     }`,
@@ -36,11 +36,12 @@ export class PageHoursComponent {
   protected readonly cols = computed(() =>
     this.model().cols.map((c) => ({
       h: c.h,
-      hh: c.label,
+      n: c.n,
+      ap: c.ap,
       k: c.k,
       peak: c.peak,
       v: fmt(c.v),
-      rest: fp('flPgHourRest', { n: fmt(c.v) }),
+      rest: fp('flPgHourRest', { t: c.label, n: fmt(c.v) }),
     })),
   );
   protected readonly say = computed(() => {

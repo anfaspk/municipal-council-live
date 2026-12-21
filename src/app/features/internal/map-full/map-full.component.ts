@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { t } from '../../../core/i18n/i18n';
 import { Fullscreen } from '../../../core/screen/fullscreen';
-import { name } from '../../../domain/format';
+import { name, stampStr } from '../../../domain/format';
 import { GEO } from '../../../domain/geo/geo.data';
 import { projector, Size } from '../../../domain/geo/projection';
 import { TurnoutStore } from '../../../data/turnout.store';
@@ -70,7 +70,6 @@ function centring(size: Size): { dx: number; dy: number; k: number } {
     MapDeepComponent,
     OmanMapComponent,
     IconComponent,
-    LangSwitchComponent,
     TPipe,
   ],
   providers: [CountUpGroup],
@@ -102,6 +101,10 @@ export class MapFullComponent {
   protected readonly electionDark = LOGO_DARK;
   protected readonly stats = inject(TurnoutStore);
   protected readonly nat = this.stats.national;
+  protected readonly updated = computed(() => {
+    const s = this.stats.lastVote();
+    return s ? stampStr(s) : null;
+  });
   protected readonly regKnown = computed(() => !this.nat().unread.includes('registered'));
   protected readonly yet = computed(() => yetOf(this.nat().registered, this.nat().voted));
   protected readonly focused = computed(() => {

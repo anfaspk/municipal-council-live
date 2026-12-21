@@ -1,5 +1,5 @@
 import { t } from '../../../core/i18n/i18n';
-import { digits, fmt, hourStr, pad2 } from '../../../domain/format';
+import { digits, fmt, hourStr, hourTick } from '../../../domain/format';
 import { CmpElection } from '../../../domain/compare/compare';
 import { lang, listSep } from '../../../domain/locale';
 import { signedPct } from '../../command-center/insights/insights-hours.model';
@@ -35,7 +35,7 @@ export function colsOf(x: Hourly, cum: boolean, max: number, every = 2): HvCol[]
     const vals = cum ? hr.cum : hr.v;
     return {
       h: hr.h,
-      tick: i % every === 0 ? pad2(hr.h) : '',
+      tick: i % every === 0 ? hourTick(hr.h) : '',
       bars: x.series.map((s, si) => ({
         e: eClass(s),
         k: vals[si] === null ? null : vals[si]! / max,

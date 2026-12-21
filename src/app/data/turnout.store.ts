@@ -12,6 +12,7 @@ import { fillGovs, fillOverall, fillRegion } from '../domain/stats/fill';
 import type { FocusAt } from '../domain/stats/focus-at';
 import { indexGovs } from '../domain/stats/gov-index';
 import { relabelGovs } from '../domain/stats/relabel';
+import { stampOf } from '../domain/stats/stamp';
 import {
   Base,
   BASE_UNREAD,
@@ -94,6 +95,8 @@ export class TurnoutStore {
   readonly updatedAt = this._updatedAt.asReadonly();
   readonly stale = this.fresh.on;
   readonly staleAt = computed(() => (this.stale() ? clockStr(this._updatedAt()) : null));
+  private readonly _lastVote = signal<string | null>(null);
+  readonly lastVote = this._lastVote.asReadonly();
 
   private readonly poll = inject(PollScheduler).create({
     every: () => this.every(),
@@ -254,6 +257,7 @@ export class TurnoutStore {
         ov.others.length ? buildGovs({ ...o, hPSRL: ov.others }, new Map(), this._others()) : [],
       );
     this._base.set(baseOf(o, first ? undefined : this._base()));
+    this._lastVote.update((was) => stampOf(raw.lV) ?? was);
     this._updatedAt.set(this.clock.now());
     answered.forEach((_, id) => this.regionAt.set(id, this._updatedAt()));
     if (asked)

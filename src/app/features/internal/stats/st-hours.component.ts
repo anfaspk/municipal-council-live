@@ -6,6 +6,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
+import { hourStr } from '../../../domain/format';
 import { listSep } from '../../../domain/locale';
 import { keyOf } from '../../../shared/motion/screen-keys';
 import { hoursOf } from './ds-charts-more';
@@ -66,7 +67,7 @@ import { StatsState } from './stats.state';
       </div>
       <span class="mj-sr" aria-live="polite">{{ sr() }}</span>
       @if (h.eight) {
-        <p class="st-foot">{{ 'stEight' | stT }}</p>
+        <p class="st-foot">{{ eight }}</p>
       }
     } @else {
       <p class="st-none">{{ 'stNoVotes' | stT }}</p>
@@ -77,6 +78,7 @@ import { StatsState } from './stats.state';
 export class StHoursComponent {
   protected readonly state = inject(StatsState);
   protected readonly label = stT('stHours');
+  protected readonly eight = stT('stEight', { h: hourStr(8) });
   protected readonly hours = computed(() => {
     const d = this.state.data();
     return d

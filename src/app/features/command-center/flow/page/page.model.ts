@@ -1,4 +1,4 @@
-import { hourStr, pad2, pctNum } from '../../../../domain/format';
+import { dayHalf, hourNum, hourStr, hourTick, pctNum } from '../../../../domain/format';
 import { backArrow, forwardArrow } from '../../../../domain/locale';
 import type { Hour } from '../../../../domain/stats/stats';
 import { clamp, r2 } from '../../detail/charts/chart';
@@ -47,6 +47,8 @@ export function phoneCrumbs(list: readonly Crumb[]): PhoneCrumb[] {
 export interface HourCol {
   h: number;
   label: string;
+  n: string;
+  ap: string;
   time: string;
   v: number;
   k: number;
@@ -56,7 +58,6 @@ export interface Hours {
   cols: HourCol[];
   peak: HourCol | null;
 }
-const two = (h: number) => pad2(h % 24);
 export function hoursView(hours: readonly Hour[]): Hours {
   if (!hours.length) return { cols: [], peak: null };
   const from = Math.min(...hours.map((x) => x.h)),
@@ -68,7 +69,9 @@ export function hoursView(hours: readonly Hour[]): Hours {
     max = Math.max(1, ...raw.map((x) => x.v)),
     cols = raw.map((x): HourCol => ({
       ...x,
-      label: two(x.h),
+      label: hourTick(x.h),
+      n: hourNum(x.h),
+      ap: dayHalf(x.h),
       time: hourStr(x.h),
       k: r2(clamp(x.v / max, 0, 1)),
       peak: false,

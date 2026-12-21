@@ -3,7 +3,7 @@
 
 .vc-sum {
   display: grid;
-  grid-template-columns: 1.5fr 1.3fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
   gap: var(--vc-gap);
 }
 .vc-fact {
@@ -20,7 +20,10 @@
   animation: vc-rise $t-600 var(--ease-expo) both;
   animation-delay: calc(var(--i, 0) * #{$t-60});
 }
-.vc-fact:is(.top, .low)::before {
+.vc-fact.fem {
+  --c: var(--female);
+}
+.vc-fact.fem::before {
   content: '';
   position: absolute;
   inset-block-start: -40%;

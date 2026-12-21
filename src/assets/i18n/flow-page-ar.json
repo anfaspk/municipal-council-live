@@ -37,7 +37,7 @@
   "flPgPeak": "أكثر الساعات تصويتًا {h} بـ {n|vote}",
   "flPgHours0": "لم تصل أي ساعة بعد",
   "flPgHoursL": "الأصوات في كل ساعة، المس عمودًا لقراءة رقمه",
-  "flPgHourRest": ":٠٠، {n|vote}",
+  "flPgHourRest": "{t}، {n|vote}",
   "flPgAgeTop": "الفئة {b} الأكبر بين المصوّتين: {p}",
   "flPgAges0": "أعمار المصوّتين لم تصل بعد",
   "flPgAgesT": "أعمار المصوّتين",

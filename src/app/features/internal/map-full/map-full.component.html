@@ -19,6 +19,11 @@
     />
   </div>
   <span class="cc-gap"></span>
+  @if (updated(); as u) {
+    <span class="cc-updated"
+      >{{ 'lastUpdate' | t }} <b class="mj-num">{{ u }}</b></span
+    >
+  }
   @if (full.offered()) {
     <button
       class="mj-btn icon full"

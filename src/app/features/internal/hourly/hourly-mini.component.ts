@@ -14,7 +14,7 @@ import { hourlyClock } from './hourly-clock';
 import { hvT } from './hourly-strings';
 import { byYear, hourlyOf, liveIndex, recentOf } from './hourly.model';
 import { colsOf, legendOf, miniOf } from './hourly.view';
-import { LiveCompareStore } from './live-compare.store';
+import { LiveCompareStore, livePlace } from './live-compare.store';
 
 @Component({
   selector: 'div[mfHvMini]',
@@ -75,7 +75,7 @@ export class HourlyMiniComponent {
   constructor() {
     effect(() => {
       const g = this.gov();
-      untracked(() => this.store.watch(g));
+      untracked(() => this.store.watch(livePlace(g)));
     });
     inject(DestroyRef).onDestroy(() => this.store.watch(undefined));
   }

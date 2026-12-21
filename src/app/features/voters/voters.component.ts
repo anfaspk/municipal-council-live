@@ -142,7 +142,12 @@ export class VotersComponent {
 
   private categoryFor(list: VtList) {
     const d = this.data();
-    return d ? categoryOf(typesView(d, list, this.f().sex, null, 'most')) : null;
+    return d
+      ? categoryOf(
+          typesView(d, list, this.f().sex, null, 'most'),
+          list === 'work' ? d.work : undefined,
+        )
+      : null;
   }
 
   private open(): void {

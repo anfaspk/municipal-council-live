@@ -1,4 +1,4 @@
-import { hourStr, fmt, name, pad2 } from '../../../domain/format';
+import { fmt, hourStr, hourTick, name } from '../../../domain/format';
 import { regionName, WILAYAT } from '../../../domain/places/places';
 import { stT } from './stats-strings';
 import { DsAt, DsStats, DsTab, DsTrio } from './ds.types';
@@ -40,7 +40,7 @@ export function hoursOf(x: DsStats, id: number | null): StHours {
   const pts: string[] = [];
   const cols = x.hours.map((h, i) => {
     const v = tot(h),
-      label = pad2(h.h);
+      label = hourTick(h.h);
     run += v;
     pts.push(
       (((i + 0.5) / n) * 100).toFixed(2) + ',' + (100 - (day ? run / day : 0) * 100).toFixed(2),

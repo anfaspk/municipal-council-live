@@ -44,6 +44,6 @@ export const shownGov = (id: number, ar: string): string => (lang() === 'en' && 
 export const shownWil = (id: number, ar: string): string => (lang() === 'en' && wilEn(id)) || ar;
 
 export const bareGov = (n: string): string =>
-  n.replace(/^محافظة\s+/, '').replace(/\s+Governorate$/, '');
+  n.replace(/^محافظة\s+/, '').replace(/\s+Governorate$/i, '');
 export const wilayatName = (id: number): string => name(WIL_BY_ID.get(id));
 export const regionName = (id: number): string => bareGov(name(REGION_BY_ID.get(id)));

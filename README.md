@@ -3,17 +3,17 @@
 url
 Region Link
 Oman (all) http://localhost:4200/?screen=tv&region=nat
-Muscat (مسقط) http://localhost:4200/?screen=tv&region=1
-North Al Batinah (شمال الباطنة) http://localhost:4200/?screen=tv&region=2
-Musandam (مسندم) http://localhost:4200/?screen=tv&region=3
-Al Buraimi (البريمي) http://localhost:4200/?screen=tv&region=4
-Al Dhahirah (الظاهرة) http://localhost:4200/?screen=tv&region=5
-Al Dakhiliyah (الداخلية) http://localhost:4200/?screen=tv&region=6
-North Al Sharqiyah (شمال الشرقية) http://localhost:4200/?screen=tv&region=7
-Al Wusta (الوسطى) http://localhost:4200/?screen=tv&region=8
-Dhofar (ظفار) http://localhost:4200/?screen=tv&region=9
-South Al Batinah (جنوب الباطنة) http://localhost:4200/?screen=tv&region=10
-South Al Sharqiyah (جنوب الشرقية) http://localhost:4200/?screen=tv&region=11
+MUSCAT (مسقط) http://localhost:4200/?screen=tv&region=1
+NORTH AL BATINAH (شمال الباطنة) http://localhost:4200/?screen=tv&region=2
+MUSANDAM (مسندم) http://localhost:4200/?screen=tv&region=3
+AL BURAYMI (البريمي) http://localhost:4200/?screen=tv&region=4
+ADH DHAHIRAH (الظاهرة) http://localhost:4200/?screen=tv&region=5
+AD DAKHILIYYAH (الداخلية) http://localhost:4200/?screen=tv&region=6
+NORTH ASH SHARQIYYAH (شمال الشرقية) http://localhost:4200/?screen=tv&region=7
+AL WUSTA (الوسطى) http://localhost:4200/?screen=tv&region=8
+DHUFAR (ظفار) http://localhost:4200/?screen=tv&region=9
+SOUTH AL BATINAH (جنوب الباطنة) http://localhost:4200/?screen=tv&region=10
+SOUTH ASH SHARQIYYAH (جنوب الشرقية) http://localhost:4200/?screen=tv&region=11
 
 ## Build
 

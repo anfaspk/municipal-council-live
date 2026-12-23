@@ -126,6 +126,24 @@
   font: 500 #{$fs-15}/ 1.2 var(--font-sans);
   color: var(--ink-muted);
 }
+.wn-tie {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: $sp-6;
+  padding: $sp-2 $sp-8;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--tie) 14%, transparent);
+  color: var(--tie);
+  font-weight: 700;
+}
+.wn-gov.tie {
+  box-shadow: inset calc(var(--flip) * 3px) 0 0 var(--tie);
+}
+.wn-wil.tie {
+  box-shadow:
+    inset calc(var(--flip) * 3px) 0 0 var(--tie),
+    inset 0 -1px 0 var(--hairline);
+}
 .wn-gov-p {
   display: flex;
   flex-direction: column;

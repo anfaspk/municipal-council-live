@@ -19,6 +19,8 @@ import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { seatHolders, STATUS_LABEL } from '../stage/stage-markup';
 import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
+import { resultOf } from '../../../domain/count/result';
+import { CountResult } from './panel-parts';
 
 export interface RailView {
   gov: CGov;
@@ -33,7 +35,7 @@ export interface RailPick {
 @Component({
   selector: 'nav[countRail]',
   templateUrl: './wilayat-rail.component.html',
-  imports: [CandidatePhotoComponent, DigitsPipe, IconComponent, NamePipe],
+  imports: [CandidatePhotoComponent, CountResult, DigitsPipe, IconComponent, NamePipe],
   host: {
     class: 'cx-rail',
     '[class.on]': '!!view()?.on',
@@ -67,6 +69,7 @@ export class WilayatRail {
         share: w.unread ? '—' : pct(r.p),
         dash: Math.min(100, r.p).toFixed(2) + ' 100',
         status: w.unread ? '' : ct(open ? 'cxTieS' : STATUS_LABEL[w.st]),
+        result: resultOf(w),
       };
     }),
   );

@@ -49,6 +49,7 @@
             class="wn-wil"
             [class.on]="i === cur()"
             [class.done]="w.published"
+            [class.tie]="ties().has(w.id)"
             [attr.aria-current]="i === cur() ? 'true' : null"
             (click)="choose.emit(i)"
           >
@@ -68,6 +69,9 @@
                 }
                 @if (!w.unread) {
                   <span>{{ (w.published ? 'wnDeclared' : 'wnPendingShort') | wnT }}</span>
+                }
+                @if (ties().has(w.id)) {
+                  <i></i><span class="wn-tie">{{ 'wnTie' | wnT }}</span>
                 }
               </small></span
             >
@@ -133,5 +137,7 @@
   [gov]="name()"
   [load]="load()"
   [empty]="load() === 'ready' && !wils().length"
+  [tie]="!!wil() && ties().has(wil()!.id)"
   (retry)="retry.emit()"
+  (draw)="wil() && draw.emit(wil()!.id)"
 ></div>

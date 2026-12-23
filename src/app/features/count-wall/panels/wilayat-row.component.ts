@@ -9,21 +9,24 @@ import {
 import { CWil, leftOf } from '../../../domain/count/count';
 import { fmt, pct } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { CountStatus } from './panel-parts';
+import { CountResult, CountStatus } from './panel-parts';
+import { resultOf } from '../../../domain/count/result';
 @Component({
   selector: 'button[countWilayatRow]',
   templateUrl: './wilayat-row.component.html',
-  imports: [IconComponent, CountStatus],
+  imports: [IconComponent, CountResult, CountStatus],
   host: { '[class.tie]': '!!current().conflict' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WilayatRow {
   readonly wilayat = input.required<CWil>({ alias: 'countWilayatRow' });
+  readonly final = input(false);
   readonly live = signal<CWil | null>(null);
   readonly revision = signal(0);
   protected readonly current = computed(() => this.live() ?? this.wilayat());
   protected readonly left = leftOf;
+  protected readonly step = computed(() => resultOf(this.current()));
   protected readonly percent = pct;
   protected readonly share = computed(() => {
     const w = this.current();

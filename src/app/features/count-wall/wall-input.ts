@@ -19,6 +19,7 @@ export interface InputHost {
   backToList(): void;
   resTab(t: string): void;
   leave(): void;
+  toWinners(): void;
   setTheme(): void;
   setSec(v: number): void;
   toggleStill(): void;
@@ -30,6 +31,8 @@ export function wallAction(action: CountShellAction, h: InputHost): void {
   switch (action.type) {
     case 'close':
       return h.leave();
+    case 'winners':
+      return h.toWinners();
     case 'theme':
       return h.setTheme();
     case 'fullscreen':

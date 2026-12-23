@@ -231,6 +231,12 @@
   color: var(--ink-muted);
   @include mixins.ellipsis;
 }
+.cx-rln .cx-res {
+  align-self: flex-start;
+  margin-block-start: $sp-3;
+  padding-block: $sp-3;
+  font-size: $fs-12;
+}
 .cx-rl.sel .cx-rln b {
   color: var(--gold-ink);
 }

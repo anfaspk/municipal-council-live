@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { CSt, leftOf } from '../../../domain/count/count';
+import { CResult } from '../../../domain/count/result';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pctOf } from '../../../domain/format';
 import { starPoints } from '../../../shared/ui/ornament';
@@ -109,18 +110,44 @@ export class CountStats {
     return this.fig() ? this.fig() + '.' + k : null;
   }
 }
+
+export const RESULT_TEXT: Record<CResult, string> = {
+  ready: 'cxResReady',
+  conflict: 'cxResTie',
+  published: 'cxResPub',
+};
+
+@Component({
+  selector: 'span[countResult]',
+  template: `@if (step() === 'conflict') {<i aria-hidden="true"></i>} @else {<svg
+        [countStatus]="step() === 'published' ? 'decl' : 'pend'"
+        [size]="14"
+      ></svg>}<span>{{ text(words[step()]) }}</span>`,
+  imports: [CountStatus],
+  host: { '[class]': "'cx-res ' + step()" },
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CountResult {
+  readonly step = input.required<CResult>({ alias: 'countResult' });
+  protected readonly text = ct;
+  protected readonly words = RESULT_TEXT;
+}
+
 @Component({
   selector: 'div.cx-th',
   template: `<span>{{ first() }}</span
     ><span>{{ text('cCounted') }}</span
-    ><span>{{ text('cxUncounted') }}</span
-    ><span class="m">{{ text('cxMale') }}</span
+    >@if (!final()) {<span>{{ text('cxUncounted') }}</span
+    >}<span class="m">{{ text('cxMale') }}</span
     ><span class="f">{{ text('cxFemale') }}</span
-    ><span></span>`,
+    >@if (final()) {<span class="s">{{ text('cxStatus') }}</span
+    >}<span></span>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CountTableHead {
   readonly first = input.required<string>();
+  readonly final = input(false);
   protected readonly text = ct;
 }

@@ -51,6 +51,7 @@
   @include meta.load-css('styles/nav');
   @include meta.load-css('styles/clock');
   @include meta.load-css('styles/deep');
+  @include meta.load-css('styles/tips');
   @include meta.load-css('../hourly/styles/chart');
   @include meta.load-css('../hourly/styles/mini');
   @include meta.load-css('styles/ds');

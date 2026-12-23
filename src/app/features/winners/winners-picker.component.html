@@ -5,14 +5,31 @@
   @if (wait()) {<p class="wn-note"><svg [mjIcon]="'ballot'"></svg><span>{{ 'wnWait' | wnT }}</span></p>}
   <ul class="wn-govs">
     @for (c of cards(); track c.id) {
-    <li [style.--i]="$index">
-      <button type="button" class="wn-gov" [class.hot]="hot() === c.id" [attr.data-g]="c.id" (click)="pick.emit(c.id)"
-        (focus)="hot.set(c.id)" (blur)="hot.set(null)" (pointerenter)="hot.set(c.id)">
-        <span class="wn-gov-n" aria-hidden="true">{{ two(c.n) }}</span>
-        <span class="wn-gov-t"><b>{{ named(c.name) }}</b><small>{{ wilsLabel(c.wils) }}</small></span>
-        <svg class="wn-gov-go mj-turn" [mjIcon]="'prev'"></svg>
-      </button>
-    </li>
+      <li [style.--i]="$index">
+        <button
+          type="button"
+          class="wn-gov"
+          [class.hot]="hot() === c.id"
+          [class.tie]="tied().has(c.id)"
+          [attr.data-g]="c.id"
+          (click)="pick.emit(c.id)"
+          (focus)="hot.set(c.id)"
+          (blur)="hot.set(null)"
+          (pointerenter)="hot.set(c.id)"
+        >
+          <span class="wn-gov-n" aria-hidden="true">{{ two(c.n) }}</span>
+          <span class="wn-gov-t"
+            ><b>{{ named(c.name) }}</b
+            ><small
+              >{{ wilsLabel(c.wils) }}
+              @if (tied().has(c.id)) {
+                <span class="wn-tie">{{ 'wnTie' | wnT }}</span>
+              }
+            </small></span
+          >
+          <svg class="wn-gov-go mj-turn" [mjIcon]="'prev'"></svg>
+        </button>
+      </li>
     }
   </ul>
 </section>

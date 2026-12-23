@@ -204,3 +204,16 @@ export function sortRows(rows: readonly UnitRow[], by: UnitSort): UnitRow[] {
     return y - x;
   });
 }
+
+export const LIVE_CODE: CmpCode = 'MC4';
+export function liveGain(
+  before: Comparison,
+  after: Comparison,
+  code: CmpCode = LIVE_CODE,
+): number | null {
+  const a = before.elections.find((e) => e.code === code),
+    b = after.elections.find((e) => e.code === code);
+  if (!a?.has || !b?.has) return null;
+  const d = b.v.t - a.v.t;
+  return d > 0 ? d : null;
+}

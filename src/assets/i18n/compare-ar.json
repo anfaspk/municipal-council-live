@@ -90,5 +90,14 @@
   "cmpAgesWho": "المصوّتون المعروضون",
   "cmpHigh": "الأعلى",
   "cmpLow": "الأدنى",
-  "cmpOverall": "الإجمالي"
+  "cmpOverall": "الإجمالي",
+  "cmpLive": "مباشر",
+  "cmpLiveChip": "انتخابات {y} مباشرة · آخر تحديث {t}",
+  "cmpTurnoutNow": "نسبة التصويت حتى الآن",
+  "cmpVotedNow": "صوّتوا حتى الآن",
+  "cmpNotVotedNow": "لم يصوّتوا بعد",
+  "cmpLiveAt": "أرقام حتى الآن تتحدّث مع التصويت · آخر تحديث {t}",
+  "cmpLiveGain": "أُضيف {n|vote} منذ {t}",
+  "cmpHoursLive": "{y} حتى الآن",
+  "cmpHourRun": "الساعة {h} ما زالت جارية: أصوات الفترة الحالية حتى الآن"
 }

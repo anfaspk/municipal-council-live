@@ -14,7 +14,8 @@
   .mf-clk-fill::after {
     animation: none;
   }
-  .mf-dsbars .bar i {
+  .mf-dsbars .bar i,
+  .mf-tip {
     transition: none;
   }
 }

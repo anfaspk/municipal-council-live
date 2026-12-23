@@ -37,7 +37,7 @@ function countOf(notes: Notes, x: VtCountResp | undefined, where: string): VtCou
 }
 function placeOf(t: VtTinyResp | undefined): VtPlace | null {
   const id = wholeId(t?.i);
-  return id === null ? null : { id, ar: cleanText(t?.n) };
+  return id === null ? null : { id, ar: cleanText(t?.n), en: cleanText(t?.nE) || undefined };
 }
 function typesOf(notes: Notes, list: unknown, where: string): VtType[] {
   if (!Array.isArray(list)) {

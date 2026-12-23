@@ -1,10 +1,10 @@
-import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
 import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
-import { CMP_CODES, CmpRequest, CmpScope, Comparison } from '../domain/compare/compare';
+import { CMP_CODES, CmpRequest, CmpScope, Comparison, liveGain } from '../domain/compare/compare';
 import { clockStr } from '../domain/format';
 import { checkComparison } from '../domain/validate/compare-answers';
 import { IssueLog } from './issue-log';
@@ -29,6 +29,9 @@ export type CompareLoad = 'idle' | 'loading' | 'ready' | 'failed';
 interface Entry {
   value: Comparison;
   at: number;
+  live: boolean;
+  gain: number | null;
+  since: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -54,10 +57,21 @@ export class CompareStore {
     if (this.cache().has(keyOf(p))) return 'ready';
     return this.fails() ? 'failed' : 'loading';
   });
+  readonly asOf = computed(() => {
+    const p = this._place();
+    return p ? (this.cache().get(keyOf(p))?.at ?? null) : null;
+  });
   readonly updatedAt = computed(() => {
+    const at = this.asOf();
+    return at === null ? null : clockStr(at);
+  });
+  readonly live = computed(() => this.clock.phase() === 'live' && !this.clock.closed());
+  readonly gain = computed(() => {
     const p = this._place(),
       e = p ? this.cache().get(keyOf(p)) : undefined;
-    return e ? clockStr(e.at) : null;
+    return this.live() && e?.live && e.gain !== null
+      ? { votes: e.gain, since: clockStr(e.since) }
+      : null;
   });
   readonly stale = computed(() => {
     const p = this._place();
@@ -66,6 +80,12 @@ export class CompareStore {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stop());
+    let was: boolean | null = null;
+    effect(() => {
+      const on = this.live();
+      if (was !== null && was !== on) untracked(() => this.poll?.refresh());
+      was = on;
+    });
   }
 
   watch(p: CmpPlace | null): void {
@@ -87,7 +107,11 @@ export class CompareStore {
     this.poll = null;
   }
   private every(): number {
-    return Math.max(this.clock.statsEvery(), REFRESH);
+    return this.live() ? this.clock.statsEvery() : REFRESH;
+  }
+  private left(e: Entry | undefined): number {
+    if (!e || e.live !== this.live()) return 0;
+    return this.every() - (this.clock.now() - e.at);
   }
   private restart(): void {
     this.stop();
@@ -97,13 +121,11 @@ export class CompareStore {
     const key = keyOf(p);
     const poll = this.polls.create({
       every: () => {
-        const e = this.cache().get(key),
-          left = e ? this.every() - (this.clock.now() - e.at) : 0;
+        const left = this.left(this.cache().get(key));
         return left > 0 ? Math.max(1000, left) : this.every();
       },
       run: async (signal) => {
-        const e = this.cache().get(key);
-        if (e && this.clock.now() - e.at < this.every()) return;
+        if (this.left(this.cache().get(key)) > 0) return;
         try {
           await this.fetch(p, signal);
           this.fails.set(0);
@@ -128,7 +150,13 @@ export class CompareStore {
       if (signal.aborted) return;
       const { value, issues } = checkComparison(r);
       this.issueLog.report(issues);
-      this.cache.update((m) => new Map(m).set(keyOf(p), { value, at: this.clock.now() }));
+      const key = keyOf(p),
+        live = this.live(),
+        old = this.cache().get(key),
+        gain = live && old?.live ? liveGain(old.value, value) : null;
+      this.cache.update((m) =>
+        new Map(m).set(key, { value, at: this.clock.now(), live, gain, since: old?.at ?? 0 }),
+      );
     } catch (e) {
       if (signal.aborted) return;
       log.warn('statistics/comparison failed', keyOf(p), e);

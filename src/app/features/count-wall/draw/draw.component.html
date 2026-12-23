@@ -122,7 +122,8 @@
     </button>
   }
   <button type="button" class="mj-btn tv-dash" [class.cxd-dash]="full.offered()" (click)="toWall()">
-    <svg class="mj-turn" mjIcon="prev"></svg><span>{{ text('cxdWall') }}</span>
+    <svg class="mj-turn" mjIcon="prev"></svg
+    ><span>{{ text(toWinners() ? 'cxTabWin' : 'cxdWall') }}</span>
   </button>
   <button
     type="button"

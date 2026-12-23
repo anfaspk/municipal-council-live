@@ -24,6 +24,13 @@
     <b>{{ 'wnTitle' | wnT }}</b
     ><span>{{ 'wnSub' | wnT }}</span>
   </div>
+  <nav class="wn-tabs" [attr.aria-label]="'wnTabs' | wnT">
+    <button type="button" class="mj-btn wn-tab on" aria-current="page">
+      <svg [mjIcon]="'medal'"></svg><span>{{ 'wnTabWin' | wnT }}</span></button
+    ><button type="button" class="mj-btn wn-tab" (click)="toCount()">
+      <svg [mjIcon]="'ballot'"></svg><span>{{ 'wnTabCount' | wnT }}</span>
+    </button>
+  </nav>
   <span class="wn-gap"></span>
   @if (stamp(); as s) {
     <span class="wn-chip" [class.stale]="store.stale()"><i></i>{{ s }}</span>
@@ -83,6 +90,8 @@
     (playPause)="togglePlay()"
     (hover)="hover.set($event)"
     (retry)="store.retry()"
+    [ties]="ties.wils()"
+    (draw)="openDraw($event)"
   ></div>
 } @else {
   <div
@@ -91,6 +100,7 @@
     [cards]="cards()"
     [wait]="!counting()"
     [sums]="store.summaries()"
+    [tied]="ties.govs()"
     (pick)="pick($event)"
   ></div>
 }

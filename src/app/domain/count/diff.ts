@@ -68,6 +68,8 @@ export const govPublished = (
   g.wil.length > 0 &&
   g.wil.length >= known &&
   g.wil.every((w) => w.published);
+export const publishedCount = (govs: readonly (CGov | null)[]): number =>
+  govs.reduce((n, g) => n + (g ? g.wil.filter((w) => w.published).length : 0), 0);
 export const natPublished = (govs: readonly CGov[], known = WILAYAT_KNOWN): boolean =>
   govs.length > 0 &&
   govs.every((g) => govPublished(g)) &&

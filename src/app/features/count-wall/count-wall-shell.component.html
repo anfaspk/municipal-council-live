@@ -15,6 +15,15 @@
           width="790"
           height="875"
         /><img class="tv-logo day" [src]="moi" alt="" decoding="async" width="790" height="875" />
+        @if (published()) {
+          <nav class="cx-tabs" [attr.aria-label]="text('cxTabs')">
+            <button type="button" class="mj-btn cx-tab" (click)="action.emit({ type: 'winners' })">
+              <svg mjIcon="medal"></svg><span>{{ text('cxTabWin') }}</span></button
+            ><button type="button" class="mj-btn cx-tab on" aria-current="page">
+              <svg mjIcon="ballot"></svg><span>{{ text('cxTabCount') }}</span>
+            </button>
+          </nav>
+        }
         @if (!view().results && staleAt(); as at) {
           <span class="ctv-live stale"><i></i>{{ text('figuresAt', { t: at }) }}</span>
         }

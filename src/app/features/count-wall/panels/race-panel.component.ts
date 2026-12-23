@@ -21,7 +21,7 @@ import { FitLineDirective } from '../../../shared/ui/fit-line.directive';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { RaceBoardComponent } from '../../../shared/ui/race-board.component';
 import { raceView } from '../../../shared/ui/race-board.model';
-import { DrawFocus } from '../draw/draw-focus';
+import { DrawFocus } from '../../../core/screen/draw-focus';
 import { CountStatus } from './panel-parts';
 import { NamePipe } from '../../../shared/ui/format.pipes';
 

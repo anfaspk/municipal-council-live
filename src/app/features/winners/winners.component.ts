@@ -18,6 +18,8 @@ import { ServerClock } from '../../core/clock/server-clock.service';
 import { Fullscreen } from '../../core/screen/fullscreen';
 import { ScreenState } from '../../core/screen/screen.state';
 import { WinnersStore } from '../../data/winners.store';
+import { DrawFocus } from '../../core/screen/draw-focus';
+import { WinnersTies } from './winners-ties';
 import { GEO } from '../../domain/geo/geo.data';
 import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
 import { RemoteNav } from '../../shared/motion/remote-nav';
@@ -95,6 +97,7 @@ export class WinnersComponent {
   protected readonly wils = this.view.wils;
   protected readonly walking = computed(() => this.wils().length > 1);
   protected readonly stamp = this.view.stamp;
+  protected readonly ties = new WinnersTies(this.isOpen);
 
   private opened = false;
   private pendWil: number | null = null;
@@ -176,6 +179,20 @@ export class WinnersComponent {
 
   protected close(): void {
     this.screen.leave('winners');
+  }
+
+  protected toCount(): void {
+    const g = this.gov();
+    if (g) this.screen.openOn('wall', g, null);
+    else this.screen.show('wall');
+  }
+
+  private readonly drawFocus = inject(DrawFocus);
+  protected openDraw(id: number): void {
+    const g = this.gov();
+    if (!g || !this.ties.wils().has(id)) return;
+    this.drawFocus.openFromWinners(g, id, !!this.ties.wils().get(id));
+    this.screen.show('draw');
   }
 
   protected pick(id: string, focus = true): void {

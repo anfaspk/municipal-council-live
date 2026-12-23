@@ -40,40 +40,43 @@
 <section class="mf-map mj-glass" [class.by-gov]="!bands()">
   <span class="mj-crenel"></span>
   <div class="mf-top">
-    <dl class="mf-kpis">
-      <div class="mf-kpi reg">
-        <dt>{{ 'registered' | t }}</dt>
-        <dd class="mj-num" data-fig="nat.registered">
-          @if (regKnown()) {
-            <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
-          } @else {
-            —
-          }
-        </dd>
-      </div>
-      <div class="mf-kpi voted">
-        <dt>{{ 'heroVotes' | t }}</dt>
-        <dd class="mj-num" data-fig="nat.voted">
-          <span [mjCountUp]="nat().voted" [countDuration]="1200"></span>
-        </dd>
-      </div>
-      <div class="mf-kpi yet">
-        <dt>{{ 'yetToVote' | t }}</dt>
-        <dd class="mj-num">
-          @if (regKnown()) {
-            <span [mjCountUp]="yet()" [countDuration]="1200"></span>
-          } @else {
-            —
-          }
-        </dd>
-      </div>
-      <div class="mf-kpi turn">
-        <dt>{{ 'natTurnout' | t }}</dt>
-        <dd class="mj-num" data-fig="nat.turnout">
-          <span [mjCountUp]="stats.turnout()" countFormat="pct" [countDuration]="1200"></span>
-        </dd>
-      </div>
-    </dl>
+    <div class="mf-kwrap">
+      <dl class="mf-kpis">
+        <div class="mf-kpi reg">
+          <dt>{{ 'registered' | t }}</dt>
+          <dd class="mj-num" data-fig="nat.registered">
+            @if (regKnown()) {
+              <span [mjCountUp]="nat().registered" [countDuration]="1200"></span>
+            } @else {
+              —
+            }
+          </dd>
+        </div>
+        <div class="mf-kpi voted">
+          <dt>{{ 'heroVotes' | t }}</dt>
+          <dd class="mj-num" data-fig="nat.voted">
+            <span [mjCountUp]="nat().voted" [countDuration]="1200"></span>
+          </dd>
+        </div>
+        <div class="mf-kpi yet">
+          <dt>{{ 'yetToVote' | t }}</dt>
+          <dd class="mj-num">
+            @if (regKnown()) {
+              <span [mjCountUp]="yet()" [countDuration]="1200"></span>
+            } @else {
+              —
+            }
+          </dd>
+        </div>
+        <div class="mf-kpi turn">
+          <dt>{{ 'natTurnout' | t }}</dt>
+          <dd class="mj-num" data-fig="nat.turnout">
+            <span [mjCountUp]="stats.turnout()" countFormat="pct" [countDuration]="1200"></span>
+          </dd>
+        </div>
+      </dl>
+      <span class="mf-tip">{{ mf('mfTipTurnout') }}</span>
+    </div>
     <div class="mf-tools">
       <button
         class="mj-btn icon mf-play"

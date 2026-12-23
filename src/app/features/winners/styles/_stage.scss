@@ -131,6 +131,32 @@
   color: var(--wn-g1);
   animation-delay: $t-700;
 }
+.wn-badge.tie {
+  background: color-mix(in srgb, var(--tie) 12%, var(--wn-sky-0));
+  box-shadow: inset 0 0 0 1.5px var(--tie);
+  color: var(--tie);
+  animation-delay: $t-700;
+}
+.wn-badge.tie i {
+  width: 9px;
+  height: 9px;
+  border-radius: $radius-round;
+  background: var(--tie);
+}
+.wn-chips .wn-draw {
+  gap: $sp-8;
+  height: 38px;
+  padding-inline: $sp-16 $sp-18;
+  background: var(--gold);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--gold) 30%, transparent);
+  color: var(--on-gold);
+  font: 700 #{$fs-16}/ 1 var(--font-sans);
+  animation: wn-pop $t-600 var(--ease-spring) $t-800 both;
+}
+.wn-chips .wn-draw svg {
+  width: 16px;
+  height: 16px;
+}
 
 .wn-cards {
   position: absolute;

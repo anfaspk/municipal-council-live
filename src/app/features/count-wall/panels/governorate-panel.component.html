@@ -86,8 +86,8 @@
     prefix="g"
     [fig]="'count.gov.' + governorate().id"
   ></div>
-  <div class="cx-tbl" style="--i: 3">
-    <div class="cx-th" [first]="text('cxWil')"></div>
+  <div class="cx-tbl" [class.final]="final()" style="--i: 3">
+    <div class="cx-th" [first]="text('cxWil')" [final]="final()"></div>
     <div class="cx-wl" [class.many]="gov.wil.length > 7">
       @for (w of gov.wil; track w.id) {
         <button
@@ -97,6 +97,7 @@
           [style.--j]="$index"
           [title]="w.n"
           [countWilayatRow]="w"
+          [final]="final()"
         ></button>
       }
     </div>

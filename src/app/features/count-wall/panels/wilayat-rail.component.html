@@ -49,7 +49,9 @@
         </svg>
         <span class="cx-rln"
           ><b [class.long]="r.w.n.length > 20">{{ r.w.n }}</b>
-          @if (r.status) {
+          @if (r.result; as step) {
+            <span [countResult]="step"></span>
+          } @else if (r.status) {
             <em>{{ r.status }}</em>
           }
         </span>

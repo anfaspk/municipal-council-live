@@ -5,7 +5,7 @@ import { sexUnreadOf } from './registered';
 import { stampOf } from './stamp';
 import { num } from '../validate/figure';
 import { cleanText } from '../validate/text';
-import { hourStr } from '../format';
+import { hourStr, Named } from '../format';
 import { govEn, regionOrder, shownWil, wilEn, wilOrder } from '../places/places';
 
 export interface Counts {
@@ -47,7 +47,7 @@ export interface WilayatResp {
   lV: string;
   hPSL: HourlyItem[];
   vLC: number;
-  pSVLL: { vL: Ref; r: Counts; v: number; vM: number; vF: number }[];
+  pSVLL: { vL: Ref & { nE?: unknown }; r: Counts; v: number; vM: number; vF: number }[];
 }
 export interface VillageResp {
   p: Counts;
@@ -104,9 +104,8 @@ export interface Gov extends GovMeta {
   wil: string[];
   wils: WilRow[];
 }
-export interface Village {
+export interface Village extends Named {
   id: number;
-  ar: string;
   reg: number;
   voted: number;
   vM: number;
@@ -320,6 +319,7 @@ export function villagesOf(r: WilayatResp, prev: readonly Village[] = []): Villa
       return {
         id: x.vL.i,
         ar: placeName(x.vL.n),
+        en: cleanText(x.vL.nE) || undefined,
         reg,
         voted,
         vM: num(x.vM) ?? old?.vM ?? 0,

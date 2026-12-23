@@ -159,9 +159,9 @@ export class VcPlaceComponent {
     if (l !== 'vil') return [];
     const q = normalizeAr(this.q());
     return [...this.villagesIn()]
-      .filter((v) => !q || normalizeAr(v.ar).includes(q))
+      .filter((v) => !q || normalizeAr(v.ar).includes(q) || normalizeAr(v.en ?? '').includes(q))
       .sort((a, b) => b.voted - a.voted)
-      .map((v) => ({ id: v.id, label: v.ar, sub: vc('vcVilVotes', { n: fmt(v.voted) }) }));
+      .map((v) => ({ id: v.id, label: name(v), sub: vc('vcVilVotes', { n: fmt(v.voted) }) }));
   });
   protected readonly current = computed(() => {
     const l = this.pop(),
@@ -170,7 +170,7 @@ export class VcPlaceComponent {
   });
 
   private villageName(id: number): string {
-    return this.villagesIn().find((v) => v.id === id)?.ar || this.vilName() || fmt(id);
+    return name(this.villagesIn().find((v) => v.id === id)) || this.vilName() || fmt(id);
   }
 
   protected open(l: Level): void {

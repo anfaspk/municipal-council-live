@@ -8,7 +8,17 @@
     </div>
   }
   <div class="mf-sum">
-    <div class="gwrap" gid="gmf" [size]="158" [value]="v.t" [introMs]="1400" [changeMs]="900"></div>
+    <div class="mf-gtip">
+      <div
+        class="gwrap"
+        gid="gmf"
+        [size]="158"
+        [value]="v.t"
+        [introMs]="1400"
+        [changeMs]="900"
+      ></div>
+      <span class="mf-tip">{{ mf(gov() ? 'mfTipGauge' : 'mfTipTurnout') }}</span>
+    </div>
     <dl class="mf-facts">
       <div>
         <dt>{{ 'registered' | t }}</dt>
@@ -41,8 +51,10 @@
         </div>
       }
       @if (v.share !== null) {
-        <div>
-          <dt>{{ 'share' | t }}</dt>
+        <div class="mf-tipped">
+          <dt>
+            {{ 'share' | t }}<span class="mf-tip">{{ mf('mfTipShare') }}</span>
+          </dt>
           <dd class="mj-num">{{ v.share | pct }}</dd>
         </div>
       }

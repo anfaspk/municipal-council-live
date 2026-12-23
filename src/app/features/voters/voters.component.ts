@@ -102,6 +102,7 @@ export class VotersComponent {
     return p.gov !== null ? { scope: 'region', id: p.gov } : { scope: 'overall', id: 0 };
   });
   protected readonly data = this.store.data;
+  protected readonly vilName = computed(() => name(this.data()?.vil));
   protected readonly work = computed(() => this.categoryFor('work'));
   protected readonly edu = computed(() => this.categoryFor('edu'));
   protected readonly cat = computed(() => (this.f().by === 'work' ? this.work() : this.edu()));
@@ -178,7 +179,7 @@ export class VotersComponent {
     this.say.set(this.placeName(p));
   }
   private placeName(p: VcPlace): string {
-    if (p.vil !== null) return this.data()?.vil?.ar ?? '';
+    if (p.vil !== null) return name(this.data()?.vil);
     if (p.wil !== null) return name(WILAYAT.find((w) => w.id === p.wil));
     return p.gov === null ? vc('vcOman') : regionName(p.gov);
   }

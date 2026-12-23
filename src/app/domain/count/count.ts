@@ -32,6 +32,7 @@ export interface CWil {
   conflict: { text: string; res: string } | null;
   drawn: boolean;
   published: boolean;
+  ready?: boolean | undefined;
   detail: boolean;
   behind: boolean;
   unread?: boolean | undefined;
@@ -138,14 +139,7 @@ export const SHOW_WINNERS = false;
 const norm = (s?: string | null): string => (s || '').toLowerCase().replace(/[\s_-]/g, '');
 export const CONFIRMED = {
   cS: ['notstarted', 'started', 'finished'],
-  rS: [
-    'pending',
-    'initialresultready',
-    'l1headpublished',
-    'l2ecpublished',
-    'l3mainpublished',
-    'published',
-  ],
+  rS: ['pending', 'initialresultready', 'l1headpublished', 'l2ecpublished', 'published'],
   cFS: ['na', 'noconflict', 'conflict'],
 } as const;
 export const hasConflict = (r: Pick<CWilRow, 'cFS'>): boolean => {

@@ -41,6 +41,8 @@
   <span class="cmp-gap"></span>
   @if (store.stale() && store.updatedAt(); as at) {
     <span class="cmp-chip stale" role="status"><i></i>{{ 'cmpStale' | cmpT: { t: at } }}</span>
+  } @else if (liveChip(); as c) {
+    <span class="cmp-chip live"><i aria-hidden="true"></i>{{ c }}</span>
   }
   <button mjLang class="mj-btn cmp-lang"></button>
   @if (full.offered()) {
@@ -109,6 +111,7 @@
             type="button"
             class="cmp-el"
             [class.off]="hidden().has(e.code)"
+            [class.live]="e === liveEl()"
             [style.--c]="'var(--cmp-e' + e.code.slice(2) + ')'"
             [attr.aria-pressed]="!hidden().has(e.code)"
             [title]="'cmpTerm' | cmpT: { n: e.code.slice(2) }"
@@ -150,7 +153,15 @@
             <span class="cmp-sec-key v"><i></i>{{ 'cmpVoted' | cmpT }}</span>
             <span class="cmp-sec-key n"><i></i>{{ 'cmpNotVoted' | cmpT }}</span>
           </header>
-          <section class="cmp-cards" cmpCards [views]="views()"></section>
+          <section
+            class="cmp-cards"
+            cmpCards
+            [views]="views()"
+            [live]="!!liveEl()"
+            [place]="placeKey()"
+            [at]="store.updatedAt()"
+            [gain]="store.gain()"
+          ></section>
         </section>
         <section class="cmp-mets" cmpMetrics [els]="els()"></section>
         <div class="cmp-grid" [class.solo]="!unitKind()">
@@ -159,6 +170,8 @@
             cmpHours
             [els]="els()"
             [mode]="mode()"
+            [live]="liveHours()"
+            [run]="liveRun()"
             (modeChange)="mode.set($event)"
           ></section>
           <section class="mj-glass cmp-card cmp-c-vol" cmpVolume [els]="els()"></section>

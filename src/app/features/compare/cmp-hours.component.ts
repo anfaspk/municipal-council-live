@@ -7,7 +7,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { CmpElection } from '../../domain/compare/compare';
+import { CmpCode, CmpElection } from '../../domain/compare/compare';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CmpColsComponent } from './cmp-cols.component';
 import { CmpDataTableComponent } from './cmp-data-table.component';
@@ -28,6 +28,9 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
         <div>
           <h3 class="mj-micro gold">{{ 'cmpHoursT' | cmpT }}</h3>
           <p class="mj-panel-title">{{ (mode() === 'cum' ? 'cmpHoursCumS' : 'cmpHoursPerS') | cmpT }}</p>
+          @if (live(); as l) {
+            <p class="cmp-ch-live"><i aria-hidden="true"></i>{{ l }}</p>
+          }
         </div>
       </div>
       <div class="cmp-ch-end">
@@ -85,6 +88,9 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
                   <path class="cmp-area" [attr.d]="s.area" [attr.fill]="'url(#' + fill + ')'"></path>
                 }
                 <path class="cmp-line" [class.top]="last" [attr.d]="s.d" pathLength="1"></path>
+                @if (s.run) {
+                  <path class="cmp-run-l" [attr.d]="s.run"></path>
+                }
               </g>
             }
             @if (i !== null) {
@@ -140,13 +146,15 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
 export class CmpHoursComponent {
   readonly els = input.required<readonly CmpElection[]>();
   readonly mode = input<HoursMode>('hour');
+  readonly live = input('');
+  readonly run = input<CmpCode | null>(null);
   readonly modeChange = output<HoursMode>();
 
   protected readonly box = HOURS_BOX;
   protected readonly fill = uid('cmp-fill');
   protected readonly h8 = hourStr(8);
-  protected readonly chart = computed(() => hoursChart(this.els(), this.mode()));
-  protected readonly cols = computed(() => hourColumns(this.els()));
+  protected readonly chart = computed(() => hoursChart(this.els(), this.mode(), this.run()));
+  protected readonly cols = computed(() => hourColumns(this.els(), this.run()));
   protected readonly rows = computed(() => hoursTable(this.els()));
   protected readonly peaks = computed(() => peakPills(this.els()));
   protected readonly has8 = computed(() => !!this.cols()?.groups.some((g) => g.mark));

@@ -13,7 +13,15 @@ import {
 } from '../../domain/compare/compare';
 import { digits, fmt, hourStr, pct, pctSign, pts } from '../../domain/format';
 import { cmp } from './compare-strings';
-import { ageGroups, colAxis, ColTick, colorOf, genderRows, labelOf } from './compare.model';
+import {
+  ageGroups,
+  colAxis,
+  ColTick,
+  colorOf,
+  genderRows,
+  labelOf,
+  runIndex,
+} from './compare.model';
 
 const show = (v: number | null): string => (v === null ? '—' : pct(v));
 
@@ -81,6 +89,7 @@ export interface ColBar {
   key: string;
   color: string;
   k: number | null;
+  run?: boolean;
 }
 export interface ColRow {
   color: string;
@@ -126,10 +135,14 @@ export function countAxis(x: number): { max: number; ticks: ColTick[] } {
   return { max, ticks };
 }
 
-export function hourColumns(els: readonly CmpElection[]): ColChart | null {
+export function hourColumns(
+  els: readonly CmpElection[],
+  run: CmpCode | null = null,
+): ColChart | null {
   const axis = hourAxis(els.filter((e) => e.has && e.hours.length).map((e) => e.hours));
   if (!axis.length) return null;
   const curves = els.map((e) => curveOf(e, axis, 'hour'));
+  const runAt = runIndex(els, curves, run);
   const { max, ticks } = colAxis(
     Math.max(0, ...curves.flat().filter((v): v is number => v !== null)),
   );
@@ -142,7 +155,8 @@ export function hourColumns(els: readonly CmpElection[]): ColChart | null {
       mark: h === 8,
       bars: els.map((e, ei) => {
         const v = curves[ei]![i]!;
-        return { key: e.code, color: colorOf(e.code), k: v === null ? null : v / max };
+        const bar: ColBar = { key: e.code, color: colorOf(e.code), k: v === null ? null : v / max };
+        return e.code === run && i === runAt ? { ...bar, run: true } : bar;
       }),
       title: cmp('cmpHourAt', { h: text }),
       rows: els.map((e, ei) => ({
@@ -150,7 +164,10 @@ export function hourColumns(els: readonly CmpElection[]): ColChart | null {
         label: labelOf(e),
         text: show(curves[ei]![i]!),
       })),
-      notes: h === 8 ? [cmp('cmpHour8', { h: text })] : [],
+      notes: [
+        ...(h === 8 ? [cmp('cmpHour8', { h: text })] : []),
+        ...(i === runAt ? [cmp('cmpHourRun', { h: text })] : []),
+      ],
     };
   });
   return { groups, ticks: pctTicks(ticks) };

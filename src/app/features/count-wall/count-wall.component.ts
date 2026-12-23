@@ -159,6 +159,7 @@ export class CountWallComponent implements AfterViewInit {
     backToList: () => this.screens.backToList(true),
     resTab: (t: string) => this.screens.live.resTab(this.faces.current()!, t),
     leave: () => this.screen.leave('wall'),
+    toWinners: () => this.screen.openOn('winners', this.tvList[this.tvK] ?? 'nat', null),
     setTheme: () => this.setTheme(this.state.theme === 'night' ? 'daylight' : 'night'),
     setSec: (v: number) => this.tvSetSec(v),
     toggleStill: () => this.toggleStill(),

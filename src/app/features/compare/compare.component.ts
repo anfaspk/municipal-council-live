@@ -14,16 +14,17 @@ import {
 } from '@angular/core';
 import { Fullscreen } from '../../core/screen/fullscreen';
 import { ScreenState } from '../../core/screen/screen.state';
-import { CmpPlace, CompareStore } from '../../data/compare.store';
+import { CmpPlace, CompareStore, keyOf as placeKeyOf } from '../../data/compare.store';
 import {
   CmpCode,
   CmpElection,
+  LIVE_CODE,
   sortRows,
   turnoutOf,
   UnitSort,
   unitRows,
 } from '../../domain/compare/compare';
-import { name, pct, pctNum } from '../../domain/format';
+import { digits, name, pct, pctNum } from '../../domain/format';
 import { regionName, REGIONS, regionWils, WILAYAT } from '../../domain/places/places';
 import { FRAME_SCOPE } from '../../shared/motion/frame-loop.service';
 import { RemoteNav } from '../../shared/motion/remote-nav';
@@ -120,6 +121,23 @@ export class CompareComponent {
     return this.all().filter((e) => !h.has(e.code));
   });
   protected readonly views = computed(() => electionViews(this.els()));
+  protected readonly placeKey = computed(() => placeKeyOf(this.place()));
+  protected readonly liveEl = computed(() =>
+    this.store.live() ? (this.all().find((e) => e.code === LIVE_CODE) ?? null) : null,
+  );
+  protected readonly liveChip = computed(() => {
+    const e = this.liveEl(),
+      t = this.store.updatedAt();
+    return e && t ? cmp('cmpLiveChip', { y: digits(e.year), t }) : '';
+  });
+  protected readonly liveRun = computed(() => {
+    const e = this.liveEl();
+    return e && !this.hidden().has(e.code) ? e.code : null;
+  });
+  protected readonly liveHours = computed(() => {
+    const e = this.liveEl();
+    return e && !this.hidden().has(e.code) ? cmp('cmpHoursLive', { y: digits(e.year) }) : '';
+  });
   protected readonly head = computed(() => headlineOf(this.views()));
   protected readonly headText = computed(() => {
     const h = this.head();

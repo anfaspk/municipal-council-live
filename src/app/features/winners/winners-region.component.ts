@@ -48,6 +48,8 @@ export class WinnersRegionComponent {
   readonly hover = output<boolean>();
   readonly retry = output<void>();
   readonly pickGov = output<string>();
+  readonly ties = input<ReadonlyMap<number, boolean>>(new Map());
+  readonly draw = output<number>();
   protected readonly railHold = new TouchHold((on) => this.hover.emit(on));
 
   private readonly memo = inject(WinnersMemo);

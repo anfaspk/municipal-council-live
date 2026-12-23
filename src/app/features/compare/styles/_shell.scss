@@ -354,3 +354,10 @@
     opacity: 1;
   }
 }
+
+.cmp-chip.live i {
+  background: var(--live);
+}
+.cmp-chip.live {
+  color: var(--live-ink);
+}

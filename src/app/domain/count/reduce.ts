@@ -1,4 +1,5 @@
 import { GEO } from '../geo/geo.data';
+import { resultReady } from './result';
 import { cleanPics, samePics } from '../photo/photo-pics';
 import { num, placeName } from '../stats/stats';
 import { cleanText } from '../validate/text';
@@ -205,6 +206,7 @@ function applyRow(w: CWil, r: CWilRow, detail: boolean, winners: boolean, keep: 
     conflict,
     drawn,
     published: published(r),
+    ready: resultReady(r),
     cands,
     nota,
     notaP: detail

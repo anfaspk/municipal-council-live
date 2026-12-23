@@ -15,7 +15,7 @@ export function filterVillages(
   return list.filter((v) => {
     if (bands.length && !bands.includes(band(v.t))) return false;
     if (!words.length) return true;
-    const name = normalizeAr(v.ar);
+    const name = normalizeAr(v.en ? v.ar + ' ' + v.en : v.ar);
     return words.every((w) => name.includes(w));
   });
 }

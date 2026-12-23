@@ -3,7 +3,7 @@ import { ct } from '../../../core/i18n/count-strings';
 import { drawKey as sameDraw } from '../../../domain/conflict/conflict';
 import { fmt } from '../../../domain/format';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
-import { DrawFocus } from './draw-focus';
+import { DrawFocus } from '../../../core/screen/draw-focus';
 import { ackCount, STAGE_TEXT, stageStep, TieItem, TossEvent, tossPlan } from './draw.model';
 
 const TIE_TEXT = { f1: 'cxTieF1', f2: 'cxTieF2', s: 'cxTieS2' } as const;

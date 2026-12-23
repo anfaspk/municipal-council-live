@@ -169,7 +169,7 @@
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
-  stroke-dasharray: 1;
+  stroke-dasharray: 4;
   animation: cmp-draw $t-1400 var(--ease-expo) both;
   animation-delay: calc(var(--i, 0) * #{$t-120} + #{$t-300});
 }
@@ -291,11 +291,29 @@
 
 @keyframes cmp-draw {
   from {
-    stroke-dashoffset: 1;
+    stroke-dashoffset: 4;
   }
 }
 @keyframes cmp-fade {
   from {
     opacity: 0;
   }
+}
+
+.cmp-ch-live {
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  margin: 0;
+  color: var(--live-ink);
+  font: 600 #{$fs-13}/ 1.3 var(--font-sans);
+}
+
+.cmp-run-l {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
 }

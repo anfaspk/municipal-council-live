@@ -40,6 +40,9 @@ export class WinnersStageComponent {
   readonly load = input<WinnersLoad>('loading');
   readonly empty = input(false);
   readonly retry = output<void>();
+  readonly tie = input(false);
+  readonly draw = output<void>();
+
   private readonly group = inject(CountUpGroup);
   protected readonly lit = computed(() => !!this.wil()?.published);
   protected readonly gone = signal<WWil | null>(null);

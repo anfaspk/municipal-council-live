@@ -13,6 +13,7 @@ import { GlyphComponent } from '../../../shared/ui/glyph.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../../command-center/command-center.state';
 import { DsChartComponent } from './ds-chart.component';
+import { mfT } from './map-full-strings';
 import { DeepWil, deepView } from './map-full.model';
 
 @Component({
@@ -36,6 +37,7 @@ import { DeepWil, deepView } from './map-full.model';
 export class MapDeepComponent {
   private readonly state = inject(CommandCenterState);
   private readonly stats = inject(TurnoutStore);
+  protected readonly mf = mfT;
   protected readonly view = computed(() => {
     const id = this.state.side(),
       g = id ? this.stats.gov(id) : null;

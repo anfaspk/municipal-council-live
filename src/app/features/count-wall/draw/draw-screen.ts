@@ -9,7 +9,7 @@ import { CountStore } from '../../../data/count.store';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { COUNT_TV_PREFS, loadTvPrefs } from '../../../shared/ui/tv-prefs';
 import { GEO } from '../../../domain/geo/geo.data';
-import { DrawFocus } from './draw-focus';
+import { DrawFocus } from '../../../core/screen/draw-focus';
 import { TieItem, tiesOf } from './draw.model';
 
 export const REVEAL_WAIT = 5000;
@@ -26,6 +26,7 @@ export abstract class DrawScreen {
   protected readonly text = ct;
   protected readonly isOpen = signal(false);
   protected readonly still = signal(false);
+  protected readonly toWinners = signal(false);
   protected readonly viewing = signal(true);
   protected readonly loaded = computed(() => this.store.ready() && this.store.regionsIn());
   private readonly ties = computed(() =>
@@ -82,6 +83,7 @@ export abstract class DrawScreen {
   protected abstract opened(asked: boolean): void;
 
   private open(): void {
+    this.toWinners.set(this.wish.fromWinners());
     const w = this.wish.take(),
       kept = w ? null : this.wish.kept();
     if (w) {
@@ -153,10 +155,13 @@ export abstract class DrawScreen {
     this.playN.update((n) => n + 1);
   }
   protected toWall(): void {
-    this.screen.show('wall');
+    const b = this.wish.takeWinners();
+    if (b) this.screen.openOn('winners', b.gid, b.id);
+    else this.screen.show('wall');
   }
   protected close(): void {
     this.wish.takeBack();
+    this.wish.takeWinners();
     this.screen.leave('draw');
   }
 }

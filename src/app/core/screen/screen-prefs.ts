@@ -184,3 +184,16 @@ export function writeReload(m: ReloadMark): boolean {
     return false;
   }
 }
+
+export function drawBootWil(search: string): number | null {
+  let q: URLSearchParams;
+  try {
+    q = new URLSearchParams(search);
+  } catch {
+    return null;
+  }
+  const v = q.get('wil');
+  if (q.get('screen') !== 'draw' || v === null || !/^\d{1,4}$/.test(v)) return null;
+  const n = +v;
+  return n >= 1 ? n : null;
+}

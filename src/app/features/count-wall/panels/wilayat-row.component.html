@@ -7,8 +7,19 @@
     <b>{{ w.n }}</b
     ><em class="pc mj-num">{{ w.unread ? '—' : percent(share()) }}</em></span
   ><span class="pg"><i [style.width]="decimal(share()) + '%'"></i></span></span
-><b class="n c mj-num">{{ num(w.counted) }}</b
-><b class="n l mj-num">{{ num(left(w)) }}</b
-><b class="n m mj-num">{{ num(w.m) }}</b
+><b class="n c mj-num">{{ num(w.counted) }}</b>
+@if (!final()) {
+  <b class="n l mj-num">{{ num(left(w)) }}</b>
+}
+<b class="n m mj-num">{{ num(w.m) }}</b
 ><b class="n f mj-num">{{ num(w.f) }}</b>
+@if (final()) {
+  <span class="n s">
+    @if (step(); as step) {
+      <span [countResult]="step"></span>
+    } @else {
+      —
+    }
+  </span>
+}
 <span class="go"><svg mjIcon="next"></svg></span>

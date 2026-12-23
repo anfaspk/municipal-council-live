@@ -30,6 +30,7 @@ export class WinnersPickerComponent {
   readonly cards = input.required<GovCard[]>();
   readonly wait = input(false);
   readonly sums = input<ReadonlyMap<number, { done: number; all: number }>>(new Map());
+  readonly tied = input<ReadonlySet<string>>(new Set());
   readonly pick = output<string>();
   protected readonly map = MAP;
   protected readonly hot = signal<string | null>(null);

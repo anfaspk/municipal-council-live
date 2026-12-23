@@ -34,7 +34,7 @@ import { trapTab } from '../../../shared/ui/focus-trap';
 import { shareLink } from '../../../shared/ui/share';
 import { SheetComponent } from '../../../shared/ui/sheet/sheet.component';
 import { COUNT_TV_PREFS, loadTvPrefs, saveTvPrefs } from '../../../shared/ui/tv-prefs';
-import { DrawFocus } from '../draw/draw-focus';
+import { DrawFocus } from '../../../core/screen/draw-focus';
 import { EventPacer, PacedEvent } from '../event-pacer';
 import { handOffToWinners } from '../wall-handoff';
 import { WallMemo } from '../wall-memo';

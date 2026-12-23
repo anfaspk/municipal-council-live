@@ -255,6 +255,48 @@
 .cx-w .n.l {
   color: var(--stat-pending);
 }
+.cx-tbl.final {
+  --cols: minmax(0, 1.2fr) 96px 80px 80px 184px 14px;
+}
+.cx-w .n.s {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  color: var(--ink-muted);
+}
+.cx-res {
+  --c: var(--stat-pending);
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  max-width: 100%;
+  min-width: 0;
+  padding: $sp-4 $sp-10;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);
+  color: var(--c);
+  font: 600 #{$fs-13}/ 1.2 var(--font-arabic);
+  white-space: nowrap;
+}
+.cx-res.published {
+  --c: var(--declared);
+}
+.cx-res.conflict {
+  --c: var(--tie);
+}
+.cx-res > i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.cx-res > span {
+  min-width: 0;
+  @include mixins.ellipsis;
+}
 .cx-gr.hot {
   background: color-mix(in srgb, var(--gold) 12%, var(--canvas-1));
   box-shadow:

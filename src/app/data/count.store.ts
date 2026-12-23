@@ -10,7 +10,7 @@ import { forgetDown, watchDown } from '../core/screen/error-page';
 import { clockStr } from '../domain/format';
 import { CGov, CNat, countNat, CountRegionsResp, CWil, CWilRow } from '../domain/count/count';
 import { indexCount } from '../domain/count/count-index';
-import { CountEvent, countComplete, natPublished } from '../domain/count/diff';
+import { CountEvent, countComplete, publishedCount } from '../domain/count/diff';
 import { fillCount } from '../domain/count/fill';
 import { relabelCount } from '../domain/count/relabel';
 import * as pace from '../domain/count/speed';
@@ -54,7 +54,7 @@ export class CountStore {
   readonly regionsIn = this._in.asReadonly();
   readonly ready = this._ready.asReadonly();
   readonly done = this._done.asReadonly();
-  readonly published = computed(() => this._ready() && natPublished(this.shown()));
+  readonly published = computed(() => this._ready() && publishedCount(this.shown()) > 0);
   private readonly _updatedAt = signal(0);
   private readonly fresh = new StaleClock(
     () => STALE_POLLS * this.every(),

@@ -14,13 +14,20 @@
       .cmp-uc-track i
     ),
   .cmp-split i,
-  .cmp-skel i {
+  .cmp-skel i,
+  .cmp-root :is(.cmp-ec-live, .cmp-chip.live, .cmp-el.live, .cmp-ch-live) i::after {
     animation: none;
   }
 }
 :where([data-fx='lite'])
   .cmp-root
   :is(.cmp-el-card, .cmp-card, .cmp-met, .cmp-ucards li, .cmp-table tbody tr) {
+  animation: none;
+}
+:where([data-fx='lite'])
+  .cmp-root
+  :is(.cmp-ec-live, .cmp-chip.live, .cmp-el.live, .cmp-ch-live)
+  i::after {
   animation: none;
 }
 :where([data-fx='lite']) .cmp-glow {

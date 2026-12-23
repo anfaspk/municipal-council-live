@@ -65,7 +65,7 @@
 <div class="vc-page">
   <div class="mj-stabs mj-stabs-page" on="voters" (pick)="tab($event)"></div>
   <div class="vc-hero">
-    <div vcPlace [place]="place()" [vilName]="data()?.vil?.ar ?? ''" (go)="go($event)"></div>
+    <div vcPlace [place]="place()" [vilName]="vilName()" (go)="go($event)"></div>
     <div class="vc-sexes" role="group" [attr.aria-label]="'vcSex' | vcT">
       @for (s of sexes; track s.key) {
         <button

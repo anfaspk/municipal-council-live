@@ -14,6 +14,7 @@ import { ct } from '../../../core/i18n/count-strings';
 import { fmt, pct, sharePct, signed } from '../../../domain/format';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { CountStar, CountStats, CountTableHead } from './panel-parts';
+import { govResult } from '../../../domain/count/result';
 import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { WilayatRow } from './wilayat-row.component';
 import { DigitsPipe, NamePipe } from '../../../shared/ui/format.pipes';
@@ -48,6 +49,7 @@ export class GovernoratePanel {
   private readonly rows = viewChildren(WilayatRow);
   private readonly live = signal<CGov | null>(null);
   protected readonly summary = computed(() => countGov(this.live() ?? this.governorate()));
+  protected readonly final = computed(() => !!govResult(this.live() ?? this.governorate()));
   protected readonly result = computed(() => {
     let seats = 0,
       filled = 0,

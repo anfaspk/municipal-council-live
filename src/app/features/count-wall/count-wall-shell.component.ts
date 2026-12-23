@@ -11,6 +11,7 @@ import { ct } from '../../core/i18n/count-strings';
 import { t } from '../../core/i18n/i18n';
 import { Fullscreen } from '../../core/screen/fullscreen';
 import { CountStore } from '../../data/count.store';
+import { publishedCount } from '../../domain/count/diff';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { HorizonComponent } from '../../shared/ui/horizon.component';
 import { IconComponent } from '../../shared/ui/icon.component';
@@ -34,7 +35,9 @@ export interface CountShellView {
   next: string;
 }
 export type CountShellAction =
-  | { type: 'close' | 'theme' | 'fullscreen' | 'pause' | 'previous' | 'next' | 'motion' }
+  | {
+      type: 'close' | 'theme' | 'fullscreen' | 'pause' | 'previous' | 'next' | 'motion' | 'winners';
+    }
   | { type: 'slide'; index: number }
   | { type: 'seconds'; value: number };
 
@@ -58,7 +61,14 @@ export class CountWallShell {
   readonly action = output<CountShellAction>();
   protected readonly text = ct;
   protected readonly title = t('title');
-  protected readonly staleAt = inject(CountStore).staleAt;
+  private readonly feed = inject(CountStore);
+  protected readonly staleAt = this.feed.staleAt;
+  protected readonly published = computed(() => {
+    const v = this.view(),
+      key = v.ids[v.index];
+    if (!key || !this.feed.ready()) return false;
+    return publishedCount(key === 'nat' ? this.feed.govs : [this.feed.gov(key)]) > 0;
+  });
   protected readonly full = inject(Fullscreen);
   protected readonly logo = LOGO;
   protected readonly darkLogo = LOGO_DARK;

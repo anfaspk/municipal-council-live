@@ -20,5 +20,8 @@
   "dsChRow": "{n}: turnout {p}, {v} voted of {r}",
   "dsChLoading": "Loading the figures…",
   "dsChFailed": "The figures could not be loaded; they will be tried again",
-  "dsChNone": "No figures for this place"
+  "dsChNone": "No figures for this place",
+  "mfTipTurnout": "Votes cast so far compared with all voters in Oman",
+  "mfTipGauge": "The governorate's voters as a share of all voters in Oman",
+  "mfTipShare": "The governorate's voters as a share of all voters in Oman"
 }

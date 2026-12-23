@@ -90,5 +90,14 @@
   "cmpAgesWho": "Voters shown",
   "cmpHigh": "Highest",
   "cmpLow": "Lowest",
-  "cmpOverall": "Overall"
+  "cmpOverall": "Overall",
+  "cmpLive": "Live",
+  "cmpLiveChip": "{y} election live · updated {t}",
+  "cmpTurnoutNow": "Turnout so far",
+  "cmpVotedNow": "Voted so far",
+  "cmpNotVotedNow": "Yet to vote",
+  "cmpLiveAt": "Figures so far, rising as votes come in · updated {t}",
+  "cmpLiveGain": "{n|vote} added since {t}",
+  "cmpHoursLive": "{y} so far",
+  "cmpHourRun": "{h} still under way: the current term’s votes so far"
 }

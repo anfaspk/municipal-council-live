@@ -192,3 +192,8 @@
     font-size: $fs-12;
   }
 }
+.cmp-chip.live {
+  @include mixins.tier(xs) {
+    display: none;
+  }
+}

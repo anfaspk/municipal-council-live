@@ -168,6 +168,7 @@ export interface HoursSeries {
   year: number;
   label: string;
   d: string;
+  run: string;
   area: string;
   points: readonly (HoursPoint | null)[];
 }
@@ -182,12 +183,27 @@ export interface HoursChart {
 }
 
 const r1 = (n: number): string => (Math.round(n * 10) / 10).toString();
-export function hoursChart(els: readonly CmpElection[], mode: HoursMode): HoursChart | null {
+export function runIndex(
+  els: readonly CmpElection[],
+  curves: readonly (readonly (number | null)[])[],
+  run: CmpCode | null,
+): number {
+  const c = curves[els.findIndex((e) => e.code === run)];
+  if (!c) return -1;
+  for (let i = c.length - 1; i >= 0; i--) if (c[i] !== null) return i;
+  return -1;
+}
+export function hoursChart(
+  els: readonly CmpElection[],
+  mode: HoursMode,
+  run: CmpCode | null = null,
+): HoursChart | null {
   const B = HOURS_BOX,
     withHours = els.filter((e) => e.has && e.hours.length);
   const axis = hourAxis(withHours.map((e) => e.hours));
   if (!axis.length) return null;
   const curves = els.map((e) => curveOf(e, axis, mode));
+  const runAt = runIndex(els, curves, run);
   const top = Math.max(0, ...curves.flat().filter((v): v is number => v !== null));
   const { max, step } = niceScale(top),
     span = B.w - 2 * B.pad,
@@ -208,31 +224,52 @@ export function hoursChart(els: readonly CmpElection[], mode: HoursMode): HoursC
   const newest = els.length - 1;
   const series = els.map((e, si): HoursSeries => {
     const points = curves[si]!.map((v, i) => (v === null ? null : { x: xs[i]!, y: yOf(v), v }));
-    let d = '',
-      pen = false;
-    for (const p of points) {
-      if (!p) {
+    const cut = e.code === run ? runAt : -1,
+      before = cut > 0 ? points[cut - 1] : null,
+      last = cut >= 0 ? points[cut] : null,
+      runD =
+        before && last
+          ? 'M' + r1(before.x) + ' ' + r1(before.y) + 'L' + r1(last.x) + ' ' + r1(last.y)
+          : '';
+    const pathOf = (skip: number): string => {
+      let out = '',
         pen = false;
-        continue;
-      }
-      d += (pen ? 'L' : 'M') + r1(p.x) + ' ' + r1(p.y);
-      pen = true;
-    }
+      points.forEach((p, k) => {
+        if (!p || k === skip) {
+          pen = false;
+          return;
+        }
+        out += (pen ? 'L' : 'M') + r1(p.x) + ' ' + r1(p.y);
+        pen = true;
+      });
+      return out;
+    };
+    const whole = pathOf(-1),
+      d = runD ? pathOf(cut) : whole;
     const real = points.filter((p): p is HoursPoint => !!p);
     const area =
-      si === newest && real.length > 1 && !d.slice(1).includes('M')
+      si === newest && real.length > 1 && !whole.slice(1).includes('M')
         ? 'M' +
           r1(real[0]!.x) +
           ' ' +
           B.h +
-          d.replace(/^M/, 'L') +
+          whole.replace(/^M/, 'L') +
           'L' +
           r1(real[real.length - 1]!.x) +
           ' ' +
           B.h +
           'Z'
         : '';
-    return { code: e.code, color: colorOf(e.code), year: e.year, label: labelOf(e), d, area, points };
+    return {
+      code: e.code,
+      color: colorOf(e.code),
+      year: e.year,
+      label: labelOf(e),
+      d,
+      run: runD,
+      area,
+      points,
+    };
   });
   const i8 = axis.indexOf(8);
   return { axis, xs, labels, ticks, max, series, hour8: i8 < 0 ? null : xs[i8]! };

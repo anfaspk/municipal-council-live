@@ -37,7 +37,7 @@ import { ColChart } from './compare-panels.model';
       @for (g of c.groups; track g.key; let gi = $index) {
         <div class="cmp-cg" [class.on]="i === gi" [class.mark]="g.mark" (pointerenter)="hover.enter(gi)" (pointerdown)="hover.enter(gi)">
           @for (b of g.bars; track b.key) {
-            <span class="cmp-cb" [style.--c]="b.color">
+            <span class="cmp-cb" [class.run]="b.run" [style.--c]="b.color">
               @if (b.k !== null) {
                 <i class="cmp-3d" [style.--k]="b.k" [style.--i]="gi"></i>
               }

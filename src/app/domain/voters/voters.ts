@@ -11,6 +11,7 @@ export interface VtRequest {
 export interface VtTinyResp {
   i?: unknown;
   n?: unknown;
+  nE?: unknown;
 }
 export interface VtCountResp {
   i?: unknown;
@@ -61,6 +62,7 @@ export interface VtHour {
 export interface VtPlace {
   id: number;
   ar: string;
+  en?: string | undefined;
 }
 export interface Voters {
   scope: VtScope;

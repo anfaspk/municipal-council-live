@@ -7,7 +7,7 @@ import { CEvent, CGov, countRace, CWil } from '../../domain/count/count';
 import { AHEAD } from '../../domain/count/speed';
 import { ListPager } from '../../shared/motion/list-pager';
 import { govWalk, natWalk } from './count-wall.model';
-import { DrawFocus } from './draw/draw-focus';
+import { DrawFocus } from '../../core/screen/draw-focus';
 import { RailPick, RailView } from './panels/wilayat-rail.component';
 import { WilayatPanel } from './panels/wilayat-panel.component';
 import { seatHolders, STATUS_LABEL } from './stage/stage-markup';

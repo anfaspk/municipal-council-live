@@ -1,0 +1,119 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+
+.ph-cards {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+  min-inline-size: 0;
+}
+.ph-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.ph-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-6;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0 $sp-6;
+  border: 0;
+  border-radius: $r-12;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: $fs-14;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.hit;
+}
+.ph-tool.box {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-card);
+  color: var(--app-title);
+}
+.ph-tool.busy .mj-phi {
+  animation: ph-turn $t-900 linear infinite;
+}
+.ph-look {
+  display: inline-flex;
+  gap: $sp-2;
+  padding: $sp-3;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-card);
+}
+.ph-look button {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: $r-11;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+
+  @include mixins.hit;
+}
+.ph-look button.on {
+  background: var(--app-pill-2);
+  color: var(--app-on);
+}
+:is(.ph-tool, .ph-look button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.ph-pick-h {
+  margin: 0;
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.ph-pick-d {
+  margin-block: 0 $sp-8;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}
+.ph-pick {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  min-block-size: 56px;
+  border-block-end: 1px solid var(--hairline);
+  font-size: $fs-16;
+  cursor: pointer;
+}
+.ph-pick span {
+  flex: 1;
+}
+.ph-pick > i {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: $r-6;
+  background: var(--c1);
+}
+@each $t in pop, reg, unr, vot {
+  .ph-pick.#{$t} {
+    --c1: var(--app-#{$t}-1);
+  }
+}
+.ph-pick input {
+  inline-size: 24px;
+  block-size: 24px;
+  accent-color: var(--app-pill-2);
+}
+
+@keyframes ph-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

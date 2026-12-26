@@ -21,7 +21,9 @@ export abstract class DrawScreen {
   protected readonly store = inject(CountStore);
   protected readonly conflicts = inject(ConflictStore);
   protected readonly wish = inject(DrawFocus);
-  protected readonly counting = inject(ServerClock).counting;
+  private readonly clock = inject(ServerClock);
+  protected readonly counting = this.clock.counting;
+  protected readonly unknown = this.clock.unknown;
 
   protected readonly text = ct;
   protected readonly isOpen = signal(false);
@@ -57,7 +59,7 @@ export abstract class DrawScreen {
   protected readonly say = signal('');
 
   private autoplay: number | null = null;
-  private seen: { id: number; drawn: boolean } | null = null;
+  private seen: { id: number; due: boolean } | null = null;
 
   constructor() {
     effect(() => {
@@ -115,16 +117,15 @@ export abstract class DrawScreen {
   }
 
   private watch(it: TieItem | null): void {
-    const was = this.seen;
-    this.seen = it && { id: it.id, drawn: !!it.draw };
+    const due = !!it && this.seen?.id === it.id && this.seen.due;
+    this.seen = it && { id: it.id, due: it.state === 'open' || (due && !it.draw) };
     this.conflicts.watch(it && it.state === 'open' && it.stage !== 'prep' ? it.id : null);
     if (!it) return;
     this.store.focus(it.gid);
     this.store.want(it.id);
     if (it.state === 'drawn') this.conflicts.want(it.id);
-    else if (it.stage === 'prep' || it.stage === 'ready') this.conflicts.forget(it.id);
     if (!it.draw) return;
-    if (this.autoplay === it.id || (was?.id === it.id && !was.drawn)) {
+    if (this.autoplay === it.id || due) {
       this.autoplay = null;
       this.pending.set(it.id);
       this.pendT = setTimeout(() => this.reveal(), REVEAL_WAIT);

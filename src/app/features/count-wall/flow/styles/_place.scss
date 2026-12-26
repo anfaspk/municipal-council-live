@@ -1,0 +1,89 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+.cf-place {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  min-inline-size: 0;
+}
+.cf-place-c {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-14;
+  padding: $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.cf-place-h :is(h2, p) {
+  margin: 0;
+}
+.cf-place-h h2 {
+  color: var(--app-title);
+  font-size: $fs-24;
+  line-height: $lh-head;
+}
+.cf-place-h p {
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}
+.cf-place-t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-6;
+  margin-block-start: $sp-8;
+}
+.cf-place-f {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-8;
+  margin: 0;
+}
+.cf-place-f > div {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-2;
+  padding: $sp-10 $sp-12;
+  border-radius: $r-14;
+  background: var(--canvas-0);
+}
+.cf-place-f dt {
+  display: flex;
+  align-items: center;
+  gap: $sp-6;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+  line-height: $lh-head;
+}
+.cf-place-f dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 $sp-8;
+  margin: 0;
+}
+.cf-place-f b {
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.cf-place-f small {
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}
+.cf-place-f .m {
+  --sex: var(--male);
+}
+.cf-place-f .f {
+  --sex: var(--female);
+}
+.cf-place-f :is(.m, .f) b {
+  color: var(--sex);
+}
+.cf-place-f .mj-sex {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--sex);
+}

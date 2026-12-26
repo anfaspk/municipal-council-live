@@ -18,7 +18,13 @@ const SHOW_MS = 6000;
 
 @Component({
   selector: 'div[mjAutoToast]',
-  host: { class: 'mj-autotoast', role: 'status', '[class.on]': '!!shown()' },
+  host: {
+    class: 'mj-autotoast',
+    role: 'status',
+    '[class.on]': '!!shown()',
+    '[attr.data-skin]': 'viewport.skin()',
+    '[attr.data-theme]': "viewport.skin() ? 'daylight' : null",
+  },
   template: `@if (shown(); as s) {<span class="mj-autotoast-t">{{ s.text }}</span><button type="button" class="mj-autotoast-b" (click)="back()">{{ backT }}</button>}`,
   styleUrls: ['./auto-toast.scss'],
   encapsulation: ViewEncapsulation.None,
@@ -26,18 +32,17 @@ const SHOW_MS = 6000;
 })
 export class AutoToastComponent {
   private readonly screen = inject(ScreenState);
-  private readonly viewport = inject(ViewportState);
+  protected readonly viewport = inject(ViewportState);
   private readonly nav = inject(NavHistory);
   protected readonly backT = t('autoBack');
   protected readonly shown = signal<{ text: string; from: Screen; to: Screen } | null>(null);
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    let seen = 0;
     effect(() => {
       const a = this.screen.auto();
-      if (!a || a.n === seen) return;
-      seen = a.n;
+      if (!a || a.n === this.screen.autoSaid) return;
+      this.screen.autoSaid = a.n;
       untracked(() => {
         if (this.viewport.formFor(a.from) !== 'flow') return;
         this.nav.push('screen', { mjAuto: a.from }, location.href);

@@ -13,7 +13,7 @@ import {
 import { ScreenState } from '../../../core/screen/screen.state';
 import { ConflictStore } from '../../../data/conflict.store';
 import { CountStore } from '../../../data/count.store';
-import { CDraw, drawFromCount, tieKind, tieReopened } from '../../../domain/conflict/conflict';
+import { CDraw, drawFromCount, tieKind } from '../../../domain/conflict/conflict';
 import { CWil } from '../../../domain/count/count';
 import { ct } from '../../../core/i18n/count-strings';
 import { fmt, sharePct } from '../../../domain/format';
@@ -71,7 +71,6 @@ export class RacePanel {
       const w = this.wil();
       untracked(() => {
         if (w.drawn) this.conflicts.want(w.id);
-        else if (tieReopened(w)) this.conflicts.forget(w.id);
       });
     });
   }

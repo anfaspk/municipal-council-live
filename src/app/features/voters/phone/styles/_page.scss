@@ -1,0 +1,145 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.vc-root.vc-app {
+  --vc-surface: var(--app-card);
+  --vc-line: var(--app-edge);
+  --vc-gap: #{$sp-12};
+  background: var(--canvas-0);
+  line-height: $lh-body;
+}
+:where(.vc-app .vc-col) button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.vc-scroll {
+  flex: 1;
+  box-sizing: border-box;
+  min-block-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(96px + var(--safe-top)) calc(#{$sp-88} + var(--safe-bottom));
+  padding-block-end: calc(#{$sp-88} + var(--safe-bottom));
+}
+.vc-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-12;
+  box-sizing: border-box;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-10 $sp-16;
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+  outline: none;
+
+  @include mixins.landscape-short {
+    max-inline-size: 760px;
+  }
+}
+.vc-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-12;
+}
+
+.vc-picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-8;
+}
+.vc-picks.two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.vc-picks > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.vc-picks.two .mj-pick {
+  gap: $sp-6;
+  padding-inline: $sp-6;
+}
+.vc-picks.two .mj-pick-ic {
+  inline-size: 32px;
+  block-size: 32px;
+}
+.vc-picks.two .mj-pick-v {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.vc-picks.two .mj-pick-t b {
+  font-size: $fs-14;
+}
+
+.vc-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2 $sp-6;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+  line-height: $lh-label;
+}
+.vc-line b {
+  margin-inline-end: $sp-6;
+  color: var(--app-plum);
+  font-size: $fs-14;
+}
+.vc-line span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.vc-line .mj-phi {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.vc-line > .mj-phi {
+  color: var(--app-plum);
+}
+.vc-line .old {
+  color: var(--gold-ink);
+  font-weight: 600;
+}
+
+.vc-app .vc-box {
+  min-inline-size: 0;
+  padding: $sp-16 $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.vc-app .vc-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-12;
+  min-block-size: 220px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.vc-none b {
+  color: var(--app-plum);
+  font-size: $fs-18;
+  line-height: $lh-head;
+}
+.vc-app .vc-again {
+  min-block-size: 44px;
+  padding-inline: $sp-24;
+  border-radius: var(--radius-pill);
+  color: var(--app-on);
+  background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+  font-weight: 700;
+
+  @include mixins.touch-control;
+}
+.vc-app .vc-col button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

@@ -117,7 +117,7 @@ export class WinnersComponent {
     });
     effect(() => {
       const c = this.isOpen() ? this.card() : null;
-      untracked(() => this.store.watch(c ? c.apiId : null));
+      untracked(() => this.store.watch(c ? c.apiId : null, this));
       if (this.isOpen()) untracked(() => this.screen.winnersAddress(c?.id ?? null));
     });
     effect(() => {
@@ -151,7 +151,7 @@ export class WinnersComponent {
     });
     inject(DestroyRef).onDestroy(() => {
       this.walk.reset();
-      this.store.watch(null);
+      this.store.watch(null, this);
     });
   }
 

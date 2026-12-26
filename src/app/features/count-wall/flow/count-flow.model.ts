@@ -1,63 +1,10 @@
-import {
-  CFigs,
-  CGov,
-  CNat,
-  CSt,
-  countGov,
-  countRace,
-  CWil,
-  leftOf,
-} from '../../../domain/count/count';
-import { fmt, name, pctOf } from '../../../domain/format';
-import type { Screen } from '../../../core/screen/screen-prefs';
+import { CFigs, CGov, CSt, CWil, leftOf } from '../../../domain/count/count';
+import { fmt, pctOf } from '../../../domain/format';
 import type { Geo } from '../../../domain/geo/geo.data';
-import { raceCand, ResCand } from '../../../shared/ui/race-board.model';
 
-export const CF_BAR: readonly { s: Screen; icon: 'box' | 'medal' | 'grid' | 'tv'; key: string }[] =
-  [
-    { s: 'wall', icon: 'box', key: 'cfBarCount' },
-    { s: 'winners', icon: 'medal', key: 'cfBarWin' },
-    { s: 'dashboard', icon: 'grid', key: 'cfBarDash' },
-    { s: 'tv', icon: 'tv', key: 'cfBarTv' },
-  ];
-
-export const STATUSES: readonly CSt[] = ['decl', 'pend', 'count', 'await'];
-export const ST_KEY = {
-  await: 'stAwait',
-  count: 'stCount',
-  pend: 'cxCountedSt',
-  decl: 'stDecl',
-} as const satisfies Record<CSt, string>;
 export type StatusCounts = Readonly<Record<CSt, number>>;
 
-export interface StatusSeg {
-  st: CSt;
-  n: number;
-  k: string;
-}
-export function statusSegs(c: StatusCounts, n: number): StatusSeg[] {
-  return STATUSES.filter((s) => c[s] > 0).map((s) => ({
-    st: s,
-    n: c[s],
-    k: (c[s] / Math.max(1, n)).toFixed(4),
-  }));
-}
-
-export interface NatView {
-  p: string;
-  k: number;
-  counted: string;
-  cast: string;
-  left: string;
-  m: string;
-  f: string;
-  mP: string;
-  fP: string;
-  wil: number;
-  counts: StatusCounts;
-  segs: StatusSeg[];
-}
-function figures(f: CFigs & { known: boolean }) {
+export function figures(f: CFigs & { known: boolean }) {
   const n = (v: number): string => (f.known ? fmt(v) : '—'),
     p = (v: number): string => (f.known ? pctOf(v, f.cast) : '—');
   return {
@@ -72,89 +19,15 @@ function figures(f: CFigs & { known: boolean }) {
     fP: p(f.f),
   };
 }
-export function natView(n: CNat): NatView {
-  const counts = { await: n.await, count: n.count, pend: n.pend, decl: n.decl };
-  return { ...figures(n), wil: n.wil, counts, segs: statusSegs(counts, n.wil) };
-}
-
 export function placeStatus(c: StatusCounts, n: number, counted: number): CSt {
   if (n && c.decl === n) return 'decl';
   if (n && c.decl + c.pend === n) return 'pend';
   return counted > 0 || c.count > 0 ? 'count' : 'await';
 }
 
-export interface GovRow {
-  id: string;
-  name: string;
-  st: CSt;
-  p: string;
-  k: number;
-  counted: string;
-  cast: string;
-  left: string;
-  m: string;
-  f: string;
-  mP: string;
-  fP: string;
-  n: number;
-  done: number | null;
-  counts: StatusCounts;
-  segs: StatusSeg[];
-  ties: number;
-}
-export function govRow(g: CGov, oman = false): GovRow {
-  const s = countGov(g, oman),
-    counts = { await: s.await, count: s.count, pend: s.pend, decl: s.decl },
-    whole: CSt = s.counted && s.counted >= s.cast ? 'pend' : s.counted ? 'count' : 'await';
-  return {
-    id: g.id,
-    name: name(g),
-    st: g.unread ? whole : placeStatus(counts, s.n, s.counted),
-    ...figures(s),
-    n: s.n,
-    done: g.unread ? null : s.decl + s.pend,
-    counts,
-    segs: statusSegs(counts, s.n),
-    ties: g.wil.filter((w) => w.st !== 'await' && (w.conflict || w.drawn)).length,
-  };
-}
-export const govRows = (govs: readonly CGov[]): GovRow[] => govs.map((g) => govRow(g, true));
-
 export type TieState = 'open' | 'drawn' | null;
 export const tieState = (w: CWil): TieState =>
   w.st === 'await' ? null : w.drawn ? 'drawn' : w.conflict ? 'open' : null;
-
-export interface WilRow {
-  id: number;
-  name: string;
-  st: CSt;
-  unread: boolean;
-  seats: number;
-  p: string;
-  k: string;
-  counted: string;
-  leaders: ResCand[];
-  tied: number;
-  tie: TieState;
-}
-export function wilRow(w: CWil): WilRow {
-  const r = countRace(w),
-    top = Math.max(1, ...w.cands.map((c) => c.v));
-  return {
-    id: w.id,
-    name: name(w),
-    st: w.st,
-    unread: !!w.unread,
-    seats: w.seats,
-    p: w.unread ? '—' : pctOf(w.counted, w.cast),
-    k: (w.cast ? Math.min(1, w.counted / w.cast) : 0).toFixed(4),
-    counted: w.unread ? '—' : fmt(w.counted),
-    leaders: w.st === 'await' ? [] : r.top.map((c) => raceCand(c, top)),
-    tied: r.tied.length,
-    tie: tieState(w),
-  };
-}
-export const wilRows = (g: CGov): WilRow[] => g.wil.map(wilRow);
 
 export interface WilHead {
   st: CSt;
@@ -199,7 +72,6 @@ export function placeOf(
   if (w) return { k: 'wil', gid: w.gid, wid: w.id };
   return k.startsWith('g') && count.gov(k.slice(1)) ? { k: 'gov', gid: k.slice(1) } : NAT;
 }
-export const samePlace = (a: Place, b: Place): boolean => placeKey(a) === placeKey(b);
 export const upOf = (p: Place): Place => (p.k === 'wil' ? { k: 'gov', gid: p.gid } : NAT);
 
 export function siblingOf(govs: readonly CGov[], p: Place, step: 1 | -1): Place | null {
@@ -232,7 +104,7 @@ export function walkSteps(govs: readonly CGov[], sec: number): WalkStep[] {
 export const walkFrom = (steps: readonly WalkStep[], p: Place): number =>
   Math.max(
     0,
-    steps.findIndex((s) => samePlace(s.place, p)),
+    steps.findIndex((s) => placeKey(s.place) === placeKey(p)),
   );
 
 
@@ -243,6 +115,19 @@ export interface MapGeom {
   r: number;
   shapes: { id: string; d: string }[];
   pins: { id: number; x: number; y: number; st: CSt | 'unread' }[];
+}
+export function nearestPin(
+  pins: readonly { id: number; x: number; y: number }[],
+  x: number,
+  y: number,
+): number | null {
+  let best: number | null = null,
+    d = Infinity;
+  for (const p of pins) {
+    const k = (p.x - x) ** 2 + (p.y - y) ** 2;
+    if (k < d) [best, d] = [p.id, k];
+  }
+  return best;
 }
 export function mapGeom(
   geo: Geo,

@@ -8,8 +8,7 @@
 
 @layer motion {
   @media (prefers-reduced-motion: reduce) {
-    .fl-since,
-    .fl-row.moved {
+    .fl-since {
       animation: none;
     }
   }

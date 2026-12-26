@@ -3,9 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   ElementRef,
-  inject,
   signal,
   viewChild,
   ViewEncapsulation,
@@ -14,7 +12,6 @@ import { type Display, formOf, fxOf, parseForm } from '../../core/screen/layout.
 import { AmbientComponent } from '../../shared/ui/ambient.component';
 import { LOGO, LOGO_DARK, logoFor, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { HorizonComponent } from '../../shared/ui/horizon.component';
-import { loadTheme, themeOf } from '../command-center/theme-pref';
 import { KEY_PARAM, remember, withoutParam } from './gate';
 import { keyMatches } from './lock.model';
 import { lk } from './lock-strings';
@@ -44,7 +41,6 @@ function readEnv() {
     flow: form === 'flow',
     coarse,
     fx: fxOf(form, innerWidth, coarse, saveData),
-    dark: mq('(prefers-color-scheme: dark)'),
   };
 }
 
@@ -127,9 +123,7 @@ export class LockComponent {
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 
   protected readonly flow = computed(() => this.env().flow);
-  protected readonly theme = computed(() =>
-    this.flow() ? themeOf(loadTheme(), 'flow', this.env().dark ? 'dark' : 'light') : 'night',
-  );
+  protected readonly theme = computed(() => (this.flow() ? 'daylight' : 'night'));
   protected readonly logos = computed(() => {
     const night = this.theme() === 'night',
       flow = this.flow();
@@ -140,10 +134,6 @@ export class LockComponent {
   });
 
   constructor() {
-    const scheme = matchMedia('(prefers-color-scheme: dark)'),
-      onScheme = () => this.env.set(readEnv());
-    scheme.addEventListener('change', onScheme);
-    inject(DestroyRef).onDestroy(() => scheme.removeEventListener('change', onScheme));
     afterNextRender(() => {
       if (!this.env().coarse) this.field().nativeElement.focus();
     });

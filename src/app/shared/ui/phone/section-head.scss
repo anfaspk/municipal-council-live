@@ -1,0 +1,71 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-shead {
+    display: flex;
+    align-items: center;
+    gap: $sp-10;
+  }
+  .mj-shead-ic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: $r-12;
+    background: var(--app-soft);
+    color: var(--gold-ink);
+  }
+  .mj-shead-t {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .mj-shead h2 {
+    margin: 0;
+    color: var(--app-title);
+    font-size: $fs-18;
+    font-weight: 700;
+    line-height: $lh-head;
+
+    @include mixins.arabic;
+  }
+  .mj-shead p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: $fs-13;
+    line-height: $lh-label;
+  }
+  .mj-shead-b {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: $sp-6;
+    min-block-size: 34px;
+    padding-inline: $sp-12;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--app-soft);
+    color: var(--gold-ink);
+    font: inherit;
+    font-size: $fs-13;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include mixins.hit;
+  }
+  .mj-shead-b .mj-phi {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+  .mj-shead-b.on {
+    background: var(--app-chip);
+    color: var(--app-chip-ink);
+  }
+  .mj-shead-b:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

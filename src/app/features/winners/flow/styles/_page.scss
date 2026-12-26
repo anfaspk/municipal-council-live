@@ -1,0 +1,125 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+.wf-app {
+  position: fixed;
+  inset: 0;
+  z-index: $z-screen;
+  display: none;
+  color: var(--ink);
+  background: var(--canvas-0);
+  font-size: $fs-15;
+  line-height: $lh-body;
+}
+.wf-app.on {
+  display: block;
+}
+.wf-scroll {
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(96px + var(--safe-top)) calc(#{$sp-88} + var(--safe-bottom));
+  padding-block-end: calc(#{$sp-88} + var(--safe-bottom));
+}
+.wf-col {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  box-sizing: border-box;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-10 $sp-16;
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+
+  @include mixins.landscape-short {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-inline-size: none;
+  }
+}
+.wf-first {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-10;
+  min-inline-size: 0;
+}
+.wf-picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-8;
+}
+.wf-app .wf-ic {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wf-app .cup {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--gold-ink);
+  stroke-width: 1.9;
+}
+.wf-won b,
+.wf-app .wf-pub {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: $sp-4;
+  padding: $sp-2 $sp-10;
+  border-radius: var(--radius-pill);
+  color: var(--app-on);
+  background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+  font-size: $fs-12-5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wf-won {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-4;
+}
+.wf-app .wf-pub.not {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 10%, var(--app-card));
+}
+.wf-tie {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: $sp-6;
+  padding: $sp-2 $sp-10;
+  border-radius: var(--radius-pill);
+  color: var(--app-tie);
+  background: color-mix(in srgb, var(--app-tie) 10%, var(--app-card));
+  font-size: $fs-12-5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wf-tie i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--app-tie);
+}
+.wf-app .wf-toast {
+  position: fixed;
+  inset-block-end: calc(#{$sp-88} + var(--safe-bottom));
+  inset-inline: $sp-16;
+  z-index: $z-toast;
+  max-inline-size: 528px;
+  margin: 0 auto;
+  padding: $sp-12 $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-16;
+  color: var(--app-title);
+  background: var(--app-card);
+  box-shadow: var(--shadow-raised);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,141 @@
+@use '../../../../../styles/scales' as *;
+
+.vc-app :is(.vc-card, .vc-fact) {
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.vc-app .vc-card {
+  grid-column: 1 / -1;
+  gap: $sp-14;
+  padding: $sp-16 $sp-14;
+}
+.vc-app :is(.vc-card, .vc-fact, .vc-gr, .vc-slice, .vc-col) {
+  animation: none;
+}
+.vc-app :is(.vc-h, .vc-fo-n) {
+  color: var(--app-plum);
+  font: 700 #{$fs-18} / #{$lh-head} var(--font-sans);
+}
+.vc-app .vc-s {
+  font-size: $fs-13;
+  line-height: $lh-label;
+}
+
+.vc-app .vc-fo-h {
+  gap: $sp-10;
+}
+.vc-app .vc-fo-sw {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: $r-12;
+  background: var(--c);
+  box-shadow: none;
+}
+.vc-app .vc-fo-n {
+  display: block;
+}
+.vc-app .vc-fo-rk {
+  padding: $sp-6 $sp-10;
+  font-size: $fs-13;
+}
+.vc-app .vc-fo-big b {
+  color: var(--app-title);
+  font-size: $fs-32;
+}
+.vc-app .vc-fo-big span {
+  font-size: $fs-14;
+}
+.vc-app .vc-fo-t {
+  line-height: $lh-head;
+}
+.vc-app .vc-cols li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.vc-app :is(.vc-mf-l, .vc-gr-t) > span {
+  flex-wrap: wrap;
+  gap: $sp-2 $sp-6;
+  line-height: $lh-head;
+}
+.vc-app :is(.vc-mf-l, .vc-gr-t) > .f {
+  justify-content: flex-end;
+}
+.vc-app :is(.vc-mf-l, .vc-gr-t) b {
+  font-size: $fs-16;
+}
+.vc-app :is(.vc-mf-l, .vc-gr-t) small {
+  flex-basis: 100%;
+}
+.vc-app :is(.vc-mf-l, .vc-gr-t) > .f small {
+  text-align: end;
+}
+
+.vc-app .vc-shr-b {
+  gap: $sp-14;
+}
+.vc-app .vc-donut {
+  inline-size: min(100%, 220px);
+}
+.vc-app .vc-donut-c b {
+  color: var(--ink);
+  font-size: $fs-28;
+}
+.vc-app .vc-donut-c span,
+.vc-app .vc-shr-k button span {
+  display: block;
+}
+.vc-app .vc-gr {
+  padding: $sp-10 $sp-8;
+}
+.vc-app .vc-gr-n {
+  font-size: $fs-15;
+}
+
+.vc-app .vc-sum {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.vc-app .vc-fact {
+  gap: $sp-6;
+  padding: $sp-14;
+}
+.vc-app .vc-fact.fem {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+.vc-app .vc-fact.fem::before {
+  display: none;
+}
+.vc-app .vc-fact-k {
+  font-size: $fs-14;
+}
+.vc-app .vc-fact-v {
+  color: var(--app-title);
+  font-size: $fs-26;
+}
+.vc-app .vc-fact-t {
+  display: block;
+  color: var(--app-title);
+  font-size: $fs-18;
+}
+.vc-app .vc-fact-p {
+  font-size: $fs-14;
+}
+.vc-app .vc-fact-n {
+  font-size: $fs-13;
+  line-height: $lh-label;
+}
+
+.vc-app .vc-slice {
+  transition:
+    opacity $t-250 var(--ease-std),
+    stroke-width $t-250 var(--ease-std),
+    stroke-dasharray var(--dur-count) var(--ease-expo),
+    stroke-dashoffset var(--dur-count) var(--ease-expo);
+}
+.vc-app .vc-cols .vc-col {
+  transition:
+    opacity $t-150 var(--ease-std),
+    block-size var(--dur-count) var(--ease-expo);
+}

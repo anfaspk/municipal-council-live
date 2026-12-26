@@ -12,7 +12,6 @@ import {
 import { ServerClock } from '../../../core/clock/server-clock.service';
 import { CountStore } from '../../../data/count.store';
 import { TurnoutStore } from '../../../data/turnout.store';
-import { DashboardView } from './dashboard.view';
 import { FlIconComponent } from './fl-icon.component';
 import { FlTPipe } from './fl-t.pipe';
 import { fl } from './flow-strings';
@@ -37,7 +36,6 @@ export class FlowSinceComponent {
   private readonly stats = inject(TurnoutStore);
   private readonly counts = inject(CountStore);
   private readonly clock = inject(ServerClock);
-  private readonly view = inject(DashboardView);
   protected readonly lines = signal<SinceLine[] | null>(null);
   protected readonly ago = signal(0);
   private kept: { snap: SinceSnap; at: number } | null = null;
@@ -60,12 +58,11 @@ export class FlowSinceComponent {
       if (!before || govs === before.govs) return;
       untracked(() => {
         this.due.set(null);
-        const s = sinceOf(before, this.snap());
-        if (!s.lines.length) return;
-        this.lines.set(s.lines);
-        this.view.moved.set(new Set(s.moved));
+        const lines = sinceOf(before, this.snap());
+        if (!lines.length) return;
+        this.lines.set(lines);
         this.said.emit(
-          fl('flSinceT') + ': ' + s.lines.map((l) => fl(l.key, l.params)).join(listSep()),
+          fl('flSinceT') + ': ' + lines.map((l) => fl(l.key, l.params)).join(listSep()),
         );
         clearTimeout(this.shut);
         this.shut = setTimeout(() => this.close(), SINCE_SHOW);
@@ -81,7 +78,6 @@ export class FlowSinceComponent {
   protected close(): void {
     clearTimeout(this.shut);
     this.lines.set(null);
-    this.view.moved.set(new Set());
   }
   private back(): void {
     const k = this.kept;

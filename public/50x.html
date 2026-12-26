@@ -1010,7 +1010,7 @@ h1 {
     if (!r.ok) return false;
     if (!probe) return true;
     const body = await r.json();
-    return !!body && !!body.resp && body.resp.s === 1 && body.i != null;
+    return !!body && !!body.resp && body.resp.s === 1 && (body.i != null || Array.isArray(body.l));
   }
   async function check() {
     if (busy || gone) return;

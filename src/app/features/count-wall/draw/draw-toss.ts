@@ -38,7 +38,7 @@ export abstract class DrawToss {
 
   protected readonly line = computed(() => {
     const it = this.item();
-    if (it.state === 'drawn') return ct('cxDrawnSub');
+    if (it.state === 'drawn') return ct(it.published ? 'cxResPub' : 'cxDrawnSub');
     return ct(it.kind ? TIE_TEXT[it.kind] : 'cxTie');
   });
   protected readonly tiedLine = computed(() => {

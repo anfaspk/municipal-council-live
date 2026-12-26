@@ -1,0 +1,58 @@
+@use '../../../../../styles/scales' as *;
+
+.cf-map {
+  display: block;
+  inline-size: 100%;
+}
+.cf-map svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 420px;
+}
+.cf-map.thumb svg {
+  max-block-size: 220px;
+}
+.cf-map-shape {
+  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  stroke: var(--glass-stroke);
+}
+.cf-map-shape[data-g] {
+  cursor: pointer;
+}
+.cf-map-shape.on {
+  fill: color-mix(in srgb, var(--gold-ink) 14%, transparent);
+  stroke: var(--gold-ink);
+}
+.cf-map-pin {
+  fill: var(--c);
+  stroke: var(--canvas-0);
+  pointer-events: none;
+}
+.cf-map-pin.unread {
+  opacity: 0.35;
+}
+.cf-map-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.cf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-12;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: $fs-12;
+  list-style: none;
+}
+.cf-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.cf-legend .cf-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  box-shadow: none;
+}

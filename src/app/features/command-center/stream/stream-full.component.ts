@@ -83,7 +83,7 @@ export class StreamFullComponent {
     this.casts().map((b) => ({ b, hint: nameIn(b, lang()) })),
   );
   private readonly chosen = signal<string | null>(null);
-  protected readonly cast = computed(() => pickBroadcast(this.casts(), lang(), this.chosen()), {
+  protected readonly cast = computed(() => pickBroadcast(this.casts(), this.chosen()), {
     equal: sameBroadcast,
   });
   protected readonly poster = computed(() => posterOf(this.cast(), 1080));

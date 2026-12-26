@@ -1,0 +1,84 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-scards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, 40%), 1fr));
+    gap: $sp-10;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mj-scards.row {
+    grid-template-columns: none;
+    grid-auto-columns: 64%;
+    grid-auto-flow: column;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+  }
+  .mj-scards.row:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .mj-scard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: $sp-6 $sp-8;
+    min-inline-size: 0;
+    padding: $sp-10;
+    border-radius: $r-16;
+    background: linear-gradient(100deg, var(--c1), var(--c2));
+    box-shadow: var(--shadow-panel);
+    color: var(--app-on);
+    scroll-snap-align: start;
+  }
+  @each $t in pop, reg, unr, vot {
+    .mj-scard.#{$t} {
+      --c1: var(--app-#{$t}-1);
+      --c2: var(--app-#{$t}-2);
+    }
+  }
+  .mj-scard-ic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    border: 1px solid var(--app-tile-line);
+    border-radius: $r-10;
+    background: var(--app-tile);
+  }
+  .mj-scard-ic .mj-phi {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  .mj-scard-n {
+    flex: 1 1 calc(100% - 44px);
+    font-size: $fs-20;
+    font-weight: 700;
+    line-height: $lh-figure;
+    white-space: nowrap;
+  }
+  .mj-scard-l {
+    flex: 1 1 0;
+    min-inline-size: min-content;
+    font-size: $fs-12-5;
+    font-weight: 600;
+    line-height: $lh-head;
+  }
+  .mj-scard-p {
+    flex: none;
+    padding: $sp-1 $sp-7;
+    border-radius: var(--radius-pill);
+    background: var(--app-tile-chip);
+    font-size: $fs-12;
+    font-weight: 700;
+  }
+}

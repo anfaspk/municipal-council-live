@@ -11,6 +11,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../domain/format';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { TvView } from '../tv.view';
@@ -24,6 +25,7 @@ import { TvfTPipe } from './tvf-t.pipe';
   selector: 'section[tvfRes]',
   imports: [
     FmtPipe,
+    LiveTextDirective,
     SharePipe,
     CandidatePhotoComponent,
     TvfIconComponent,
@@ -48,31 +50,22 @@ import { TvfTPipe } from './tvf-t.pipe';
               @for (c of f.leaders; track c.id; let k = $index) {
                 <article class="tvf-seat" [class.one]="f.seats < 2">
                   <span class="tvf-av" [class]="f.seats > 1 ? 'md' : 'lg'" mjPhoto [pics]="c.pics" [ini]="c.ini" card></span>
-                  <div class="tvf-who"><span class="tvf-badge"><svg tvfIcon="medal"></svg>{{ (f.seats > 1 ? (k < 2 ? 'resSeat' + (k + 1) : 'resSeat') : 'intLead') | tvfT: { n: k + 1 } }}</span><b class="tvf-nm" data-api lang="ar">{{ c.name }}</b></div>
-                  <div class="tvf-vp"><b [attr.data-fig]="'tv.int.' + c.id + '.votes'">{{ c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + c.id + '.share'">{{ c.vP | share }}</span></div>
+                  <div class="tvf-who"><span class="tvf-badge"><svg tvfIcon="medal"></svg>{{ (f.seats > 1 ? 'resSeat' : 'intLead') | tvfT: { n: k + 1 } }}</span><b class="tvf-nm" data-api lang="ar">{{ c.name }}</b></div>
+                  <div class="tvf-vp"><b [attr.data-fig]="'tv.int.' + c.id + '.votes'" [mjLive]="c.v | fmt"></b><span [attr.data-fig]="'tv.int.' + c.id + '.share'" [mjLive]="c.vP | share"></span></div>
                 </article>
               }
             </div>
           } @else if (f.seats) {<p class="tvf-wait">{{ (f.tied ? 'intTied' : 'intNoVotes') | tvfT }}</p>}
           @if (f.tied) {<p class="tvf-line">{{ 'intTied' | tvfT }}</p>} @else if (f.margin !== null) {<p class="tvf-line"><i></i>{{ 'intLine' | tvfT: { n: num(f.margin) } }}</p>}
-          @if (view.wide()) {
-            @if (f.rest.length) {
-              <p class="tvf-micro tvf-rest-h">{{ 'intRest' | tvfT }}</p>
-              <ol class="tvf-rest" [attr.tabindex]="view.comp() === 'sign' ? null : 0" [attr.aria-label]="'intRest' | tvfT">
-                @for (b of f.rest; track b.c.id) {<li class="tvf-cr"><span class="tvf-pos">{{ b.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="b.c.pics" [ini]="b.c.ini"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ b.c.name }}</b><span class="tvf-cbar"><i [style.--k]="b.w"></i></span></span><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + b.c.id + '.votes'">{{ b.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + b.c.id + '.share'">{{ b.c.vP | share }}</span></span></li>}
-              </ol>
-            }
-          } @else {
-            @if (f.leaders.length && f.rest[0]; as nx) {
-              <div class="tvf-nx"><span class="tvf-micro">{{ 'resNextIn' | tvfT }}</span>
-                <div class="tvf-nrow"><span class="tvf-pos">{{ nx.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="nx.c.pics" [ini]="nx.c.ini"></span><b class="tvf-nm" data-api lang="ar">{{ nx.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + nx.c.id + '.votes'">{{ nx.c.v | fmt }}</b><span [attr.data-fig]="'tv.int.' + nx.c.id + '.share'">{{ nx.c.vP | share }}</span></span></div>
-              </div>
-            }
+          @if (f.leaders.length && f.rest[0]; as nx) {
+            <div class="tvf-nx"><span class="tvf-micro">{{ 'resNextIn' | tvfT }}</span>
+              <div class="tvf-nrow"><span class="tvf-pos">{{ nx.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="nx.c.pics" [ini]="nx.c.ini"></span><b class="tvf-nm" data-api lang="ar">{{ nx.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + nx.c.id + '.votes'" [mjLive]="nx.c.v | fmt"></b><span [attr.data-fig]="'tv.int.' + nx.c.id + '.share'" [mjLive]="nx.c.vP | share"></span></span></div>
+            </div>
           }
-          @if (f.other; as o) {<p class="tvf-other"><span>{{ 'intOther' | tvfT }}</span><b>{{ o.v | fmt }}</b><span>{{ o.vP | share }}</span></p>}
+          @if (f.other; as o) {<p class="tvf-other"><span>{{ 'intOther' | tvfT }}</span><b [mjLive]="o.v | fmt"></b><span [mjLive]="o.vP | share"></span></p>}
         }
       </section>
-      @if (view.comp() !== 'sign' && f.wil; as w) {<button type="button" class="tvf-all" (click)="all.emit()">{{ 'tvfAllCand' | tvfT: { n: w.cands.length } }}<svg tvfIcon="up"></svg></button>}
+      @if (f.wil; as w) {<button type="button" class="tvf-all" (click)="all.emit()">{{ 'tvfAllCand' | tvfT: { n: w.cands.length } }}<svg tvfIcon="up"></svg></button>}
     }
   }`,
   encapsulation: ViewEncapsulation.None,

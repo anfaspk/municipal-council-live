@@ -44,6 +44,8 @@ interface PlaceAt {
   own?: Record<string, string>;
 }
 
+const OWN_PLACE: readonly Screen[] = ['winners', 'compare', 'voters', 'stats', 'interim'];
+
 @Injectable({ providedIn: 'root' })
 export class ScreenState {
   private readonly clock = inject(ServerClock);
@@ -65,6 +67,7 @@ export class ScreenState {
   readonly region = this._region.asReadonly();
   readonly rotation = this._rotation.asReadonly();
   readonly bootRegion = this.boot.region ?? null;
+  readonly bootPlace = !!this.boot.place && !this.reload?.screen;
   private bootWil = this.boot.wil ?? null;
   takeBootWil(): { wil: number; gov: string } | null {
     const w = this.bootWil,
@@ -77,6 +80,8 @@ export class ScreenState {
   readonly auto = this._auto.asReadonly();
   autoGate: (go: () => void) => void = (go) => go();
 
+  readonly menu = signal(false);
+
   private origin: Element | null = null;
   private wallShown = false;
   private readonly _chosen = signal(
@@ -84,6 +89,9 @@ export class ScreenState {
   );
   readonly chosen = this._chosen.asReadonly();
   private handoff: string | null = null;
+  private autoMoves = 0;
+  autoSaid = 0;
+  handedOver = false;
 
   constructor() {
     if (this.reload?.screen) writeReload({ at: this.reload.at });
@@ -108,8 +116,9 @@ export class ScreenState {
       const l = lang();
       moved ||= l !== loaded;
       const s = this._screen(),
-        at = s === 'compare' ? this._cmpAt() : s === 'voters' ? this._vcAt() : null,
-        r = s === 'winners' ? this._winRegion() : at !== null ? at?.region : this._region(),
+        said = this._placeAt(),
+        at = OWN_PLACE.includes(s) ? said : (said ?? null),
+        r = at === null ? this._region() : at?.region,
         map = s === 'dashboard' ? this._mapAt() : undefined;
       if (r !== undefined)
         untracked(() =>
@@ -118,7 +127,7 @@ export class ScreenState {
               location.search,
               s,
               r,
-              at?.wil ?? null,
+              s === 'draw' && !at ? undefined : (at?.wil ?? null),
               at?.own ?? {},
               moved ? l : undefined,
               map,
@@ -136,6 +145,9 @@ export class ScreenState {
     this._chosen.set(true);
     const was = this._screen();
     if (s === was) return;
+    this.moves++;
+    if (this.broken.has(s)) return this.recover(s);
+    this.before = was;
     if (was === 'dashboard') this.origin = document.activeElement;
     this._toward.set(s);
     this.swap(() => {
@@ -144,11 +156,13 @@ export class ScreenState {
     }, false);
   }
 
+  private moves = 0;
+  private before: Screen = 'dashboard';
+  private readonly broken = new Set<Screen>();
+
   private apply(s: Screen): void {
     if (this._screen() === s) return;
-    if (this._screen() === 'winners') this._winRegion.set(undefined);
-    if (this._screen() === 'compare') this._cmpAt.set(undefined);
-    if (this._screen() === 'voters') this._vcAt.set(undefined);
+    this._placeAt.set(undefined);
     this._screen.set(s);
     if (s !== 'dashboard') return;
     this._built.set(true);
@@ -165,17 +179,30 @@ export class ScreenState {
     afterNextRender(restore, { injector: this.injector });
   }
 
-  private readonly _winRegion = signal<string | null | undefined>(undefined);
-  winnersAddress(region: string | null): void {
-    if (this.is('winners')) this._winRegion.set(region);
+  private readonly _placeAt = signal<PlaceAt | undefined>(undefined);
+  private say(s: Screen, at: PlaceAt): void {
+    if (this.is(s)) this._placeAt.set(at);
   }
-  private readonly _cmpAt = signal<PlaceAt | undefined>(undefined);
+  winnersAddress(region: string | null, wil: number | null = null): void {
+    this.say('winners', { region, wil });
+  }
+  countAddress(region: string, wil: number | null): void {
+    this.say('wall', { region, wil });
+  }
+  drawAddress(wil: number | null): void {
+    this.say('draw', { region: null, wil });
+  }
   compareAddress(region: string | null, wil: number | null): void {
-    if (this.is('compare')) this._cmpAt.set({ region, wil });
+    this.say('compare', { region, wil });
   }
-  private readonly _vcAt = signal<PlaceAt | undefined>(undefined);
   votersAddress(region: string | null, wil: number | null, own: Record<string, string>): void {
-    if (this.is('voters')) this._vcAt.set({ region, wil, own });
+    this.say('voters', { region, wil, own });
+  }
+  interimAddress(region: string | null, wil: number | null): void {
+    this.say('interim', { region, wil });
+  }
+  statsAddress(own: Record<string, string>): void {
+    this.say('stats', { region: null, wil: null, own });
   }
   private readonly _mapAt = signal<string | null | undefined>(this.boot.map);
   readonly mapAt = this._mapAt.asReadonly();
@@ -203,15 +230,31 @@ export class ScreenState {
     history.replaceState(history.state, '', location.pathname + search + location.hash);
   }
 
+  stand(s: Screen, first = false): void {
+    this._toward.set(null);
+    this._placeAt.set(undefined);
+    this._screen.set(s);
+    this._chosen.set(true);
+    if (first || s === 'dashboard') this._built.set(!first);
+  }
+
   leave(s: Screen): void {
     if (this._screen() === s) this.show('dashboard');
   }
 
   recover(s: Screen): void {
+    if (!navigator.onLine) return this.recoverOnline(s);
     if (this.reloadOnce(s)) return;
     log.warn('screen chunk failed: ' + s);
     if (s === 'dashboard') leaveFor('50x', 'boot');
     else this.leave(s);
+  }
+
+  private recoverOnline(s: Screen): void {
+    this.broken.add(s);
+    if (this.is(s) && this.before !== s) this.show(this.before);
+    const at = this.moves;
+    addEventListener('online', () => this.moves === at && this.recover(s), { once: true });
   }
 
   reloadOnce(s: Screen): boolean {
@@ -238,8 +281,13 @@ export class ScreenState {
   }
 
   private autoShow(to: Screen): void {
+    const at = this.moves - this.autoMoves;
     this.autoGate(() => {
       const from = this._screen();
+      if (this.moves - this.autoMoves !== at) {
+        if (to === 'winners') this.handoff = null;
+        return;
+      }
       if (
         from === to ||
         (to === 'wall' &&
@@ -247,6 +295,8 @@ export class ScreenState {
       )
         return;
       this.show(to);
+      this.autoMoves++;
+      if (this.broken.has(to)) return;
       this._chosen.set(false);
       this._auto.set({ from, to, n: (this._auto()?.n ?? 0) + 1 });
     });
@@ -263,6 +313,9 @@ export class ScreenState {
     if (r === this._region()) return;
     this._region.set(r);
     this.save();
+  }
+  visitRegion(r: string): void {
+    if (isRegion(r, this.govs)) this._region.set(r);
   }
   setRotation(r: Rotation): void {
     if (r === this._rotation()) return;

@@ -10,6 +10,7 @@ export interface WinnersAt {
 export class WinnersMemo {
   private at: WinnersAt | null = null;
   q = '';
+  by: 'all' | 'done' | 'not' = 'all';
 
   follow(
     open: () => boolean,
@@ -32,5 +33,6 @@ export class WinnersMemo {
   clear(): void {
     this.at = null;
     this.q = '';
+    this.by = 'all';
   }
 }

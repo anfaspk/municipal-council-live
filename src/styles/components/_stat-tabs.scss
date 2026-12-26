@@ -42,34 +42,6 @@
   }
 }
 
-.mj-stabs.mj-stabs-page {
-  display: none;
-}
-.mj-stabs.mj-stabs-top {
-  @include mixins.form(flow) {
-    display: none;
-  }
-}
-.mj-stabs.mj-stabs-page {
-  @include mixins.form(flow) {
-    display: flex;
-  }
-}
-.mj-stabs-page .mj-stab {
-  @include mixins.form(flow) {
-    flex: 1 1 0;
-    min-inline-size: 0;
-    padding-inline: $sp-10;
-    font-size: $fs-14;
-    @include mixins.ellipsis;
-  }
-}
-.cmp-page > .mj-stabs-page {
-  @include mixins.form(flow) {
-    margin-block-start: $sp-16;
-  }
-}
-
 @media (forced-colors: active) {
   .mj-stabs .mj-stab[aria-selected='true'] {
     border: 1px solid ButtonText;

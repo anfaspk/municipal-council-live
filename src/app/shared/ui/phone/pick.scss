@@ -1,0 +1,68 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-pick {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $sp-10;
+    min-inline-size: 0;
+    min-block-size: 56px;
+    padding: $sp-6 $sp-10;
+    border: 1.5px solid color-mix(in srgb, var(--gold-ink) 45%, transparent);
+    border-radius: $r-14;
+    background: var(--app-card);
+    color: var(--ink);
+  }
+  .mj-pick:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  .mj-pick-ic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: $r-10;
+    background: var(--app-soft);
+    color: var(--gold-ink);
+  }
+  .mj-pick-ic .mj-phi,
+  .mj-pick-v {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  .mj-pick-t {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    line-height: $lh-head;
+  }
+  .mj-pick-t small {
+    color: var(--ink-muted);
+    font-size: $fs-12;
+  }
+  .mj-pick-t b {
+    color: var(--gold-ink);
+    font-size: $fs-16;
+    overflow-wrap: anywhere;
+  }
+  .mj-pick-v {
+    color: var(--gold-ink);
+  }
+  .mj-pick select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: pointer;
+
+    @include mixins.field;
+  }
+}

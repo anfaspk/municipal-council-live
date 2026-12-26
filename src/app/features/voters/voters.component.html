@@ -63,16 +63,15 @@
   </button>
 </header>
 <div class="vc-page">
-  <div class="mj-stabs mj-stabs-page" on="voters" (pick)="tab($event)"></div>
   <div class="vc-hero">
-    <div vcPlace [place]="place()" [vilName]="vilName()" (go)="go($event)"></div>
+    <div vcPlace [place]="view.place()" [vilName]="view.vilName()" (go)="view.go($event)"></div>
     <div class="vc-sexes" role="group" [attr.aria-label]="'vcSex' | vcT">
       @for (s of sexes; track s.key) {
         <button
           type="button"
           [class]="'vc-sx ' + s.key"
-          [attr.aria-pressed]="f().sex === s.key"
-          (click)="setSex(s.key)"
+          [attr.aria-pressed]="view.f().sex === s.key"
+          (click)="view.setSex(s.key)"
         >
           @if (s.key !== 'all') {
             <span class="vc-g" [mjGlyph]="s.key === 'm' ? 'm' : 'f'"></span>
@@ -88,7 +87,7 @@
         <div class="vc-state-ic"><svg [mjIcon]="'layers'"></svg></div>
         <h2>{{ 'vcWaitT' | vcT }}</h2>
         <p>{{ 'vcWaitP' | vcT }}</p>
-        @if (startsAt(); as t) {
+        @if (view.startsAt(); as t) {
           <span class="vc-state-at">{{ 'vcWaitAt' | vcT: { t } }}</span>
         }
       </section>
@@ -102,50 +101,56 @@
       </section>
     }
     @case ('ready') {
-      <div vcTabs [by]="f().by" [work]="work()" [edu]="edu()" (pick)="setTab($event)"></div>
+      <div
+        vcTabs
+        [by]="view.f().by"
+        [work]="view.work()"
+        [edu]="view.edu()"
+        (pick)="view.setTab($event)"
+      ></div>
       <div
         id="vc-panel"
         class="vc-panel"
         role="tabpanel"
-        [attr.aria-labelledby]="'vc-tab-' + f().by"
+        [attr.aria-labelledby]="'vc-tab-' + view.f().by"
       >
-        @if (empty()) {
+        @if (view.empty()) {
           <section class="vc-state vc-msg" role="status">
             <h2>{{ 'vcNoVotes' | vcT }}</h2>
           </section>
         } @else {
-          @for (by of [f().by]; track by) {
-            @if (data(); as d) {
-              @if (cat(); as c) {
-                <section vcSummary [data]="d" [cat]="c" [sex]="f().sex"></section>
+          @for (by of [view.f().by]; track by) {
+            @if (view.data(); as d) {
+              @if (view.cat(); as c) {
+                <section vcSummary [data]="d" [cat]="c" [sex]="view.f().sex"></section>
                 <div class="vc-grid">
                   <section
                     vcRank
                     [cat]="c"
                     [list]="by"
-                    [lit]="focus()?.type?.id ?? null"
-                    (pick)="pick($event)"
+                    [lit]="view.focus()?.type?.id ?? null"
+                    (pick)="view.pick($event)"
                   ></section>
                   <section
                     vcShare
                     [cat]="c"
-                    [lit]="lit()"
-                    [focus]="focus()?.type?.id ?? null"
-                    (pick)="pick($event)"
+                    [lit]="view.lit()"
+                    [focus]="view.focus()?.type?.id ?? null"
+                    (pick)="view.pick($event)"
                   ></section>
                   <section
                     vcGender
                     [cat]="c"
-                    [sex]="f().sex"
-                    [lit]="focus()?.type?.id ?? null"
-                    (pick)="pick($event)"
+                    [sex]="view.f().sex"
+                    [lit]="view.focus()?.type?.id ?? null"
+                    (pick)="view.pick($event)"
                   ></section>
-                  @if (focus(); as g) {
+                  @if (view.focus(); as g) {
                     <section
                       vcFocus
                       [data]="d"
                       [list]="by"
-                      [sex]="f().sex"
+                      [sex]="view.f().sex"
                       [cat]="c"
                       [group]="g"
                     ></section>
@@ -165,4 +170,4 @@
     }
   }
 </div>
-<p class="mj-sr" aria-live="polite">{{ say() }}</p>
+<p class="mj-sr" aria-live="polite">{{ view.say() }}</p>

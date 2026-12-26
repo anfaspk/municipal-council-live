@@ -1,0 +1,106 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-ptable {
+    max-inline-size: 100%;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .mj-ptable table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: $fs-14;
+    line-height: $lh-head;
+  }
+  .mj-ptable :is(th, td) {
+    padding: $sp-10 $sp-6;
+    text-align: end;
+    vertical-align: middle;
+  }
+  .mj-ptable th:first-child {
+    text-align: start;
+  }
+  .mj-ptable thead th {
+    background: var(--app-soft);
+    color: var(--app-title);
+    font-size: $fs-12-5;
+    font-weight: 700;
+  }
+  .mj-ptable thead th:first-child {
+    border-start-start-radius: $r-12;
+    border-end-start-radius: $r-12;
+  }
+  .mj-ptable thead th:last-child {
+    border-start-end-radius: $r-12;
+    border-end-end-radius: $r-12;
+  }
+  .mj-ptable tbody tr + tr {
+    border-block-start: 1px solid var(--hairline);
+  }
+  .mj-ptable tbody th {
+    font-weight: 600;
+  }
+  .mj-ptable td {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mj-ptable .go {
+    cursor: pointer;
+  }
+  .mj-ptable .go :is(th, td) {
+    block-size: 50px;
+    padding-block: $sp-2;
+  }
+  .mj-ptable-b {
+    flex: 1 1 auto;
+    min-inline-size: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    @include mixins.hit-min;
+  }
+  .mj-ptable-b:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .mj-ptable-n {
+    display: flex;
+    align-items: center;
+    gap: $sp-8;
+  }
+  .mj-ptable-dot {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 1px solid var(--app-edge);
+    border-radius: $r-4;
+    background: var(--dot);
+  }
+  .mj-ptable-pill {
+    display: inline-block;
+    min-inline-size: 64px;
+    padding: $sp-3 $sp-8;
+    border-radius: var(--radius-pill);
+    background: var(--app-mint);
+    color: var(--app-title);
+    font-weight: 700;
+    text-align: center;
+  }
+  .mj-ptable-pill.mid {
+    background: var(--app-counted);
+    color: var(--app-on);
+  }
+  .mj-ptable-pill.high {
+    background: var(--app-pill-2);
+    color: var(--app-on);
+  }
+}

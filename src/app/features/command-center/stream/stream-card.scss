@@ -17,6 +17,7 @@
     gap: $sp-10;
   }
   .ls-view {
+    container-type: size;
     position: relative;
     display: block;
     flex: 1;
@@ -88,35 +89,60 @@
     height: 100%;
     object-fit: cover;
     pointer-events: none;
+    transition: scale var(--dur-panel) var(--ease-expo);
   }
   .ls-view::after {
     content: '';
     @include mixins.cover;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 40%, var(--shadow-ink-70));
+    background: linear-gradient(180deg, transparent 40%, var(--shadow-ink-80));
   }
   .ls-view .ls-cta {
     position: absolute;
-    inset-inline-start: $sp-14;
-    inset-block-end: $sp-12;
+    inset-inline-start: $sp-20;
+    inset-block-end: $sp-20;
     z-index: $z-2;
     display: flex;
     align-items: center;
-    gap: $sp-10;
-    font: 600 #{$fs-15}/ 1 var(--font-sans);
+    gap: $sp-16;
+    font: 700 #{$fs-18}/ 1.2 var(--font-sans);
     text-shadow: 0 1px 6px var(--shadow-ink-60);
   }
+  .ls-view .ls-txt {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-4;
+  }
+  .ls-view .ls-txt b {
+    font-weight: inherit;
+  }
+  .ls-view .ls-tap {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-6;
+    color: var(--gold-pale);
+    font: 500 #{$fs-14}/ 1.3 var(--font-sans);
+  }
+  .ls-view .ls-arr {
+    width: 15px;
+    height: 15px;
+    transform: scaleX(var(--flip));
+    transition: translate var(--dur-ui) var(--ease-spring);
+  }
   .ls-view .ls-play {
+    position: relative;
     flex: none;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: $radius-round;
-    background: var(--gold);
-    color: var(--canvas-0);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 24%, transparent);
-    transition: transform var(--dur-ui) var(--ease-std);
+    background: linear-gradient(145deg, var(--c-gold-200), var(--gold));
+    color: var(--on-gold);
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--gold) 24%, transparent),
+      var(--glow-gold);
+    transition: scale var(--dur-ui) var(--ease-spring);
   }
   .ls-view .ls-play svg {
     width: 18px;
@@ -124,9 +150,100 @@
     margin-inline-start: $sp-2;
     fill: currentcolor;
   }
+  .ls-view .ls-beat {
+    @include mixins.cover;
+    border-radius: $radius-round;
+    box-shadow: 0 0 0 $sp-2 var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    animation: ls-beat $t-2800 var(--ease-std) infinite;
+  }
+
+  .ls-view .ls-invite {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $sp-14;
+    padding: $sp-12;
+    text-align: center;
+    background:
+      radial-gradient(
+        70% 80% at 50% 26%,
+        color-mix(in srgb, var(--gold) 24%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        80% 60% at 50% 110%,
+        color-mix(in srgb, var(--mv-cyan) 16%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(180deg, var(--mv-scr-hi), var(--mv-scr-lo));
+  }
+  .ls-invite .mj-lattice {
+    --lattice: color-mix(in srgb, var(--gold) 20%, transparent);
+    animation: none;
+    mask-image: radial-gradient(75% 85% at 50% 50%, transparent 35%, #000);
+  }
+  .ls-view .ls-invite .ls-cta {
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+    gap: $sp-16;
+    font-size: $fs-20;
+    text-shadow: none;
+  }
+  .ls-invite .ls-txt {
+    align-items: center;
+    gap: $sp-8;
+  }
+  .ls-view .ls-invite .ls-play {
+    width: 60px;
+    height: 60px;
+  }
+  .ls-view .ls-invite .ls-play svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ls-view .ls-invite .ls-tap {
+    padding: $sp-6 $sp-16;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--gold) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
+    transition: background-color var(--dur-ui) var(--ease-std);
+  }
+  .ls-invite .ls-langs {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $sp-4 $sp-14;
+    color: var(--mv-mut);
+    font: 500 #{$fs-12}/ 1.4 var(--font-sans);
+  }
+  .ls-invite .ls-langs {
+    @include mixins.box-h($max: 220px) {
+      display: none;
+    }
+  }
+  .ls-view .ls-invite .ls-cta {
+    @include mixins.box-h($max: 190px) {
+      flex-direction: row;
+      text-align: start;
+    }
+  }
   @include mixins.hover {
     .ls-view:hover .ls-play {
-      transform: scale(1.08);
+      scale: 1.08;
+    }
+    .ls-view:hover .ls-video {
+      scale: 1.04;
+    }
+    .ls-view:hover .ls-arr {
+      translate: calc(var(--flip) * #{$sp-3}) 0;
+    }
+    .ls-view:hover .ls-invite .ls-tap {
+      background-color: color-mix(in srgb, var(--gold) 28%, transparent);
     }
     .ls-view:hover .ls-fs {
       opacity: 1;
@@ -166,6 +283,17 @@
 }
 
 @layer motion {
+  @keyframes ls-beat {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
   @keyframes ls-blink {
     50% {
       opacity: 0.25;
@@ -174,14 +302,16 @@
 }
 
 @layer states {
-  :where([data-fx='lite']) .ls-in .ls-live i {
+  :where([data-fx='lite']) .ls-in .ls-live i,
+  :where([data-fx='lite']) .ls-view .ls-beat {
     animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ls-in .ls-live i {
+    .ls-in .ls-live i,
+    .ls-view .ls-beat {
       animation: none;
     }
-    .ls-view :is(.ls-play, .ls-fs) {
+    .ls-view :is(.ls-play, .ls-fs, .ls-video, .ls-arr, .ls-tap) {
       transition: none;
     }
   }

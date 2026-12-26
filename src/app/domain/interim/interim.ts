@@ -118,6 +118,19 @@ export function interimPhase(from: number | null, to: number | null, now: number
   return to === null || now < to ? 'open' : 'off';
 }
 
+export type InterimStage = 'none' | 'soon' | 'open' | 'ended';
+export function interimStage(
+  from: number | null,
+  to: number | null,
+  now: number,
+  over: boolean,
+): InterimStage {
+  if (over) return 'ended';
+  const p = interimPhase(from, to, now);
+  if (p !== 'off') return p;
+  return from !== null && to !== null && from < to ? 'ended' : 'none';
+}
+
 export function timeLeft(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000)),
     h = Math.floor(s / 3600),

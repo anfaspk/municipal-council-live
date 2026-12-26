@@ -213,12 +213,15 @@
   background: color-mix(in srgb, var(--ink) 45%, transparent);
   transform: scaleX(var(--k));
   transform-origin: var(--start-x) center;
-  transition: transform $t-600 var(--ease-std);
+  transition: transform $t-900 var(--ease-expo);
 }
 .cf-cr.other .cf-nm {
   color: var(--ink-muted);
 }
 
+.cf-tie-host {
+  display: contents;
+}
 .cf-tieline {
   display: flex;
   flex-direction: column;

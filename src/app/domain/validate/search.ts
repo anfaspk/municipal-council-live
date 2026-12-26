@@ -13,8 +13,6 @@ const LETTERS: Readonly<Record<string, string>> = {
 };
 const SWAP = new RegExp('[' + Object.keys(LETTERS).join('') + ']', 'g');
 const DIGITS = /[٠-٩۰-۹]/g;
-/* The official English names mark ayn and hamza with ‘ ’ (AL ‘AMIRAT, SAMA’IL): a search
-   typed without them, or with a plain ' or `, still finds the place. */
 const QUOTES = /[\u2018\u2019\u02BE\u02BF\u0027\u0060\u00B4]/g;
 
 export function normalizeAr(s: string): string {

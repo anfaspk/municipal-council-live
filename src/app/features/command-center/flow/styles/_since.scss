@@ -69,10 +69,6 @@
     transform: scaleX(0);
   }
 }
-.fl-row.moved {
-  box-shadow: inset 3px 0 0 var(--gold-ink);
-  animation: fl-moved $t-1200 var(--ease-sheet) 2 alternate;
-}
 @keyframes fl-moved {
   to {
     opacity: 0.6;

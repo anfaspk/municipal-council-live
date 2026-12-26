@@ -1,0 +1,82 @@
+@use '../../../styles/scales' as *;
+@use '../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-pmenu-h {
+    margin-block: 0 $sp-8;
+    color: var(--app-title);
+    font-size: $fs-20;
+  }
+  .mj-pmenu-r {
+    display: flex;
+    align-items: center;
+    gap: $sp-14;
+    inline-size: 100%;
+    min-block-size: 56px;
+    margin: 0;
+    padding-block: $sp-8;
+    padding-inline: 0;
+    border: 0;
+    border-block-end: 1px solid var(--hairline);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: $fs-16;
+    text-align: start;
+
+    @include mixins.touch-control;
+  }
+  button.mj-pmenu-r {
+    cursor: pointer;
+  }
+  .mj-pmenu-r:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  .mj-pmenu-r > .mj-phi {
+    color: var(--app-title);
+  }
+  .mj-pmenu-l {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .mj-pmenu-l small {
+    color: var(--ink-muted);
+    font-size: $fs-13;
+  }
+  .mj-pmenu-r.col {
+    flex-wrap: wrap;
+  }
+  .mj-pmenu-picks {
+    display: grid;
+    flex: 1 0 100%;
+    gap: $sp-8;
+  }
+  .mj-pmenu-v.up {
+    transform: scaleY(-1);
+  }
+  .mj-pmenu-lines {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-10;
+    margin: 0;
+    padding-block: $sp-10;
+    padding-inline: 0;
+    border-block-end: 1px solid var(--hairline);
+    font-size: $fs-14;
+    list-style: none;
+  }
+  .mj-pmenu-lines li {
+    display: flex;
+    gap: $sp-10;
+  }
+  .mj-pmenu-lines time {
+    flex: none;
+    color: var(--ink-muted);
+  }
+}

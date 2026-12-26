@@ -31,6 +31,7 @@ export interface ResMomentum {
 }
 export interface ResSeat extends ResCand {
   seat: number;
+  level: boolean;
   tight: boolean;
   mo: ResMomentum | null;
 }
@@ -110,6 +111,7 @@ export function raceView(w: CWil, hist: VoteHistory): RaceView | null {
     return {
       ...raceCand(c, top),
       seat: level ? r.top.length + 1 : k + 1,
+      level,
       tight: level || (!r.tied.length && r.tight && k === r.top.length - 1),
       mo: g && g.n > 0 ? { n: g.n, min: g.min, spark: spark(g) } : null,
     };

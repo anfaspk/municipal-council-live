@@ -1,5 +1,4 @@
 import { digits, pad2 } from './format';
-import type { Lang } from './locale';
 
 
 export interface BroadcastWire {
@@ -58,36 +57,27 @@ export function nameIn(b: Broadcast, page: string): string {
   return n && n !== b.tag && n.toLocaleLowerCase(page) !== b.name.toLocaleLowerCase(b.tag) ? n : '';
 }
 
-function toBroadcast(code: string, sU: string): Broadcast {
-  const cf = CLOUDFLARE.exec(sU),
-    tag = tagOf(code);
-  return Object.freeze({
-    code,
-    tag,
-    name: nameOf(tag, code),
-    url: cf ? cf[1] + '/manifest/video.m3u8' : sU,
+export type StreamSource = Pick<Broadcast, 'url' | 'still'>;
+
+function sourceOf(sent: unknown): StreamSource | null {
+  const u = typeof sent === 'string' ? sent.trim() : '';
+  if (!HTTP.test(u)) return null;
+  const cf = CLOUDFLARE.exec(u);
+  return {
+    url: cf ? cf[1] + '/manifest/video.m3u8' : u,
     still: cf ? cf[1] + '/thumbnails/thumbnail.jpg?time=5s' : '',
-  });
+  };
 }
 
 export function broadcastOf(w: BroadcastWire | null | undefined): Broadcast | null {
   const code = typeof w?.lC === 'string' ? w.lC.trim().toLowerCase() : '',
-    sU = typeof w?.sU === 'string' ? w.sU.trim() : '';
-  return /^[a-z]{2,8}(-[a-z0-9]{1,8})*$/.test(code) && HTTP.test(sU) ? toBroadcast(code, sU) : null;
+    src = sourceOf(w?.sU);
+  if (!src || !/^[a-z]{2,8}(-[a-z0-9]{1,8})*$/.test(code)) return null;
+  const tag = tagOf(code);
+  return Object.freeze({ code, tag, name: nameOf(tag, code), ...src });
 }
 
-const PREVIEW_HOST = 'https://customer-5zlgrooam8pvgmfj.cloudflarestream.com';
-const PREVIEW_IDS: Readonly<Record<Lang, string>> = {
-  ar: '6035f844e475314d2a9e9e96ab4941bc',
-  en: '4fb259d2b264a6f542072633d4b89cda',
-};
-const previews = new Map<Lang, Broadcast>();
-
-export function previewOf(l: Lang): Broadcast {
-  let b = previews.get(l);
-  if (!b) previews.set(l, (b = toBroadcast(l, `${PREVIEW_HOST}/${PREVIEW_IDS[l]}/manifest`)));
-  return b;
-}
+export const previewOf = (aPU: string | null): StreamSource | null => sourceOf(aPU);
 
 export interface StreamResume {
   readonly url: string;
@@ -112,18 +102,17 @@ export function parseBroadcasts(raw: readonly unknown[]): readonly Broadcast[] {
 
 export function pickBroadcast(
   list: readonly Broadcast[],
-  page: string,
   chosen?: string | null,
 ): Broadcast | null {
   const by = (c: string | null | undefined) =>
     c ? list.find((b) => b.code === c || b.tag === c) : undefined;
-  return by(chosen) ?? by(page) ?? by('ar') ?? list[0] ?? null;
+  return by(chosen) ?? by('ar') ?? list[0] ?? null;
 }
 
 export const sameBroadcast = (a: Broadcast | null, b: Broadcast | null): boolean =>
   a?.code === b?.code && a?.url === b?.url;
 
-export const posterOf = (b: Broadcast | null, height: number): string =>
+export const posterOf = (b: StreamSource | null, height: number): string =>
   b?.still ? `${b.still}&height=${Math.round(height)}` : '';
 
 export type StreamStatus = 'load' | 'ready' | 'error';

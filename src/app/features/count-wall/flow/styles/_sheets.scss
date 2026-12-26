@@ -1,17 +1,6 @@
 @use '../../../../../styles/scales' as *;
 @use '../../../../../styles/mixins';
 
-.cf-sheets {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-10;
-  padding-block-end: $sp-16;
-  color: var(--ink);
-}
-.cf-sh-h {
-  margin: 0 0 $sp-4;
-  font-size: $fs-20;
-}
 .cf-opt {
   display: flex;
   align-items: center;
@@ -35,9 +24,6 @@
 }
 .cf-opt.link {
   justify-content: flex-start;
-}
-.cf-opt .cf-lang-l {
-  font-weight: 700;
 }
 .cf-opt span {
   display: flex;
@@ -95,4 +81,7 @@
 .cf-lines time {
   color: var(--ink-muted);
   font-size: $fs-12;
+}
+:where([data-theme='daylight']) .cf-chip b {
+  color: color-mix(in srgb, var(--c) 72%, var(--ink));
 }

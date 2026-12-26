@@ -1,0 +1,108 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+.cf-app .cf-st {
+  --c: var(--ink-muted);
+}
+.cf-app .cf-st.count {
+  --c: var(--app-sort);
+}
+.cf-app .cf-st:is(.pend, .decl) {
+  --c: var(--app-counted);
+}
+.cf-col {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  box-sizing: border-box;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-12 $sp-24;
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+
+  @include mixins.landscape-short {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    max-inline-size: none;
+  }
+}
+.cf-col:focus {
+  outline: none;
+}
+.cf-col > .cf-empty {
+  @include mixins.landscape-short {
+    grid-column: 1 / -1;
+  }
+}
+
+.cf-done {
+  margin: 0;
+  font-size: $fs-13;
+  font-weight: 600;
+  line-height: $lh-label;
+}
+.cf-done:empty {
+  display: none;
+}
+
+.cf-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: $sp-6;
+  min-block-size: 28px;
+  padding-inline: $sp-10;
+  border-radius: var(--radius-pill);
+  color: color-mix(in srgb, var(--c, var(--ink-muted)) 62%, var(--ink));
+  background: color-mix(in srgb, var(--c, var(--ink-muted)) 13%, var(--app-card));
+  font-size: $fs-13;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cf-pill i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: $radius-round;
+  background: var(--c);
+}
+.cf-pill .cf-ic {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.cf-pill.pub {
+  --c: var(--app-sort);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.cf-pill.tie {
+  --c: var(--app-tie);
+}
+
+.cf-app .cf-btn.gold {
+  color: var(--app-on);
+  background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+}
+.cf-app .cf-sw.on {
+  background: var(--app-pill-2);
+}
+.cf-app .cf-sw.on i {
+  background: var(--app-on);
+}
+.cf-app .cf-prog i {
+  background: var(--app-pill-2);
+}
+.cf-app .cf-story {
+  color: var(--app-title);
+  background: var(--app-head);
+}
+.cf-app .cf-live {
+  color: var(--app-title);
+  background: var(--app-mint);
+}
+.cf-app .cf-live i {
+  background: var(--app-ring);
+}
+.cf-app .cf-live.stale {
+  color: var(--gold-ink);
+  background: var(--app-soft);
+}

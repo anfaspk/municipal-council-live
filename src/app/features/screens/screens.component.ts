@@ -9,7 +9,7 @@ import {
   inject,
   ViewEncapsulation,
 } from '@angular/core';
-import { FLOW_READY } from '../../core/screen/layout.model';
+import type { Screen } from '../../core/screen/screen-prefs';
 import { SCREEN_FRAME, ScreenState } from '../../core/screen/screen.state';
 import { TvTheme, WinnersTheme } from '../../core/screen/tv-theme';
 import { ViewportState } from '../../core/screen/viewport.state';
@@ -21,19 +21,25 @@ import { MagneticDirective, SpotlightDirective } from '../../shared/motion/point
 import { TPipe } from '../../shared/ui/t.pipe';
 import { CommandCenterComponent } from '../command-center/command-center.component';
 import { CompareComponent } from '../compare/compare.component';
+import { ComparePhoneComponent } from '../compare/phone/compare-phone.component';
+import { VotersPhoneComponent } from '../voters/phone/voters-phone.component';
 import { VotersComponent } from '../voters/voters.component';
 import { CommandCenterState } from '../command-center/command-center.state';
 import { DetailState } from '../command-center/detail/detail.state';
-import { FlowShellComponent } from '../command-center/flow/flow-shell.component';
+import { InterimPhoneComponent } from '../interim/interim-phone.component';
+import { PhoneShellComponent } from '../command-center/phone/phone-shell.component';
+import { StatsRouteComponent } from '../command-center/stats/stats-route.component';
+import { StatsShellComponent } from '../command-center/stats/stats-shell.component';
 import { CountWallComponent } from '../count-wall/count-wall.component';
 import { DrawFlowComponent } from '../count-wall/draw/flow/draw-flow.component';
-import { CountFlowComponent } from '../count-wall/flow/count-flow.component';
+import { CountPhoneComponent } from '../count-wall/flow/count-phone.component';
 import { DrawComponent } from '../count-wall/draw/draw.component';
 import { TvFlowComponent } from '../tv/flow/tv-flow.component';
 import { TvComponent } from '../tv/tv.component';
-import { WinnersFlowComponent } from '../winners/flow/winners-flow.component';
+import { WinnersPhoneComponent } from '../winners/flow/winners-phone.component';
 import { WinnersComponent } from '../winners/winners.component';
 import { FitDirective } from './fit.directive';
+import { PhoneMenuComponent } from './phone-menu.component';
 import { RecoverDirective } from './recover.directive';
 import { ScreenActivity } from './screen-activity';
 import { dirOf, lang } from '../../domain/locale';
@@ -43,17 +49,23 @@ import { dirOf, lang } from '../../domain/locale';
   imports: [
     TPipe,
     CommandCenterComponent,
-    FlowShellComponent,
+    PhoneShellComponent,
+    StatsRouteComponent,
+    StatsShellComponent,
     TvComponent,
     TvFlowComponent,
     CountWallComponent,
-    CountFlowComponent,
+    CountPhoneComponent,
     WinnersComponent,
-    WinnersFlowComponent,
+    WinnersPhoneComponent,
     DrawComponent,
     DrawFlowComponent,
     CompareComponent,
+    ComparePhoneComponent,
     VotersComponent,
+    VotersPhoneComponent,
+    InterimPhoneComponent,
+    PhoneMenuComponent,
     RecoverDirective,
   ],
   hostDirectives: [FitDirective, SpotlightDirective, MagneticDirective],
@@ -66,19 +78,24 @@ import { dirOf, lang } from '../../domain/locale';
   host: {
     class: 'mj-root mj-cc',
     '[class.cc-drill]': 'state.drilled()',
-    '[class.cc-paged]': '!!detail.at() && !detail.beside()',
+    '[class.cc-paged]': '!!detail.at() && !detail.beside() && !phoneShell()',
     '[class.cc-beside]': '!!detail.at() && detail.beside()',
     '[attr.data-theme]': 'look()',
+    '[attr.data-skin]': 'viewport.skin()',
     '[attr.dir]': 'pageDir()',
     '[attr.lang]': 'pageLang()',
   },
-  template: `@for (k of langKey(); track k.l) {@if (screen.built() && stats()) {@if (flowShell()) {@defer (on immediate) {<div ccFlow></div>} @error {<i hidden [mjRecover]="'dashboard'"></i>}} @else {@defer (on immediate) {<app-command-center class="cc-dash" />} @error {<i hidden [mjRecover]="'dashboard'"></i>}}}
+  template: `@for (k of langKey(); track k.l) {@if (screen.built() && stats()) {@if (phoneShell()) {@defer (on immediate) {<div ccPhone></div>} @error {<i hidden [mjRecover]="'dashboard'"></i>}} @else {@defer (on immediate) {<app-command-center class="cc-dash" />} @error {<i hidden [mjRecover]="'dashboard'"></i>}}}
     @if (!stats()) {@if (waiting()) {<p class="mj-connecting" role="status">{{ 'connecting' | t }}</p>}} @else if (tvFlow()) {@defer (when screen.is('tv')) {<div tvFlow role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}} @else {@defer (when screen.is('tv')) {<div class="mj-tv" role="dialog" aria-modal="true" [attr.aria-label]="'tv' | t"></div>} @error {<i hidden [mjRecover]="'tv'"></i>}}
-    @if (wallFlow()) {@defer (when screen.is('wall')) {<div countFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}} @else {@defer (when screen.is('wall')) {<div class="ct-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}}
-    @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersFlow [theme]="winnersTheme.look()" (themeToggle)="winnersTheme.toggle()"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" [theme]="winnersTheme.look()" (themeToggle)="winnersTheme.toggle()" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
+    @if (wallFlow()) {@defer (when screen.is('wall')) {<div countPhone></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}} @else {@defer (when screen.is('wall')) {<div class="ct-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'wall'"></i>}}
+    @if (winnersFlow()) {@defer (when screen.is('winners')) {<div winnersPhone></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}} @else {@defer (when screen.is('winners')) {<div class="wn-root" [theme]="winnersTheme.look()" (themeToggle)="winnersTheme.toggle()" role="dialog" aria-modal="true" [attr.aria-label]="'winners' | t"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'winners'"></i>}}
     @if (drawFlow()) {@defer (when screen.is('draw')) {<div drawFlow></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}} @else {@defer (when screen.is('draw')) {<div class="cxd-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'draw'"></i>}}
-    @defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}
-    @defer (when screen.is('voters')) {<div class="vc-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'voters'"></i>}}`,
+    @if (comparePhone()) {@if (screen.is('compare')) {@defer (on immediate) {<div comparePhone></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}}} @else {@defer (when screen.is('compare')) {<div class="cmp-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'compare'"></i>}}
+    @if (votersPhone()) {@if (screen.is('voters')) {@defer (on immediate) {<div votersPhone></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'voters'"></i>}}} @else {@defer (when screen.is('voters')) {<div class="vc-root"></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'voters'"></i>}}
+    @if (phoneStats()) {@defer (on immediate) {<div psShell></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'stats'"></i>}}
+    @if (screen.is('interim')) {@defer (on immediate) {<div interimPhone></div>} @loading {<div class="cc-cover" aria-hidden="true"></div>} @error {<i hidden [mjRecover]="'interim'"></i>}}
+    @if (viewport.form() === 'flow') {@defer (when screen.menu()) {<div phoneMenu></div>} @error {}}}
+    @if (phoneShell()) {@defer (on immediate) {<i psRoute hidden></i>} @error {}}`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -92,31 +109,26 @@ export class ScreensComponent {
   protected readonly detail = inject(DetailState);
   private readonly tvTheme = inject(TvTheme);
   protected readonly winnersTheme = inject(WinnersTheme);
+  protected readonly viewport = inject(ViewportState);
   protected readonly look = computed(() => {
     const on = this.screen.screen();
+    if (on !== 'tv' && this.viewport.form() === 'flow') return 'daylight';
     if (['dashboard', 'compare', 'voters'].includes(on)) return this.state.theme();
     if (on === 'tv') return this.tvTheme.look();
     return on === 'winners' ? this.winnersTheme.look() : 'night';
   });
-  private readonly viewport = inject(ViewportState);
   protected readonly stats = inject(TurnoutStore).ready;
-  protected readonly flowShell = computed(
-    () => FLOW_READY.has('dashboard') && this.viewport.dashForm() === 'flow',
-  );
-  protected readonly tvFlow = computed(
-    () => FLOW_READY.has('tv') && this.viewport.formFor('tv') === 'flow',
-  );
-  protected readonly wallFlow = computed(
-    () => FLOW_READY.has('wall') && this.viewport.formFor('wall') === 'flow',
-  );
-  protected readonly drawFlow = computed(
-    () => FLOW_READY.has('draw') && this.viewport.formFor('draw') === 'flow',
-  );
-  protected readonly winnersFlow = computed(
-    () => FLOW_READY.has('winners') && this.viewport.formFor('winners') === 'flow',
-  );
+  protected readonly phoneShell = computed(() => this.viewport.dashForm() === 'flow');
+  private readonly flow = (s: Screen) => computed(() => this.viewport.formFor(s) === 'flow');
+  protected readonly phoneStats = computed(() => this.screen.is('stats') && this.stats());
+  protected readonly tvFlow = this.flow('tv');
+  protected readonly wallFlow = this.flow('wall');
+  protected readonly drawFlow = this.flow('draw');
+  protected readonly winnersFlow = this.flow('winners');
+  protected readonly comparePhone = this.flow('compare');
+  protected readonly votersPhone = this.flow('voters');
   protected readonly waiting = computed(
-    () => this.screen.is('tv') || (this.screen.is('dashboard') && !this.flowShell()),
+    () => this.screen.is('tv') || (this.screen.is('dashboard') && !this.phoneShell()),
   );
 
   constructor() {
@@ -139,7 +151,7 @@ export class ScreensComponent {
       if (gateT === undefined) tryGo();
     };
     const wake = new WakeKeeper(browserWakeHost());
-    effect(() => wake.want(!this.screen.is('dashboard')));
+    effect(() => wake.want(!['dashboard', 'stats', 'interim'].includes(this.screen.screen())));
     inject(DestroyRef).onDestroy(() => {
       wake.dispose();
       clearTimeout(gateT);

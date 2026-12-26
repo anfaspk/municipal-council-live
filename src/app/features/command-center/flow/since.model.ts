@@ -2,7 +2,6 @@ import type { CGov } from '../../../domain/count/count';
 import { diffCount } from '../../../domain/count/diff';
 import { diffStats } from '../../../domain/stats/diff';
 import type { Gov } from '../../../domain/stats/stats';
-import { ranked } from '../../../domain/stats/turnout';
 import { name, pct } from '../../../domain/format';
 
 export const SINCE_AFTER = 2 * 60_000;
@@ -20,14 +19,9 @@ export interface SinceLine {
   key: string;
   params: Record<string, string | number>;
 }
-export interface Since {
-  lines: SinceLine[];
-  moved: string[];
-}
-
 const ORDER: readonly SinceKind[] = ['milestone', 'declare', 'seat', 'counted', 'cross'];
 
-export function sinceOf(prev: SinceSnap, next: SinceSnap): Since {
+export function sinceOf(prev: SinceSnap, next: SinceSnap): SinceLine[] {
   const lines: SinceLine[] = [];
   const stats = diffStats(prev, next);
   const top = stats.filter((e) => e.type === 'milestone').reduce((m, e) => Math.max(m, e.p), 0);
@@ -48,12 +42,5 @@ export function sinceOf(prev: SinceSnap, next: SinceSnap): Since {
         lines.push({ kind: 'counted', key: 'flSinceCounted', params: { w: name(e.w) } });
     }
   lines.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
-  return { lines: lines.slice(0, SINCE_MAX), moved: movedOf(prev.govs, next.govs) };
-}
-
-export function movedOf(prev: readonly Gov[], next: readonly Gov[]): string[] {
-  const before = new Map(ranked(prev).map((g, i) => [g.id, i]));
-  return ranked(next)
-    .filter((g, i) => before.has(g.id) && before.get(g.id) !== i)
-    .map((g) => g.id);
+  return lines.slice(0, SINCE_MAX);
 }

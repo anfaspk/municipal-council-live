@@ -119,10 +119,10 @@ export class DsChartComponent {
           tab === 'hours'
             ? undefined
             : {
-              tab,
-              at: g === null ? DS_OMAN : { scope: 'region' as const, id: g },
-              age: '21plus' as const,
-            };
+                tab,
+                at: g === null ? DS_OMAN : { scope: 'region' as const, id: g },
+                age: '21plus' as const,
+              };
       untracked(() => this.store.watch(ask));
     });
     effect((onCleanup) => {

@@ -1,0 +1,19 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/page');
+  @include meta.load-css('styles/terms');
+  @include meta.load-css('styles/sections');
+  @include meta.load-css('styles/live');
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .cmp-app
+      :is(.cmp-split i, .cmp-met-bar i, .cmp-uc-track i, .cmp-pside i, .cmp-pside b, .cmp-3d) {
+      transition: none;
+    }
+  }
+}

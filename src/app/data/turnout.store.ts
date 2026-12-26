@@ -29,6 +29,7 @@ import { checkOverall, checkRegion, checkRegions } from '../domain/validate/answ
 import { log } from '../core/log/log';
 import { IssueLog } from './issue-log';
 import { Leaving } from './leaving';
+import { ManualRefresh } from './manual-refresh';
 import type { OwnFigures } from './own-figures';
 import { RegionLoad } from './region-load';
 import { RegionNeeds, withIds, type RegionNeed } from './region-needs';
@@ -98,9 +99,10 @@ export class TurnoutStore {
   private readonly _lastVote = signal<string | null>(null);
   readonly lastVote = this._lastVote.asReadonly();
 
+  readonly refresh = new ManualRefresh(() => this.poll);
   private readonly poll = inject(PollScheduler).create({
     every: () => this.every(),
-    run: (signal) => this.pull(signal),
+    run: (signal) => this.refresh.run(signal, this.pull(signal)),
     spread: () => {
       const l = this.clock.left();
       return l !== null && l > READY_LEAD ? l - READY_LEAD : 0;
@@ -112,9 +114,9 @@ export class TurnoutStore {
       this.clock.phase() === 'before' && l !== null && l <= this.every() + READY_LEAD + WARM_MARGIN
     );
   });
-  private readonly places = new TurnoutPlaces(this.api, this.events, (wid, d) =>
-    this.focused.wilayat(wid, d),
-  );
+  private readonly now = () => this.clock.now();
+  private readonly onWil = (wid: number, d: WilayatDetail) => this.focused.wilayat(wid, d);
+  private readonly places = new TurnoutPlaces(this.api, this.events, this.onWil, this.now);
   private readonly focused = new TurnoutFocus(
     this.places,
     () => this.own(),
@@ -181,6 +183,11 @@ export class TurnoutStore {
     );
   }
 
+  wilsKnown(apiId: number): boolean {
+    const g = this._govs().find((x) => x.apiId === apiId);
+    return g ? g.wils.length > 0 : this._ready();
+  }
+
   gov(id: string): Gov | null {
     return this.index().get(id);
   }
@@ -207,6 +214,10 @@ export class TurnoutStore {
   }
   villageDetail(vid: number): VillageDetail | undefined {
     return this.places.villageDetail(vid);
+  }
+
+  placeAt(kind: 'wil' | 'vil', id: number): number | null {
+    return this.places.at(kind, id);
   }
 
   wilayatAt(apiId: number): string | null {

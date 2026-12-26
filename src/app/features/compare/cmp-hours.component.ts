@@ -8,6 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { CmpCode, CmpElection } from '../../domain/compare/compare';
+import { EasePathDirective } from '../../shared/motion/ease-path.directive';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CmpColsComponent } from './cmp-cols.component';
 import { CmpDataTableComponent } from './cmp-data-table.component';
@@ -21,7 +22,14 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
 
 @Component({
   selector: 'section[cmpHours]',
-  imports: [CmpTPipe, IconComponent, CmpColsComponent, CmpDataTableComponent, CmpViewComponent],
+  imports: [
+    EasePathDirective,
+    CmpTPipe,
+    IconComponent,
+    CmpColsComponent,
+    CmpDataTableComponent,
+    CmpViewComponent,
+  ],
   template: `<header class="cmp-ch">
       <div class="cmp-cht">
         <span class="cmp-ic" aria-hidden="true"><svg [mjIcon]="'trend'"></svg></span>
@@ -85,11 +93,11 @@ import { colorOf, HOURS_BOX, hoursChart, HoursMode, labelOf, nearestHour } from 
             @for (s of c.series; track s.code; let last = $last) {
               <g class="cmp-ser" [style.--c]="s.color" [style.--i]="$index">
                 @if (s.area) {
-                  <path class="cmp-area" [attr.d]="s.area" [attr.fill]="'url(#' + fill + ')'"></path>
+                  <path class="cmp-area" [dtD]="s.area" [attr.fill]="'url(#' + fill + ')'"></path>
                 }
-                <path class="cmp-line" [class.top]="last" [attr.d]="s.d" pathLength="1"></path>
+                <path class="cmp-line" [class.top]="last" [dtD]="s.d" pathLength="1"></path>
                 @if (s.run) {
-                  <path class="cmp-run-l" [attr.d]="s.run"></path>
+                  <path class="cmp-run-l" [dtD]="s.run"></path>
                 }
               </g>
             }

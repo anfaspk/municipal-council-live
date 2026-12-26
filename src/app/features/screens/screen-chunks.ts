@@ -9,12 +9,9 @@ export const SCREEN_FONTS = FACES.flatMap(([family, weights, text]) =>
 const RETRY_MS = 4000;
 const CHUNKS = {
   tv: () => import('../tv/tv.component'),
-  tvFlow: () => import('../tv/flow/tv-flow.component'),
   wall: () => import('../count-wall/count-wall.component'),
-  wallFlow: () => import('../count-wall/flow/count-flow.component'),
-  drawFlow: () => import('../count-wall/draw/flow/draw-flow.component'),
+  wallPhone: () => import('../count-wall/flow/count-phone.component'),
   winners: () => import('../winners/winners.component'),
-  winnersFlow: () => import('../winners/flow/winners-flow.component'),
   draw: () => import('../count-wall/draw/draw.component'),
 } as const;
 export type Ahead = keyof typeof CHUNKS;

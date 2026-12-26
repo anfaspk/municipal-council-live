@@ -1,0 +1,16 @@
+@use '../../../../../styles/scales' as *;
+
+.cmp-app .cmp-split i {
+  inline-size: 100%;
+  transform: scaleX(var(--k));
+}
+.cmp-app :is(.cmp-split i, .cmp-met-bar i, .cmp-uc-track i, .cmp-pside i) {
+  animation-fill-mode: backwards;
+  transition: transform var(--dur-count) var(--ease-expo);
+}
+.cmp-app .cmp-3d {
+  transition: block-size var(--dur-count) var(--ease-expo);
+}
+.cmp-app .cmp-pside b {
+  transition: inset-inline var(--dur-count) var(--ease-expo);
+}

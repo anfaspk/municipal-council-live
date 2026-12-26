@@ -1,0 +1,166 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+
+.ps-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-8;
+}
+.ps-by button {
+  min-block-size: 36px;
+  padding: $sp-4 $sp-16;
+  border: 0;
+  border-radius: $r-12;
+  background: var(--app-soft);
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: $fs-14;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.hit-min;
+}
+.ps-by button.on {
+  background: var(--app-accent);
+  color: var(--app-on);
+}
+.ps-list {
+  display: grid;
+  gap: $sp-10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-line {
+  display: flex;
+  align-items: center;
+  gap: $sp-12;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: $sp-10 $sp-12;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-18;
+  background: color-mix(in srgb, var(--app-soft) 45%, var(--app-card));
+  color: var(--app-title);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.ps-line > .mj-phi {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--ink-muted);
+}
+.ps-rank {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  font-size: $fs-15;
+
+  --c: var(--app-accent);
+}
+@for $n from 1 through 3 {
+  .ps-rank.n#{$n} {
+    --c: var(--app-rank-#{$n});
+  }
+}
+.ps-rank svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--c);
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+.ps-rank .trk {
+  opacity: 0.2;
+}
+.ps-rank .arc {
+  transition: stroke-dasharray var(--dur-count) var(--ease-expo);
+}
+.ps-rise {
+  position: relative;
+  z-index: $z-1;
+}
+.ps-line-t {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-weight: 700;
+  line-height: $lh-label;
+}
+.ps-line-n {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 $sp-6;
+}
+.ps-line-n b {
+  font-size: $fs-20;
+}
+.ps-line-n small {
+  color: var(--app-accent);
+  font-size: $fs-14;
+}
+.ps-more {
+  min-block-size: 44px;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-mint);
+  color: var(--app-title);
+  font: inherit;
+  font-size: $fs-15;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+
+.ps-sheet h2 {
+  margin-block: 0 $sp-10;
+  color: var(--app-title);
+  font-size: $fs-20;
+  line-height: $lh-head;
+}
+.ps-q {
+  position: relative;
+  display: block;
+}
+.ps-q .mj-phi {
+  position: absolute;
+  inset-block-start: $sp-11;
+  inset-inline-start: $sp-12;
+  inline-size: 22px;
+  block-size: 22px;
+  color: var(--ink-muted);
+}
+.ps-q input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: $sp-8;
+  padding-inline: $sp-40 $sp-12;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-card);
+  color: var(--ink);
+  font: inherit;
+
+  @include mixins.field;
+}
+.ps-q input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.ps-shown {
+  margin-block: $sp-8;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}

@@ -1,0 +1,93 @@
+export const PHONE_KIT = {
+  gov: 'المحافظة',
+  govs: [
+    { v: 'all', label: 'جميع المحافظات' },
+    { v: '1', label: 'مسقط' },
+  ],
+  turnout: 'نسبة التصويت',
+  unknown: 'لم يصل بعد',
+  live: 'مباشر',
+  note: '١١ من ١١ محافظة اكتمل فرزها',
+  pop: 'الإحصائيات',
+  popLine: 'السكان والناخبون',
+  cards: {
+    pop: 'إجمالي العمانيين فوق ٢١ سنة',
+    reg: 'مقيد في السجل الانتخابي',
+    unr: 'غير مقيد في السجل الانتخابي',
+    vot: 'إجمالي المصوتين',
+  },
+  hours: 'التصويت حسب الساعة',
+  hoursLine: 'الأصوات في كل ساعة',
+  modes: [
+    { v: 'hour', label: 'كل ساعة' },
+    { v: '3d', label: 'ثلاثي الأبعاد' },
+    { v: 'sum', label: 'تراكمي' },
+  ],
+  heads: ['الساعة', 'ذكور', 'إناث'],
+  top: 'الترتيب',
+  tops: [
+    { v: 'votes', label: 'نسبة الأصوات' },
+    { v: 'turnout', label: 'نسبة التصويت' },
+  ],
+  filter: 'التصفية',
+  filters: [
+    { v: 'all', label: 'الكل', n: 11 },
+    { v: 'on', label: 'قيد الفرز', n: 0 },
+    { v: 'tie', label: 'تساوٍ', n: 2 },
+    { v: 'wait', label: 'لم يبدأ', n: 0 },
+  ],
+  order: 'الترتيب',
+  orders: [
+    { v: 'official', label: 'الترتيب الرسمي' },
+    { v: 'most', label: 'الأكثر أوراقًا' },
+    { v: 'progress', label: 'التقدم' },
+    { v: 'name', label: 'الاسم' },
+  ],
+};
+
+export const PHONE_KIT_EN: typeof PHONE_KIT = {
+  gov: 'Governorate',
+  govs: [
+    { v: 'all', label: 'All Governorates' },
+    { v: '1', label: 'Muscat' },
+  ],
+  turnout: 'Voter turnout',
+  unknown: 'Not in yet',
+  live: 'Live',
+  note: '11 of 11 governorates fully counted',
+  pop: 'Population Overview',
+  popLine: 'Comprehensive voter statistics',
+  cards: {
+    pop: 'Omanis over 21',
+    reg: 'Registered',
+    unr: 'Unregistered',
+    vot: 'Total voted',
+  },
+  hours: 'Hourly Voting',
+  hoursLine: 'Votes in each polling hour',
+  modes: [
+    { v: 'hour', label: 'Per hour' },
+    { v: '3d', label: '3D' },
+    { v: 'sum', label: 'Cumulative' },
+  ],
+  heads: ['Hour', 'Men', 'Women'],
+  top: 'Ranking',
+  tops: [
+    { v: 'votes', label: 'Share of votes' },
+    { v: 'turnout', label: 'Turnout rate' },
+  ],
+  filter: 'Filter',
+  filters: [
+    { v: 'all', label: 'All', n: 11 },
+    { v: 'on', label: 'Counting', n: 0 },
+    { v: 'tie', label: 'Tie', n: 2 },
+    { v: 'wait', label: 'Not started', n: 0 },
+  ],
+  order: 'Order',
+  orders: [
+    { v: 'official', label: 'Official order' },
+    { v: 'most', label: 'Most ballots' },
+    { v: 'progress', label: 'Progress' },
+    { v: 'name', label: 'A–Z' },
+  ],
+};

@@ -1,13 +1,10 @@
 import { computed, inject, Injectable, linkedSignal, signal, untracked } from '@angular/core';
 import { InterimStore } from '../../data/interim.store';
 import { TurnoutStore } from '../../data/turnout.store';
-import type { ScreenComp } from '../../core/screen/layout.model';
 import { timeLeft } from '../../domain/interim/interim';
-import { band, turnout } from '../../domain/stats/turnout';
 import { againstNation, phoneCountry, phoneRegion } from './flow/tv-flow.model';
 import { interimGov, InterimRow } from './tv-interim.model';
 import type { TvSlide } from './tv-slide.model';
-import { name } from '../../domain/format';
 
 @Injectable()
 export class TvView {
@@ -16,8 +13,6 @@ export class TvView {
 
   readonly slide = signal<TvSlide | null>(null);
   readonly litId = signal<number | null>(null);
-  readonly comp = signal<ScreenComp>('phone');
-  readonly wide = computed(() => this.comp() !== 'phone');
 
   readonly nat = computed(() => {
     const s = this.slide();
@@ -37,27 +32,9 @@ export class TvView {
     return l === null ? null : timeLeft(l);
   });
 
-  readonly ranking = computed(() => {
-    const index = this.stats.index();
-    return index.ranked.map((g) => {
-      const t = turnout(g);
-      return {
-        id: g.id,
-        rank: index.rankOf(g.id),
-        name: name(g),
-        t,
-        band: band(t),
-        voted: g.voted,
-      };
-    });
-  });
   readonly country = computed(() => {
     const n = this.nat();
-    if (!n) return null;
-    return phoneCountry(
-      n,
-      this.wide() ? new Map(this.ranking().map((r) => [r.id, r.rank])) : undefined,
-    );
+    return n ? phoneCountry(n) : null;
   });
   readonly region = computed(() => {
     const g = this.gov();
@@ -67,7 +44,7 @@ export class TvView {
     const g = this.gov();
     return g ? againstNation(g.delta) : null;
   });
-  readonly top = computed(() => this.gov()?.wilayat.slice(0, this.wide() ? undefined : 5) ?? []);
+  readonly top = computed(() => this.gov()?.wilayat.slice(0, 5) ?? []);
 
   readonly early = signal(false);
   private readonly first = linkedSignal({

@@ -15,8 +15,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { guard } from '../../../core/log/log';
-import { screenComp } from '../../../core/screen/layout.model';
-import { ViewportState } from '../../../core/screen/viewport.state';
 import { isRtl } from '../../../domain/locale';
 import { FRAME_SCOPE } from '../../../shared/motion/frame-loop.service';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
@@ -40,7 +38,6 @@ import { TvfResultsComponent } from './tvf-results.component';
 import { TvfSheetsComponent, type TvfSheet } from './tvf-sheets.component';
 import { tvf } from './tvf-strings';
 import { TvfTPipe } from './tvf-t.pipe';
-import { TvfWideComponent } from './tvf-wide.component';
 
 const IDLE_MS = 4000;
 
@@ -56,7 +53,6 @@ const IDLE_MS = 4000;
     TvfSheetsComponent,
     TvfIconComponent,
     TvfTPipe,
-    TvfWideComponent,
   ],
   providers: [TvView, TvWalk, { provide: FRAME_SCOPE, useValue: 'tv' }],
   host: {
@@ -66,7 +62,6 @@ const IDLE_MS = 4000;
     '[class.idle]': 'idle()',
     '[class.pinned]': 'pinned()',
     '[class.still]': 'still()',
-    '[attr.data-comp]': 'comp()',
     '(document:keydown)': 'onKey($event)',
     '(click)': 'tap($event)',
   },
@@ -78,12 +73,6 @@ const IDLE_MS = 4000;
 export class TvFlowComponent extends TvfPlayer {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
-  private readonly viewport = inject(ViewportState);
-  protected readonly comp = computed(() => {
-    const { w, h } = this.viewport.size();
-    return screenComp(w, h, this.viewport.anyCoarse());
-  });
-
   private readonly held = signal(false);
   protected readonly idle = signal(false);
   protected readonly still = signal(false);
@@ -116,7 +105,6 @@ export class TvFlowComponent extends TvfPlayer {
   constructor() {
     super();
     this.still.set(reducedMotion() || this.prefs.still);
-    effect(() => this.view.comp.set(this.comp()));
     inject(ScreenUpdates)
       .tv.pipe(takeUntilDestroyed())
       .subscribe((e) => {

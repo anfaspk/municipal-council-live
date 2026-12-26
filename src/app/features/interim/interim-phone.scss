@@ -1,0 +1,349 @@
+@use '../../../styles/scales' as *;
+@use '../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .ip {
+    position: fixed;
+    inset: 0;
+    z-index: $z-screen;
+    color: var(--ink);
+    background: var(--canvas-0);
+    font-size: $fs-15;
+    line-height: $lh-body;
+  }
+  .ip-scroll {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    block-size: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: calc(96px + var(--safe-top)) calc(#{$sp-88} + var(--safe-bottom));
+    padding-block-end: calc(#{$sp-88} + var(--safe-bottom));
+  }
+  .ip-scroll > * {
+    flex: none;
+  }
+  .ip-scroll > .ip-col {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: $sp-12;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 560px;
+    margin-inline: auto;
+    padding-block: $sp-10 $sp-16;
+    padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+  }
+  .ip-scroll > .ip-col[data-stage='open'] {
+    @include mixins.landscape-short {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: start;
+      max-inline-size: none;
+    }
+  }
+
+  .ip-msg {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $sp-12;
+    padding: $sp-16;
+    text-align: center;
+  }
+  .ip-msg :is(h2, p) {
+    margin: 0;
+  }
+  .ip-msg h2 {
+    max-inline-size: 16em;
+    color: var(--app-title);
+    font-size: $fs-22;
+    line-height: $lh-head;
+  }
+  .ip-msg :is(p, small) {
+    color: var(--ink-muted);
+  }
+  .ip-msg small {
+    font-size: $fs-14;
+  }
+  .ip-dial {
+    display: grid;
+    place-items: center;
+    inline-size: 88px;
+    block-size: 88px;
+    border: 1px solid var(--app-edge);
+    border-radius: $radius-round;
+    color: var(--gold-ink);
+    background: var(--app-soft);
+  }
+  .ip-dial .mj-phi {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+  .ip-tag {
+    padding: $sp-4 $sp-14;
+    border-radius: var(--radius-pill);
+    color: var(--ink-muted);
+    background: color-mix(in srgb, var(--gold-ink) 10%, var(--canvas-0));
+    font-size: $fs-14;
+  }
+  .ip-tag.soon {
+    color: var(--app-on);
+    background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+    font-size: $fs-18;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ip-first {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-10;
+    min-inline-size: 0;
+  }
+  .ip-time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $sp-4 $sp-10;
+    padding: $sp-10 $sp-14;
+    border-radius: $r-18;
+    color: var(--app-on);
+    background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+  }
+  .ip-time .mj-phi {
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  .ip-time p {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: $sp-8;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .ip-time b {
+    font-size: $fs-20;
+    line-height: $lh-head;
+    font-variant-numeric: tabular-nums;
+  }
+  .ip-time small {
+    font-size: $fs-13;
+  }
+  .ip-picks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: $sp-8;
+  }
+  .ip-note {
+    margin: 0;
+    padding-inline: $sp-4;
+    color: var(--gold-ink);
+    font-size: $fs-13;
+    font-weight: 600;
+  }
+
+  .ip-card {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: $sp-14 $sp-12;
+    border: 1px solid var(--app-edge);
+    border-radius: $r-24;
+    background: var(--app-card);
+    box-shadow: var(--shadow-panel);
+  }
+  .ip-h {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $sp-4 $sp-12;
+    padding-inline: $sp-4;
+  }
+  .ip-h :is(h2, p) {
+    margin: 0;
+  }
+  .ip-h h2 {
+    color: var(--app-title);
+    font-size: $fs-22;
+    line-height: $lh-head;
+  }
+  .ip-h p {
+    color: var(--ink-muted);
+    font-size: $fs-14;
+  }
+  .ip-h .ip-tags {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: $sp-6;
+  }
+  .ip-tags span {
+    padding: $sp-2 $sp-10;
+    border-radius: var(--radius-pill);
+    color: var(--app-title);
+    background: var(--app-mint);
+    font-size: $fs-13;
+    font-weight: 600;
+  }
+  .ip-tied {
+    margin: $sp-10 0 0;
+    padding: $sp-8 $sp-12;
+    border-radius: $r-12;
+    color: color-mix(in srgb, var(--app-tie) 72%, var(--ink));
+    background: color-mix(in srgb, var(--app-tie) 8%, var(--app-card));
+    font-weight: 700;
+  }
+  .ip-list {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-8;
+    margin: $sp-12 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ip-row {
+    display: grid;
+    grid-template-columns: 22px auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $sp-8;
+    padding: $sp-8;
+    border: 1px solid var(--hairline);
+    border-radius: $r-14;
+  }
+  .ip-row.lead {
+    border-color: color-mix(in srgb, var(--app-rank-1) 60%, transparent);
+    background: linear-gradient(var(--to-end), var(--app-soft), var(--app-card) 60%);
+  }
+  .ip-row.other {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .ip-pos {
+    color: var(--ink-muted);
+    font-size: $fs-14;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ip-av {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 48px;
+    block-size: 48px;
+    border-radius: $r-12;
+    overflow: hidden;
+    color: var(--gold-ink);
+    background: var(--photo-ground);
+    font-size: $fs-15;
+  }
+  .ip-av img {
+    aspect-ratio: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .ip-who {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-4;
+    min-inline-size: 0;
+  }
+  .ip-who b {
+    font-size: $fs-15;
+    line-height: $lh-head;
+    overflow-wrap: anywhere;
+  }
+  .ip-row.other b {
+    color: var(--ink-muted);
+  }
+  .ip-who em {
+    padding: $sp-2 $sp-10;
+    border-radius: var(--radius-pill);
+    color: var(--app-on);
+    background: var(--app-pill-2);
+    font-size: $fs-12-5;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .ip-bar {
+    inline-size: 100%;
+    block-size: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--hairline);
+    overflow: hidden;
+  }
+  .ip-bar i {
+    display: block;
+    block-size: 100%;
+    background: var(--app-ring);
+    transform: scaleX(var(--k));
+    transform-origin: var(--start-x) center;
+    transition: transform var(--dur-count) var(--ease-expo);
+  }
+  .ip-rise {
+    position: relative;
+    z-index: $z-1;
+  }
+  .ip-v {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: $lh-head;
+  }
+  .ip-v b {
+    color: var(--app-title);
+    font-size: $fs-17;
+  }
+  .ip-v small {
+    color: var(--ink-muted);
+    font-size: $fs-12-5;
+  }
+  .ip-none {
+    margin: 0;
+    padding-block: $sp-28;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .ip-none > b {
+    color: var(--app-title);
+    font-size: $fs-18;
+  }
+  .ip-none > p {
+    margin: 0;
+  }
+  .ip-retry {
+    min-block-size: 44px;
+    margin-block-start: $sp-14;
+    padding-inline: $sp-24;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--app-on);
+    background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include mixins.touch-control;
+  }
+  .ip-retry:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .ip-bar i {
+      transition: none;
+    }
+  }
+}

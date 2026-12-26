@@ -1,0 +1,249 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.cmp-root.cmp-app {
+  --cmp-e1: var(--app-mc1);
+  --cmp-e2: var(--app-mc2);
+  --cmp-e3: var(--app-mc3);
+  --cmp-e4: var(--app-mc4);
+  --cmp-vot: var(--app-counted);
+  color: var(--ink);
+  background: var(--canvas-0);
+  font-size: $fs-15;
+  line-height: $lh-body;
+}
+.cmp-scroll {
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: calc(96px + var(--safe-top)) calc(#{$sp-88} + var(--safe-bottom));
+  padding-block-end: calc(#{$sp-88} + var(--safe-bottom));
+}
+.cmp-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-12;
+  box-sizing: border-box;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-10 $sp-16;
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+  outline: none;
+
+  @include mixins.landscape-short {
+    max-inline-size: 760px;
+  }
+}
+.cmp-ctl {
+  display: grid;
+  gap: $sp-10;
+  min-inline-size: 0;
+}
+.cmp-picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-8;
+}
+
+.cmp-picks .mj-pick {
+  gap: $sp-6;
+  padding-inline: $sp-6;
+}
+.cmp-picks .mj-pick-ic {
+  inline-size: 32px;
+  block-size: 32px;
+}
+.cmp-picks .mj-pick-v {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.cmp-picks .mj-pick-t b {
+  font-size: $fs-14;
+}
+
+.cmp-q {
+  position: relative;
+  z-index: $z-5;
+}
+.cmp-q > .mj-phi {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: $sp-14;
+  margin-block: auto;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+.cmp-q input {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding-block: $sp-8;
+  padding-inline: $sp-48 $sp-12;
+  border: 1.5px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-card);
+  color: var(--ink);
+  font: inherit;
+
+  @include mixins.field;
+}
+.cmp-q input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+.cmp-q input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.cmp-found {
+  position: absolute;
+  inset-block-start: calc(100% + #{$sp-4});
+  inset-inline: 0;
+  max-block-size: min(320px, 50vh);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-14;
+  background: var(--app-card);
+  box-shadow: var(--shadow-raised);
+}
+.cmp-found ul {
+  margin: 0;
+  padding: $sp-4;
+  list-style: none;
+}
+.cmp-found button {
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: $sp-4 $sp-10;
+  border: 0;
+  border-radius: $r-10;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  line-height: $lh-head;
+  text-align: start;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.cmp-found button .mj-phi {
+  color: var(--gold-ink);
+}
+.cmp-found :is(b, small) {
+  display: block;
+}
+.cmp-found small {
+  color: var(--ink-muted);
+  font-size: $fs-12-5;
+}
+.cmp-found button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.cmp-found p {
+  margin: 0;
+  padding: $sp-14;
+  color: var(--ink-muted);
+}
+
+.cmp-ebs {
+  position: relative;
+  display: flex;
+  gap: $sp-8;
+}
+.cmp-ebs::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - #{$sp-2});
+  inset-inline: $sp-24;
+  block-size: 4px;
+  background: linear-gradient(
+    var(--to-end),
+    var(--cmp-e1),
+    var(--cmp-e2),
+    var(--cmp-e3),
+    var(--cmp-e4)
+  );
+}
+.cmp-eb {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: 54px;
+  padding: $sp-4;
+  border: 1.5px solid var(--c);
+  border-radius: $r-14;
+  background: var(--app-card);
+  color: var(--c);
+  font: inherit;
+  font-size: $fs-13;
+  font-variant-numeric: tabular-nums;
+  line-height: $lh-head;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.cmp-eb b {
+  font-size: $fs-16;
+}
+.cmp-eb[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 84%, var(--ink)));
+  color: var(--app-on);
+}
+.cmp-eb.all {
+  --c: var(--app-ring-ink);
+  flex: 0 0 52px;
+  font-weight: 700;
+}
+.cmp-eb:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cmp-old {
+  margin: 0;
+  color: var(--gold-ink);
+  font-size: $fs-13;
+  font-weight: 600;
+}
+.cmp-none {
+  align-items: center;
+  justify-content: center;
+  min-block-size: 240px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.cmp-none p {
+  margin: 0;
+}
+.cmp-none b {
+  color: var(--app-title);
+  font-size: $fs-18;
+}
+.cmp-again {
+  min-block-size: 44px;
+  padding-inline: $sp-24;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--app-on);
+  background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.cmp-again:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

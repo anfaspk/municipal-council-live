@@ -1,0 +1,94 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+
+.mj-cc[data-form='flow']:has(> .ph-shell) {
+  display: block;
+  min-block-size: 100svh;
+  padding: 0;
+}
+.mj-cc:has(> .ps) > .ph-shell > * {
+  display: none;
+}
+.ph-feed {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-12 calc(#{$sp-96} + var(--safe-bottom));
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+  color: var(--ink);
+  font-size: $fs-15;
+  line-height: $lh-body;
+
+  @include mixins.landscape-short {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-inline-size: none;
+  }
+}
+.ph-feed > :not(.ph-cards, .ph-top) {
+  @include mixins.landscape-short {
+    grid-column: 1 / -1;
+  }
+}
+.ph-kept:not(:has(section)) {
+  display: none;
+}
+.ph-card {
+  box-sizing: border-box;
+  padding: $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.ph-hold {
+  min-block-size: 200px;
+}
+.ph-three,
+.ph-govs,
+.ph-sexes {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+  min-inline-size: 0;
+}
+.ph-govs {
+  padding-inline: $sp-8;
+}
+
+.ph-toast {
+  position: fixed;
+  inset-block-end: calc(#{$sp-88} + var(--safe-bottom));
+  inset-inline: max(#{$sp-16}, var(--safe-start)) max(#{$sp-16}, var(--safe-end));
+  z-index: $z-toast;
+  display: flex;
+  align-items: center;
+  gap: $sp-10;
+  max-inline-size: 528px;
+  margin-inline: auto;
+  padding: $sp-12 $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-16;
+  background: var(--app-card);
+  box-shadow: var(--shadow-raised);
+  color: var(--app-title);
+  overflow-wrap: anywhere;
+}
+.ph-toast .mj-phi {
+  flex: none;
+  color: var(--gold-ink);
+}
+.ph-toast span {
+  display: flex;
+  flex-direction: column;
+}
+.ph-toast small {
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}

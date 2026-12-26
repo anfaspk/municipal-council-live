@@ -1,0 +1,14 @@
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-phi {
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

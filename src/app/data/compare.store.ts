@@ -8,8 +8,11 @@ import { CMP_CODES, CmpRequest, CmpScope, Comparison, liveGain } from '../domain
 import { clockStr } from '../domain/format';
 import { checkComparison } from '../domain/validate/compare-answers';
 import { IssueLog } from './issue-log';
+import { ManualRefresh } from './manual-refresh';
 
 const REFRESH = 10 * 60 * 1000;
+const SETTLING = 60 * 60 * 1000;
+const MANUAL = 60 * 1000;
 const STALE_POLLS = 2;
 
 export interface CmpPlace {
@@ -45,6 +48,8 @@ export class CompareStore {
   private readonly cache = signal<ReadonlyMap<string, Entry>>(new Map());
   private readonly fails = signal(0);
   private poll: Poll | null = null;
+
+  readonly refresh = new ManualRefresh(() => this.poll);
 
   readonly place = this._place.asReadonly();
   readonly data = computed<Comparison | null>(() => {
@@ -107,7 +112,11 @@ export class CompareStore {
     this.poll = null;
   }
   private every(): number {
-    return this.live() ? this.clock.statsEvery() : REFRESH;
+    return this.live() || this.settling() ? this.clock.statsEvery() : REFRESH;
+  }
+  private settling(): boolean {
+    const end = this.clock.votingEnd();
+    return this.clock.closed() && end !== null && this.clock.now() - end < SETTLING;
   }
   private left(e: Entry | undefined): number {
     if (!e || e.live !== this.live()) return 0;
@@ -124,17 +133,7 @@ export class CompareStore {
         const left = this.left(this.cache().get(key));
         return left > 0 ? Math.max(1000, left) : this.every();
       },
-      run: async (signal) => {
-        if (this.left(this.cache().get(key)) > 0) return;
-        try {
-          await this.fetch(p, signal);
-          this.fails.set(0);
-        } catch (err) {
-          if (signal.aborted) return;
-          this.fails.update((n) => n + 1);
-          throw err;
-        }
-      },
+      run: (signal) => this.refresh.run(signal, this.read(p, signal, this.refresh.asking)),
       while: () => {
         const now = this._place();
         return !!now && keyOf(now) === key;
@@ -142,6 +141,20 @@ export class CompareStore {
     });
     this.poll = poll;
     poll.start();
+  }
+
+  private async read(p: CmpPlace, signal: AbortSignal, asked: boolean): Promise<void> {
+    const e = this.cache().get(keyOf(p)),
+      old = !!e && asked && this.clock.now() - e.at >= MANUAL;
+    if (!old && this.left(e) > 0) return;
+    try {
+      await this.fetch(p, signal);
+      this.fails.set(0);
+    } catch (err) {
+      if (signal.aborted) return;
+      this.fails.update((n) => n + 1);
+      throw err;
+    }
   }
 
   private async fetch(p: CmpPlace, signal: AbortSignal): Promise<void> {

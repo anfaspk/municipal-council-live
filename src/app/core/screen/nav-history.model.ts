@@ -36,6 +36,9 @@ export function backOver(stack: readonly NavOwner[], owner: NavOwner): number {
   return i < 0 ? 0 : stack.length - i;
 }
 
+export const afterBackOver = (stack: readonly NavOwner[], n: number): NavOwner[] =>
+  stack.slice(0, stack.length - n);
+
 export const topOf = (stack: readonly NavOwner[]): NavOwner | null =>
   stack[stack.length - 1] ?? null;
 

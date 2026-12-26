@@ -1,0 +1,18 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/page');
+  @include meta.load-css('styles/panel');
+  @include meta.load-css('styles/results');
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .wf-app .wf-img,
+    .wf-app .wf-frame::after {
+      transition: none;
+    }
+  }
+}

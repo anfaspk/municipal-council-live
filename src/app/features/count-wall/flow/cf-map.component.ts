@@ -14,7 +14,7 @@ import {
 import { GEO } from '../../../domain/geo/geo.data';
 import { CGov } from '../../../domain/count/count';
 import { cf } from './cf-strings';
-import { mapGeom } from './count-flow.model';
+import { mapGeom, nearestPin } from './count-flow.model';
 import { name } from '../../../domain/format';
 
 @Component({
@@ -27,11 +27,10 @@ import { name } from '../../../domain/format';
       }
       @for (p of m.pins; track p.id) {
         <circle [class]="'cf-map-pin cf-st ' + p.st" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="m.r" [style.stroke-width]="m.k * 1.5" />
-        @if (p.id === lit()) {<circle class="cf-map-lit" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="m.r * 2.4" [style.stroke-width]="m.k * 3" />}
       }
       @if (gid()) {
         @for (p of m.pins; track p.id) {
-          <circle class="cf-map-hit" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="hit()" [attr.data-w]="p.id" (click)="pickWil.emit(p.id)" />
+          <circle class="cf-map-hit" [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="hit()" [attr.data-w]="p.id" (click)="tap($event, p.id)" />
         }
       }
     </svg>`,
@@ -41,7 +40,6 @@ import { name } from '../../../domain/format';
 export class CfMapComponent {
   readonly govs = input.required<readonly CGov[]>();
   readonly gid = input<string | null>(null);
-  readonly lit = input<number | null>(null);
   readonly pickGov = output<string>();
   readonly pickWil = output<number>();
   private readonly size = signal({ w: 358, h: 0 });
@@ -54,6 +52,13 @@ export class CfMapComponent {
     const g = this.gid();
     return g ? cf('cfGovMapL', { g: name(this.govs().find((x) => x.id === g)) }) : cf('cfMapL');
   });
+
+  protected tap(e: MouseEvent, id: number): void {
+    const ctm = (e.currentTarget as SVGGraphicsElement).ownerSVGElement?.getScreenCTM();
+    if (!ctm || (!e.clientX && !e.clientY)) return this.pickWil.emit(id);
+    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+    this.pickWil.emit(nearestPin(this.geom().pins, at.x, at.y) ?? id);
+  }
 
   constructor() {
     const el: HTMLElement = inject(ElementRef).nativeElement;

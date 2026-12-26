@@ -8,88 +8,6 @@
     --vc-gap: #{$sp-14};
   }
 }
-.vc-top {
-  @include mixins.form(flow) {
-    gap: $sp-10;
-    block-size: calc(64px + var(--safe-top));
-    margin: 0;
-    padding-block-start: var(--safe-top);
-    padding-inline: var(--vc-x);
-    border-radius: 0;
-    border-width: 0 0 1px;
-  }
-}
-.vc-brand {
-  @include mixins.form(flow) {
-    display: none;
-  }
-}
-.vc-ttl h1 {
-  @include mixins.form(flow) {
-    font-size: $fs-18;
-    @include mixins.ellipsis;
-  }
-}
-.vc-ttl span,
-.vc-live {
-  @include mixins.tier(xs) {
-    display: none;
-  }
-}
-.vc-top .mj-btn {
-  @include mixins.form(flow) {
-    block-size: 40px;
-  }
-}
-.vc-page {
-  @include mixins.form(flow) {
-    padding-block: $sp-16 calc(#{$sp-24} + var(--safe-bottom));
-  }
-}
-.vc-hero {
-  @include mixins.form(flow) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-.vc-place-ic {
-  @include mixins.form(flow) {
-    display: none;
-  }
-}
-.vc-root .vc-pill.on {
-  @include mixins.form(flow) {
-    block-size: 44px;
-    font-size: $fs-16;
-  }
-}
-.vc-pop {
-  @include mixins.form(flow) {
-    position: fixed;
-    inset-inline: var(--vc-x);
-    inset-block-start: calc(#{$sp-64} + var(--safe-top));
-    inline-size: auto;
-    max-inline-size: none;
-  }
-}
-.vc-pop-l {
-  @include mixins.form(flow) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-block-size: 60vh;
-  }
-}
-.vc-pop-l.vil {
-  @include mixins.form(flow) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.vc-root .vc-sx {
-  @include mixins.form(flow) {
-    flex: 1;
-    justify-content: center;
-    padding-inline: $sp-10;
-  }
-}
 .vc-root .vc-tab {
   @include mixins.form(flow) {
     grid-template-columns: minmax(0, 1fr);
@@ -152,11 +70,6 @@
     font-size: $fs-17;
   }
 }
-.vc-grid > .vc-card {
-  @include mixins.form(flow) {
-    grid-column: 1 / -1;
-  }
-}
 .vc-card {
   @include mixins.form(flow) {
     gap: $sp-14;
@@ -215,21 +128,5 @@
 .vc-col-v {
   @include mixins.form(flow) {
     font-size: $fs-12;
-  }
-}
-.vc-skel {
-  @include mixins.form(flow) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 96px 140px 140px 420px 420px;
-  }
-}
-.vc-skel i {
-  @include mixins.form(flow) {
-    grid-column: 1 / -1;
-  }
-}
-.vc-skel .k:not(:first-of-type) {
-  @include mixins.form(flow) {
-    display: none;
   }
 }

@@ -55,30 +55,6 @@
   font-size: $fs-18;
 }
 
-.cf-top {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: $z-scrim;
-  display: flex;
-  align-items: center;
-  gap: $sp-6;
-  box-sizing: border-box;
-  block-size: calc(56px + var(--safe-top));
-  padding-block-start: var(--safe-top);
-  padding-inline: max(#{$sp-8}, var(--safe-right)) max(#{$sp-8}, var(--safe-left));
-  background: var(--glass-solid);
-  box-shadow: 0 1px 0 var(--hairline);
-}
-.cf-old {
-  position: sticky;
-  inset-block-start: calc(#{$sp-56} + var(--safe-top));
-  z-index: $z-scrim;
-  margin: 0;
-  padding-block: $sp-6;
-  padding-inline: max(#{$sp-14}, var(--safe-right)) max(#{$sp-14}, var(--safe-left));
-  background: var(--glass-solid);
-  box-shadow: 0 1px 0 var(--hairline);
-}
 .cf-crumb {
   flex: 1;
   min-inline-size: 0;
@@ -212,46 +188,4 @@
 }
 .cf-live.stale i {
   background: currentcolor;
-}
-
-.cf-bar {
-  position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
-  z-index: $z-scrim;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding-block: $sp-4 calc(#{$sp-4} + var(--safe-bottom));
-  padding-inline: max(#{$sp-8}, var(--safe-right)) max(#{$sp-8}, var(--safe-left));
-  background: var(--glass-solid);
-  box-shadow: 0 -1px 0 var(--hairline);
-}
-.cf-bar-i {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $sp-2;
-  min-block-size: 56px;
-  border: 0;
-  color: var(--ink-muted);
-  background: none;
-  font: inherit;
-  font-size: $fs-12;
-  font-weight: 500;
-  cursor: pointer;
-  @include mixins.touch-control;
-}
-.cf-bar-i .cf-ic {
-  box-sizing: content-box;
-  padding-inline: $sp-16;
-  padding-block: $sp-3;
-  border-radius: $r-14;
-}
-.cf-bar-i.on {
-  color: var(--gold-ink);
-  font-weight: 700;
-}
-.cf-bar-i.on .cf-ic {
-  background: color-mix(in srgb, var(--gold-ink) 16%, transparent);
 }

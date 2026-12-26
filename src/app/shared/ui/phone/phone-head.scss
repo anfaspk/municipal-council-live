@@ -1,0 +1,101 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-phead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: $z-scrim;
+    display: flex;
+    align-items: center;
+    gap: $sp-6;
+    min-block-size: 64px;
+    padding-block: calc(#{$sp-6} + var(--safe-top)) $sp-16;
+    padding-inline: max(#{$sp-10}, var(--safe-start)) max(#{$sp-6}, var(--safe-end));
+    background: var(--app-head);
+    color: var(--app-title);
+  }
+  .mj-phead-logo {
+    flex: none;
+    inline-size: auto;
+    block-size: 38px;
+  }
+  .mj-phead-t {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-inline-size: 0;
+    text-align: center;
+  }
+  .mj-phead-h {
+    margin: 0;
+    font-size: $fs-14;
+    font-weight: 700;
+    line-height: $lh-head;
+    text-wrap: balance;
+
+    @include mixins.arabic;
+  }
+  .mj-phead-s {
+    color: var(--ink-muted);
+    font-size: $fs-12;
+    font-weight: 600;
+    line-height: $lh-label;
+  }
+  .mj-phead-b {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: $r-12;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    @include mixins.hit;
+  }
+  .mj-phead-b:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  .mj-phead-b.busy .mj-phi {
+    animation: mj-phead-turn $t-900 linear infinite;
+  }
+  .mj-phead-wave {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    inline-size: 100%;
+    block-size: 12px;
+    pointer-events: none;
+  }
+  .mj-phead-wave .g {
+    fill: var(--app-wave-1);
+  }
+  .mj-phead-wave .m {
+    fill: var(--app-wave-2);
+  }
+  .mj-phead-wave .d {
+    fill: var(--app-wave-3);
+  }
+  @keyframes mj-phead-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .mj-phead-b.busy .mj-phi {
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}

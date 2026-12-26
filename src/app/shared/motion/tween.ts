@@ -30,7 +30,7 @@ export function tween(
     {
       paused: finish,
       write: (now) => {
-        const t = Math.min(1, (now - t0) / dur);
+        const t = Math.max(0, Math.min(1, (now - t0) / dur));
         fn(e(t));
         if (t >= 1) {
           run.stop();

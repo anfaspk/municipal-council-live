@@ -1,0 +1,176 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+.fl-card {
+  box-sizing: border-box;
+  padding: $sp-16;
+  border: 1px solid var(--hairline);
+  border-radius: $r-20;
+  background: var(--glass-solid);
+}
+.fl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-8;
+}
+.fl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  min-block-size: 30px;
+  padding-inline: $sp-12;
+  border: 1px solid var(--hairline);
+  border-radius: $radius-round;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  font: inherit;
+  font-size: $fs-13;
+  white-space: nowrap;
+}
+.fl-chip.quiet {
+  color: var(--ink-muted);
+}
+.fl-chip.band i {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: $radius-round;
+  background: var(--band);
+}
+.fl-shell :is(.low, .mid, .high) {
+  --band: var(--band-low);
+  --band-ink: var(--band-low-ink);
+}
+.fl-shell .mid {
+  --band: var(--band-mid);
+  --band-ink: var(--band-mid-ink);
+}
+.fl-shell .high {
+  --band: var(--band-high);
+  --band-ink: var(--band-high-ink);
+}
+.fl-ink {
+  color: var(--band-ink);
+}
+.fl-say {
+  margin: 0;
+  font-size: $fs-16;
+  line-height: $lh-body;
+}
+.fl-say.small {
+  color: var(--ink-muted);
+  font-size: $fs-14;
+}
+.fl-say b {
+  color: var(--ink);
+}
+.fl-ic {
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.fl-ring {
+  position: relative;
+  flex: none;
+  inline-size: 168px;
+  block-size: 168px;
+}
+.fl-ring svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.fl-ring .trk,
+.fl-ring .arc {
+  fill: none;
+  stroke-width: 7;
+}
+.fl-ring .trk {
+  stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.fl-ring .arc {
+  stroke: var(--gold-ink);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--dur-count) var(--ease-expo);
+}
+.fl-ring-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.fl-ring-in small {
+  max-inline-size: 76%;
+  margin-block-start: $sp-4;
+  color: var(--ink-muted);
+  font-size: $fs-12;
+  line-height: $lh-label;
+}
+
+.fl-link {
+  min-block-size: 44px;
+  padding-inline: $sp-8;
+  border: 0;
+  color: var(--gold-ink);
+  background: none;
+  font: inherit;
+  font-size: $fs-14;
+  font-weight: 600;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-8;
+  min-block-size: 48px;
+  padding-inline: $sp-16;
+  border: 1px solid var(--glass-stroke);
+  border-radius: $r-14;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  font-size: $fs-15;
+  font-weight: 600;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.fl-btn:active {
+  scale: var(--press);
+}
+.fl-btn.gold {
+  flex: 1;
+  border-color: transparent;
+  color: var(--on-gold);
+  background: var(--gold);
+}
+.fl-btn.icon {
+  flex: none;
+  inline-size: 48px;
+  padding: 0;
+}
+.fl-btn.icon.quiet {
+  inline-size: 44px;
+  min-block-size: 44px;
+  border-color: transparent;
+  color: var(--gold-ink);
+}
+.fl-btn.ghost {
+  inline-size: 100%;
+  border-color: transparent;
+}
+.fl-gs-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}

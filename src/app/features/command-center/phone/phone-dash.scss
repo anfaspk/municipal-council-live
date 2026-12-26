@@ -1,0 +1,17 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/feed');
+  @include meta.load-css('styles/sexes');
+  @include meta.load-css('styles/three');
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    :is(.ph-bar i, .ph-ring .arc, .ph-split-b > span) {
+      transition: none;
+    }
+  }
+}

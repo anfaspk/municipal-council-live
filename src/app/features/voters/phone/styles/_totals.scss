@@ -1,0 +1,155 @@
+@use '../../../../../styles/scales' as *;
+
+.vc-tot {
+  position: relative;
+  display: grid;
+  gap: $sp-6;
+  min-inline-size: 0;
+  padding: $sp-16;
+  overflow: hidden;
+  border-radius: $r-24;
+  background: radial-gradient(60% 80% at var(--end-x) 0%, var(--app-plum-glow), transparent 100%)
+    var(--app-plum);
+  box-shadow: var(--shadow-raised);
+  color: var(--app-on);
+  font-size: $fs-14;
+  line-height: $lh-head;
+}
+.vc-tot > :not(.vc-tot-bg) {
+  position: relative;
+}
+.vc-tot .mj-phi {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+}
+.vc-tot-bg {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 62%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--app-plum-ink);
+  opacity: 0.14;
+  mask-image: linear-gradient(var(--to-start-deg), #000, transparent);
+}
+.vc-tot-h {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  font-size: $fs-16;
+  font-weight: 700;
+  line-height: $lh-head;
+}
+.vc-tot-h .mj-phi {
+  color: var(--app-plum-ink);
+}
+.vc-tot-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $sp-8 $sp-16;
+}
+.vc-tot-main p {
+  display: grid;
+  gap: $sp-2;
+}
+.vc-tot-main .end {
+  justify-items: end;
+}
+.vc-tot-main span {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+}
+.vc-tot-main b {
+  font-size: $fs-36;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.vc-tot-main .end b {
+  color: var(--app-plum-ink);
+  font-size: $fs-26;
+}
+.vc-tot-main small {
+  font-size: $fs-13;
+}
+.vc-tot-not {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2 $sp-8;
+}
+.vc-tot-not b {
+  font-size: $fs-16;
+}
+.vc-tot-not em {
+  color: var(--app-plum-ink);
+  font-size: $fs-15;
+  font-style: normal;
+  font-weight: 700;
+}
+.vc-tot-sx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-14;
+  margin-block-start: $sp-6;
+  padding-block-start: $sp-12;
+  border-block-start: 1px solid var(--app-tile-line);
+}
+.vc-tot-sx > div {
+  display: grid;
+  align-content: start;
+  gap: $sp-6;
+  min-inline-size: 0;
+}
+.vc-tot-sx p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-2 $sp-4;
+}
+.vc-tot-sx b {
+  margin-inline-start: auto;
+  font-size: $fs-16;
+}
+.vc-tot-sx small {
+  font-size: $fs-13;
+}
+.vc-tot-g {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: $radius-round;
+  background: var(--app-on);
+}
+.vc-tot-g .mj-sex {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.vc-tot-sx .m .mj-sex {
+  color: var(--male);
+}
+.vc-tot-sx .f .mj-sex {
+  color: var(--female);
+}
+.vc-tot-sx i {
+  display: block;
+  block-size: 5px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--app-tile-line);
+}
+.vc-tot-sx i::before {
+  content: '';
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--app-on);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  transition: transform var(--dur-count) var(--ease-expo);
+}

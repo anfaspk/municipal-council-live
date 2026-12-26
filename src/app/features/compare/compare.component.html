@@ -67,55 +67,54 @@
   </button>
 </header>
 <div class="cmp-page">
-  <div class="mj-stabs mj-stabs-page" on="compare" (pick)="tab($event)"></div>
   <div class="cmp-bar">
     <nav class="cmp-crumbs" [attr.aria-label]="'cmpPlace' | cmpT">
-      @if (gov() !== null) {
+      @if (view.gov() !== null) {
         <button
           type="button"
           class="cmp-up"
           [title]="('cmpBack' | cmpT) + ' (Esc)'"
           [attr.aria-label]="'cmpBack' | cmpT"
-          (click)="up()"
+          (click)="view.up()"
         >
           <svg class="mj-turn" [mjIcon]="'next'"></svg>
         </button>
       }
-      <h2 class="cmp-place">{{ placeName() }}</h2>
+      <h2 class="cmp-place">{{ view.placeName() }}</h2>
     </nav>
     <label class="cmp-sel">
       <span>{{ 'cmpGovPick' | cmpT }}</span>
-      <select (change)="pickGov(value($event))">
-        <option value="" [selected]="gov() === null">{{ 'cmpOman' | cmpT }}</option>
+      <select (change)="view.pickGov(value($event))">
+        <option value="" [selected]="view.gov() === null">{{ 'cmpOman' | cmpT }}</option>
         @for (g of govs; track g.id) {
-          <option [value]="g.id" [selected]="g.id === gov()">{{ g.name }}</option>
+          <option [value]="g.id" [selected]="g.id === view.gov()">{{ g.name }}</option>
         }
       </select>
     </label>
-    @if (gov() !== null) {
+    @if (view.gov() !== null) {
       <label class="cmp-sel">
         <span>{{ 'cmpWilPick' | cmpT }}</span>
-        <select (change)="pickWil(value($event))">
-          <option value="" [selected]="wil() === null">{{ 'cmpAllWils' | cmpT }}</option>
-          @for (w of wils(); track w.id) {
-            <option [value]="w.id" [selected]="w.id === wil()">{{ w.name }}</option>
+        <select (change)="view.pickWil(value($event))">
+          <option value="" [selected]="view.wil() === null">{{ 'cmpAllWils' | cmpT }}</option>
+          @for (w of view.wils(); track w.id) {
+            <option [value]="w.id" [selected]="w.id === view.wil()">{{ w.name }}</option>
           }
         </select>
       </label>
     }
     <span class="cmp-gap"></span>
-    @if (all().length) {
+    @if (view.all().length) {
       <div class="cmp-els" role="group" [attr.aria-label]="'cmpElections' | cmpT">
-        @for (e of all(); track e.code) {
+        @for (e of view.all(); track e.code) {
           <button
             type="button"
             class="cmp-el"
-            [class.off]="hidden().has(e.code)"
+            [class.off]="view.hidden().has(e.code)"
             [class.live]="e === liveEl()"
             [style.--c]="'var(--cmp-e' + e.code.slice(2) + ')'"
-            [attr.aria-pressed]="!hidden().has(e.code)"
+            [attr.aria-pressed]="!view.hidden().has(e.code)"
             [title]="'cmpTerm' | cmpT: { n: e.code.slice(2) }"
-            (click)="toggle(e.code)"
+            (click)="view.toggle(e.code)"
           >
             <i></i>{{ elLabel(e) }}<b class="cmp-el-t">{{ chipTurnout(e) }}</b>
           </button>
@@ -133,7 +132,7 @@
       </div>
     }
     @case ('ready') {
-      @if (!all().length) {
+      @if (!view.all().length) {
         <div class="cmp-msg" role="status">
           <p>{{ 'cmpEmpty' | cmpT }}</p>
         </div>
@@ -156,40 +155,40 @@
           <section
             class="cmp-cards"
             cmpCards
-            [views]="views()"
+            [views]="view.views()"
             [live]="!!liveEl()"
             [place]="placeKey()"
             [at]="store.updatedAt()"
             [gain]="store.gain()"
           ></section>
         </section>
-        <section class="cmp-mets" cmpMetrics [els]="els()"></section>
-        <div class="cmp-grid" [class.solo]="!unitKind()">
+        <section class="cmp-mets" cmpMetrics [els]="view.els()"></section>
+        <div class="cmp-grid" [class.solo]="!view.unitKind()">
           <section
             class="mj-glass cmp-card cmp-c-hours"
             cmpHours
-            [els]="els()"
-            [mode]="mode()"
+            [els]="view.els()"
+            [mode]="view.mode()"
             [live]="liveHours()"
             [run]="liveRun()"
-            (modeChange)="mode.set($event)"
+            (modeChange)="view.mode.set($event)"
           ></section>
-          <section class="mj-glass cmp-card cmp-c-vol" cmpVolume [els]="els()"></section>
-          <section class="mj-glass cmp-card cmp-c-gender" cmpGender [els]="els()"></section>
-          <section class="mj-glass cmp-card cmp-c-ages" cmpAges [els]="els()"></section>
-          @if (unitKind(); as k) {
+          <section class="mj-glass cmp-card cmp-c-vol" cmpVolume [els]="view.els()"></section>
+          <section class="mj-glass cmp-card cmp-c-gender" cmpGender [els]="view.els()"></section>
+          <section class="mj-glass cmp-card cmp-c-ages" cmpAges [els]="view.els()"></section>
+          @if (view.unitKind(); as k) {
             <section
               class="mj-glass cmp-card cmp-c-units"
               cmpUnits
               [kind]="k"
-              [els]="els()"
-              [rows]="rows()"
-              [sort]="sort()"
-              (sortChange)="sort.set($event)"
-              (open)="openUnit($event)"
+              [els]="view.els()"
+              [rows]="view.rows()"
+              [sort]="view.sort()"
+              (sortChange)="view.sort.set($event)"
+              (open)="view.openUnit($event)"
             ></section>
           } @else {
-            <section class="mj-glass cmp-card cmp-c-pyr" cmpPyramid [els]="els()"></section>
+            <section class="mj-glass cmp-card cmp-c-pyr" cmpPyramid [els]="view.els()"></section>
           }
         </div>
       }
@@ -201,4 +200,4 @@
     }
   }
 </div>
-<p class="mj-sr" aria-live="polite">{{ say() }}</p>
+<p class="mj-sr" aria-live="polite">{{ view.say() }}</p>

@@ -23,6 +23,9 @@
   .tvf.still .tvf-story {
     animation: none;
   }
+  .tvf.still :is(.tvf-ring .arc, .tvf-bar i, .tvf-cbar i) {
+    transition: none;
+  }
 }
 
 @layer motion {
@@ -36,6 +39,7 @@
     }
     .tvf .tvf-ring .arc,
     .tvf .tvf-bar i,
+    .tvf .tvf-cbar i,
     .tvf .tvf-chrome {
       transition: none;
     }

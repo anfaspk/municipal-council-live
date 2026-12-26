@@ -157,6 +157,7 @@
   background: color-mix(in srgb, var(--ink) 45%, transparent);
   transform: scaleX(var(--k));
   transform-origin: var(--start-x) center;
+  transition: transform var(--dur-count) var(--ease-expo);
 }
 .tvf-cr.seat .tvf-cbar i {
   background: var(--gold-ink);

@@ -11,6 +11,7 @@ import { digits, fmt, hourStr, name, pctOf } from '../../domain/format';
 import { dirOf } from '../../domain/locale';
 import { Voters, VtList } from '../../domain/voters/voters';
 import { axisOf, VtSex } from '../../domain/voters/voters-view';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { CountUpDirective, CountUpGroup } from '../../shared/motion/count-up.directive';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { VcTPipe } from './vc-t.pipe';
@@ -19,7 +20,7 @@ import { colorOf, columnsOf, hoursOf, shareOf, VcCategory, VcGroup } from './vot
 
 @Component({
   selector: 'section[vcFocus]',
-  imports: [VcTPipe, GlyphComponent, CountUpDirective],
+  imports: [LiveTextDirective, VcTPipe, GlyphComponent, CountUpDirective],
   providers: [CountUpGroup],
   host: { class: 'vc-card vc-fo', '[style.--c]': 'color()', 'aria-live': 'polite' },
   template: `@let g = group();
@@ -37,13 +38,13 @@ import { colorOf, columnsOf, hoursOf, shareOf, VcCategory, VcGroup } from './vot
       } @else {
         <b>—</b>
       }
-      <span>{{ 'vcFocShare' | vcT: { p: share() } }}</span>
+      <span [mjLive]="'vcFocShare' | vcT: { p: share() }"></span>
     </div>
     <div class="vc-fo-sx">
       <div class="vc-mf" [style.--m]="s.k" aria-hidden="true"><i class="m"></i><i class="f"></i></div>
       <div class="vc-mf-l">
-        <span class="m"><span class="vc-g" mjGlyph="m"></span>{{ 'vcMen' | vcT }}<b>{{ s.m }}</b><small>{{ s.mp }}</small></span>
-        <span class="f"><span class="vc-g" mjGlyph="f"></span>{{ 'vcWomen' | vcT }}<b>{{ s.f }}</b><small>{{ s.fp }}</small></span>
+        <span class="m"><span class="vc-g" mjGlyph="m"></span>{{ 'vcMen' | vcT }}<b [mjLive]="s.m"></b><small [mjLive]="s.mp"></small></span>
+        <span class="f"><span class="vc-g" mjGlyph="f"></span>{{ 'vcWomen' | vcT }}<b [mjLive]="s.f"></b><small [mjLive]="s.fp"></small></span>
       </div>
       <small class="vc-fo-cmp">{{ 'vcFocCmp' | vcT: { p: s.all } }}</small>
     </div>

@@ -7,10 +7,12 @@ import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
 import { clockStr } from '../domain/format';
 import { Village, villagesOf } from '../domain/stats/stats';
 import { checkWilayat } from '../domain/validate/answers';
+import { num } from '../domain/validate/figure';
 import { checkVoters } from '../domain/validate/voters-answers';
 import { atKey, requestOf, Voters, VtAt } from '../domain/voters/voters';
 import { IssueLog } from './issue-log';
 import { Leaving } from './leaving';
+import { ManualRefresh } from './manual-refresh';
 
 const STALE_POLLS = 2;
 
@@ -33,8 +35,11 @@ export class VotersStore {
   private readonly fails = signal(0);
   private poll: Poll | null = null;
   private readonly _villages = signal<ReadonlyMap<number, readonly Village[]>>(new Map());
+  private readonly _registered = signal<ReadonlyMap<number, number | null>>(new Map());
   private readonly asked = new Set<number>();
   private readonly leaving = new Leaving<'watch'>();
+
+  readonly refresh = new ManualRefresh(() => this.poll);
 
   readonly at = this._at.asReadonly();
   readonly open = computed(() => this.clock.phase() === 'live');
@@ -86,6 +91,9 @@ export class VotersStore {
   villages(wid: number): readonly Village[] {
     return this._villages().get(wid) ?? [];
   }
+  registered(wid: number): number | null {
+    return this._registered().get(wid) ?? null;
+  }
   wantVillages(wid: number): void {
     if (this.asked.has(wid) || !this.open()) return;
     this.asked.add(wid);
@@ -95,6 +103,7 @@ export class VotersStore {
         const { value, issues } = checkWilayat(wid, r);
         this.issueLog.report(issues);
         this._villages.update((m) => new Map(m).set(wid, villagesOf(value)));
+        this._registered.update((m) => new Map(m).set(wid, num(value.r?.t)));
       })
       .catch((e) => {
         this.asked.delete(wid);
@@ -113,16 +122,7 @@ export class VotersStore {
     const key = atKey(p);
     const poll = this.polls.create({
       every: () => this.clock.statsEvery(),
-      run: async (signal) => {
-        try {
-          await this.fetch(p, signal);
-          this.fails.set(0);
-        } catch (err) {
-          if (signal.aborted) return;
-          this.fails.update((n) => n + 1);
-          throw err;
-        }
-      },
+      run: (signal) => this.refresh.run(signal, this.read(p, signal)),
       while: () => {
         const now = this._at();
         return !!now && atKey(now) === key;
@@ -130,6 +130,17 @@ export class VotersStore {
     });
     this.poll = poll;
     poll.start();
+  }
+
+  private async read(p: VtAt, signal: AbortSignal): Promise<void> {
+    try {
+      await this.fetch(p, signal);
+      this.fails.set(0);
+    } catch (err) {
+      if (signal.aborted) return;
+      this.fails.update((n) => n + 1);
+      throw err;
+    }
   }
 
   private async fetch(p: VtAt, signal: AbortSignal): Promise<void> {

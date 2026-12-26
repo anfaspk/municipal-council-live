@@ -7,10 +7,8 @@ export function parseTheme(raw: string | null | undefined): Theme | null {
   return raw === 'night' || raw === 'daylight' ? raw : null;
 }
 
-export function themeOf(saved: Theme | null, form: Form, scheme: 'dark' | 'light'): Theme {
-  if (saved) return saved;
-  return form === 'flow' && scheme === 'light' ? 'daylight' : 'night';
-}
+export const themeOf = (saved: Theme | null, form: Form): Theme =>
+  form === 'flow' ? 'daylight' : (saved ?? 'night');
 
 export function loadTheme(): Theme | null {
   try {

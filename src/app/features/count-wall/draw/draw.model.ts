@@ -27,6 +27,7 @@ export interface TieItem {
   n: string;
   seats: number;
   state: 'open' | 'drawn';
+  published: boolean;
   kind: 'f1' | 'f2' | 's' | null;
   tied: ResCand[];
   held: TieHeld[];
@@ -50,7 +51,15 @@ export function tieOf(
   const r = countRace(w),
     top = Math.max(1, ...w.cands.map((c) => c.v)),
     rc = (c: CCand) => raceCand(c, top),
-    base = { id: w.id, gid: g.id, gov: name(g), name: name(w), n: w.n, seats: w.seats };
+    base = {
+      id: w.id,
+      gid: g.id,
+      gov: name(g),
+      name: name(w),
+      n: w.n,
+      seats: w.seats,
+      published: !!w.published,
+    };
   const own = tieStage(w.conflict?.res),
     early = !w.drawn && draws.has(w.id) && (own === 'notified' || own === 'resolving');
   if (!w.drawn && !early) {

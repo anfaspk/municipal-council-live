@@ -10,6 +10,7 @@ import { fmt, hourStr, name, stampStr } from '../../domain/format';
 import { stampOf } from '../../domain/stats/stamp';
 import { Voters } from '../../domain/voters/voters';
 import { pickSex, VtSex } from '../../domain/voters/voters-view';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { CountUpDirective, CountUpGroup } from '../../shared/motion/count-up.directive';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { VcTPipe } from './vc-t.pipe';
@@ -18,10 +19,10 @@ import { latestOf, mostWomenOf, shareOf, VcCategory } from './voters.model';
 
 @Component({
   selector: 'section[vcSummary]',
-  imports: [VcTPipe, GlyphComponent, CountUpDirective],
+  imports: [LiveTextDirective, VcTPipe, GlyphComponent, CountUpDirective],
   providers: [CountUpGroup],
   host: { class: 'vc-sum' },
-  template: `<article class="vc-fact total" [style.--i]="0">
+  template: `@if (total()) {<article class="vc-fact total" [style.--i]="0">
       <em class="vc-fact-k">{{ totalKey() | vcT }}</em>
       @if (cat().total !== null) {
         <b class="vc-fact-v" data-fig="vc.total" [mjCountUp]="cat().total!" [countDuration]="900"></b>
@@ -38,7 +39,7 @@ import { latestOf, mostWomenOf, shareOf, VcCategory } from './voters.model';
       @if (stamp(); as t) {
         <small class="vc-fact-n">{{ 'vcLastVote' | vcT: { t } }}</small>
       }
-    </article>
+    </article>}
     @if (latest(); as l) {
       <article class="vc-fact now" [style.--i]="1">
         <em class="vc-fact-k">{{ 'vcNowT' | vcT: { h: hour(l.h) } }}</em>
@@ -50,7 +51,7 @@ import { latestOf, mostWomenOf, shareOf, VcCategory } from './voters.model';
       <article class="vc-fact fem" [style.--i]="2">
         <em class="vc-fact-k">{{ 'vcFemT' | vcT }}</em>
         <b class="vc-fact-t" data-fig="vc.fem">{{ label(w.group.type) }}</b>
-        <span class="vc-fact-p">{{ 'vcFemSay' | vcT: { p: womenShare(w.group) } }}</span>
+        <span class="vc-fact-p" [mjLive]="'vcFemSay' | vcT: { p: womenShare(w.group) }"></span>
         <span class="vc-fact-bar" aria-hidden="true"><i [style.--k]="w.part"></i></span>
       </article>
     }
@@ -68,6 +69,7 @@ export class VcSummaryComponent {
   readonly data = input.required<Voters>();
   readonly cat = input.required<VcCategory>();
   readonly sex = input<VtSex>('all');
+  readonly total = input(true);
 
   constructor() {
     inject(CountUpGroup).live = true;

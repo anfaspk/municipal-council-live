@@ -78,11 +78,16 @@ export class FitDirective {
       st.transformOrigin = l.scroll && rtl ? '100% 0' : '0 0';
       st.transform = 'scale(' + l.scale.toFixed(5) + ')';
     });
+    effect(() => {
+      const skin = this.viewport.skin();
+      if (skin) this.html.dataset['skin'] = skin;
+      else delete this.html.dataset['skin'];
+    });
     inject(DestroyRef).onDestroy(() => {
       clearInterval(tick);
       for (const ev of INPUTS) win?.removeEventListener(ev, input, { capture: true });
       this.html.classList.remove('mj-fit', 'mj-zoomed');
-      for (const a of ['form', 'tier', 'short', 'tight', 'tall', 'ultra', 'fx'])
+      for (const a of ['form', 'tier', 'short', 'tight', 'tall', 'ultra', 'fx', 'skin'])
         this.html.removeAttribute('data-' + a);
       setLiteFx(false);
     });

@@ -1,0 +1,330 @@
+@use 'sass:math';
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+@use '../../styles/arch';
+
+.wf-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-12;
+  min-block-size: 300px;
+  box-sizing: border-box;
+  padding: $sp-20 $sp-14 $sp-18;
+  border-radius: $r-24;
+  color: var(--app-win-ink);
+  background: radial-gradient(80% 60% at 50% 45%, var(--app-pill-2), var(--app-win));
+  box-shadow: var(--shadow-panel);
+}
+.wf-panel::before {
+  position: absolute;
+  inset: $sp-6;
+  border: 1px solid color-mix(in srgb, var(--app-win-ink) 55%, transparent);
+  border-radius: $r-18;
+  content: '';
+  pointer-events: none;
+}
+.wf-panel:focus {
+  outline: none;
+}
+.wf-panel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.wf-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-8;
+  max-inline-size: 100%;
+}
+.wf-app .wf-name {
+  min-inline-size: 0;
+  margin: 0;
+  padding: $sp-8 $sp-14;
+  border: 2px solid var(--app-rank-1);
+  border-radius: var(--radius-pill);
+  background: var(--app-pill-2);
+  font-size: $fs-16;
+  font-weight: 700;
+  line-height: $lh-head;
+  text-align: center;
+  text-wrap: balance;
+
+  @include mixins.arabic;
+}
+.wf-laurel {
+  flex: none;
+  inline-size: 20px;
+  block-size: 50px;
+  fill: var(--app-win-ink);
+  transform: scaleX(var(--flip));
+}
+.wf-laurel.end {
+  transform: scaleX(calc(var(--flip) * -1));
+}
+.wf-state {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-8;
+  margin: 0;
+  padding: $sp-4 $sp-5;
+  padding-inline-start: $sp-14;
+  border-radius: var(--radius-pill);
+  color: var(--app-title);
+  background: var(--app-win-ink);
+  font-size: $fs-14;
+  font-weight: 700;
+}
+.wf-state > b:first-child {
+  margin-inline-start: -$sp-9;
+}
+
+.wf-tied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-8 $sp-10;
+  margin: 0;
+}
+.wf-draw {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  min-block-size: 44px;
+  padding-inline: $sp-18 $sp-12;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--app-title);
+  background: var(--app-win-ink);
+  font: inherit;
+  font-size: $fs-14;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.wf-draw .mj-phi {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.wf-app .wf-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $sp-14 $sp-10;
+  inline-size: 100%;
+}
+.wf-app .wf-card {
+  display: flex;
+  flex: 0 1 calc(50% - #{$sp-5});
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 220px;
+}
+.wf-app .wf-cards.one .wf-card {
+  flex-basis: 220px;
+}
+.wf-arch {
+  position: relative;
+  margin-inline: $sp-8;
+  padding: 21% 17% 0;
+}
+.wf-ogee {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  stroke-width: 1.2;
+}
+.wf-ogee .a {
+  fill: var(--app-win-ink);
+  stroke: var(--app-rank-1);
+}
+.wf-ogee .b {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gold-ink) 60%, transparent);
+}
+.wf-ogee path {
+  vector-effect: non-scaling-stroke;
+}
+.wf-app .wf-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / #{arch.$tall};
+  overflow: hidden;
+  --arch: calc(100% * #{math.div(arch.$rise, arch.$tall)});
+  border-radius: $radius-round $radius-round 0 0 / var(--arch) var(--arch) 0 0;
+  background: var(--photo-ground);
+}
+.wf-app .wf-ini {
+  color: var(--gold-ink);
+  font-size: $fs-30;
+  font-weight: 700;
+}
+.wf-app .wf-frame.wait .wf-ini {
+  visibility: hidden;
+}
+.wf-app .wf-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity $t-400 var(--ease-std);
+
+  @include arch.photo;
+}
+.wf-app .wf-frame::after {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity $t-400 var(--ease-std);
+  content: '';
+
+  @include arch.veil;
+}
+.wf-app .wf-img.on,
+.wf-app .wf-card.pic .wf-frame::after {
+  opacity: 1;
+}
+.wf-place,
+.wf-app .wf-cshare {
+  position: absolute;
+  z-index: $z-1;
+  inset-block-end: -$sp-11;
+}
+.wf-place {
+  inset-inline-start: -$sp-6;
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-6;
+  padding-block: $sp-2;
+  padding-inline: $sp-2 $sp-10;
+  border: 1.5px solid var(--app-card);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--app-rank-2) 55%, var(--app-card));
+  font-size: $fs-12-5;
+  font-weight: 700;
+  line-height: $lh-head;
+}
+.wf-place.first {
+  background: color-mix(in srgb, var(--app-rank-1) 80%, var(--app-card));
+}
+.wf-place i {
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: $radius-round;
+  background: var(--app-card);
+  font-style: normal;
+}
+.wf-app .wf-cshare {
+  inset-inline-end: -$sp-4;
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 1.5px solid var(--app-card);
+  border-radius: $radius-round;
+  color: var(--app-on);
+  background: var(--app-pill-2);
+  cursor: pointer;
+
+  @include mixins.hit;
+}
+.wf-app .wf-plate {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $sp-8;
+  padding: $sp-18 $sp-8 $sp-10;
+  border: 1.5px solid var(--app-rank-1);
+  border-radius: $r-16;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--app-dune-1), var(--app-win-ink));
+  text-align: center;
+}
+.wf-app .wf-cname {
+  margin: 0;
+  color: var(--app-title);
+  font-size: $fs-15;
+  line-height: $lh-head;
+
+  @include mixins.arabic;
+}
+.wf-app .wf-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $sp-6;
+}
+.wf-figs {
+  display: flex;
+  flex-direction: column;
+  line-height: $lh-head;
+}
+.wf-app .wf-votes {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: $sp-3;
+}
+.wf-app .wf-votes b {
+  font-size: $fs-17;
+}
+.wf-app :is(.wf-votes small, .wf-pct) {
+  font-size: $fs-12-5;
+}
+.wf-app .wf-pct b {
+  color: var(--app-title);
+}
+
+.wf-app .wf-msg {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-10;
+  padding-inline: $sp-14;
+  text-align: center;
+}
+.wf-app .wf-msg :is(h2, p) {
+  margin: 0;
+}
+.wf-app .wf-msg h2 {
+  font-size: $fs-18;
+  line-height: $lh-head;
+}
+.wf-app .wf-msg > .wf-ic {
+  inline-size: 44px;
+  block-size: 44px;
+  stroke-width: 1.4;
+}
+.wf-app .wf-retry {
+  min-block-size: 44px;
+  padding-inline: $sp-24;
+  border: 0;
+  border-radius: $r-14;
+  color: var(--app-title);
+  background: var(--app-win-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  @include mixins.touch-control;
+}
+.wf-app :is(.wf-retry, .wf-draw):focus-visible,
+.wf-app .wf-cshare:focus-visible {
+  outline: 2px solid var(--app-win-ink);
+  outline-offset: 2px;
+}

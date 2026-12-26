@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { fmt, name } from '../../domain/format';
 import { VtSex } from '../../domain/voters/voters-view';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { VcTPipe } from './vc-t.pipe';
 import { vc } from './voters-strings';
@@ -15,7 +16,7 @@ import { colorOf, perTen, sexRows, shareOf, VcCategory } from './voters.model';
 
 @Component({
   selector: 'section[vcGender]',
-  imports: [VcTPipe, GlyphComponent],
+  imports: [LiveTextDirective, VcTPipe, GlyphComponent],
   host: { class: 'vc-card vc-gen' },
   template: `<header class="vc-ch">
       <h3 class="vc-h">{{ 'vcGenT' | vcT }}</h3>
@@ -29,9 +30,9 @@ import { colorOf, perTen, sexRows, shareOf, VcCategory } from './voters.model';
             <span class="vc-gr-n"><i aria-hidden="true"></i>{{ r.name }}</span>
             <span class="vc-gr-t">
               <span class="m" [class.mute]="sex() === 'f'"><span class="vc-g" mjGlyph="m"></span>{{ 'vcMen' | vcT }}
-                <b>{{ r.m }}</b><small>{{ r.mp }}</small></span>
+                <b [mjLive]="r.m"></b><small [mjLive]="r.mp"></small></span>
               <span class="f" [class.mute]="sex() === 'm'"><span class="vc-g" mjGlyph="f"></span>{{ 'vcWomen' | vcT }}
-                <b>{{ r.f }}</b><small>{{ r.fp }}</small></span>
+                <b [mjLive]="r.f"></b><small [mjLive]="r.fp"></small></span>
             </span>
             <span class="vc-gr-b" [style.--m]="r.k" aria-hidden="true"><i class="m"></i><i class="f"></i></span>
             @if (r.tip; as t) {

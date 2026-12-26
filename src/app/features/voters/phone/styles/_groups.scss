@@ -1,0 +1,169 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.vc-app .vc-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-10;
+}
+.vc-app .vc-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-10;
+  min-block-size: 60px;
+  padding: $sp-8 $sp-10;
+  overflow: visible;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-18;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+  color: var(--app-plum);
+
+  @include mixins.touch-control;
+}
+.vc-app .vc-tab.on {
+  border-color: transparent;
+  background: var(--app-plum);
+  color: var(--app-on);
+}
+.vc-app .vc-tab:is(::before, ::after),
+.vc-app .vc-tab-tx small {
+  display: none;
+}
+.vc-app .vc-tab .vc-tab-ic {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.vc-app .vc-tab .vc-tab-tx b {
+  color: inherit;
+  font: 700 #{$fs-16} / #{$lh-head} var(--font-sans);
+}
+
+.vc-gl {
+  --c: var(--app-plum);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-14;
+}
+.vc-gl h2 {
+  color: var(--app-plum);
+  font-size: $fs-19;
+  font-weight: 700;
+  line-height: $lh-head;
+}
+.vc-seg {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--app-plum) 28%, transparent);
+  border-radius: $r-24;
+}
+.vc-app .vc-seg-b {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-6;
+  min-inline-size: 0;
+  min-block-size: 46px;
+  padding: $sp-4 $sp-6;
+  color: var(--ink);
+  font-size: $fs-14;
+  font-weight: 600;
+  line-height: $lh-head;
+
+  @include mixins.touch-control;
+}
+.vc-seg-b + .vc-seg-b {
+  border-inline-start: 1px solid color-mix(in srgb, var(--app-plum) 28%, transparent);
+}
+.vc-app .vc-seg-b[aria-pressed='true'] {
+  background: var(--app-plum-soft);
+  color: var(--app-plum);
+  font-weight: 700;
+}
+.vc-seg-b :is(.mj-phi, .mj-sex) {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+.vc-seg-b.m .mj-sex {
+  color: var(--male);
+}
+.vc-seg-b.f .mj-sex {
+  color: var(--female);
+}
+.vc-app .vc-col .vc-seg-b:focus-visible {
+  outline-offset: -3px;
+}
+.vc-gl ol.m {
+  --c: var(--male);
+}
+.vc-gl ol.f {
+  --c: var(--female);
+}
+.vc-gl li + li {
+  border-block-start: 1px solid var(--hairline);
+}
+.vc-app .vc-gl-b {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $sp-4 $sp-12;
+  inline-size: 100%;
+  padding: $sp-12 $sp-8;
+  border-radius: $r-12;
+
+  @include mixins.touch-control;
+}
+.vc-app .vc-gl-b[aria-pressed='true'] {
+  background: var(--app-plum-soft);
+}
+.vc-gl-b span {
+  color: var(--ink);
+  font-size: $fs-15;
+  font-weight: 600;
+  line-height: $lh-head;
+}
+.vc-gl-b b {
+  color: var(--app-title);
+  font-size: $fs-17;
+  line-height: $lh-head;
+  text-align: end;
+}
+.vc-gl-b small {
+  grid-column: 2;
+  justify-self: end;
+  padding: $sp-2 $sp-8;
+  border-radius: $r-8;
+  background: var(--app-plum-soft);
+  color: var(--app-plum);
+  font-size: $fs-13;
+  font-weight: 700;
+}
+.vc-gl-b[aria-pressed='true'] small {
+  background: var(--app-card);
+}
+.vc-gl-b i {
+  grid-column: 1 / -1;
+  display: block;
+  block-size: 8px;
+  margin-block-start: $sp-2;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 12%, var(--app-card));
+}
+.vc-gl-b i::before {
+  content: '';
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  transform: scaleX(var(--k));
+  transform-origin: var(--start-x) 50%;
+  transition: transform var(--dur-count) var(--ease-expo);
+}

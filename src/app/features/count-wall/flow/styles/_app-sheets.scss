@@ -1,0 +1,28 @@
+@use '../../../../../styles/scales' as *;
+
+.cf-psheet {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+  padding-block-end: $sp-16;
+  color: var(--ink);
+}
+.cf-psheet-h {
+  margin: 0;
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.cf-psheet-p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $fs-14;
+}
+.cf-psheet-l {
+  font-size: $fs-14;
+}
+.cf-psheet-hold {
+  min-block-size: 300px;
+}
+.cf-psheet-go {
+  min-block-size: 52px;
+}

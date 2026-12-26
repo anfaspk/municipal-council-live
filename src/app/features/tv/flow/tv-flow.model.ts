@@ -23,10 +23,7 @@ export interface PhoneCountry {
   regions: { id: string; band: Band; d: string }[];
   marks: PhoneMark[];
 }
-export function phoneCountry(
-  slide: NationalSlide,
-  ranks?: ReadonlyMap<string, number>,
-): PhoneCountry {
+export function phoneCountry(slide: NationalSlide): PhoneCountry {
   const regions = slide.map.regions,
     at = (id: string) => GEO.g[id]?.c;
   const mark = (id: string, rank: number): PhoneMark[] => {
@@ -37,9 +34,7 @@ export function phoneCountry(
     viewBox: '0 0 ' + GEO.w + ' ' + GEO.h,
     outline: GEO.outline,
     regions: regions.map((r) => ({ id: r.id, band: r.band, d: r.d })),
-    marks: ranks
-      ? regions.flatMap((r) => mark(r.id, ranks.get(r.id) ?? 0))
-      : slide.leaders.flatMap((l, k) => mark(regions[k]?.id ?? '', l.rank)),
+    marks: slide.leaders.flatMap((l, k) => mark(regions[k]?.id ?? '', l.rank)),
   };
 }
 

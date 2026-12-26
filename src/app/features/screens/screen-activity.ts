@@ -18,6 +18,8 @@ const SCOPES: readonly FrameScope[] = [
   'draw',
   'compare',
   'voters',
+  'stats',
+  'interim',
   'detail',
 ];
 @Injectable()
@@ -42,7 +44,9 @@ export class ScreenActivity {
     const observer = new MutationObserver((records) => {
       if (
         records.some((r) =>
-          (r.target as Element).matches('.mj-tv, .tvf, .cf, .wn-root, .cmp-root, .vc-root'),
+          (r.target as Element).matches(
+            '.mj-tv, .tvf, .cf, .wn-root, .cmp-root, .vc-root, .ps, .ip',
+          ),
         )
       )
         this.sync();
@@ -97,9 +101,11 @@ export class ScreenActivity {
               ? ':scope > .cmp-root.on'
               : on === 'voters'
                 ? ':scope > .vc-root.on'
-                : on === 'draw'
-                  ? ':is(.cxd-root .ct-tv, :scope > .cfd).on'
-                  : ':is(.ct-root .ct-tv, :scope > .cf:not(.cfd)).on',
+                : on === 'stats' || on === 'interim'
+                  ? ':scope > :is(.ps, .ip).on'
+                  : on === 'draw'
+                    ? ':is(.cxd-root .ct-tv, :scope > .cfd).on'
+                    : ':is(.ct-root .ct-tv, :scope > .cf:not(.cfd)).on',
       )
     );
   }

@@ -1,0 +1,57 @@
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-bars {
+    block-size: 224px;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+  .mj-bars svg {
+    display: block;
+  }
+  .mj-bars .b {
+    fill: var(--c);
+  }
+  .mj-bars .s {
+    fill: color-mix(in srgb, var(--c) 72%, var(--app-title));
+  }
+  .mj-bars .u {
+    fill: color-mix(in srgb, var(--c) 62%, var(--app-card));
+  }
+  .mj-bars-h {
+    stroke: var(--app-card);
+    stroke-width: 5;
+    opacity: 0.45;
+  }
+  .mj-bars-t {
+    stroke: var(--hairline);
+  }
+  .mj-bars text {
+    fill: var(--ink-muted);
+    font-size: $fs-12;
+    font-weight: 600;
+  }
+  .mj-bars :is(.mj-bars-l, .mj-bars-v) {
+    text-anchor: middle;
+  }
+  .mj-bars .sub {
+    font-size: $fs-10;
+  }
+  .mj-bars .mj-bars-v {
+    fill: var(--app-title);
+    stroke: var(--app-card);
+    stroke-width: 4;
+    paint-order: stroke;
+    font-weight: 700;
+  }
+  .mj-bars-m {
+    fill: var(--gold-ink);
+  }
+  .mj-bars-r {
+    stroke: var(--ink-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+}

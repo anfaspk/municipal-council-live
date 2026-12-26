@@ -1,0 +1,93 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-pseg {
+    display: flex;
+    gap: $sp-4;
+    padding: $sp-4;
+    border-radius: $r-16;
+    background: var(--app-soft);
+  }
+  .mj-pseg-b {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: $sp-6;
+    min-block-size: 36px;
+    padding: $sp-4 $sp-10;
+    border: 0;
+    border-radius: $r-12;
+    background: none;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: $fs-14;
+    font-weight: 600;
+    line-height: $lh-head;
+    cursor: pointer;
+
+    @include mixins.hit-min;
+  }
+  .mj-pseg-b.on {
+    background: var(--app-seg);
+    box-shadow: var(--shadow-panel);
+    color: var(--app-title);
+    font-weight: 700;
+  }
+  .mj-pseg-b:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  .mj-pseg.pill,
+  .mj-pseg.sort {
+    border: 1px solid var(--app-edge);
+    background: var(--app-card);
+  }
+  .mj-pseg.pill .mj-pseg-b.on {
+    background: var(--app-pill-2);
+    color: var(--app-on);
+  }
+  .mj-pseg.sort,
+  .mj-pseg.chips {
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .mj-pseg.sort .mj-pseg-b,
+  .mj-pseg.chips .mj-pseg-b {
+    flex: none;
+    white-space: nowrap;
+  }
+  .mj-pseg.sort .mj-pseg-b.on {
+    background: var(--app-sort);
+    color: var(--app-on);
+  }
+  .mj-pseg.chips {
+    gap: $sp-8;
+    padding: $sp-2;
+    border-radius: 0;
+    background: none;
+  }
+  .mj-pseg.chips .mj-pseg-b {
+    border: 1px solid var(--app-edge);
+    border-radius: var(--radius-pill);
+    background: var(--app-card);
+    color: var(--ink);
+  }
+  .mj-pseg.chips .mj-pseg-b.on {
+    border-color: transparent;
+    background: var(--app-chip);
+    color: var(--app-chip-ink);
+  }
+  .mj-pseg-n {
+    min-inline-size: 22px;
+    padding-inline: $sp-6;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, currentcolor 14%, transparent);
+    font-size: $fs-12;
+    text-align: center;
+  }
+}

@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { CmpCode, CmpElection } from '../../domain/compare/compare';
 import { fmt, pct } from '../../domain/format';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { ColumnHover } from './cmp-column-hover';
 import { CmpTPipe } from './cmp-t.pipe';
@@ -20,7 +21,7 @@ import { pyramidOf, pyrPick, PyrRow } from './pyramid.model';
    band under the pointer, a tap or ↑ / ↓, else the register and the votes by sex. */
 @Component({
   selector: 'section[cmpPyramid]',
-  imports: [CmpTPipe, GlyphComponent],
+  imports: [LiveTextDirective, CmpTPipe, GlyphComponent],
   template: `<header class="cmp-ch">
       <div>
         <h3 class="mj-micro gold">{{ 'cmpPyrT' | cmpT }}</h3>
@@ -53,9 +54,9 @@ import { pyramidOf, pyrPick, PyrRow } from './pyramid.model';
         >
           @for (r of p.rows; track r.band; let ri = $index) {
             <li class="cmp-prow" [class.on]="i === ri" [style.--i]="ri" (pointerenter)="hover.enter(ri)" (pointerdown)="hover.enter(ri)">
-              <span class="cmp-pside m" [class.top]="r.m.top" [style.--k]="r.m.k"><i></i><b>{{ count(r.m.n) }}</b></span>
+              <span class="cmp-pside m" [class.top]="r.m.top" [style.--k]="r.m.k"><i></i><b [mjLive]="count(r.m.n)"></b></span>
               <span class="cmp-pband">{{ name(r) }}</span>
-              <span class="cmp-pside f" [class.top]="r.f.top" [style.--k]="r.f.k"><i></i><b>{{ count(r.f.n) }}</b></span>
+              <span class="cmp-pside f" [class.top]="r.f.top" [style.--k]="r.f.k"><i></i><b [mjLive]="count(r.f.n)"></b></span>
             </li>
           }
         </ol>

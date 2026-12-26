@@ -99,5 +99,16 @@
   "cmpLiveAt": "Figures so far, rising as votes come in · updated {t}",
   "cmpLiveGain": "{n|vote} added since {t}",
   "cmpHoursLive": "{y} so far",
-  "cmpHourRun": "{h} still under way: the current term’s votes so far"
+  "cmpHourRun": "{h} still under way: the current term’s votes so far",
+  "cmpStats": "Statistics",
+  "cmpSearch": "Search a governorate or wilayat",
+  "cmpNoMatch": "No place of that name",
+  "cmpKindGov": "Governorate",
+  "cmpKindWil": "Wilayat in {g}",
+  "cmpNth-1": "First term",
+  "cmpNth-2": "Second term",
+  "cmpNth-3": "Third term",
+  "cmpNth-4": "Fourth term",
+  "cmpFigCol": "Figure",
+  "cmpPeakRow": "Peak hour"
 }

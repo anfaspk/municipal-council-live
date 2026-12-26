@@ -65,6 +65,7 @@
   inset-inline-start: calc(-1 * $sp-14);
   z-index: $z-8;
   display: grid;
+  inline-size: max-content;
   grid-template-columns: repeat(2, minmax(176px, max-content));
   gap: $sp-4;
   padding: $sp-8;

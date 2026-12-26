@@ -1,6 +1,11 @@
 @use '../../../../../../styles/scales' as *;
 @use '../../../../../../styles/mixins';
 
+.cfd .cf-main {
+  @include mixins.landscape-short {
+    max-inline-size: 1000px;
+  }
+}
 .cfd-reveal {
   @include mixins.landscape-short {
     display: grid;

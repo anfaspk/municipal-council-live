@@ -6,13 +6,14 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { digits, pct } from '../../domain/format';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CmpTPipe } from './cmp-t.pipe';
 import { UnitCard } from './compare-units.model';
 
 @Component({
   selector: 'ol[cmpUnitCards]',
-  imports: [CmpTPipe, IconComponent],
+  imports: [LiveTextDirective, CmpTPipe, IconComponent],
   host: { class: 'cmp-ucards' },
   template: `@for (u of cards(); track u.id; let i = $index) {
     <li [style.--i]="i">
@@ -24,14 +25,14 @@ import { UnitCard } from './compare-units.model';
             <small>{{ u.sub }}</small>
           }
         </span>
-        <span class="cmp-uc-t" [attr.data-fig]="'cmp.unit.' + u.id">{{ u.turnout === null ? '—' : pct(u.turnout) }}</span>
+        <span class="cmp-uc-t" [attr.data-fig]="'cmp.unit.' + u.id" [mjLive]="u.turnout === null ? '—' : pct(u.turnout)"></span>
         <svg class="cmp-uc-go mj-turn" [mjIcon]="'prev'"></svg>
         <span class="cmp-uc-bars" aria-hidden="true">
           @for (b of u.bars; track b.code) {
             <span class="cmp-uc-row" [class.last]="b.last" [style.--c]="b.color">
               <span class="cmp-uc-y"><i></i>{{ b.year }}</span>
               <span class="cmp-uc-track"><i [style.--k]="b.k" [style.--i]="i"></i></span>
-              <span class="cmp-uc-v">{{ b.text }}</span>
+              <span class="cmp-uc-v" [mjLive]="b.text"></span>
             </span>
           }
         </span>

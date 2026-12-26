@@ -1,0 +1,78 @@
+@use '../../../../../styles/scales' as *;
+
+.cf-app .cf-av {
+  border-radius: $r-12;
+  background: var(--app-soft);
+}
+.cf-app .cf-av.none {
+  background: none;
+}
+.cf-app .cf-av.lg {
+  inline-size: 64px;
+  block-size: 64px;
+  box-shadow: 0 0 0 1px var(--app-edge);
+}
+.cf-app .cf-seat,
+.cf-app .cf-up {
+  border: 1px solid color-mix(in srgb, var(--app-rank-1) 55%, transparent);
+  background: linear-gradient(var(--to-end), var(--app-soft), var(--app-card) 45%);
+  box-shadow: var(--shadow-panel);
+}
+.cf-app .cf-up {
+  border-style: dashed;
+  background: var(--app-card);
+}
+.cf-app .cf-duel {
+  border-color: var(--app-edge);
+  background: var(--app-card);
+}
+.cf-app :is(.cf-seat, .cf-duel) .cf-vp {
+  padding-inline-start: $sp-10;
+  border-inline-start: 1px solid var(--hairline);
+}
+.cf-app .cf-vp b {
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.cf-app .cf-badge {
+  color: var(--app-on);
+  background: var(--app-pill-2);
+}
+.cf-app .cf-duel .cf-badge {
+  color: var(--ink-muted);
+  background: var(--app-soft);
+}
+.cf-app .cf-up .cf-badge {
+  color: color-mix(in srgb, var(--app-tie) 72%, var(--ink));
+  background: color-mix(in srgb, var(--app-tie) 12%, var(--app-card));
+}
+.cf-app .cf-need {
+  color: var(--ink-muted);
+}
+.cf-app .cf-cands {
+  padding-inline: $sp-12;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-20;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.cf-app .cf-cr:last-child {
+  border-block-end: 0;
+}
+.cf-app .cf-cbar i {
+  background: var(--app-ring);
+}
+.cf-app .cf-tieline {
+  border-color: color-mix(in srgb, var(--app-tie) 45%, transparent);
+  background: color-mix(in srgb, var(--app-tie) 6%, var(--app-card));
+}
+.cf-app .cf-tieline b {
+  color: color-mix(in srgb, var(--app-tie) 72%, var(--ink));
+}
+.cf-app .cf-tieline.drawn {
+  border-color: var(--app-edge);
+  background: var(--app-soft);
+}
+.cf-app .cf-tieline.drawn b {
+  color: var(--app-title);
+}

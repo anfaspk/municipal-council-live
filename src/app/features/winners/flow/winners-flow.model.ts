@@ -1,28 +1,9 @@
-import type { Screen } from '../../../core/screen/screen-prefs';
 import { fmt } from '../../../domain/format';
 import type { WCand, WWil } from '../../../domain/winners/winners';
-import { titled } from '../winners.model';
+import { matchWils, titled } from '../winners.model';
+import type { WinnersLoad } from '../../../data/winners.store';
 import { wf } from './wf-strings';
 import { listSep } from '../../../domain/locale';
-
-export const BAR: readonly { s: Screen; icon: 'box' | 'medal' | 'grid' | 'tv'; key: string }[] = [
-  { s: 'wall', icon: 'box', key: 'wfBarCount' },
-  { s: 'winners', icon: 'medal', key: 'wfBarWin' },
-  { s: 'dashboard', icon: 'grid', key: 'wfBarDash' },
-  { s: 'tv', icon: 'tv', key: 'wfBarTv' },
-];
-
-export type SegState = 'done' | 'on' | '';
-export const segStates = (n: number, at: number): SegState[] =>
-  Array.from({ length: n }, (_, i) => (i < at ? 'done' : i === at ? 'on' : ''));
-
-export type CardSize = 'one' | 'two';
-export const cardSize = (w: WWil): CardSize =>
-  (w.published ? w.winners.length : (w.seats ?? 1)) <= 1 ? 'one' : 'two';
-
-export const govKey = (id: string): string => 'g' + id;
-export const govOfKey = (k: unknown): string | null =>
-  typeof k === 'string' && /^g\d+$/.test(k) ? k.slice(1) : null;
 
 export const wilUrl = (base: string, gov: string, wil: number): string =>
   base + '?screen=winner&region=' + gov + '&wil=' + wil;
@@ -38,3 +19,36 @@ export const wilShare = (w: WWil): string =>
     wil: titled(w.name, wf('wnWilayat')),
     names: w.winners.map((c) => c.name).join(listSep()),
   });
+
+export const placeKey = (pos: number): string =>
+  pos === 1 || pos === 2 ? 'wfPlace' + pos : 'wnPos';
+
+export function firstAnnounced(wils: readonly WWil[], had: number | null): number | null {
+  const was = wils.find((w) => w.id === had);
+  if (was?.published) return was.id;
+  return (wils.find((w) => w.published) ?? was ?? wils[0])?.id ?? null;
+}
+
+export function nextSeek(
+  ids: readonly string[],
+  at: string,
+  load: WinnersLoad,
+  announced: boolean,
+): { id: string; stop: boolean } | null {
+  if (load === 'idle' || load === 'loading') return null;
+  if (load === 'ready' && announced) return { id: at, stop: true };
+  const next = load === 'ready' ? ids[ids.indexOf(at) + 1] : undefined;
+  return next ? { id: next, stop: false } : { id: ids[0] ?? at, stop: true };
+}
+
+export const RESULT_FILTERS = ['all', 'done', 'not'] as const;
+export type ResultFilter = (typeof RESULT_FILTERS)[number];
+export function matchResults(wils: readonly WWil[], q: string, by: ResultFilter): WWil[] {
+  const hits = matchWils(
+    wils.map((w) => [w.name, ...w.winners.map((c) => c.name)].join(' ')),
+    q,
+  );
+  return hits
+    .map((i) => wils[i]!)
+    .filter((w) => by === 'all' || (by === 'done' ? w.published : !w.published && !w.unread));
+}

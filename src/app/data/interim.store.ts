@@ -9,6 +9,8 @@ import {
   interimOf,
   InterimPhase,
   interimPhase,
+  InterimStage,
+  interimStage,
   IWil,
   relabelInterim,
 } from '../domain/interim/interim';
@@ -42,6 +44,13 @@ export class InterimStore {
     if (!this.watching() || c.phase() !== 'live' || c.closed() || c.counting()) return 'off';
     return interimPhase(c.interimFrom(), c.interimTo(), this.now());
   });
+  readonly stage = computed<InterimStage>(() => {
+    const c = this.clock;
+    if (!this.watching()) return 'none';
+    return interimStage(c.interimFrom(), c.interimTo(), this.now(), c.closed() || c.counting());
+  });
+  private readonly _failed = signal<ReadonlySet<number>>(new Set());
+  readonly failed = this._failed.asReadonly();
   readonly left = computed(() => {
     const p = this.phase(),
       at = p === 'soon' ? this.clock.interimFrom() : p === 'open' ? this.clock.interimTo() : null;
@@ -113,6 +122,7 @@ export class InterimStore {
     }
     this.ctrl ??= new AbortController();
     this.busy.add(id);
+    this.fail(id, false);
     void this.fetch(id, this.ctrl);
   }
 
@@ -156,6 +166,7 @@ export class InterimStore {
     } catch (e) {
       if (ctrl !== this.ctrl || ctrl.signal.aborted) return;
       log.warn('intermediate/result failed', id, e);
+      this.fail(id, true);
       clearTimeout(this.retryTimer);
       if (NO_RETRY.test(e instanceof Error ? e.message : '')) return;
       this.retryTimer = setTimeout(
@@ -169,6 +180,16 @@ export class InterimStore {
     }
   }
 
+  private fail(id: number, on: boolean): void {
+    if (this._failed().has(id) === on) return;
+    this._failed.update((s) => {
+      const next = new Set(s);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
   private pause(): void {
     this.ctrl?.abort();
     this.ctrl = null;
@@ -180,6 +201,7 @@ export class InterimStore {
     this.pause();
     this.window = null;
     this.issues.clear();
+    if (this._failed().size) this._failed.set(new Set());
     if (this._results().size) this._results.set(new Map());
   }
 }

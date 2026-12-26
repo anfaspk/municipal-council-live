@@ -64,13 +64,6 @@ export class CfWalk {
     this.held.set(on);
     this.sync();
   }
-  extend(ms: number): void {
-    if (!this.on()) return;
-    if (this.started) this.left = Math.max(0, this.left - (performance.now() - this.started));
-    this.started = 0;
-    this.left += ms;
-    this.sync();
-  }
   retime(govs: readonly CGov[], sec: number): void {
     const s = this.step();
     if (this.on() && s) this.start(govs, sec, s.place);

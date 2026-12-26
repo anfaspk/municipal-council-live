@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion: reduce) {
+  .vc-app :is(.vc-tot-sx, .vc-gl-b) i::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .vc-app :is(.vc-tot, .vc-box) {
+    border: 1px solid canvastext;
+  }
+  .vc-app :is(.vc-tot-sx i, .vc-gl-b i, .vc-tot-g) {
+    forced-color-adjust: none;
+  }
+  .vc-app :is(.vc-tab.on, .vc-seg-b[aria-pressed='true'], .vc-gl-b[aria-pressed='true']) {
+    background: highlight;
+    color: highlighttext;
+    forced-color-adjust: none;
+  }
+}

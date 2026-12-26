@@ -1,0 +1,165 @@
+@use '../../../../../styles/scales' as *;
+
+
+.ph-shell .m {
+  --sex: var(--male);
+}
+.ph-shell .f {
+  --sex: var(--female);
+}
+.ph-duo {
+  display: inline-flex;
+  flex: none;
+}
+.ph-duo i {
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border: 1.5px solid var(--sex);
+  border-radius: $radius-round;
+  background: color-mix(in srgb, var(--sex) 10%, var(--app-card));
+  color: var(--sex);
+}
+.ph-duo i + i {
+  margin-inline-start: (-$sp-12);
+}
+.ph-duo .mj-sex {
+  inline-size: 26px;
+  block-size: 26px;
+}
+.ph-live {
+  align-self: flex-start;
+  padding: $sp-2 $sp-10;
+  border-radius: var(--radius-pill);
+  background: var(--app-mint);
+  color: var(--app-title);
+  font-size: $fs-13;
+  font-weight: 700;
+}
+.ph-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-10;
+  padding-block-end: $sp-12;
+  border-block-end: 1px solid var(--app-edge);
+}
+.ph-sex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-6;
+  padding: $sp-10;
+  border: 1px solid color-mix(in srgb, var(--sex) 35%, transparent);
+  border-radius: $r-18;
+  background: color-mix(in srgb, var(--sex) 6%, var(--app-card));
+
+  --sex-ink: color-mix(in srgb, var(--sex) 86%, var(--app-title));
+}
+.ph-ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+}
+.ph-ring svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--sex, var(--app-pill-2));
+  stroke-width: 9;
+}
+.ph-ring .trk {
+  opacity: 0.18;
+}
+.ph-ring .arc {
+  transition: stroke-dasharray var(--dur-count) var(--ease-expo);
+}
+.ph-ring .mj-sex {
+  inline-size: 30px;
+  block-size: 30px;
+  color: var(--sex);
+}
+.ph-sex-t {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--sex-ink);
+  font-size: $fs-15;
+  font-weight: 700;
+  line-height: $lh-head;
+}
+.ph-sex-t b {
+  font-size: $fs-18;
+  white-space: nowrap;
+}
+.ph-lead {
+  display: inline-block;
+  margin-inline-start: $sp-5;
+  border-block-end: 6px solid currentcolor;
+  border-inline: 4px solid transparent;
+  vertical-align: middle;
+}
+.ph-sex-n {
+  flex: 1 0 100%;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+  font-weight: 600;
+  text-align: center;
+}
+.ph-sex-n b {
+  color: var(--sex-ink);
+  white-space: nowrap;
+}
+.ph-split p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $sp-10;
+  margin-block: 0 $sp-4;
+  color: var(--app-title);
+  font-size: $fs-14;
+  font-weight: 600;
+  line-height: $lh-label;
+}
+.ph-split-b {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  border-radius: $r-10;
+  overflow: hidden;
+  background: var(--app-soft);
+}
+.ph-split-b > span {
+  flex: var(--k) 1 0;
+  transition: flex-grow var(--dur-count) var(--ease-expo);
+  box-sizing: border-box;
+  min-inline-size: max-content;
+  padding: $sp-6 $sp-10;
+  background: var(--sex);
+  color: var(--app-on);
+  font-size: $fs-13;
+  font-weight: 700;
+  line-height: $lh-label;
+}
+.ph-split-b > .f {
+  text-align: end;
+}
+.ph-legend {
+  display: flex;
+  gap: $sp-14;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $fs-13;
+}
+.ph-legend span::before {
+  content: '';
+  display: inline-block;
+  inline-size: 11px;
+  block-size: 11px;
+  margin-inline-end: $sp-6;
+  border-radius: $r-3;
+  background: var(--sex);
+}

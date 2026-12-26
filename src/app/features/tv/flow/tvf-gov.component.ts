@@ -7,11 +7,11 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { fmt } from '../../../domain/format';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TvView } from '../tv.view';
 import { sayParts } from './tvf-national.component';
 import { TvfIconComponent } from './tvf-icon.component';
-import { TvfMoreComponent } from './tvf-more.component';
 import { TvfRegionComponent } from './tvf-region.component';
 import { TvfRingComponent } from './tvf-ring.component';
 import { tvf } from './tvf-strings';
@@ -21,9 +21,9 @@ import { TvfTPipe } from './tvf-t.pipe';
 @Component({
   selector: 'section[tvfGov]',
   imports: [
+    LiveTextDirective,
     PctPipe,
     TvfIconComponent,
-    TvfMoreComponent,
     TvfRegionComponent,
     TvfRingComponent,
     TvfTabsComponent,
@@ -40,19 +40,18 @@ import { TvfTPipe } from './tvf-t.pipe';
       <div tvfRing [class]="g.band" [t]="g.turnout" [label]="ringL" [fig]="'tv.gov.' + g.key + '.turnout'"></div>
       <div tvfRegion [pick]="view.inter()" (picked)="picked.emit($event)"></div>
     </div>
-    <p class="tvf-say">@for (p of say(); track $index) {@if (p.fig) {<b [attr.data-fig]="p.fig">{{ p.text }}</b>} @else {{{ p.text }}}}</p>
+    <p class="tvf-say">@for (p of say(); track $index) {@if (p.fig) {<b [attr.data-fig]="p.fig" [mjLive]="p.text"></b>} @else {{{ p.text }}}}</p>
     @if (view.cmp(); as c) {<p class="tvf-cmp" [class.up]="c.up"><svg [tvfIcon]="c.up ? 'up' : 'down'"></svg>{{ c.key | tvfT: { p: c.p } }}</p>}
     <div class="tvf-aside">
     @if (view.top().length) {
       <ol class="tvf-list">
         @for (w of view.top(); track w.id) {
-          <li class="tvf-row" [class]="w.band" [class.lit]="view.lit() === w.i"><span class="tvf-rank">{{ w.rank | digits }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="'tv.wil.' + w.id + '.turnout'">{{ w.t | pct }}</b><small>{{ votes(w.voted) }}</small></span></li>
+          <li class="tvf-row" [class]="w.band" [class.lit]="view.lit() === w.i"><span class="tvf-rank">{{ w.rank | digits }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [attr.data-fig]="'tv.wil.' + w.id + '.turnout'" [mjLive]="w.t | pct"></b><small [mjLive]="votes(w.voted)"></small></span></li>
         }
       </ol>
-      @if (!view.wide()) {<button type="button" class="tvf-all" (click)="all.emit()">{{ 'tvfAllWil' | tvfT: { n: g.wilayat.length } }}<svg tvfIcon="up"></svg></button>}
+      <button type="button" class="tvf-all" (click)="all.emit()">{{ 'tvfAllWil' | tvfT: { n: g.wilayat.length } }}<svg tvfIcon="up"></svg></button>
     } @else {<p class="tvf-wait"><i></i>{{ 'tvfWaitWils' | tvfT }}</p>}
     </div>
-    @if (view.wide() && !view.inter()) {<div class="tvf-p2"><div tvfMore [gender]="g.gender"></div></div>}
   }`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

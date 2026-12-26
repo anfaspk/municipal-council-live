@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { DataTable } from './compare-panels.model';
 
 @Component({
   selector: 'div[cmpDataTable]',
+  imports: [LiveTextDirective],
   host: {
     class: 'cmp-tscroll cmp-dtable',
     tabindex: '0',
@@ -28,7 +30,7 @@ import { DataTable } from './compare-panels.model';
         <tr [style.--i]="i">
           <th scope="row" class="cmp-dth">{{ r.head }}</th>
           @for (v of r.cells; track $index) {
-            <td class="num">{{ v }}</td>
+            <td class="num" [mjLive]="v"></td>
           }
         </tr>
       }

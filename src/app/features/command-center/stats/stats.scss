@@ -1,0 +1,17 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/page');
+  @include meta.load-css('styles/charts');
+  @include meta.load-css('styles/list');
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    :is(.ps-funnel i, .ps-rank .arc) {
+      transition: none;
+    }
+  }
+}

@@ -8,16 +8,17 @@ import {
 import { ServerClock } from '../../core/clock/server-clock.service';
 import { t } from '../../core/i18n/i18n';
 import { Fullscreen } from '../../core/screen/fullscreen';
+import { skinOf } from '../../core/screen/layout.model';
 import { ViewportState } from '../../core/screen/viewport.state';
 import { screenKey } from '../../shared/motion/screen-keys';
 import { AmbientComponent } from '../../shared/ui/ambient.component';
 import { LOGO, LOGO_DARK, logoFor, MOI_LOGO, MOI_LOGO_DARK } from '../../shared/ui/brand';
 import { HorizonComponent } from '../../shared/ui/horizon.component';
 import { IconComponent } from '../../shared/ui/icon.component';
-import { loadTheme, themeOf } from '../command-center/theme-pref';
 import { dirOf, intlTag, lang, type Lang } from '../../domain/locale';
 import { hourStr, pad2 } from '../../domain/format';
 import { LangSwitchComponent } from '../../shared/ui/lang-switch.component';
+import { SkinComponent } from '../../shared/ui/phone/skin.component';
 
 const strOf = () => ({
   title: t('cdnTitle'),
@@ -59,18 +60,20 @@ const two = pad2;
 
 @Component({
   selector: 'app-countdown',
-  imports: [AmbientComponent, HorizonComponent, IconComponent, LangSwitchComponent],
+  imports: [AmbientComponent, HorizonComponent, IconComponent, LangSwitchComponent, SkinComponent],
   host: {
     class: 'mj-root mj-countdown',
     '[class.cdn-flow]': 'flow()',
     '[attr.data-form]': 'flow() ? "flow" : null',
     '[attr.data-fx]': 'flow() ? viewport.fx() : null',
     '[attr.data-theme]': 'theme()',
+    '[attr.data-skin]': 'skin()',
     '[attr.dir]': 'pageDir',
     '[attr.lang]': 'pageLang',
     '(document:keydown)': 'onKey($event)',
   },
   template: `
+    @if (skin()) {@defer (on immediate) {<i mjSkin hidden></i>} @error {}}
     <div class="mj-ambient"></div>
     <div class="mj-horizon"></div>
     @if (full.offered()) {<button class="mj-btn icon cdn-full" type="button" [title]="full.on() ? s().fullOff : s().full" [attr.aria-label]="full.on() ? s().fullOff : s().full" (click)="full.toggle()"><svg [mjIcon]="full.on() ? 'shrink' : 'expand'"></svg></button>}
@@ -100,9 +103,8 @@ export class CountdownComponent {
   protected readonly full = inject(Fullscreen);
   readonly s = str;
   protected readonly flow = computed(() => this.viewport.dashForm() === 'flow');
-  protected readonly theme = computed(() =>
-    this.flow() ? themeOf(loadTheme(), 'flow', this.viewport.scheme()) : 'night',
-  );
+  protected readonly skin = computed(() => skinOf(this.viewport.dashForm(), null));
+  protected readonly theme = computed(() => (this.flow() ? 'daylight' : 'night'));
   protected readonly logos = computed(() => {
     const night = this.theme() === 'night',
       flow = this.flow();

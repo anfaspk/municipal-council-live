@@ -1,0 +1,39 @@
+@use 'sass:meta';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  @include meta.load-css('styles/frame');
+  @include meta.load-css('styles/marks');
+  @include meta.load-css('styles/board');
+  @include meta.load-css('styles/app');
+  @include meta.load-css('styles/app-board');
+  @include meta.load-css('styles/list');
+  @include meta.load-css('styles/place');
+}
+
+@layer states {
+  .cf.still .cf-prog li.on i,
+  .cf-story.held .cf-prog li.on i {
+    animation-play-state: paused;
+  }
+  .cf.still .cf-prog li.on i {
+    animation: none;
+    transform: none;
+  }
+  .cf.still :is(.cf-cbar i, .mj-tcard-bar i) {
+    transition: none;
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .cf .cf-prog li.on i {
+      animation: none;
+      transform: none;
+    }
+    .cf .cf-cbar i {
+      transition: none;
+    }
+  }
+}

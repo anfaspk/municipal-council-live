@@ -17,6 +17,8 @@ export class TurnoutPlaces {
   private readonly vil = new Map<number, Village[]>();
   private readonly wd = new Map<number, WilayatDetail>();
   private readonly vd = new Map<number, VillageDetail>();
+  private readonly wAt = new Map<number, number>();
+  private readonly vAt = new Map<number, number>();
   private readonly slots = new PlaceSlots();
   private readonly slotIssues = { w: new IssueLog('statistics'), v: new IssueLog('statistics') };
 
@@ -24,6 +26,7 @@ export class TurnoutPlaces {
     private readonly api: ApiClient,
     private readonly events: Subject<TurnoutEvent>,
     private readonly onWilayat: (wid: number, d: WilayatDetail) => void,
+    private readonly now: () => number,
   ) {}
 
   watchWilayat(wid: number | null, once = false): void {
@@ -49,6 +52,9 @@ export class TurnoutPlaces {
   villageDetail(vid: number): VillageDetail | undefined {
     return this.vd.get(vid);
   }
+  at(kind: 'wil' | 'vil', id: number): number | null {
+    return (kind === 'wil' ? this.wAt : this.vAt).get(id) ?? null;
+  }
 
   first(): void {
     if (this.wid !== null && !this.got) void this.loadWilayat(this.wid);
@@ -69,6 +75,7 @@ export class TurnoutPlaces {
       ).value;
       return () => {
         if (wid === this.wid) this.got = true;
+        this.wAt.set(wid, this.now());
         this.vil.set(wid, villagesOf(r, this.vil.get(wid)));
         const d = wilayatDetail(wid, r, this.wd.get(wid));
         this.wd.set(wid, d);
@@ -87,6 +94,7 @@ export class TurnoutPlaces {
         await this.api.get(endpoints.statsVillage(vid), { signal }),
       ).value;
       return () => {
+        this.vAt.set(vid, this.now());
         this.vd.set(vid, villageDetail(vid, r, this.vd.get(vid)));
         this.check('v', (out) => out.push(...checkVillageAges(vid, r)));
         this.events.next({ type: 'village', vid });

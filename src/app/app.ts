@@ -19,7 +19,7 @@ import { ScreenState } from './core/screen/screen.state';
 import { ViewportState } from './core/screen/viewport.state';
 import { TurnoutStore } from './data/turnout.store';
 import { CountdownComponent } from './features/countdown/countdown.component';
-import { FlowSkeletonComponent } from './features/command-center/flow/flow-skeleton.component';
+import { PhoneSkeletonComponent } from './features/command-center/phone/phone-skeleton.component';
 import { AutoToastComponent } from './features/screens/auto-toast.component';
 import { RecoverDirective } from './features/screens/recover.directive';
 import { prefetchScreens } from './features/screens/screen-chunks';
@@ -28,12 +28,14 @@ import { IconSpriteComponent } from './shared/ui/icon.component';
 import { TPipe } from './shared/ui/t.pipe';
 import { asLang, dirOf, lang } from './domain/locale';
 
+const AHEAD_SPREAD = 60 * 1000;
+
 @Component({
   selector: 'app-root',
   imports: [
     ScreensComponent,
     CountdownComponent,
-    FlowSkeletonComponent,
+    PhoneSkeletonComponent,
     AutoToastComponent,
     IconSpriteComponent,
     RecoverDirective,
@@ -74,7 +76,7 @@ import { asLang, dirOf, lang } from './domain/locale';
     }
     @if (skeleton()) {
       @for (k of langKey(); track k.l) {
-        <div flSkel></div>
+        <div phSkel></div>
       }
     }`,
   encapsulation: ViewEncapsulation.None,
@@ -92,14 +94,16 @@ export class App {
   protected readonly statsPage = computed(
     () => this.screen.is('voters') || this.screen.is('compare'),
   );
-  protected readonly skeleton = computed(
-    () =>
-      this.viewport.dashForm() === 'flow' &&
-      this.screen.is('dashboard') &&
-      (this.clock.phase() === 'loading'
-        ? !this.clock.connecting()
-        : this.clock.phase() === 'live' && !this.stats.ready()),
-  );
+  protected readonly skeleton = computed(() => {
+    if (this.viewport.dashForm() !== 'flow') return false;
+    const phase = this.clock.phase();
+    if (phase === 'loading') return !this.clock.connecting();
+    if (phase !== 'live' || this.stats.ready()) return false;
+    return (
+      ['dashboard', 'stats'].includes(this.screen.screen()) ||
+      !(this.clock.counting() || this.statsPage())
+    );
+  });
 
   constructor() {
     inject(InstallOffer);
@@ -116,35 +120,36 @@ export class App {
     });
     effect(() => {
       const on = this.screen.heading(),
-        countOnly = this.clock.counting() && on !== 'dashboard' && on !== 'tv';
+        countOnly = this.clock.counting() && on !== 'dashboard' && on !== 'tv' && on !== 'stats';
       const hold = countOnly && this.stats.ready();
       if ((this.clock.phase() === 'live' && !hold) || this.stats.warm()) this.stats.start();
       else this.stats.stop();
     });
     effect((onCleanup) => {
       if (this.stats.ready()) return forgetDown();
-      if (this.clock.counting() && !this.screen.is('dashboard') && !this.screen.is('tv')) return;
+      if (this.clock.counting() && !['dashboard', 'tv', 'stats'].includes(this.screen.screen()))
+        return;
       if (this.statsPage()) return;
       if (this.clock.phase() === 'live')
         onCleanup(watchDown(API_BASE + '/' + endpoints.statsOverall.path));
     });
     const doc = inject(DOCUMENT);
     afterNextRender(() =>
-      setTimeout(() =>
-        prefetchScreens(
-          doc,
-          this.viewport.dashForm() === 'flow'
-            ? this.clock.counting()
-              ? this.viewport.formFor('wall') === 'flow'
-                ? 'wallFlow'
-                : 'wall'
-              : this.viewport.formFor('tv') === 'flow'
-                ? 'tvFlow'
-                : 'tv'
-            : null,
-          this.viewport.saveData(),
-        ),
-      ),
+      setTimeout(() => {
+        const flow = this.viewport.dashForm() === 'flow';
+        if (flow && !this.clock.counting()) return;
+        prefetchScreens(doc, flow ? 'wallPhone' : null, this.viewport.saveData());
+      }),
     );
+    let ahead = false;
+    effect((onCleanup) => {
+      if (ahead || !this.clock.closed() || this.clock.counting()) return;
+      if (this.viewport.dashForm() !== 'flow') return;
+      const timer = setTimeout(() => {
+        ahead = true;
+        prefetchScreens(doc, 'wallPhone', this.viewport.saveData());
+      }, Math.random() * AHEAD_SPREAD);
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 }

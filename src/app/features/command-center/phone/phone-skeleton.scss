@@ -1,0 +1,71 @@
+@use 'sass:meta';
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer tokens {
+  @include meta.load-css('../../../../styles/skin-first');
+}
+
+@layer app {
+  .ph-skel {
+    display: block;
+    min-block-size: 100svh;
+    background: var(--canvas-0);
+  }
+  .ph-sk-head {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(76px + var(--safe-top));
+    padding: calc(#{$sp-6} + var(--safe-top)) $sp-88 $sp-16;
+    background: var(--app-head);
+    color: var(--app-title);
+    font-size: $fs-14;
+    line-height: $lh-head;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .ph-sk-feed {
+    display: grid;
+    gap: $sp-16;
+    max-inline-size: 560px;
+    margin-inline: auto;
+    padding: $sp-12;
+  }
+  .ph-sk-feed .head {
+    margin-block-end: (-$sp-4);
+  }
+  .ph-sk-feed div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-10;
+  }
+  .ph-skel i {
+    display: block;
+    block-size: 92px;
+    border-radius: $r-16;
+    background: color-mix(in srgb, var(--app-title) 9%, var(--app-card));
+  }
+  .ph-skel .top {
+    block-size: 235px;
+    border-radius: $r-24;
+    background: var(--app-card);
+  }
+  .ph-skel .head {
+    inline-size: 50%;
+    block-size: 44px;
+  }
+  .ph-skel .rows {
+    block-size: 600px;
+    border-radius: $r-24;
+    background: var(--app-card);
+  }
+  .ph-skel .ph-sk-bar {
+    position: fixed;
+    inset: auto 0 0;
+    block-size: calc(64px + var(--safe-bottom));
+    border-radius: $r-24 $r-24 0 0;
+    background: var(--app-card);
+  }
+}

@@ -1,0 +1,148 @@
+@use '../../../../../styles/scales' as *;
+@use '../../../../../styles/mixins';
+
+
+.mj-cc[data-form='flow']:has(> .ps) {
+  display: block;
+  min-block-size: 100svh;
+  padding: 0;
+}
+.ps-feed {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-16;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-12 calc(#{$sp-96} + var(--safe-bottom));
+  padding-inline: max(#{$sp-12}, var(--safe-start)) max(#{$sp-12}, var(--safe-end));
+  color: var(--ink);
+  font-size: $fs-15;
+  line-height: $lh-body;
+
+  @include mixins.landscape-short {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    max-inline-size: none;
+  }
+}
+.ps-feed.vil {
+  padding-block-end: calc(#{$sp-24} + var(--safe-bottom));
+}
+.ps-feed:focus {
+  outline: none;
+}
+.ps-feed > section:last-child:nth-child(odd) {
+  @include mixins.landscape-short {
+    grid-column: 1 / -1;
+  }
+}
+.ps-village {
+  display: contents;
+}
+.ps-card {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-12;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: $sp-14;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.ps-none {
+  margin: 0;
+  padding-block: $sp-24;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.ps-old {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $fs-12;
+}
+
+.ps-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: $z-scrim;
+  background: var(--canvas-0);
+  box-shadow: 0 1px 0 var(--hairline);
+
+  @include mixins.landscape-short {
+    position: static;
+  }
+}
+.ps-picks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $sp-8;
+  box-sizing: border-box;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: $sp-8 $sp-10;
+  padding-inline: max(#{$sp-8}, var(--safe-start)) max(#{$sp-8}, var(--safe-end));
+
+  @include mixins.landscape-short {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-inline-size: none;
+  }
+}
+.ps-picks > .mj-pick:is(.wide, :last-child) {
+  @media (orientation: portrait) {
+    grid-column: 1 / -1;
+  }
+}
+.ps-vils {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+  min-inline-size: 0;
+  min-block-size: 56px;
+  padding: $sp-6 $sp-10;
+  border: 1.5px solid color-mix(in srgb, var(--app-ring) 45%, transparent);
+  border-radius: $r-14;
+  background: var(--app-mint);
+  color: var(--app-title);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  @include mixins.hit-min;
+}
+.ps-vils-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.ps-vils-t {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: $fs-15;
+  line-height: $lh-head;
+}
+.ps-vils-t small {
+  font-size: $fs-12;
+}
+.ps-vils i {
+  flex: none;
+  min-inline-size: 28px;
+  padding: $sp-2 $sp-7;
+  border-radius: var(--radius-pill);
+  background: var(--app-pill-2);
+  color: var(--app-on);
+  font-size: $fs-13;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+:is(.ps-vils, .ps-line, .ps-more, .ps-by button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

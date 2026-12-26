@@ -11,7 +11,6 @@ import {
 import { NavHistory } from '../../../core/screen/nav-history';
 import { ViewportState } from '../../../core/screen/viewport.state';
 import { GEO } from '../../../domain/geo/geo.data';
-import type { TabChoice } from '../flow/page/page.model';
 import { DetailAt, readDetail, sameAt, upOf, writeDetail } from './detail-url';
 
 interface Entry {
@@ -35,7 +34,6 @@ export class DetailState {
     source: () => this._at()?.wil ?? null,
     computation: () => '',
   });
-  readonly tabs = signal<TabChoice>({});
   readonly beside = computed(() => {
     const v = this.injector.get(ViewportState);
     return v.form() === 'stage' && v.tier() === 'xxl';
@@ -43,6 +41,7 @@ export class DetailState {
   private opener: HTMLElement | null = null;
   private closing = false;
   move = (_from: DetailAt, _to: DetailAt | null, apply: () => void): void => apply();
+  arrived: ((at: DetailAt | null) => void) | null = null;
   private to: DetailAt | null | undefined;
   private now = (): DetailAt | null => (this.to === undefined ? this._at() : this.to);
 
@@ -107,11 +106,14 @@ export class DetailState {
     if (this.closing) {
       this.closing = false;
       if (next) this.write(null, 'replace');
-      next = null;
+      return this.shut();
     }
-    if (!next) return this.shut();
-    if (!this.now()) this.opener = activeEl();
-    if (!sameAt(next, this.now())) this.set(next);
+    if (!next) this.shut();
+    else {
+      if (!this.now()) this.opener = activeEl();
+      if (!sameAt(next, this.now())) this.set(next);
+    }
+    this.arrived?.(next);
   }
   private shut(): void {
     if (!this.now()) return;

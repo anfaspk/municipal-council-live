@@ -40,6 +40,7 @@ export interface ElectionDetail {
   /** CDN base url of the candidate photos: url of a path "<guid>/<1|10|11>/photo-<size>.png" = cCB + '/' + path */
   cCB?: string | null;
   aSL?: readonly BroadcastWire[] | null;
+  aPU?: string | null;
 }
 
 const at = <T>(path: string): Endpoint<T> => ({ path });

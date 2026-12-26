@@ -1,0 +1,225 @@
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-tcard {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-10;
+    padding: $sp-14;
+    border: 1px solid var(--app-edge);
+    border-radius: $r-24;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 80% at var(--end-x) 30%, var(--app-glow), transparent), var(--app-dune-1);
+    box-shadow: var(--shadow-panel);
+    color: var(--ink);
+  }
+  .mj-tcard-dunes {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: $z-under;
+    inline-size: 100%;
+    block-size: 52%;
+    pointer-events: none;
+  }
+  .mj-tcard-dunes .a {
+    fill: var(--app-dune-2);
+  }
+  .mj-tcard-dunes .b {
+    fill: var(--app-dune-3);
+  }
+  .mj-tcard-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $sp-6;
+    min-block-size: 26px;
+  }
+  .mj-tcard-l {
+    flex: 1;
+    color: var(--ink-muted);
+    font-size: $fs-14;
+    font-weight: 600;
+  }
+  .mj-tcard-live {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-6;
+    padding: $sp-2 $sp-10;
+    border-radius: var(--radius-pill);
+    background: var(--app-mint);
+    color: var(--app-title);
+    font-size: $fs-13;
+    font-weight: 700;
+  }
+  .mj-tcard-live i {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: $radius-round;
+    background: var(--app-ring);
+  }
+  .mj-tcard-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $sp-10;
+  }
+  .mj-tcard-fig {
+    display: flex;
+    flex: 1 1 min-content;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-8;
+    min-inline-size: min-content;
+  }
+  .mj-tcard-n {
+    font-size: $fs-48;
+    font-weight: 700;
+    line-height: $lh-figure;
+    white-space: nowrap;
+  }
+  .mj-tcard-n small {
+    margin-inline-start: $sp-4;
+    color: var(--app-ring-ink);
+    font-size: $fs-22;
+  }
+  .mj-tcard-of {
+    display: inline-flex;
+    align-items: center;
+    gap: $sp-6;
+    padding: $sp-4 $sp-10;
+    border: 1px solid var(--app-ring);
+    border-radius: $r-14;
+    background: var(--app-dune-1);
+    font-size: $fs-14;
+    font-weight: 700;
+  }
+  .mj-tcard-of .mj-phi {
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--app-ring-ink);
+  }
+  .mj-tcard-ring {
+    flex: none;
+    inline-size: min(112px, calc(40vw - 32px));
+    aspect-ratio: 1;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .mj-tcard-ring .off {
+    stroke: var(--app-ring-off);
+    stroke-width: 1.8;
+  }
+  .mj-tcard-ring .on {
+    stroke: var(--app-ring);
+    stroke-width: 2.2;
+  }
+  .mj-tcard-ring .halo {
+    fill: var(--app-ring);
+    opacity: 0.12;
+  }
+  .mj-tcard-ring .phone {
+    fill: var(--app-pill-2);
+  }
+  .mj-tcard-ring .scr {
+    fill: var(--app-ring);
+  }
+  .mj-tcard-ring .tick {
+    stroke: var(--app-on);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+  .mj-tcard-ring .slip {
+    fill: var(--app-on);
+    stroke: var(--app-ring);
+    stroke-width: 0.8;
+  }
+  .mj-tcard-bar {
+    block-size: 10px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--app-ring-off);
+  }
+  .mj-tcard-bar i {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: linear-gradient(var(--to-end), var(--app-ring), var(--app-ring-ink));
+    transform: scaleX(var(--k, 0));
+    transform-origin: var(--start-x) 50%;
+    transition: transform var(--dur-count) var(--ease-expo);
+  }
+  .mj-tcard-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $sp-8;
+  }
+  .mj-tcard-pair > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $sp-2 $sp-5;
+    min-inline-size: 0;
+    padding: $sp-6 $sp-8;
+    border: 1px solid color-mix(in srgb, var(--sex) 40%, transparent);
+    border-radius: $r-14;
+    background: var(--app-card);
+  }
+  .mj-tcard-pair .m {
+    --sex: var(--male);
+  }
+  .mj-tcard-pair .f {
+    --sex: var(--female);
+  }
+  .mj-tcard-pair .mj-sex {
+    flex: none;
+    inline-size: 22px;
+    block-size: 22px;
+    color: var(--sex);
+  }
+  .mj-tcard-sl {
+    flex: 1 1 0;
+    min-inline-size: min-content;
+    color: var(--ink-muted);
+    font-size: $fs-12;
+    font-weight: 600;
+    line-height: $lh-head;
+  }
+  .mj-tcard-pair b {
+    color: var(--sex);
+    font-size: $fs-15;
+    white-space: nowrap;
+  }
+  .mj-tcard-note {
+    display: flex;
+    align-items: center;
+    gap: $sp-5;
+    margin: 0;
+    font-size: $fs-12;
+    font-weight: 600;
+    line-height: $lh-label;
+  }
+  .mj-tcard-note .mj-phi {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  .mj-tcard-note.stale {
+    color: var(--gold-ink);
+    font-weight: 700;
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    .mj-tcard-bar i {
+      transition: none;
+    }
+  }
+}

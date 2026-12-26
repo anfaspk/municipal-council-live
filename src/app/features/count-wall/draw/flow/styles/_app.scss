@@ -1,0 +1,65 @@
+@use '../../../../../../styles/scales' as *;
+
+.cfd.cf-app .cf-scroll {
+  padding-block-end: calc(#{$sp-24} + var(--safe-bottom));
+}
+.cfd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $sp-6 $sp-10;
+}
+.cf-app .cfd-list-h {
+  color: var(--app-title);
+  font-size: $fs-24;
+}
+.cf-app .cfd-name {
+  color: var(--app-title);
+}
+.cf-app :is(.cfd-card, .cfd-c) {
+  border-color: var(--app-edge);
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.cf-app .cfd-state {
+  --c: var(--app-tie);
+}
+.cf-app .cfd-state.drawn {
+  --c: var(--app-counted);
+}
+.cf-app :is(.cfd-line, .cfd-steps li.on) {
+  color: var(--app-title);
+}
+.cf-app .cfd-steps li.done i {
+  border-color: var(--app-counted);
+  color: color-mix(in srgb, var(--app-counted) 72%, var(--ink));
+  background: var(--app-mint);
+}
+.cf-app .cfd-steps li.on i {
+  border-color: var(--app-pill-2);
+  color: var(--app-on);
+  background: var(--app-pill-2);
+}
+.cf-app .cfd-won {
+  color: var(--app-on);
+  background: var(--app-pill-2);
+}
+.cf-app .cfd-c.lit {
+  border-color: var(--app-rank-1);
+  box-shadow:
+    0 0 0 2px var(--app-rank-1),
+    0 0 32px color-mix(in srgb, var(--app-rank-1) 45%, transparent);
+}
+.cf-app .cfd-c.won {
+  border-color: var(--app-pill-2);
+  background: var(--app-mint);
+}
+.cf-app .cfd-c.lost {
+  box-shadow: none;
+}
+.cf-app .cfd-go {
+  border-color: transparent;
+  color: var(--app-on);
+  background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+}

@@ -1,4 +1,4 @@
-import { DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { DestroyRef, DOCUMENT, inject, Injectable, signal } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
@@ -33,8 +33,18 @@ export class AcceptStore {
   private poll: Poll | null = null;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.poll?.stop());
+    const doc = inject(DOCUMENT),
+      seen = () => {
+        if (doc.visibilityState === 'hidden' || this.poll?.running || this._sending()) return;
+        if (this.clock.now() - this.asked >= this.clock.countEvery('fast')) this.retry();
+      };
+    doc.addEventListener('visibilitychange', seen);
+    inject(DestroyRef).onDestroy(() => {
+      doc.removeEventListener('visibilitychange', seen);
+      this.poll?.stop();
+    });
   }
+  private asked = 0;
 
   get link(): AcceptLink | null {
     return this._link;
@@ -82,6 +92,7 @@ export class AcceptStore {
   }
 
   private async pull(link: AcceptLink, signal: AbortSignal): Promise<void> {
+    this.asked = this.clock.now();
     try {
       const r = await this.api.get(endpoints.conflictInfo(link.wid), { signal });
       if (signal.aborted) return;

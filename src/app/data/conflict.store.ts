@@ -1,13 +1,24 @@
-import { DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
 import { endpoints } from '../core/api/endpoints';
 import { ServerClock } from '../core/clock/server-clock.service';
 import { log } from '../core/log/log';
 import { Poll, PollScheduler } from '../core/poll/poll-scheduler';
-import { CDraw, CTie, tieInfoOf } from '../domain/conflict/conflict';
+import {
+  CDraw,
+  CTie,
+  drawFromCount,
+  drawKey,
+  tieInfoOf,
+  tieReopened,
+} from '../domain/conflict/conflict';
 import { checkConflictInfo } from '../domain/validate/conflict-answers';
+import type { CWil } from '../domain/count/count';
+import { CountStore } from './count.store';
 import { IssueLog } from './issue-log';
 import { Leaving } from './leaving';
+
+const RECHECKS = 3;
 
 @Injectable({ providedIn: 'root' })
 export class ConflictStore {
@@ -29,7 +40,43 @@ export class ConflictStore {
   private readonly applied = new Map<number, number>();
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.poll?.stop());
+    const count = inject(CountStore);
+    effect(() => {
+      this.recheck();
+      const read = [...this._draws()].map(([id, d]) => ({ id, d, w: count.wilById(id) }));
+      untracked(() => {
+        for (const { id, d, w } of read) if (w) this.follows(id, d, w);
+      });
+    });
+    inject(DestroyRef).onDestroy(() => {
+      this.poll?.stop();
+      clearTimeout(this.recheckT);
+    });
+  }
+
+  private readonly told = new Map<number, 'past' | 'drawn'>();
+  private readonly tries = new Map<string, number>();
+  private readonly recheck = signal(0);
+  private recheckT: ReturnType<typeof setTimeout> | undefined;
+  private follows(id: number, d: CDraw, w: CWil): void {
+    const told = this.told.get(id);
+    if (told && !w.drawn && (told === 'drawn' || tieReopened(w))) return this.forget(id);
+    if (!w.drawn) {
+      if (!tieReopened(w)) this.told.set(id, 'past');
+      return;
+    }
+    this.told.set(id, 'drawn');
+    const own = drawFromCount(w),
+      key = own && drawKey(own) !== drawKey(d) ? drawKey(own) + '|' + drawKey(d) : null,
+      n = key ? (this.tries.get(key) ?? 0) : RECHECKS;
+    if (!key || n >= RECHECKS || this.busy.has(id)) return;
+    this.tries.set(key, n + 1);
+    this.ask(id);
+    clearTimeout(this.recheckT);
+    this.recheckT = setTimeout(
+      () => this.recheck.update((x) => x + 1),
+      this.clock.countEvery('slow'),
+    );
   }
 
   watch(id: number | null): void {
@@ -56,6 +103,9 @@ export class ConflictStore {
     if (this._draws().has(id) || this.busy.has(id)) return;
     const at = this.failed.get(id);
     if (at !== undefined && performance.now() - at < this.clock.countEvery('fast')) return;
+    this.ask(id);
+  }
+  private ask(id: number): void {
     const ctrl = new AbortController();
     this.busy.set(id, ctrl);
     void this.fetch(id, ctrl);
@@ -65,10 +115,12 @@ export class ConflictStore {
     this.busy.get(id)?.abort();
     this.busy.delete(id);
     this.failed.delete(id);
+    this.told.delete(id);
+    this.applied.set(id, ++this.seq);
     if (!this._draws().has(id)) return;
-    const m = new Map(this._draws());
-    m.delete(id);
-    this._draws.set(m);
+    const without = <T>(all: ReadonlyMap<number, T>) => new Map([...all].filter(([k]) => k !== id));
+    this._draws.update(without);
+    this._ties.update(without);
   }
 
   private async read(id: number, signal: AbortSignal): Promise<{ t: CTie; n: number }> {

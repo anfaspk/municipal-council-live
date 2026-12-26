@@ -1,0 +1,264 @@
+@use '../../../../../styles/mixins';
+@use '../../../../../styles/scales' as *;
+
+.cmp-app :is(.cmp-card, .cmp-met) {
+  min-block-size: 0;
+  padding: $sp-14 $sp-12;
+  border: 1px solid var(--app-edge);
+  border-radius: $r-24;
+  background: var(--app-card);
+  box-shadow: var(--shadow-panel);
+}
+.cmp-app .cmp-met:is(::before, ::after) {
+  display: none;
+}
+
+.cmp-app .cmp-ch {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: $sp-10;
+}
+.cmp-app .cmp-ch > :first-child {
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+.cmp-app .cmp-ch-end {
+  display: contents;
+}
+.cmp-app .cmp-ic,
+.cmp-app .cmp-met-ic {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: $r-12;
+  background: var(--app-soft);
+  box-shadow: none;
+  color: var(--gold-ink);
+}
+.cmp-app .cmp-ch h3,
+.cmp-app .cmp-met-h h3 {
+  color: var(--app-title);
+  font: 700 #{$fs-18} / #{$lh-head} var(--font-sans);
+}
+.cmp-app .cmp-ch .mj-panel-title {
+  color: var(--ink-muted);
+  font: 400 #{$fs-13} / #{$lh-label} var(--font-sans);
+}
+.cmp-app .cmp-view {
+  block-size: auto;
+  min-block-size: 34px;
+  padding-inline: $sp-12;
+  background: var(--app-soft);
+  box-shadow: none;
+  color: var(--gold-ink);
+  font-size: $fs-13;
+}
+.cmp-app .cmp-view[aria-pressed='true'] {
+  background: var(--app-chip);
+  color: var(--app-chip-ink);
+}
+
+.cmp-app .cmp-tabs {
+  display: flex;
+  gap: $sp-4;
+  padding: $sp-4;
+  border-radius: $r-16;
+  background: var(--app-soft);
+  box-shadow: none;
+}
+.cmp-app .cmp-ch .cmp-tabs {
+  flex: 1 0 100%;
+  order: 1;
+  box-sizing: border-box;
+}
+.cmp-app .cmp-tabs:is(.cmp-sorts, .cmp-ptabs) {
+  align-self: stretch;
+}
+.cmp-app .cmp-tabs button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-6;
+  block-size: auto;
+  min-block-size: 36px;
+  padding: $sp-4 $sp-8;
+  border-radius: $r-12;
+  font: 600 #{$fs-13} / #{$lh-head} var(--font-sans);
+  white-space: normal;
+}
+.cmp-app .cmp-tabs button[aria-pressed='true'] {
+  background: var(--app-seg);
+  box-shadow: var(--shadow-panel);
+  color: var(--app-title);
+  font-weight: 700;
+}
+.cmp-app .cmp-ptabs button {
+  flex: 1 0 40%;
+}
+
+.cmp-app .cmp-met-row.last .cmp-met-v {
+  color: var(--app-title);
+}
+.cmp-app .cmp-met-bar i {
+  background: var(--c);
+  box-shadow: none;
+}
+.cmp-app .cmp-met-note[aria-hidden] {
+  display: none;
+}
+
+.cmp-app .cmp-cbox,
+.cmp-app .cmp-pyr {
+  background: none;
+  box-shadow: none;
+}
+.cmp-app :is(.cmp-plot, .cmp-hscroll, .cmp-pyr) {
+  flex: none;
+  block-size: 300px;
+}
+.cmp-app .cmp-hscroll {
+  padding-block-start: $sp-8;
+}
+.cmp-app [cmpVolume] .cmp-plot,
+.cmp-app [cmpGender] .cmp-plot {
+  --cmp-xh: 76px;
+}
+.cmp-app [cmpVolume] .cmp-plot {
+  --cmp-yw: 68px;
+}
+.cmp-app :is([cmpVolume], [cmpGender]) .cmp-cxl {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.cmp-app .cmp-hfoot > .cmp-legend {
+  flex: 1 1 100%;
+}
+.cmp-app .cmp-peaks {
+  margin-inline-start: 0;
+}
+.cmp-app .cmp-hscroll > .cmp-plot {
+  flex: 1 0 auto;
+  block-size: auto;
+}
+
+.cmp-app [cmpAges] .cmp-cxl {
+  padding-inline: 0;
+  font-size: $fs-12;
+}
+.cmp-app .cmp-pdet {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: $sp-10 $sp-12;
+  border-radius: $r-14;
+  background: var(--app-head);
+}
+.cmp-app .cmp-pdt {
+  grid-column: 1 / -1;
+}
+
+.cmp-app .cmp-ukpis {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: $sp-8;
+}
+.cmp-app .cmp-ukpi {
+  padding: $sp-10;
+  border-radius: $r-14;
+}
+.cmp-app .cmp-ukpi b {
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.cmp-app .cmp-ukpi small,
+.cmp-app .cmp-uc-name :is(b, small) {
+  overflow: visible;
+  white-space: normal;
+}
+.cmp-app .cmp-ukpi small {
+  font-size: $fs-13;
+}
+.cmp-app .cmp-ucards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-10;
+}
+.cmp-app .cmp-ucard {
+  gap: $sp-10 $sp-8;
+  padding: $sp-12;
+  border-radius: $r-18;
+  background: var(--app-head);
+  box-shadow: inset 0 0 0 1px var(--app-edge);
+}
+.cmp-app .cmp-ucard::before {
+  display: none;
+}
+.cmp-app .cmp-uc-n {
+  inline-size: 32px;
+  block-size: 32px;
+  background: var(--app-soft);
+  box-shadow: none;
+  color: var(--gold-ink);
+  font-size: $fs-14;
+}
+.cmp-app .cmp-uc-name b {
+  color: var(--app-title);
+  font-size: $fs-16;
+}
+.cmp-app .cmp-uc-t {
+  color: var(--app-title);
+  font-size: $fs-20;
+}
+.cmp-app .cmp-uc-row {
+  grid-template-columns: 56px minmax(0, 1fr) 60px;
+}
+.cmp-app .cmp-uc-track i {
+  background: var(--c);
+}
+
+.cmp-app .cmp-tscroll {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.cmp-app .cmp-table {
+  border-spacing: 0;
+  font-size: $fs-13;
+  line-height: $lh-head;
+}
+.cmp-app .cmp-table thead th {
+  padding: $sp-10 $sp-6;
+  background: var(--app-soft);
+  color: var(--app-title);
+  font: 700 #{$fs-12-5} / #{$lh-head} var(--font-sans);
+  white-space: normal;
+}
+.cmp-app .cmp-table thead th:first-child {
+  border-start-start-radius: $r-12;
+  border-end-start-radius: $r-12;
+}
+.cmp-app .cmp-table thead th:last-child {
+  border-start-end-radius: $r-12;
+  border-end-end-radius: $r-12;
+}
+.cmp-app .cmp-table tbody :is(th, td) {
+  padding: $sp-10 $sp-6;
+  border-block-end: 1px solid var(--hairline);
+  border-radius: 0;
+  background: none;
+}
+.cmp-app .cmp-table tbody th {
+  inline-size: auto;
+  white-space: normal;
+}
+.cmp-app .cmp-table tbody td {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cmp-app .cmp-table .num {
+  text-align: end;
+}
+.cmp-app .cmp-go {
+  padding: 0;
+}
+.cmp-app .cmp-go span {
+  overflow: visible;
+  white-space: normal;
+}

@@ -24,7 +24,6 @@ import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { keyOf } from '../../../shared/motion/screen-keys';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../../shared/ui/brand';
 import { IconComponent } from '../../../shared/ui/icon.component';
-import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { CommandCenterState } from '../../command-center/command-center.state';
 import { mapViewBox0 } from '../../command-center/map/oman-map.model';

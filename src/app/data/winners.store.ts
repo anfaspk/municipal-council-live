@@ -1,4 +1,13 @@
-import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  DOCUMENT,
+  effect,
+  inject,
+  Injectable,
+  signal,
+  untracked,
+} from '@angular/core';
 import { ApiClient } from '../core/api/api-client';
 import { LangState } from '../core/i18n/lang.state';
 import { endpoints } from '../core/api/endpoints';
@@ -63,7 +72,7 @@ export class WinnersStore {
   readonly load = computed<WinnersLoad>(() => {
     const id = this._region();
     if (id === null) return 'idle';
-    if (!this.clock.counting()) return 'wait';
+    if (!this.clock.counting()) return this.clock.unknown() ? 'loading' : 'wait';
     if (this.cache().has(id)) return 'ready';
     return this.fails() ? 'failed' : 'loading';
   });
@@ -82,10 +91,24 @@ export class WinnersStore {
     effect(() => {
       if (this.clock.counting()) untracked(() => this.restart());
     });
-    inject(DestroyRef).onDestroy(() => this.stop());
+    const doc = inject(DOCUMENT),
+      seen = () => {
+        if (doc.visibilityState === 'hidden' || !this.poll?.running) return;
+        this.woke = true;
+        this.poll.refresh();
+      };
+    doc.addEventListener('visibilitychange', seen);
+    inject(DestroyRef).onDestroy(() => {
+      doc.removeEventListener('visibilitychange', seen);
+      this.stop();
+    });
   }
 
-  watch(id: number | null): void {
+  private woke = false;
+  private by: object | null = null;
+  watch(id: number | null, by: object | null = null): void {
+    if (id === null && by !== this.by) return;
+    this.by = id === null ? null : by;
     if (id === this._region()) return;
     this._region.set(id);
     this.restart();
@@ -138,7 +161,9 @@ export class WinnersStore {
       },
       run: async (signal) => {
         const e = this.cache().get(gov);
-        if (e && this.clock.now() - e.at < this.every(gov)) return;
+        const pace = this.woke ? this.clock.countEvery('fast') : this.every(gov);
+        this.woke = false;
+        if (e && this.clock.now() - e.at < pace) return;
         try {
           await this.fetch(gov, signal);
           if (this._region() === gov) this.fails.set(0);

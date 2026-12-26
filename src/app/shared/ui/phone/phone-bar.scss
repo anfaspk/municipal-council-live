@@ -1,0 +1,60 @@
+@use '../../../../styles/scales' as *;
+@use '../../../../styles/mixins';
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-pbar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: $z-scrim;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: $sp-8 calc(#{$sp-8} + var(--safe-bottom));
+    padding-inline: max(#{$sp-6}, var(--safe-start)) max(#{$sp-6}, var(--safe-end));
+    border-start-start-radius: $r-24;
+    border-start-end-radius: $r-24;
+    background: var(--app-card);
+    box-shadow:
+      var(--shadow-raised),
+      0 -1px 0 var(--hairline);
+  }
+  .mj-pbar-b {
+    display: flex;
+    flex: 0 0 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $sp-2;
+    min-inline-size: 0;
+    min-block-size: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: $r-18;
+    background: none;
+    color: var(--app-title);
+    font: inherit;
+    cursor: pointer;
+
+    @include mixins.touch-control;
+  }
+  .mj-pbar-b.on {
+    flex: 0 1 auto;
+    flex-flow: row wrap;
+    align-content: center;
+    gap: 0 $sp-4;
+    padding-inline: $sp-6;
+    background: linear-gradient(180deg, var(--app-pill-1), var(--app-pill-2));
+    color: var(--app-on);
+    font-size: $fs-12;
+    font-weight: 700;
+    line-height: $lh-head;
+    text-align: center;
+  }
+  .mj-pbar-b:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}

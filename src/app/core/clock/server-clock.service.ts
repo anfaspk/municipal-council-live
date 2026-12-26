@@ -41,6 +41,7 @@ export class ServerClock {
   private readonly asl = signal<readonly BroadcastWire[]>([], {
     equal: (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b),
   });
+  private readonly apu = signal<string | null>(null);
   private readonly clock = signal(performance.now());
   private readonly latched = signal(false);
   private readonly failedOpen = signal(false);
@@ -59,6 +60,7 @@ export class ServerClock {
   readonly countingStart = this.countStart.asReadonly();
   readonly photoBases = this.bases.asReadonly();
   readonly broadcastList = this.asl.asReadonly();
+  readonly broadcastPreview = this.apu.asReadonly();
   readonly interimFrom = this.iFrom.asReadonly();
   readonly interimTo = this.iTo.asReadonly();
   readonly phase = computed<Phase>(() => {
@@ -67,6 +69,7 @@ export class ServerClock {
     if (l === null) return 'loading';
     return l > 0 ? 'before' : 'live';
   });
+  readonly unknown = computed(() => this.start() === null);
   readonly connecting = computed(() => this.phase() === 'loading' && this.failed());
 
   constructor() {
@@ -114,7 +117,8 @@ export class ServerClock {
       this.sRS.set(refreshMs(d.sRS));
       this.cRS.set(refreshMs(d.cRS));
       this.bases.set(nextBases(d.cIB, d.cCB, this.bases()));
-      if (Array.isArray(d.aSL)) this.asl.set(d.aSL);
+      this.asl.set(Array.isArray(d.aSL) ? d.aSL : []);
+      this.apu.set(typeof d.aPU === 'string' ? d.aPU : null);
       this.clock.set(performance.now());
       this.start.set(start);
       this.end.set(opt(d.gVF));

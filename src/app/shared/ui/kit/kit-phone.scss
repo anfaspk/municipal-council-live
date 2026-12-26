@@ -1,0 +1,19 @@
+@use '../../../../styles/scales' as *;
+
+@layer tokens, base, app, motion, states;
+
+@layer app {
+  .mj-kit-phone .mj-kit {
+    gap: $sp-14;
+    padding-block-end: calc(#{$sp-96} + var(--safe-bottom));
+  }
+  .mj-kit-panel {
+    display: flex;
+    flex-direction: column;
+    gap: $sp-12;
+    padding: $sp-14;
+    border: 1px solid var(--app-edge);
+    border-radius: $r-24;
+    background: var(--app-card);
+  }
+}

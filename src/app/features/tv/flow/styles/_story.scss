@@ -115,7 +115,7 @@
 .tvf-ring .arc {
   stroke: var(--band);
   stroke-linecap: round;
-  transition: stroke-dasharray var(--dur-card) var(--ease-std);
+  transition: stroke-dasharray var(--dur-count) var(--ease-expo);
 }
 .tvf-ring-in {
   @include mixins.cover;

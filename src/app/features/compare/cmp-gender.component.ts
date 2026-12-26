@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { CmpElection } from '../../domain/compare/compare';
 import { pct, pts } from '../../domain/format';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { GlyphComponent } from '../../shared/ui/glyph.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { CmpColsComponent } from './cmp-cols.component';
@@ -16,7 +17,7 @@ import { genderColumns, sexTiles } from './compare-panels.model';
 
 @Component({
   selector: 'section[cmpGender]',
-  imports: [CmpTPipe, GlyphComponent, IconComponent, CmpColsComponent],
+  imports: [LiveTextDirective, CmpTPipe, GlyphComponent, IconComponent, CmpColsComponent],
   template: `<header class="cmp-ch">
       <div class="cmp-cht">
         <span class="cmp-ic" aria-hidden="true"><svg [mjIcon]="'people'"></svg></span>
@@ -35,7 +36,7 @@ import { genderColumns, sexTiles } from './compare-panels.model';
       @for (t of tiles(); track t.who) {
         <div class="cmp-sxt-i" [class.m]="t.who === 'm'" [class.f]="t.who === 'f'">
           <span class="cmp-sxt-h"><span [mjGlyph]="t.who"></span>{{ (t.who === 'm' ? 'cmpMenTurnout' : 'cmpWomenTurnout') | cmpT }}</span>
-          <b [attr.data-fig]="'cmp.sex.' + t.who">{{ t.turnout === null ? '—' : pct(t.turnout) }}</b>
+          <b [attr.data-fig]="'cmp.sex.' + t.who" [mjLive]="t.turnout === null ? '—' : pct(t.turnout)"></b>
           <small>
             {{ t.label }}
             @if (t.delta !== null) {

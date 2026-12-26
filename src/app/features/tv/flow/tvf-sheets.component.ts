@@ -12,6 +12,7 @@ import { Fullscreen } from '../../../core/screen/fullscreen';
 import { TvTheme } from '../../../core/screen/tv-theme';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { fmt, pct } from '../../../domain/format';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { DigitsPipe, FmtPipe, NamePipe, PctPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { TV_SECS } from '../../../shared/ui/tv-prefs';
@@ -28,6 +29,7 @@ export type TvfSheet = 'more' | 'wils' | 'cands' | 'set';
   imports: [
     NamePipe,
     FmtPipe,
+    LiveTextDirective,
     PctPipe,
     SharePipe,
     CandidatePhotoComponent,
@@ -47,10 +49,10 @@ export type TvfSheet = 'more' | 'wils' | 'cands' | 'set';
     }
     @case ('wils') {
       @if (view.gov(); as g) {
-        <p class="tvf-sh-kind">{{ 'tvGov' | tvfT }}</p><h2 class="tvf-sh-name">{{ g.name }}<b class="tvf-ink" [class]="g.band">{{ g.turnout | pct }}</b></h2>
+        <p class="tvf-sh-kind">{{ 'tvGov' | tvfT }}</p><h2 class="tvf-sh-name">{{ g.name }}<b class="tvf-ink" [class]="g.band" [mjLive]="g.turnout | pct"></b></h2>
         <p class="tvf-say small">{{ 'tvfWilHead' | tvfT: { n: g.wilayat.length } }}</p>
         <ol class="tvf-list flat">
-          @for (w of g.wilayat; track w.id) {<li class="tvf-row" [class]="w.band"><span class="tvf-rank">{{ w.rank | digits }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink">{{ w.t | pct }}</b><small>{{ 'tvfOf' | tvfT: { v: num(w.voted), r: num(w.reg) } }}</small></span></li>}
+          @for (w of g.wilayat; track w.id) {<li class="tvf-row" [class]="w.band"><span class="tvf-rank">{{ w.rank | digits }}</span><span class="tvf-row-m"><b>{{ w.name }}</b><span class="tvf-bar"><i [style.--k]="w.t / 100"></i></span></span><span class="tvf-row-e"><b class="tvf-ink" [mjLive]="w.t | pct"></b><small [mjLive]="'tvfOf' | tvfT: { v: num(w.voted), r: num(w.reg) }"></small></span></li>}
         </ol>
       }
     }
@@ -59,10 +61,10 @@ export type TvfSheet = 'more' | 'wils' | 'cands' | 'set';
         @if (f.wil; as w) {
           <p class="tvf-sh-kind">{{ 'tvfWilKind' | tvfT: { g: view.gov()?.name ?? '' } }}</p><h2 class="tvf-sh-name">{{ f.name }}<span class="tvf-chip sm">{{ 'resCands' | tvfT: { n: w.candCount } }}</span></h2>
           <ol class="tvf-cands">
-            @for (c of f.leaders; track c.id) {<li class="tvf-cr seat"><span class="tvf-pos">{{ c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="c.pics" [ini]="c.ini"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ c.name }}</b><span class="tvf-cbar"><i [style.--k]="share(c.v)"></i></span></span><span class="tvf-vp sm"><b>{{ c.v | fmt }}</b><span>{{ c.vP | share }}</span></span></li>}
+            @for (c of f.leaders; track c.id) {<li class="tvf-cr seat"><span class="tvf-pos">{{ c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="c.pics" [ini]="c.ini"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ c.name }}</b><span class="tvf-cbar"><i [style.--k]="share(c.v)"></i></span></span><span class="tvf-vp sm"><b [mjLive]="c.v | fmt"></b><span [mjLive]="c.vP | share"></span></span></li>}
             @if (f.leaders.length) {@if (f.tied) {<li class="tvf-cline"><i></i>{{ 'intTied' | tvfT }}</li>} @else if (f.margin !== null) {<li class="tvf-cline"><i></i>{{ 'intLine' | tvfT: { n: num(f.margin) } }}</li>}}
-            @for (b of f.rest; track b.c.id) {<li class="tvf-cr"><span class="tvf-pos">{{ b.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="b.c.pics" [ini]="b.c.ini"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ b.c.name }}</b><span class="tvf-cbar"><i [style.--k]="b.w"></i></span></span><span class="tvf-vp sm"><b>{{ b.c.v | fmt }}</b><span>{{ b.c.vP | share }}</span></span></li>}
-            @if (f.other; as o) {<li class="tvf-cr other"><span class="tvf-pos"></span><span class="tvf-av sm none"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2.5" /><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" /></svg></span><span class="tvf-cr-m"><b class="tvf-nm">{{ 'intOther' | tvfT }}</b><span class="tvf-cbar"><i [style.--k]="o.w"></i></span></span><span class="tvf-vp sm"><b>{{ o.v | fmt }}</b><span>{{ o.vP | share }}</span></span></li>}
+            @for (b of f.rest; track b.c.id) {<li class="tvf-cr"><span class="tvf-pos">{{ b.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="b.c.pics" [ini]="b.c.ini"></span><span class="tvf-cr-m"><b class="tvf-nm" data-api lang="ar">{{ b.c.name }}</b><span class="tvf-cbar"><i [style.--k]="b.w"></i></span></span><span class="tvf-vp sm"><b [mjLive]="b.c.v | fmt"></b><span [mjLive]="b.c.vP | share"></span></span></li>}
+            @if (f.other; as o) {<li class="tvf-cr other"><span class="tvf-pos"></span><span class="tvf-av sm none"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2.5" /><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" /></svg></span><span class="tvf-cr-m"><b class="tvf-nm">{{ 'intOther' | tvfT }}</b><span class="tvf-cbar"><i [style.--k]="o.w"></i></span></span><span class="tvf-vp sm"><b [mjLive]="o.v | fmt"></b><span [mjLive]="o.vP | share"></span></span></li>}
           </ol>
           <p class="tvf-honest"><i></i>{{ 'intNote' | tvfT }}</p>
         }

@@ -11,7 +11,7 @@ import { SegComponent, SegItem } from '../../../../shared/ui/seg.component';
 import { orDash } from '../charts/chart';
 import { boxOf } from '../charts/chart-box';
 import { ChartDirective } from '../charts/chart-tip';
-import { EasePathDirective } from '../charts/ease-path.directive';
+import { EasePathDirective } from '../../../../shared/motion/ease-path.directive';
 import { dt } from '../detail-strings';
 import { DtTPipe } from '../dt-t.pipe';
 import { hourLabel, Rhythm, rhythmModel, RhythmSeries } from './rhythm.model';

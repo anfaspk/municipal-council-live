@@ -9,13 +9,14 @@ import {
 } from '@angular/core';
 import { fmt, name } from '../../domain/format';
 import { listSep } from '../../domain/locale';
+import { LiveTextDirective } from '../../shared/motion/live.directive';
 import { VcTPipe } from './vc-t.pipe';
 import { vc } from './voters-strings';
 import { colorOf, shareOf, sliceAt, slicesOf, VcCategory } from './voters.model';
 
 @Component({
   selector: 'section[vcShare]',
-  imports: [VcTPipe],
+  imports: [LiveTextDirective, VcTPipe],
   host: {
     class: 'vc-card vc-shr',
     '[class.has-lit]': 'lit() !== null && over() === null',
@@ -53,7 +54,7 @@ import { colorOf, shareOf, sliceAt, slicesOf, VcCategory } from './voters.model'
               (focus)="over.set(p.id)" (blur)="over.set(null)">
               <i aria-hidden="true"></i>
               <span>{{ p.name }}</span>
-              <b>{{ p.share }}</b>
+              <b [mjLive]="p.share"></b>
             </button>
           </li>
         }

@@ -27,9 +27,7 @@ export class CommandCenterState {
   private readonly savedTheme = signal<Theme | null>(loadTheme());
   readonly rebuilt = inject(LangState).switched;
 
-  readonly theme = linkedSignal<Theme>(() =>
-    themeOf(this.savedTheme(), this.viewport.form(), this.viewport.scheme()),
-  );
+  readonly theme = linkedSignal<Theme>(() => themeOf(this.savedTheme(), this.viewport.form()));
   readonly hot = signal<string | null>(null);
   readonly pinned = signal<string | null>(null);
   readonly focus = computed(() => this.hot() ?? this.pinned());

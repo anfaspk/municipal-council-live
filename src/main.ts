@@ -34,6 +34,22 @@ try {
 } catch {
 }
 
+const tv = () => import('./app/features/tv/flow/tv-flow.component'),
+  count = () => import('./app/features/count-wall/flow/count-phone.component'),
+  winners = () => import('./app/features/winners/flow/winners-phone.component');
+const PHONE_SHELLS = new Map<string, () => Promise<unknown>>([
+  ['stats', () => import('./app/features/command-center/stats/stats-shell.component')],
+  ['statistics', tv],
+  ['tv', tv],
+  ['counting', count],
+  ['wall', count],
+  ['winner', winners],
+  ['winners', winners],
+  ['draw', () => import('./app/features/count-wall/draw/flow/draw-flow.component')],
+  ['compare', () => import('./app/features/compare/phone/compare-phone.component')],
+  ['voters', () => import('./app/features/voters/phone/voters-phone.component')],
+  ['interim', () => import('./app/features/interim/interim-phone.component')],
+]);
 function shellAhead(): void {
   const mq = (q: string) => matchMedia(q).matches,
     display: Display = mq('(display-mode: fullscreen)')
@@ -50,11 +66,14 @@ function shellAhead(): void {
     coarse: mq('(pointer: coarse)'),
     display,
   });
-  void (
-    form === 'flow'
-      ? import('./app/features/command-center/flow/flow-shell.component')
-      : import('./app/features/command-center/command-center.component')
-  ).catch(() => undefined);
+  const q = new URLSearchParams(location.search),
+    name = q.get('screen') ?? (q.has('gov') ? 'stats' : ''),
+    load =
+      form === 'flow'
+        ? (PHONE_SHELLS.get(name) ??
+          (() => import('./app/features/command-center/phone/phone-shell.component')))
+        : () => import('./app/features/command-center/command-center.component');
+  void load().catch(() => undefined);
 }
 
 root()

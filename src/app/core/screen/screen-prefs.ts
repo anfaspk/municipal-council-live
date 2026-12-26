@@ -1,6 +1,7 @@
 import type { Lang } from '../../domain/locale';
 
-export type Screen = 'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare' | 'voters';
+export type Screen =
+  'dashboard' | 'tv' | 'wall' | 'winners' | 'draw' | 'compare' | 'voters' | 'stats' | 'interim';
 export type Rotation = 'auto' | 'pinned';
 export const NAT = 'nat';
 export const SCREEN_KEY = 'majlis.screen';
@@ -13,27 +14,40 @@ export interface ScreenBoot {
   screen?: Screen;
   region?: string;
   wil?: number;
+  place?: true;
   map?: string | null;
 }
 export const SCREEN_DEFAULTS: ScreenPrefs = { region: NAT, rotation: 'auto' };
 
-const BOOT_SCREENS: readonly string[] = ['tv', 'wall', 'winners', 'draw', 'compare', 'voters'];
-const URL_NAMES: Partial<Record<Screen, string>> = {
+const BOOT_SCREENS: readonly string[] = [
+  'tv',
+  'wall',
+  'winners',
+  'draw',
+  'compare',
+  'voters',
+  'stats',
+  'interim',
+];
+const URL_NAMES: Record<Exclude<Screen, 'dashboard'>, string> = {
   tv: 'statistics',
   wall: 'counting',
   winners: 'winner',
   draw: 'draw',
   compare: 'compare',
   voters: 'voters',
+  stats: 'stats',
+  interim: 'interim',
 };
 const ALL = 'all';
 const MAP = 'map';
 function screenOfName(v: string | null): Screen | null {
   if (v === null) return null;
-  const s = (Object.keys(URL_NAMES) as Screen[]).find((k) => URL_NAMES[k] === v);
+  const s = (Object.keys(URL_NAMES) as (keyof typeof URL_NAMES)[]).find((k) => URL_NAMES[k] === v);
   return s ?? (BOOT_SCREENS.includes(v) ? (v as Screen) : null);
 }
-const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare', 'voters'];
+const WIL_SCREENS: readonly string[] = ['wall', 'winners', 'compare', 'voters', 'interim'];
+const WIL_KEPT: readonly Screen[] = ['wall', 'winners', 'compare', 'voters', 'interim'];
 const VOTER_KEYS: readonly string[] = ['vil', 'g', 'by', 'show', 'sort', 'h', 'lit', 'hm', 'st'];
 
 export function isRegion(v: unknown, govs: readonly string[]): v is string {
@@ -76,6 +90,8 @@ export function parseScreenBoot(
   }
   const named = screenOfName(screen);
   if (named) out.screen = named;
+  const gov = q.get('gov');
+  if (screen === null && gov !== null && govs.includes(gov)) out.place = true;
   if (region === ALL) out.region = NAT;
   else if (isRegion(region, govs)) out.region = region;
   const wil = q.get('wil');
@@ -94,7 +110,7 @@ export function screenSearch(
   search: string,
   screen: Screen,
   region: string | null,
-  wil: number | null = null,
+  wil?: number | null,
   own: Readonly<Record<string, string>> = {},
   lang?: Lang,
   map?: string | null,
@@ -102,18 +118,24 @@ export function screenSearch(
   const mapOn = screen === 'dashboard' && map !== undefined;
   if (mapOn) region = map;
   const q = new URLSearchParams(search),
-    name = mapOn ? MAP : URL_NAMES[screen],
+    name = mapOn ? MAP : screen === 'dashboard' ? undefined : URL_NAMES[screen],
+    bare =
+      screen === 'draw' ||
+      screen === 'stats' ||
+      (screen === 'interim' && (!region || region === NAT)),
     detail = !name && q.has('gov');
   q.delete('screen');
   q.delete('region');
   for (const k of VOTER_KEYS) if (!(detail && k === 'vil')) q.delete(k);
   if (!name && !detail) q.delete('wil');
+  if (screen === 'stats') q.delete('gov');
   if (name) {
-    if (screen !== 'draw') q.delete('wil');
-    q.set('screen', name);
-    if (screen !== 'draw') q.set('region', region && region !== NAT ? region : ALL);
-    if ((screen === 'compare' || screen === 'voters') && wil !== null) q.set('wil', String(wil));
-    if (screen === 'voters') for (const [k, v] of Object.entries(own)) q.set(k, v);
+    if (screen !== 'draw' || wil !== undefined) q.delete('wil');
+    if (screen !== 'stats' || !own['gov']) q.set('screen', name);
+    if (!bare) q.set('region', region && region !== NAT ? region : ALL);
+    if ((WIL_KEPT.includes(screen) || screen === 'draw') && wil != null) q.set('wil', String(wil));
+    if (screen === 'voters' || screen === 'stats')
+      for (const [k, v] of Object.entries(own)) q.set(k, v);
   }
   if (lang === 'ar') q.delete('lang');
   else if (lang) q.set('lang', lang);

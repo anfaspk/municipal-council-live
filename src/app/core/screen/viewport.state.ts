@@ -1,12 +1,13 @@
 import {
   computed,
   DestroyRef,
+  effect,
   inject,
   Injectable,
   InjectionToken,
   linkedSignal,
-  type Signal,
   signal,
+  untracked,
 } from '@angular/core';
 import {
   type Display,
@@ -18,8 +19,8 @@ import {
   type LayoutEnv,
   layoutOf,
   parseForm,
-  type ScreenComp,
-  screenComp,
+  PHONE_ONLY,
+  skinOf,
   zoomOf,
 } from './layout.model';
 import type { Screen } from './screen-prefs';
@@ -36,10 +37,8 @@ export interface ViewportReading {
   safeB: number;
   safeL: number;
   coarse: boolean;
-  anyCoarse: boolean;
   hover: boolean;
   display: Display;
-  dark: boolean;
   saveData: boolean;
 }
 
@@ -74,7 +73,7 @@ export class ViewportState {
   private readonly frames = inject(FRAME_READS);
   private readonly screens = inject(ScreenState);
   private readonly swap = inject(SCREEN_SWAP);
-  private readonly forced: Form | null = parseForm(this.host.search());
+  private readonly forced = parseForm(this.host.search());
   private readonly reading = signal(this.host.read(), { equal: same });
   private readonly held = signal<{ screen: string; form: Form } | null>(null);
   private settled = this.reading();
@@ -104,13 +103,12 @@ export class ViewportState {
   readonly size = computed(() => ({ w: this.reading().vw, h: this.reading().vh }), {
     equal: (a, b) => a.w === b.w && a.h === b.h,
   });
+  readonly skin = computed(() => skinOf(this.form(), this.screens.screen()));
   readonly orientation = computed(() => (portrait(this.reading()) ? 'portrait' : 'landscape'));
   readonly coarse = computed(() => this.reading().coarse);
-  readonly anyCoarse = computed(() => this.reading().anyCoarse);
   readonly hover = computed(() => this.reading().hover);
   readonly dpr = computed(() => this.reading().dpr);
   readonly display = computed(() => this.reading().display);
-  readonly scheme = computed(() => (this.reading().dark ? 'dark' : 'light'));
   readonly saveData = computed(() => this.reading().saveData);
   readonly keyboard = computed(() => this.reading().keyboard);
   readonly fx = computed(() => {
@@ -134,6 +132,13 @@ export class ViewportState {
       stop();
       clearTimeout(this.rest);
     });
+    if (this.screens.bootPlace && this.dashForm() === 'flow') this.screens.stand('stats', true);
+    const home = () => {
+      if (PHONE_ONLY.has(this.screens.screen()) && this.form() !== 'flow')
+        untracked(() => this.screens.stand('dashboard'));
+    };
+    home();
+    effect(home);
   }
 
   private queue(): void {
@@ -178,11 +183,9 @@ function browserViewportHost(): ViewportHost {
   const mq = (q: string) => matchMedia(q);
   const queries = {
     coarse: mq('(pointer: coarse)'),
-    anyCoarse: mq('(any-pointer: coarse)'),
     hover: mq('(hover: hover)'),
     standalone: mq('(display-mode: standalone)'),
     full: mq('(display-mode: fullscreen)'),
-    dark: mq('(prefers-color-scheme: dark)'),
   };
   const conn = (navigator as { connection?: EventTarget & { saveData?: boolean } }).connection;
   return {
@@ -202,7 +205,6 @@ function browserViewportHost(): ViewportHost {
         safeB: inset('bottom'),
         safeL: inset('left'),
         coarse: queries.coarse.matches,
-        anyCoarse: queries.anyCoarse.matches,
         hover: queries.hover.matches,
         display:
           queries.full.matches || !!document.fullscreenElement
@@ -210,7 +212,6 @@ function browserViewportHost(): ViewportHost {
             : queries.standalone.matches
               ? 'standalone'
               : 'browser',
-        dark: queries.dark.matches,
         saveData: !!conn?.saveData,
       };
     },
@@ -241,12 +242,4 @@ function browserViewportHost(): ViewportHost {
     },
     search: () => location.search,
   };
-}
-
-export function injectScreenComp(): Signal<ScreenComp> {
-  const v = inject(ViewportState);
-  return computed(() => {
-    const { w, h } = v.size();
-    return screenComp(w, h, v.anyCoarse());
-  });
 }

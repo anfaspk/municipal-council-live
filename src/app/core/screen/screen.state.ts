@@ -86,9 +86,7 @@ export class ScreenState {
 
   private origin: Element | null = null;
   private wallShown = false;
-  private readonly _chosen = signal(
-    !!(this.reload?.screen ?? this.boot.screen) || this.boot.map !== undefined,
-  );
+  private readonly _chosen = signal(!!this.reload?.screen);
   readonly chosen = this._chosen.asReadonly();
   private handoff: string | null = null;
   private autoMoves = 0;
@@ -104,7 +102,7 @@ export class ScreenState {
       first = false;
       if (!this.autoScreens || !this.clock.counting() || this.wallShown) return;
       this.wallShown = true;
-      if (atLoad && untracked(this._chosen)) return;
+      if (atLoad && this.reload?.screen) return;
       untracked(() => this.autoShow('wall'));
     });
     const loaded = lang();

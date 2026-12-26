@@ -43,7 +43,9 @@ export function mapFullReady(): Promise<boolean> {
 
 export function mapAtBoot(screen: ScreenState, open: () => void): void {
   if (screen.mapAt() === undefined) return;
-  void mapFullReady().then((ok) => (ok ? open() : screen.mapAddress(undefined)));
+  void mapFullReady().then((ok) =>
+    ok && screen.is('dashboard') ? open() : screen.mapAddress(undefined),
+  );
 }
 
 @Directive({ selector: 'div[ccMapFullSlot]' })

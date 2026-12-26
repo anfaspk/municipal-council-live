@@ -14,7 +14,7 @@ import { keyOf } from '../../../shared/motion/screen-keys';
 import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../../shared/ui/brand';
 import { IconComponent, IconSpriteComponent } from '../../../shared/ui/icon.component';
 import { LangSwitchComponent } from '../../../shared/ui/lang-switch.component';
-import { loadTheme, saveTheme, type Theme } from '../../command-center/theme-pref';
+import { loadTheme, saveTheme, themeOf, type Theme } from '../../command-center/theme-pref';
 import { HourlyPanelComponent } from '../hourly/hourly-panel.component';
 import { LiveCompareStore } from '../hourly/live-compare.store';
 import { placeName } from './ds-charts-more';
@@ -51,7 +51,7 @@ import { StatsState } from './stats.state';
 export class StatsComponent {
   protected readonly state = inject(StatsState);
   protected readonly live = inject(LiveCompareStore);
-  protected readonly theme = signal<Theme>(loadTheme() ?? this.pageTheme());
+  protected readonly theme = signal<Theme>(themeOf(loadTheme(), 'stage'));
   protected readonly tabs = ST_TABS;
   protected readonly tabIcon = { dis: 'people', year: 'badge', hours: 'trend' } as const;
   protected readonly tabName = { dis: 'stTabDis', year: 'stTabYear', hours: 'stTabHours' } as const;
@@ -100,11 +100,6 @@ export class StatsComponent {
     });
   }
 
-  private pageTheme(): Theme {
-    return document.documentElement.getAttribute('data-theme') === 'daylight'
-      ? 'daylight'
-      : 'night';
-  }
   protected toggleTheme(): void {
     const next: Theme = this.theme() === 'night' ? 'daylight' : 'night';
     this.theme.set(next);

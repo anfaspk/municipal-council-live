@@ -20,7 +20,7 @@
   animation-delay: $t-180;
 }
 .mf-deep > .mf-dsx {
-  animation-delay: $t-250;
+  animation-delay: $t-300;
 }
 .mf-deep > .mf-sex {
   animation-delay: $t-320;
@@ -64,23 +64,19 @@
   }
 }
 .mf-list.is-out .mf-row {
-  animation: mf-row-out $t-250 var(--ease-std) forwards;
-  animation-delay: calc(var(--j) * $t-14);
-}
-.mf-list.is-out .mf-hl {
-  opacity: 0;
+  animation: mf-row-out $t-180 var(--ease-std) forwards;
 }
 .mf-list.is-in .mf-row {
   animation: mf-row-in $t-600 var(--ease-expo) backwards;
-  animation-delay: calc(var(--j) * $t-40);
+  animation-delay: calc(var(--j) * $t-30);
 }
 .mf-list.is-in .mf-ring .v {
   animation: mf-arc $t-1000 var(--ease-expo) backwards;
-  animation-delay: calc($t-150 + var(--j) * $t-40);
+  animation-delay: calc($t-80 + var(--j) * $t-30);
 }
 .mf-h.is-wil .mf-back {
   animation: mf-back-in $t-500 var(--ease-spring) backwards;
-  animation-delay: $t-250;
+  animation-delay: $t-300;
 }
 @keyframes mf-back-in {
   from {
@@ -91,13 +87,13 @@
 @keyframes mf-row-out {
   to {
     opacity: 0;
-    transform: translateX(calc(var(--flip) * var(--ro) * 32px));
+    transform: translateX(calc(var(--flip) * var(--ro) * 20px));
   }
 }
 @keyframes mf-row-in {
   from {
     opacity: 0;
-    transform: translateX(calc(var(--flip) * var(--ro) * -32px));
+    transform: translateX(calc(var(--flip) * var(--ro) * -28px));
   }
 }
 .mf-kpi {
@@ -120,9 +116,65 @@
   }
 }
 
+.mf-pods .p2 .mf-swap {
+  animation-delay: $t-60;
+}
+.mf-pods .p3 .mf-swap {
+  animation-delay: $t-120;
+}
+@keyframes mf-grow {
+  from {
+    transform: var(--g0);
+  }
+}
+.mf-hvm .mf-hvb {
+  --g0: scaleY(0);
+  animation: mf-grow $t-700 var(--ease-expo) backwards;
+}
+@for $i from 2 through 12 {
+  .mf-hvm .mf-hvg:nth-child(#{$i}) .mf-hvb {
+    animation-delay: ($i - 1) * $t-30;
+  }
+}
+.mf-dsbars li {
+  animation: mf-swap $t-400 var(--ease-expo) backwards;
+  animation-delay: calc(var(--j) * $t-30);
+}
+.mf-dsbars .bar i {
+  --g0: scaleX(0);
+  animation: mf-grow $t-700 var(--ease-expo) backwards;
+  animation-delay: calc(var(--j) * $t-30);
+}
+.mf-hvm.is-wait .mf-hvb {
+  transform: scaleY(0);
+  transition-delay: $t-120;
+}
+.mf-dsbars.is-wait .bar i {
+  transform: scaleX(0);
+  transition-delay: $t-120;
+}
+.mf-hvbadge,
+.mf-dsbars b,
+.mf-dsx .mf-ch > span {
+  transition: opacity $t-200 var(--ease-std);
+}
+.is-wait :is(.mf-hvbadge, b),
+.mf-dsx .mf-ch.is-wait > span {
+  opacity: 0;
+}
+.mf-dsx :is(.mf-dsnote, .mf-hvnote) {
+  animation: mf-fade $t-300 var(--ease-std) $t-300 backwards;
+}
+@keyframes mf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* closing: the same way back (LEAVE_MS in map-full.component.ts) */
 .cc-mapfull > * {
   transition:
+    box-shadow $t-600 var(--ease-std),
     opacity $t-340 var(--ease-std),
     translate $t-400 var(--ease-std),
     scale $t-400 var(--ease-std);

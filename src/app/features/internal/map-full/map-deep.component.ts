@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GaugeComponent } from '../../../shared/ui/gauge.component';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
@@ -25,6 +26,7 @@ import { DeepWil, deepView } from './map-full.model';
     GaugeComponent,
     GlyphComponent,
     DsChartComponent,
+    LiveTextDirective,
     PctPipe,
     TPipe,
   ],
@@ -38,6 +40,7 @@ export class MapDeepComponent {
   private readonly state = inject(CommandCenterState);
   private readonly stats = inject(TurnoutStore);
   protected readonly mf = mfT;
+  protected readonly ms = 1000;
   protected readonly view = computed(() => {
     const id = this.state.side(),
       g = id ? this.stats.gov(id) : null;

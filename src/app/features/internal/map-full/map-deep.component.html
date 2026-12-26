@@ -45,17 +45,19 @@
         </dd>
       </div>
       @if (v.rank !== null) {
-        <div>
+        <div class="mf-swap">
           <dt>{{ 'rank' | t }}</dt>
-          <dd class="mj-num">{{ 'of11' | t: { n: v.rank } }}</dd>
+          @for (n of [v.rank]; track n) {
+            <dd class="mj-num mf-swap">{{ 'of11' | t: { n } }}</dd>
+          }
         </div>
       }
       @if (v.share !== null) {
-        <div class="mf-tipped">
+        <div class="mf-tipped mf-swap">
           <dt>
             {{ 'share' | t }}<span class="mf-tip">{{ mf('mfTipShare') }}</span>
           </dt>
-          <dd class="mj-num">{{ v.share | pct }}</dd>
+          <dd class="mj-num" [mjLive]="v.share | pct" [liveMs]="ms"></dd>
         </div>
       }
     </dl>
@@ -63,41 +65,41 @@
 </section>
 <section class="mf-card mj-glass mf-wils">
   @for (k of [v.key]; track k) {
-    <header class="mf-ch">
+    <header class="mf-ch mf-swap">
       <h3>{{ v.wilTitle }}</h3>
       <span>{{ 'wilCount' | t: { n: v.wilCount } }}</span>
     </header>
-    <div class="mj-podium mf-pods">
-      <div class="mj-pods" dir="ltr">
-        @for (w of v.pods; track w?.key ?? 'empty-' + $index) {
-          @let i = [1, 0, 2][$index]!;
-          @if (w) {
-            <button
-              type="button"
-              class="mj-pod"
-              [class]="'p' + (i + 1)"
-              [class.is-on]="lit(w)"
-              (pointerenter)="over(w)"
-              (pointerleave)="over(null)"
-              (click)="pick(w)"
-            >
-              <span class="who"
-                ><b>{{ w.name }}</b>
-                @if (w.sub) {
-                  <span>{{ w.sub }}</span>
-                }</span
-              ><span class="blk"
-                ><span class="r">{{ i + 1 | digits }}</span
-                ><span class="s mj-num">{{ w.t | pct }}</span></span
-              >
-            </button>
-          } @else {
-            <span class="mj-pod pd-empty"></span>
-          }
-        }
-      </div>
-    </div>
   }
+  <div class="mj-podium mf-pods">
+    <div class="mj-pods" dir="ltr">
+      @for (w of v.pods; track $index) {
+        @let i = [1, 0, 2][$index]!;
+        @if (w) {
+          <button
+            type="button"
+            class="mj-pod"
+            [class]="'p' + (i + 1)"
+            [class.is-on]="lit(w)"
+            (pointerenter)="over(w)"
+            (pointerleave)="over(null)"
+            (click)="pick(w)"
+          >
+            <span class="who">
+              @for (k of [w.key]; track k) {
+                <b class="mf-swap">{{ w.name }}</b>
+              }
+              <span class="mf-psub" [class.on]="!!w.sub">{{ w.sub }}</span></span
+            ><span class="blk"
+              ><span class="r">{{ i + 1 | digits }}</span
+              ><span class="s mj-num" [mjLive]="w.t | pct" [liveMs]="ms"></span
+            ></span>
+          </button>
+        } @else {
+          <span class="mj-pod pd-empty"></span>
+        }
+      }
+    </div>
+  </div>
 </section>
 
 <section class="mf-card mj-glass mf-sex">
@@ -106,12 +108,11 @@
   </header>
   <div class="mf-split">
     <span class="mf-s m"
-      ><span mjGlyph="m"></span><b class="mj-num">{{ v.votes.pm | pct }}</b
-      ><span class="mj-num">{{ v.votes.m | fmt }}</span></span
+      ><span mjGlyph="m"></span><b class="mj-num" [mjLive]="v.votes.pm | pct" [liveMs]="ms"></b
+      ><span class="mj-num" [mjLive]="v.votes.m | fmt" [liveMs]="ms"></span></span
     ><span class="mf-s f"
-      ><span class="mj-num">{{ v.votes.f | fmt }}</span
-      ><b class="mj-num">{{ v.votes.pf | pct }}</b
-      ><span mjGlyph="f"></span
+      ><span class="mj-num" [mjLive]="v.votes.f | fmt" [liveMs]="ms"></span
+      ><b class="mj-num" [mjLive]="v.votes.pf | pct" [liveMs]="ms"></b><span mjGlyph="f"></span
     ></span>
   </div>
   <div
@@ -132,7 +133,7 @@
   <div class="mf-acols">
     @for (c of v.ages.cols; track $index) {
       <div class="mf-acol" role="img" [class.top]="c.top" [attr.aria-label]="c.aria">
-        <b class="mj-num">{{ c.share }}</b
+        <b class="mj-num" [mjLive]="c.share" [liveMs]="ms"></b
         ><span class="t"><i [style.--k]="c.ks" [style.--j]="$index"></i></span
         ><span class="l mj-num">{{ c.label }}</span>
       </div>

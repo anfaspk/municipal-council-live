@@ -1,5 +1,5 @@
 import { clampLabelX, spreadTags, stepOff } from '../../../domain/geo/label-layout';
-import { projector, Size, unitsPerPx, ViewBox } from '../../../domain/geo/projection';
+import { Point, projector, Size, unitsPerPx, ViewBox } from '../../../domain/geo/projection';
 import { Gov } from '../../../domain/stats/stats';
 import { MapNode } from './oman-map-build';
 import { MapWilayat } from './oman-map-wilayat';
@@ -10,6 +10,7 @@ export class MapLabels {
   size: Size = { width: 0, height: 0 };
   private readonly labSize = new WeakMap<Element, Size>();
   private readonly labAt = new WeakMap<HTMLElement, string>();
+  private readonly off = new WeakMap<HTMLElement, Point>();
   private u = 0;
 
   constructor(private readonly host: HTMLElement) {}
@@ -54,9 +55,17 @@ export class MapLabels {
     stepOff(labs).forEach((l, i) => this.move(labs[i]!.lab, l.x, l.y));
     if (COARSE?.matches)
       this.units(wil.length ? wil.units(project, dh) : this.govUnits(project, govs, nodes));
+    wil.trail(project, dh).forEach(({ lab, at }) => {
+      const o = this.off.get(lab);
+      if (o) this.move(lab, at.x + o.x, at.y + o.y);
+    });
     if (!wil.length) return;
-    const tags = wil.tags(project, dh, (e) => this.labSize.get(e));
-    spreadTags(tags, W, H).forEach((t, i) => this.move(wil.label(i), t.x, t.y));
+    const tags = wil.tags(project, dh, (e) => this.labSize.get(e)),
+      from = tags.map((t) => ({ x: t.x, y: t.y + 12 }));
+    spreadTags(tags, W, H).forEach((t, i) => {
+      this.off.set(wil.label(i), { x: t.x - from[i]!.x, y: t.y - from[i]!.y });
+      this.move(wil.label(i), t.x, t.y);
+    });
   }
   private govUnits(
     project: (x: number, y: number) => { x: number; y: number },

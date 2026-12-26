@@ -1,11 +1,36 @@
 @use '../mixins';
 @use '../scales' as *;
 
+@property --om-fade {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.mj-omap {
+  --om-fade: 0%;
+
+  transition: --om-fade $t-600 var(--ease-std);
+}
+.mj-omap.is-drill:not(.is-out) {
+  --om-fade: 6%;
+}
 .mj-omap.is-drill {
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+    linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--om-fade),
+      #000 calc(100% - var(--om-fade)),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      transparent,
+      #000 var(--om-fade),
+      #000 calc(100% - var(--om-fade)),
+      transparent
+    );
   mask-composite: intersect;
 }
 .mj-omap .rg {
@@ -24,10 +49,14 @@
 }
 .mj-omap .om-svg.is-drill :is(.om-shadow, .om-leads) {
   opacity: 0;
+  transition-duration: $t-200;
+}
+.mj-omap .om-svg.is-far .om-leads {
+  opacity: 0;
 }
 .mj-omap .om-halo-layer.is-drill {
   opacity: 0;
-  transition: none;
+  transition-duration: $t-200;
 }
 .mj-omap .om-svg.is-drill .om-tex {
   opacity: 0.45;
@@ -39,10 +68,14 @@
 .om-wils .om-wp {
   opacity: 0;
   cursor: pointer;
-  transition: opacity $t-450 var(--ease-std);
+  transition: opacity $t-200 var(--ease-std);
+}
+.om-wils .om-wp.is-gone {
+  pointer-events: none;
 }
 .mj-omap.wil-on .om-wils .om-wp {
   opacity: 1;
+  transition-duration: $t-450;
   transition-delay: calc(var(--j) * $t-55);
 }
 .om-wp .core {
@@ -131,14 +164,18 @@
     0 8px 18px -10px var(--shadow-ink-70);
   opacity: 0;
   transition:
-    opacity $t-400 var(--ease-std),
-    transform $t-500 var(--ease-spring),
+    opacity $t-200 var(--ease-std),
+    transform $t-200 var(--ease-std),
     box-shadow $t-250;
   @include mixins.hit;
 }
 .mj-omap.wil-on .om-wl {
   opacity: 1;
   transform: translate(-50%, -100%);
+  transition:
+    opacity $t-400 var(--ease-std),
+    transform $t-500 var(--ease-spring),
+    box-shadow $t-250;
   transition-delay: calc(var(--j) * $t-55 + $t-80), calc(var(--j) * $t-55 + $t-80), 0s;
 }
 .om-wl .nm {

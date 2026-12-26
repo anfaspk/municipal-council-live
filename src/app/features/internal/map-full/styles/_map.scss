@@ -137,8 +137,8 @@
   translate: var(--mf-dx, 0) var(--mf-dy, 0);
   scale: var(--mf-k, 1);
   transition:
-    translate $t-1100 var(--ease-expo),
-    scale $t-1100 var(--ease-expo);
+    translate $t-1100 var(--ease-camera),
+    scale $t-1100 var(--ease-camera);
 }
 .mf-drilled .map-stage :is(.om-tilt, .om-labels, .om-wlabels) {
   translate: 0 0;
@@ -158,6 +158,14 @@
 }
 .mf-map .om-lab b {
   font-size: $fs-15;
+}
+.mf-map .mj-omap .rg .edge {
+  transition:
+    stroke $t-450 var(--ease-std),
+    stroke-width $t-450 var(--ease-std);
+}
+.mf-map .mj-omap .rg .top {
+  transition: filter $t-450 var(--ease-std);
 }
 /* --zk undoes the drill's zoom: outline and glow keep their size on every governorate */
 .mf-map .mj-omap .rg.is-hot {

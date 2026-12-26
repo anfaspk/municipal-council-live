@@ -125,6 +125,17 @@
   display: block;
   @include mixins.ellipsis;
 }
+.mf-pods .mj-pod .who .mf-psub {
+  height: 0;
+  opacity: 0;
+  transition:
+    height $t-500 var(--ease-camera),
+    opacity $t-300 var(--ease-std);
+}
+.mf-pods .mj-pod .mf-psub.on {
+  height: 1.6em;
+  opacity: 1;
+}
 .mf-pods .mj-pod.is-on .who b {
   color: var(--gold-ink);
 }
@@ -205,27 +216,42 @@
   overflow: hidden;
 }
 .mf-acol .t i {
+  position: relative;
   display: block;
   height: 100%;
+  transform: translateY(calc((1 - var(--k)) * 100%));
+  transition: transform $t-1000 var(--ease-expo);
+  transition-delay: calc(var(--j) * $t-40);
+}
+.mf-acol .t i::before,
+.mf-acol .t i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     180deg,
     var(--data-cyan),
     color-mix(in srgb, var(--data-cyan) 35%, transparent)
   );
-  transform: translateY(calc((1 - var(--k)) * 100%));
-  transition: transform $t-1000 var(--ease-expo);
-  transition-delay: calc(var(--j) * $t-40);
+  transition: opacity $t-500 var(--ease-std);
+}
+.mf-acol .t i::after {
+  background: linear-gradient(
+    180deg,
+    var(--gold-glow),
+    color-mix(in srgb, var(--gold) 45%, transparent)
+  );
+}
+.mf-acol:not(.top) .t i::after,
+.mf-acol.top .t i::before {
+  opacity: 0;
+}
+.mf-acol b {
+  transition: color $t-500 var(--ease-std);
 }
 .mf-acol .l {
   color: var(--ink-muted);
 }
 .mf-acol.top b {
   color: var(--gold-ink);
-}
-.mf-acol.top .t i {
-  background: linear-gradient(
-    180deg,
-    var(--gold-glow),
-    color-mix(in srgb, var(--gold) 45%, transparent)
-  );
 }

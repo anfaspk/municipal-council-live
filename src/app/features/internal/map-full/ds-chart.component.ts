@@ -7,24 +7,32 @@ import {
   ElementRef,
   inject,
   input,
+  linkedSignal,
   signal,
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
 import { lang } from '../../../domain/locale';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { HourlyMiniComponent } from '../hourly/hourly-mini.component';
 import { hvT } from '../hourly/hourly-strings';
 import { DsStore } from '../stats/ds.store';
 import { DS_OMAN } from '../stats/ds.types';
 import type { StTab } from '../stats/stats-address';
-import { dsBarsOf, statsHref } from './ds-chart.model';
+import { DsBars, dsBarsOf, statsHref } from './ds-chart.model';
 import { mfT } from './map-full-strings';
 
 const SHIFT_MS = 10_000;
 
+interface Held {
+  tab: StTab;
+  bars: DsBars | null;
+  wait: boolean;
+}
+
 @Component({
   selector: 'section[mfDsChart]',
-  imports: [HourlyMiniComponent],
+  imports: [HourlyMiniComponent, LiveTextDirective],
   host: {
     class: 'mf-card mj-glass mf-dsx',
     '(click)': 'go($event)',
@@ -33,31 +41,32 @@ const SHIFT_MS = 10_000;
     '(focusin)': 'focus.set(true)',
     '(focusout)': 'focusOut($event)',
   },
-  template: `@let b = bars();
-    <div class="mf-dsseg" role="radiogroup" [attr.aria-label]="mf('dsCardT')">
+  template: `@let b = held().bars;
+    @let wait = held().wait;
+    <div class="mf-dsseg" role="radiogroup" [attr.aria-label]="mf('dsCardT')" [style.--at]="tabs.indexOf(tab())">
       @for (t of tabs; track t) {
         <button type="button" role="radio" [attr.aria-checked]="tab() === t" (click)="tab.set(t)">
           {{ mf(tabName[t]) }}
         </button>
       }
     </div>
-    <header class="mf-ch">
+    <header class="mf-ch" [class.is-wait]="wait">
       <h3>
         <a class="mf-dsgo" [href]="href()" [title]="mf('dsCardGo')">{{ title() }}</a>
       </h3>
       @if (b?.head; as h) {
-        <span class="mj-num">{{ h }}</span>
+        <span class="mj-num" [mjLive]="h" [liveMs]="ms"></span>
       }
     </header>
     @if (tab() === 'hours') {
       <div mfHvMini [gov]="gov()"></div>
     } @else if (b && b.rows.length) {
-      <ol class="mf-dsbars" [class.many]="b.rows.length > 8">
+      <ol class="mf-dsbars" [class.many]="b.rows.length > 8" [class.is-wait]="wait" [attr.aria-busy]="wait">
         @for (r of b.rows; track r.id) {
-          <li [class.top]="r.top" role="img" [attr.aria-label]="r.aria">
+          <li [class.top]="r.top" [style.--j]="$index" role="img" [attr.aria-label]="r.aria">
             <span class="n" aria-hidden="true">{{ r.name }}</span
             ><span class="bar" aria-hidden="true"><i [style.--k]="r.k"></i></span
-            ><b class="mj-num" aria-hidden="true">{{ r.pct }}</b>
+            ><b class="mj-num" aria-hidden="true" [mjLive]="r.pct" [liveMs]="ms"></b>
           </li>
         }
       </ol>
@@ -77,6 +86,7 @@ export class DsChartComponent {
   readonly gov = input<number | null>(null);
 
   protected readonly mf = mfT;
+  protected readonly ms = 900;
   protected readonly store = inject(DsStore);
   protected readonly tabs: readonly StTab[] = ['hours', 'dis', 'year'];
   protected readonly tabName = {
@@ -91,9 +101,20 @@ export class DsChartComponent {
   });
   private readonly en = lang() === 'en';
 
-  protected readonly bars = computed(() => {
-    const d = this.store.data();
-    return d && d.tab === this.tab() ? dsBarsOf(d) : null;
+  private readonly answer = computed(() => {
+    const d = this.store.data(),
+      tab = this.tab();
+    return { tab, bars: d && d.tab === tab ? dsBarsOf(d) : null, load: this.store.load() };
+  });
+  protected readonly held = linkedSignal<ReturnType<typeof this.answer>, Held>({
+    source: this.answer,
+    computation: ({ tab, bars, load }, was) => {
+      if (bars) return { tab, bars, wait: false };
+      const old = was?.value;
+      return load === 'loading' && old?.bars && old.tab === tab
+        ? { ...old, wait: true }
+        : { tab, bars: null, wait: false };
+    },
   });
   protected readonly href = computed(() => statsHref(this.gov(), this.tab(), this.en));
 

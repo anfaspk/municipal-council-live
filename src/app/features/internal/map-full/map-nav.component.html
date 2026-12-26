@@ -30,7 +30,7 @@
   [class.is-back]="back()"
   [style.--n]="rows().length"
 >
-  <i class="mf-hl" aria-hidden="true" [class.on]="at() >= 0" [style.--i]="lastAt()"></i>
+  <i class="mf-hl" aria-hidden="true" [class.on]="at() >= 0 && !phase()" [style.--i]="lastAt()"></i>
   <div class="mf-rows" role="listbox" [attr.aria-label]="label()" (pointerleave)="out()">
     @for (r of rows(); track r.key; let i = $index) {
       <div
@@ -39,11 +39,12 @@
         tabindex="0"
         [class]="r.band"
         [class.is-on]="r.id === lit()"
-        [attr.data-key]="r.key"
+        [attr.data-id]="r.key"
         [attr.aria-selected]="on(r)"
         [style.--j]="i"
-        (pointerenter)="over(r)"
-        (focus)="over(r)"
+        (pointerenter)="point(r)"
+        (pointermove)="point(r)"
+        (focus)="focus(r)"
         (click)="pick(r)"
         (keydown)="key($event, r)"
       >
@@ -53,11 +54,16 @@
             <circle class="v" cx="22" cy="22" r="19" pathLength="100" [style.--p]="r.p" /></svg
           ><b>{{ r.rank | digits }}</b></span
         ><b class="mf-rn" [title]="r.name">{{ r.name }}</b
-        ><b class="mf-pct mj-num" [attr.data-fig]="r.fig + '.turnout'">{{ r.p | pct }}</b>
+        ><b
+          class="mf-pct mj-num"
+          [attr.data-fig]="r.fig + '.turnout'"
+          [mjLive]="r.p | pct"
+          [liveMs]="ms"
+        ></b>
         <span class="mf-rsplit"
           ><span class="mf-rs m"
             ><span mjGlyph="m"></span><span class="mj-sr">{{ 'male' | t }}</span
-            ><span class="mj-num">{{ r.m | fmt }}</span></span
+            ><span class="mj-num" [mjLive]="r.m | fmt" [liveMs]="ms"></span></span
           ><span
             class="mf-rbar"
             aria-hidden="true"
@@ -66,15 +72,18 @@
             ><i class="m"></i><i class="f"></i></span
           ><span class="mf-rs f"
             ><span class="mj-sr">{{ 'female' | t }}</span
-            ><span class="mj-num">{{ r.f | fmt }}</span
+            ><span class="mj-num" [mjLive]="r.f | fmt" [liveMs]="ms"></span
             ><span mjGlyph="f"></span></span
         ></span>
         <span class="mf-cnt">
           @for (p of cnt(r); track $index) {
             @if (p.bold) {
-              <b class="mj-num" [attr.data-fig]="p.key === 'v' ? r.fig + '.voted' : null">{{
-                p.text
-              }}</b>
+              <b
+                class="mj-num"
+                [attr.data-fig]="p.key === 'v' ? r.fig + '.voted' : null"
+                [mjLive]="p.text"
+                [liveMs]="ms"
+              ></b>
             } @else {
               <ng-container>{{ p.text }}</ng-container>
             }

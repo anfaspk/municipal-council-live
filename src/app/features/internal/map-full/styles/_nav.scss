@@ -125,6 +125,9 @@
     background: var(--glass-fill);
   }
 }
+.mf-row.is-rise {
+  z-index: $z-1;
+}
 .mf-row:focus-visible {
   outline-offset: -2px;
 }

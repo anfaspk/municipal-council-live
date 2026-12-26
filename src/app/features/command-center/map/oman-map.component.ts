@@ -25,15 +25,18 @@ import { Gov } from '../../../domain/stats/stats';
 import { band, bandFill, turnout } from '../../../domain/stats/turnout';
 import { CommandCenterState } from '../command-center.state';
 import { guard } from '../../../core/log/log';
-import { easeExpo } from '../../../shared/motion/easing';
 import { MapWilayat } from './oman-map-wilayat';
 import { buildMap, MapDom, MapNode } from './oman-map-build';
-import { MapExtrusion } from './oman-map-motion';
+import { MapExtrusion, MapFigures } from './oman-map-motion';
+import { cameraPath, easeCamera } from './oman-map-camera';
+import { FADED, MapZoom } from './oman-map-zoom';
 import { wallPath } from './oman-map-walls';
 import { MapLabels } from './oman-map-labels';
 import { arrange, hoverWiring } from './oman-map-dom';
 import * as M from './oman-map.model';
 import { listSep } from '../../../domain/locale';
+
+const DRILL_MS = 1100;
 
 @Component({
   selector: '.map-stage',
@@ -58,11 +61,14 @@ export class OmanMapComponent implements AfterViewInit {
     () => this.layout(),
     () => this.govs.map((g) => g.id),
   );
+  private readonly figures = new MapFigures(this.frames, () => {
+    this.govs.forEach((g) => this.write(g));
+    this.layout();
+  });
   private current: string | null = null;
   private pin: string | null = null;
   private order: Gov[] = [];
   private svg!: SVGElement;
-  private layers: SVGElement[] = [];
   private labels!: HTMLElement;
   private gReg!: SVGElement;
   private built = false;
@@ -72,7 +78,10 @@ export class OmanMapComponent implements AfterViewInit {
   private vb: M.MapViewBox = [...this.VB0];
   private zs = 1;
   private drillId: string | null = null;
+  private zoom!: MapZoom;
   private zoomTw: FrameHandle | null = null;
+  private zooming = false;
+  private zkId: string | null = null;
   private wil!: MapWilayat;
   private grid!: MapDom['grid'];
 
@@ -106,6 +115,9 @@ export class OmanMapComponent implements AfterViewInit {
     });
     this.destroyRef.onDestroy(() => {
       this.ro?.disconnect();
+      this.zoomTw?.stop();
+      this.figures.stop();
+      if (this.built) this.wil.destroy();
     });
   }
 
@@ -128,20 +140,17 @@ export class OmanMapComponent implements AfterViewInit {
     const tilt = host.querySelector<HTMLElement>('.om-tilt')!;
     this.labels = host.querySelector<HTMLElement>('.om-labels')!;
     const dom = buildMap(tilt, this.labels, id, this.VB0, this.order);
-    ({
-      svg: this.svg,
-      layers: this.layers,
-      grid: this.grid,
-      gReg: this.gReg,
-      nodes: this.nodes,
-    } = dom);
+    ({ svg: this.svg, grid: this.grid, gReg: this.gReg, nodes: this.nodes } = dom);
     const svg = dom.svg;
+    this.zoom = new MapZoom({ host, svg, labels: this.labels, under: dom.under });
     this.wil = new MapWilayat(
       dom.gWil,
       host.querySelector<HTMLElement>('.om-wlabels')!,
       () => this.ro,
+      this.frames,
     );
     this.order.forEach((g) => this.motion.add(g.id));
+    this.count();
     govs.forEach((g) => guard('map ' + g.id, () => this.paint(g)));
     tilt.style.transform = TILT_CSS;
     this.tags.size = { width: host.offsetWidth, height: host.offsetHeight };
@@ -154,7 +163,7 @@ export class OmanMapComponent implements AfterViewInit {
     });
     this.layout();
     hoverWiring(svg, {
-      drilled: () => !!this.drillId,
+      drilled: () => !!this.drillId || this.zooming,
       wilHot: () => this.wil.hot,
       wilEmit: (n) => this.wilEmit(n),
       setHot: (gid) => this.setHot(gid, true),
@@ -182,8 +191,19 @@ export class OmanMapComponent implements AfterViewInit {
     n.g.style.setProperty('--bf', fill);
     n.lab.style.setProperty('--bf', fill);
     n.nm.textContent = name(g);
-    n.pc.textContent = pct(p);
+    this.write(g);
     n.g.setAttribute('aria-label', name(g) + listSep() + pct(p) + listSep() + t(b));
+  }
+
+  private shown(g: Gov): number {
+    return this.figures.get(g.id) ?? turnout(g);
+  }
+  private write(g: Gov): void {
+    const n = this.nodes[g.id];
+    if (n) n.pc.textContent = pct(this.shown(g));
+  }
+  private count(): void {
+    this.figures.set(Object.fromEntries(this.govs.map((g) => [g.id, turnout(g)])));
   }
 
   private layout(): void {
@@ -192,7 +212,7 @@ export class OmanMapComponent implements AfterViewInit {
       if (!n) return;
       const c = GEO.g[g.id]!.c,
         h =
-          (M.extrusion(turnout(g)) * this.motion.ext[g.id]! + this.motion.hov[g.id]! * 10) /
+          (M.extrusion(this.shown(g)) * this.motion.ext[g.id]! + this.motion.hov[g.id]! * 10) /
           this.zs;
       const off = M.labelOffset(g.id);
       n.ax = c[0] + off[0];
@@ -211,19 +231,19 @@ export class OmanMapComponent implements AfterViewInit {
       for (const e of n.raised) e.setAttribute('transform', top);
       if (n.lead) n.lead.setAttribute('d', M.leadPath(c, h, n.ax, n.ay));
     });
-    if (this.drillId && this.wil.length) this.wil.layout(this.nodes[this.drillId]?.h || 0, this.zs);
+    this.wil.layout(this.nodes[this.zkId!]?.h || 0, this.zs);
     this.placeLabels();
   }
 
   private resized(entries: ResizeObserverEntry[]): void {
-    if (this.tags.measure(entries) && this.drillId) {
+    if (this.tags.measure(entries) && this.drillId && !this.zooming) {
       this.vb = this.vbFor(this.drillId);
       this.applyVB();
       this.layout();
     } else this.placeLabels();
   }
   private placeLabels(): void {
-    const dh = this.nodes[this.drillId!]?.h || 0;
+    const dh = this.nodes[this.zkId!]?.h || 0;
     this.tags.place(this.vb, this.govs, this.nodes, this.wil, dh);
   }
 
@@ -236,13 +256,12 @@ export class OmanMapComponent implements AfterViewInit {
     );
   }
   private applyVB(): void {
-    const vb = this.vb.map((x) => x.toFixed(2)).join(' ');
-    this.layers.forEach((l) => l.setAttribute('viewBox', vb));
+    this.svg.setAttribute('viewBox', this.vb.map((x) => x.toFixed(2)).join(' '));
     this.zs = Math.max(1, M.zoomOf(this.vb, this.VB0, this.tags.size));
     const k = (1 / this.zs).toFixed(4);
     this.grid.setAttribute('patternTransform', 'scale(' + k + ')');
     /* the full-screen map's outline and glow keep their size through the zoom */
-    if (this.drillId) this.nodes[this.drillId]!.g.style.setProperty('--zk', k);
+    if (this.zkId) this.nodes[this.zkId]!.g.style.setProperty('--zk', k);
   }
   private wilEmit(n: string | null): void {
     if (n === this.wil.hot) return;
@@ -251,63 +270,42 @@ export class OmanMapComponent implements AfterViewInit {
   }
 
   private drill(gid: string | null): void {
-    const gov = gid ? this.stats.gov(gid) : null;
+    const gov = gid ? this.stats.gov(gid) : null,
+      same = gid === this.drillId || (!!gid && !this.nodes[gid]),
+      into = !!gid;
+    if (!same) this.wil.leave();
     if (gov) this.setWilData(M.wilPoints(gov));
-    if (gid === this.drillId || (gid && !this.nodes[gid])) return;
-    const nodes = this.nodes,
-      host = this.host,
-      from = [...this.vb] as const,
-      to = this.vbFor(gid),
-      was = this.drillId;
+    if (same) return;
+    const path = cameraPath([...this.vb], this.vbFor(gid), this.tags.size);
+    this.unlight();
     this.drillId = gid;
-    if (this.current) {
-      nodes[this.current]!.g.classList.remove('is-hot');
-      nodes[this.current]!.lab.classList.remove('is-hot');
-      this.motion.lift(this.current, 0);
-      this.current = null;
-    }
-    this.svg.classList.remove('has-hot');
-    this.labels.classList.remove('has-hot');
-    if (gid) {
-      host.classList.add('is-drill');
-      this.raise(gid);
-    }
-    if (gid) this.layers.forEach((l) => l.classList.add('is-drill'));
-    else this.svg.classList.remove('is-drill');
-    this.labels.classList.toggle('is-drill', !!gid);
-    host.classList.remove('wil-on');
+    if (gid) this.raise((this.zkId = gid));
+    this.zoom.start(into);
     this.wil.build(gid);
-    this.motion.flatten(gid);
-    if (this.zoomTw) this.zoomTw.stop();
+    this.motion.flatten(gid, DRILL_MS, easeCamera);
+    this.zoomTw?.stop();
+    this.zooming = true;
     this.zoomTw = tween(
       this.frames,
-      gid && was ? 900 : 1100,
+      DRILL_MS,
       (t) => {
-        M.lerpViewBox(this.vb, from, to, t);
+        const k = easeCamera(t);
+        path(this.vb, k);
         this.applyVB();
+        if (t > FADED) this.wil.clear();
+        this.zoom.step(into, k);
         this.layout();
       },
       () => {
-        if (this.drillId) host.classList.add('wil-on');
-        else {
-          host.classList.remove('is-drill');
-          this.layers.forEach((l) => l.classList.remove('is-drill'));
-          this.restack();
-        }
-        this.layout();
+        this.zooming = false;
+        this.zoom.end(into);
+        if (into) return;
+        this.zkId = null;
+        this.restack();
+        this.setHot(this.state.hot(), false);
       },
-      easeExpo,
+      (t) => t,
     );
-    if (gid)
-      setTimeout(
-        () => {
-          if (this.drillId === gid) {
-            host.classList.add('wil-on');
-            this.placeLabels();
-          }
-        },
-        reducedMotion() ? 0 : 520,
-      );
   }
   private setWilData(rows: M.WilPoint[]): void {
     this.wil.setData(rows);
@@ -334,18 +332,25 @@ export class OmanMapComponent implements AfterViewInit {
     );
   }
 
+  private unlight(): void {
+    const n = this.nodes[this.current!];
+    if (!n) return;
+    n.g.classList.remove('is-hot');
+    n.lab.classList.remove('is-hot');
+    this.svg.classList.remove('has-hot');
+    this.labels.classList.remove('has-hot');
+    this.motion.lift(this.current!, 0);
+    this.current = null;
+  }
   private setHot(gid: string | null, doEmit: boolean): void {
+    if (gid && this.zooming && !this.drillId) return;
     if (this.current === gid || (gid && !this.nodes[gid])) return;
     const nodes = this.nodes;
-    if (this.current) {
-      nodes[this.current]!.g.classList.remove('is-hot');
-      nodes[this.current]!.lab.classList.remove('is-hot');
-      this.motion.lift(this.current, 0);
-    }
+    this.unlight();
     this.current = gid;
-    this.svg.classList.toggle('has-hot', !!gid);
-    this.labels.classList.toggle('has-hot', !!gid);
     if (gid) {
+      this.svg.classList.add('has-hot');
+      this.labels.classList.add('has-hot');
       nodes[gid]!.g.classList.add('is-hot');
       nodes[gid]!.lab.classList.add('is-hot');
       this.motion.lift(gid, 1);
@@ -360,6 +365,7 @@ export class OmanMapComponent implements AfterViewInit {
   }
   private update(g: Gov[]): void {
     this.govs = g.filter((x) => GEO.g[x.id]);
+    this.count();
     this.govs.forEach((x) => guard('map ' + x.id, () => this.paint(x)));
     this.layout();
   }

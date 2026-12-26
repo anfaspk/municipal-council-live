@@ -17,6 +17,8 @@ import {
 import { t, TextPart, tParts } from '../../../core/i18n/i18n';
 import { TurnoutStore } from '../../../data/turnout.store';
 import { fmt, name } from '../../../domain/format';
+import { glideRows } from '../../../shared/motion/glide.directive';
+import { LiveTextDirective } from '../../../shared/motion/live.directive';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe, FmtPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { GlyphComponent } from '../../../shared/ui/glyph.component';
@@ -27,7 +29,7 @@ import { CommandCenterState } from '../../command-center/command-center.state';
 import { MapClockComponent } from './map-clock.component';
 import { NavRow, navRows, wilNavRows } from './map-full.model';
 
-const OUT_MS = 260;
+const OUT_MS = 180;
 const IN_MS = 1000;
 const ONE_LINE = 34;
 const THREE_LINES = 70;
@@ -35,7 +37,16 @@ const THREE_LINES = 70;
 /** The full-screen map's navigator: every governorate, ranked; a row drives the map's choice. */
 @Component({
   selector: 'aside[mfNav]',
-  imports: [DigitsPipe, FmtPipe, GlyphComponent, IconComponent, MapClockComponent, PctPipe, TPipe],
+  imports: [
+    DigitsPipe,
+    FmtPipe,
+    GlyphComponent,
+    IconComponent,
+    LiveTextDirective,
+    MapClockComponent,
+    PctPipe,
+    TPipe,
+  ],
   host: { class: 'mf-nav mj-glass', '[attr.aria-label]': 'label()' },
   templateUrl: './map-nav.component.html',
   encapsulation: ViewEncapsulation.None,
@@ -84,8 +95,7 @@ export class MapNavComponent {
     computation: (at, was) => (at >= 0 ? at : (was?.value ?? 0)),
   });
   protected readonly shade = govShade;
-  private order = new Map<string, number>();
-  private places = new Map<string, number>();
+  protected readonly ms = 1200;
   private target = this.state.pinned();
   private tOut?: ReturnType<typeof setTimeout> | undefined;
   private tIn?: ReturnType<typeof setTimeout>;
@@ -107,28 +117,15 @@ export class MapNavComponent {
       clearTimeout(this.tOut);
       clearTimeout(this.tIn);
     });
+    let order = '';
     afterRenderEffect(() => {
-      const rows = this.rows(),
-        moved = rows.some((r, i) => this.order.get(r.key) !== i),
-        was = this.places,
-        glide = moved && was.size > 0 && !reducedMotion();
-      if (!moved) return;
-      if (was.size) this.host.classList.add('mf-set');
-      this.order = new Map(rows.map((r, i) => [r.key, i]));
-      const nodes = this.nodes();
-      this.places = new Map(nodes.map((n) => [n.dataset['key']!, n.offsetTop]));
-      if (!glide) return;
-      nodes.forEach((n) => {
-        const key = n.dataset['key']!,
-          from = was.get(key),
-          to = this.places.get(key)!;
-        if (from !== undefined && from !== to)
-          n.animate([{ transform: `translateY(${from - to}px)` }, { transform: 'none' }], {
-            duration: 600,
-            easing: 'cubic-bezier(.16,1,.3,1)',
-          });
-      });
+      const now = this.rows()
+        .map((r) => r.key)
+        .join();
+      if (order && now !== order) this.host.classList.add('mf-set');
+      order = now;
     });
+    glideRows(this.rows, () => 'is-rise');
   }
 
   protected cnt(r: NavRow): TextPart[] {
@@ -179,6 +176,12 @@ export class MapNavComponent {
 
   private nodes(): HTMLElement[] {
     return Array.from(this.host.querySelectorAll<HTMLElement>('.mf-row'));
+  }
+  protected point(r: NavRow): void {
+    if (!this.phase() && r.id !== this.lit()) this.over(r);
+  }
+  protected focus(r: NavRow): void {
+    if (!this.phase()) this.over(r);
   }
   protected over(r: NavRow): void {
     if (this.wg()) this.state.wilHot.set(r.id);

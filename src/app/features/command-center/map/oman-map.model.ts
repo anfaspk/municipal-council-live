@@ -25,9 +25,6 @@ export const EXCLAVE_LABEL: Readonly<Record<string, ExclaveLabel>> = {
 
 export type MapViewBox = [x: number, y: number, width: number, height: number];
 export const mapViewBox0 = (w: number, h: number): MapViewBox => [-24, -56, w + 48, h + 90];
-export function lerpViewBox(out: MapViewBox, a: ViewBox, b: ViewBox, t: number): void {
-  for (let i = 0; i < 4; i++) out[i] = a[i]! + (b[i]! - a[i]!) * t;
-}
 
 export const extrusion = (turnout: number): number => 6 + (Math.max(0, turnout - 40) / 55) * 30;
 

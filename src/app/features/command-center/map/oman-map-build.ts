@@ -40,7 +40,7 @@ export interface MapNode {
 }
 export interface MapDom {
   svg: SVGElement;
-  layers: SVGElement[];
+  under: SVGElement[];
   grid: SVGElement;
   gReg: SVGElement;
   gWil: SVGElement;
@@ -123,7 +123,7 @@ export function buildMap(
       ex,
     };
   });
-  return { svg, layers: [ground, halo, svg], grid, gReg, gWil, nodes };
+  return { svg, under: [ground, halo], grid, gReg, gWil, nodes };
 }
 
 function exclave(

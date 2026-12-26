@@ -131,12 +131,6 @@
   padding-block: $sp-8;
   border-block-end: 1px solid var(--hairline);
 }
-.tvf-cr.seat .tvf-av {
-  box-shadow: 0 0 0 2px var(--gold-ink);
-}
-.tvf-cr.seat .tvf-pos {
-  color: var(--gold-ink);
-}
 .tvf-cr-m {
   display: flex;
   flex: 1;
@@ -159,24 +153,8 @@
   transform-origin: var(--start-x) center;
   transition: transform var(--dur-count) var(--ease-expo);
 }
-.tvf-cr.seat .tvf-cbar i {
-  background: var(--gold-ink);
-}
 .tvf-cr.other .tvf-nm {
   color: var(--ink-muted);
-}
-.tvf-cline {
-  display: flex;
-  align-items: center;
-  gap: $sp-8;
-  padding-block: $sp-10;
-  color: var(--gold-ink);
-  font-size: $fs-13;
-  font-weight: 600;
-}
-.tvf-cline i {
-  flex: 1;
-  border-block-start: 2px dashed var(--gold-ink);
 }
 .tvf-sh .tvf-honest {
   padding-block-start: $sp-8;

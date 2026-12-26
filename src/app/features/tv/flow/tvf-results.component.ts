@@ -45,23 +45,9 @@ import { TvfTPipe } from './tvf-t.pipe';
         <div class="tvf-wh"><svg tvfIcon="ballot"></svg><div><span class="tvf-micro">{{ 'intWil' | tvfT }}</span><b>{{ f.name }}</b></div>
           @if (f.wil; as w) {@if (f.seats) {<span class="tvf-chip sm">{{ 'resSeatsN' | tvfT: { n: f.seats } }}</span>}<span class="tvf-chip sm">{{ 'resCands' | tvfT: { n: w.candCount } }}</span>}</div>
         @if (!f.wil) {<p class="tvf-wait"><i></i>{{ 'intWait' | tvfT }}</p>} @else {
-          @if (f.leaders.length) {
-            <div class="tvf-seats">
-              @for (c of f.leaders; track c.id; let k = $index) {
-                <article class="tvf-seat" [class.one]="f.seats < 2">
-                  <span class="tvf-av" [class]="f.seats > 1 ? 'md' : 'lg'" mjPhoto [pics]="c.pics" [ini]="c.ini" card></span>
-                  <div class="tvf-who"><span class="tvf-badge"><svg tvfIcon="medal"></svg>{{ (f.seats > 1 ? 'resSeat' : 'intLead') | tvfT: { n: k + 1 } }}</span><b class="tvf-nm" data-api lang="ar">{{ c.name }}</b></div>
-                  <div class="tvf-vp"><b [attr.data-fig]="'tv.int.' + c.id + '.votes'" [mjLive]="c.v | fmt"></b><span [attr.data-fig]="'tv.int.' + c.id + '.share'" [mjLive]="c.vP | share"></span></div>
-                </article>
-              }
-            </div>
-          } @else if (f.seats) {<p class="tvf-wait">{{ (f.tied ? 'intTied' : 'intNoVotes') | tvfT }}</p>}
-          @if (f.tied) {<p class="tvf-line">{{ 'intTied' | tvfT }}</p>} @else if (f.margin !== null) {<p class="tvf-line"><i></i>{{ 'intLine' | tvfT: { n: num(f.margin) } }}</p>}
-          @if (f.leaders.length && f.rest[0]; as nx) {
-            <div class="tvf-nx"><span class="tvf-micro">{{ 'resNextIn' | tvfT }}</span>
-              <div class="tvf-nrow"><span class="tvf-pos">{{ nx.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="nx.c.pics" [ini]="nx.c.ini"></span><b class="tvf-nm" data-api lang="ar">{{ nx.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + nx.c.id + '.votes'" [mjLive]="nx.c.v | fmt"></b><span [attr.data-fig]="'tv.int.' + nx.c.id + '.share'" [mjLive]="nx.c.vP | share"></span></span></div>
-            </div>
-          }
+          <ol class="tvf-cfirst" [attr.aria-label]="'intAll' | tvfT">
+            @for (x of f.cands.slice(0, TOP); track x.c.id) {<li class="tvf-nrow"><span class="tvf-pos">{{ x.c.pos | digits }}</span><span class="tvf-av sm" mjPhoto [pics]="x.c.pics" [ini]="x.c.ini"></span><b class="tvf-nm" data-api lang="ar">{{ x.c.name }}</b><span class="tvf-vp sm"><b [attr.data-fig]="'tv.int.' + x.c.id + '.votes'" [mjLive]="x.c.v | fmt"></b><span [attr.data-fig]="'tv.int.' + x.c.id + '.share'" [mjLive]="x.c.vP | share"></span></span></li>}
+          </ol>
           @if (f.other; as o) {<p class="tvf-other"><span>{{ 'intOther' | tvfT }}</span><b [mjLive]="o.v | fmt"></b><span [mjLive]="o.vP | share"></span></p>}
         }
       </section>
@@ -78,6 +64,7 @@ export class TvfResultsComponent {
   protected readonly lit = computed(() => this.view.featured()?.i ?? -1);
   private readonly chips = viewChild<ElementRef<HTMLElement>>('chips');
   protected readonly num = fmt;
+  protected readonly TOP = 4;
 
   constructor() {
     const frames = inject(FrameLoop);

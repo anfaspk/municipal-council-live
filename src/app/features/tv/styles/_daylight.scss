@@ -101,18 +101,3 @@
     inset 0 0 0 1px color-mix(in srgb, var(--rg) 30%, var(--hairline)),
     0 30px 70px -36px var(--map-shadow);
 }
-[data-theme='daylight'] .tv-seat {
-  background: linear-gradient(
-    200deg,
-    color-mix(in srgb, var(--rg) 20%, var(--paper)),
-    color-mix(in srgb, var(--rg) 4%, var(--paper)) 62%
-  );
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--rg) 45%, transparent),
-    0 18px 40px -24px var(--map-shadow);
-}
-[data-theme='daylight'] .tv-seat .tv-iav {
-  box-shadow:
-    0 0 0 2px var(--rg),
-    0 0 0 5px color-mix(in srgb, var(--rg) 22%, transparent);
-}

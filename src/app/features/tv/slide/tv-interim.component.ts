@@ -14,23 +14,14 @@ import { InterimStore } from '../../../data/interim.store';
 import { restartAnimation } from '../../../shared/motion/restart-animation';
 import { DigitsPipe, FmtPipe, SharePipe } from '../../../shared/ui/format.pipes';
 import { FitLineDirective } from '../../../shared/ui/fit-line.directive';
-import { IconComponent } from '../../../shared/ui/icon.component';
 import { CandidatePhotoComponent } from '../../../shared/ui/photo/candidate-photo.component';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
-import { interimGov, InterimRow, seatCols } from '../tv-interim.model';
+import { interimGov, InterimRow } from '../tv-interim.model';
 import { TvSlide } from '../tv-slide.model';
 
 @Component({
   selector: 'div[appTvInterim]',
-  imports: [
-    FmtPipe,
-    SharePipe,
-    TPipe,
-    IconComponent,
-    CandidatePhotoComponent,
-    DigitsPipe,
-    FitLineDirective,
-  ],
+  imports: [FmtPipe, SharePipe, TPipe, CandidatePhotoComponent, DigitsPipe, FitLineDirective],
   host: { class: 'tv-int' },
   templateUrl: './tv-interim.component.html',
   encapsulation: ViewEncapsulation.None,
@@ -62,12 +53,5 @@ export class TvInterimComponent {
       const el = this.hero()?.nativeElement;
       if (el) untracked(() => restartAnimation(el, 'swap'));
     });
-  }
-
-  protected readonly seatCols = seatCols;
-
-  protected seatW(f: InterimRow, v: number): number {
-    const top = f.leaders[0]?.v ?? 0;
-    return top > 0 ? Math.min(1, v / top) : 0;
   }
 }

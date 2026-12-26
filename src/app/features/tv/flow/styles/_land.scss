@@ -102,7 +102,8 @@
     display: grid;
     grid-area: card;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-areas: 'seats wh' 'seats line' 'seats nx' 'seats other';
+    grid-template-areas: 'cands wh' 'cands other';
+    grid-auto-rows: auto 1fr;
     align-items: start;
     gap: $sp-8 $sp-16;
     padding-block: $sp-10;
@@ -113,25 +114,15 @@
     grid-area: wh;
   }
 }
-.tvf-card > .tvf-seats {
+.tvf-card > .tvf-cfirst {
   @include mixins.landscape-short {
-    grid-area: seats;
-  }
-}
-.tvf-card > .tvf-line {
-  @include mixins.landscape-short {
-    grid-area: line;
-    align-self: center;
-  }
-}
-.tvf-card > .tvf-nx {
-  @include mixins.landscape-short {
-    grid-area: nx;
+    grid-area: cands;
   }
 }
 .tvf-card > .tvf-other {
   @include mixins.landscape-short {
     grid-area: other;
+    margin-block-end: $sp-48;
   }
 }
 .tvf-card > .tvf-wait {
@@ -142,10 +133,10 @@
 .tvf-res > .tvf-all {
   @include mixins.landscape-short {
     grid-area: card;
-    place-self: end start;
-    inline-size: calc(52% - #{$sp-24});
+    place-self: end;
+    inline-size: calc(47% - #{$sp-24});
     margin-block-end: $sp-10;
-    margin-inline-start: $sp-12;
+    margin-inline-end: $sp-12;
   }
 }
 .tvf-pair .tvf-ring {
@@ -158,18 +149,6 @@
   @include mixins.landscape-short {
     min-block-size: 40px;
     padding-block: $sp-2;
-  }
-}
-.tvf-seat {
-  @include mixins.landscape-short {
-    padding-block: $sp-6;
-  }
-}
-.tvf-av.md,
-.tvf-av.lg {
-  @include mixins.landscape-short {
-    inline-size: 44px;
-    block-size: 44px;
   }
 }
 .tvf-vp b {

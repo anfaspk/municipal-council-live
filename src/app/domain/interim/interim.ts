@@ -89,27 +89,6 @@ export function relabelInterim(m: ReadonlyMap<number, IWil>): ReadonlyMap<number
   return out ?? m;
 }
 
-export interface Race {
-  leaders: ICand[];
-  next: ICand | null;
-  margin: number | null;
-  tied: boolean;
-}
-export function raceOfInterim(w: IWil): Race {
-  if (w.seats === null) return { leaders: [], next: null, margin: null, tied: false };
-  const seats = w.seats,
-    top = w.cands.slice(0, seats).filter((c) => c.v > 0),
-    next = w.cands[top.length] ?? null,
-    last = top[top.length - 1];
-  const tied = !!last && !!next && next.v === last.v;
-  return {
-    leaders: tied ? top.filter((c) => c.v > last.v) : top,
-    next,
-    margin: last && next ? last.v - next.v : null,
-    tied,
-  };
-}
-
 
 export type InterimPhase = 'off' | 'soon' | 'open';
 export function interimPhase(from: number | null, to: number | null, now: number): InterimPhase {

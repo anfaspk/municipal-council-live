@@ -110,46 +110,13 @@
 .tvf-wh > div b {
   font-size: $fs-20;
 }
-.tvf-seats {
+.tvf-cfirst {
   display: flex;
   flex-direction: column;
   gap: $sp-8;
-}
-.tvf-seat {
-  display: flex;
-  align-items: center;
-  gap: $sp-10;
-  padding: $sp-10;
-  border: 1px solid color-mix(in srgb, var(--gold-ink) 55%, transparent);
-  border-radius: $r-14;
-  background: linear-gradient(
-    var(--to-end),
-    color-mix(in srgb, var(--gold-ink) 16%, transparent),
-    color-mix(in srgb, var(--gold-ink) 4%, transparent)
-  );
-}
-.tvf-who {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $sp-4;
-  min-inline-size: 0;
-}
-.tvf-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: $sp-4;
-  padding-inline: $sp-8;
-  border-radius: var(--radius-pill);
-  color: var(--on-gold);
-  background: var(--gold);
-  font-size: $fs-12;
-  font-weight: 700;
-}
-.tvf-badge .tvf-ic {
-  inline-size: 13px;
-  block-size: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .tvf-nm {
   display: -webkit-box;
@@ -158,9 +125,6 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-.tvf-seat.one .tvf-nm {
-  font-size: $fs-17;
 }
 .tvf-vp {
   display: flex;
@@ -201,16 +165,6 @@
   object-fit: cover;
   object-position: 50% 20%;
 }
-.tvf-av.md {
-  inline-size: 56px;
-  block-size: 56px;
-  box-shadow: 0 0 0 2px var(--gold-ink);
-}
-.tvf-av.lg {
-  inline-size: 72px;
-  block-size: 72px;
-  box-shadow: 0 0 0 2px var(--gold-ink);
-}
 .tvf-av.sm {
   inline-size: 40px;
   block-size: 40px;
@@ -227,25 +181,6 @@
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.tvf-line {
-  display: flex;
-  align-items: center;
-  gap: $sp-8;
-  margin: 0;
-  color: var(--gold-ink);
-  font-size: $fs-13;
-  font-weight: 600;
-}
-.tvf-line i {
-  flex: none;
-  inline-size: 22px;
-  border-block-start: 2px dashed var(--gold-ink);
-}
-.tvf-nx {
-  display: flex;
-  flex-direction: column;
-  gap: $sp-4;
 }
 .tvf-nrow,
 .tvf-cr {

@@ -193,14 +193,6 @@
     font-size: $fs-13;
     font-weight: 600;
   }
-  .ip-tied {
-    margin: $sp-10 0 0;
-    padding: $sp-8 $sp-12;
-    border-radius: $r-12;
-    color: color-mix(in srgb, var(--app-tie) 72%, var(--ink));
-    background: color-mix(in srgb, var(--app-tie) 8%, var(--app-card));
-    font-weight: 700;
-  }
   .ip-list {
     display: flex;
     flex-direction: column;
@@ -217,10 +209,6 @@
     padding: $sp-8;
     border: 1px solid var(--hairline);
     border-radius: $r-14;
-  }
-  .ip-row.lead {
-    border-color: color-mix(in srgb, var(--app-rank-1) 60%, transparent);
-    background: linear-gradient(var(--to-end), var(--app-soft), var(--app-card) 60%);
   }
   .ip-row.other {
     grid-template-columns: 22px minmax(0, 1fr) auto;
@@ -264,15 +252,6 @@
   }
   .ip-row.other b {
     color: var(--ink-muted);
-  }
-  .ip-who em {
-    padding: $sp-2 $sp-10;
-    border-radius: var(--radius-pill);
-    color: var(--app-on);
-    background: var(--app-pill-2);
-    font-size: $fs-12-5;
-    font-style: normal;
-    font-weight: 700;
   }
   .ip-bar {
     inline-size: 100%;

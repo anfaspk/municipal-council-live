@@ -1,4 +1,3 @@
-@use '../../../../styles/mixins';
 @use '../../../../styles/scales' as *;
 
 .tv-map {
@@ -81,9 +80,9 @@
   }
 }
 .tv-shape.tv-oman {
-  inset: 3% 6% 4%;
-  width: 88%;
-  height: 93%;
+  inset: -2% 0 auto;
+  width: 100%;
+  height: 101%;
 }
 .tv-shape:not(.tv-oman) {
   inset: 0;
@@ -244,48 +243,6 @@
   font: 600 #{$fs-13}/ 1 var(--font-sans);
   fill: var(--ink);
   font-family: var(--font-arabic);
-}
-.tv-locw {
-  position: absolute;
-  top: 7%;
-  inset-inline-end: 4.5%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $sp-8;
-  padding: $sp-12;
-  border-radius: $r-18;
-  background: color-mix(in srgb, var(--canvas-1) 55%, transparent);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-  opacity: 0;
-
-  @include mixins.frost(10px);
-}
-.tv-face.on .tv-locw {
-  animation: tv-fade $t-800 var(--ease-std) $t-1400 forwards;
-}
-.tv-loc {
-  width: 110px;
-  height: auto;
-  display: block;
-}
-.tv-loc path {
-  fill: color-mix(in srgb, var(--ink) 9%, transparent);
-  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
-  stroke-width: 1;
-}
-.tv-loc path.on {
-  fill: var(--rg);
-  stroke: var(--rg);
-  filter: drop-shadow(0 0 8px var(--rg));
-}
-.tv-loc .ping {
-  fill: none;
-  stroke: var(--rg);
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tv-ping $t-2400 var(--ease-std) infinite;
 }
 .tv-bs {
   stop-color: var(--rg);

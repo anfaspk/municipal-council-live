@@ -8,6 +8,7 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import { AUTO_SCREENS } from '../../../core/screen/auto-screens';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { cueClock, cueRing, cueSecs, cueUrgent } from './interim-cue.model';
 import { InterimCue } from './interim-cue.state';
@@ -34,13 +35,16 @@ const WAVE: Keyframe[] = [
 })
 export class InterimCountComponent {
   private readonly cue = inject(InterimCue);
+  private readonly auto = inject(AUTO_SCREENS);
   readonly s = { sec: irT('irSec') };
   private readonly toCount = computed(() => this.cue.kind() === 'count');
   readonly kick = computed(() => irT(this.toCount() ? 'irCntKick' : 'irKick'));
   readonly tag = computed(() =>
     this.toCount() ? (this.cue.closed() ? irT('irCntTag') : null) : irT('irTag'),
   );
-  readonly sub = computed(() => irT(this.toCount() ? 'irCntS' : 'irCueS'));
+  readonly sub = computed(() =>
+    irT(!this.toCount() ? 'irCueS' : this.auto ? 'irCntS' : 'irCntStay'),
+  );
 
   private readonly counting = computed(() => this.cue.cue() === 'count');
   readonly shown = computed(() => this.counting() || this.cue.landing());

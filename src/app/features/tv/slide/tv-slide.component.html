@@ -54,12 +54,22 @@
       <div class="tv-cards" style="--i: 5">
         <div class="tv-card tv-gen" appTvGender [gender]="n.gender"></div>
         <div class="tv-card">
-          <div class="tv-leads">
-            @for (l of n.leaders; track l.rank) {
-              <div class="tv-lead" [style.--rg]="'var(--gov-vivid-' + l.id + ')'">
-                <span class="mj-num r">{{ l.rank | digits }}</span
+          <div
+            class="tv-leads"
+            [mjGlide]="n.leaders"
+            glideRise="tv-up"
+            [glideLift]="0.03"
+            glideEnter
+          >
+            @for (l of n.leaders; track l.id) {
+              <div
+                class="tv-lead"
+                [attr.data-id]="l.id"
+                [style.--rg]="'var(--gov-vivid-' + l.id + ')'"
+              >
+                <span class="mj-num r" [tvRoll]="l.rank | digits"></span
                 ><span class="nm">{{ l.name }}</span
-                ><b class="mj-num" [attr.data-fig]="'tv.lead.' + $index">{{ l.t | pct }}</b>
+                ><b class="mj-num" [attr.data-fig]="'tv.lead.' + $index" [tvRoll]="l.t | pct"></b>
               </div>
             }
           </div>
@@ -109,7 +119,7 @@
       <div class="tv-kick" style="--i: 0">
         <span class="tv-tag">{{ 'tvGov' | t }}</span>
       </div>
-      <h2 class="tv-name" style="--i: 1">{{ g.name }}</h2>
+      <h2 class="tv-name" [class.long]="g.name.length > 16" style="--i: 1">{{ g.name }}</h2>
       <div class="tv-big" style="--i: 3">
         <span
           class="tv-pct mj-num"
@@ -164,9 +174,6 @@
       @if (g.region.columns; as c) {
         <svg class="tv-shape tv-lbl" appTvRegionColumns [columns]="c"></svg>
       }
-      <div class="tv-locw">
-        <svg class="tv-loc" appTvLocator [locator]="g.locator"></svg>
-      </div>
     </div>
   </div>
 }

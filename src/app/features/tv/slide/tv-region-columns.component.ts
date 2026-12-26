@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  afterRenderEffect,
   DestroyRef,
   effect,
   ElementRef,
@@ -8,7 +9,10 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { CountUpDirective } from '../../../shared/motion/count-up.directive';
+import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
+import { TvEaseDirective } from '../motion/tv-ease.directive';
+import { TV_LIVE_CSS, TV_LIVE_MS } from '../motion/tv-live';
+import { TvRollDirective } from '../motion/tv-roll.directive';
 import { RegionColumns } from '../tv-geometry';
 import { TvSlideState } from './tv-slide-state';
 import { BANDS } from '../../../domain/stats/turnout';
@@ -17,7 +21,7 @@ const SHORTEST = Math.cos((16 * Math.PI) / 180) * 0.92;
 
 @Component({
   selector: 'svg[appTvRegionColumns]',
-  imports: [CountUpDirective],
+  imports: [CountUpDirective, TvEaseDirective, TvRollDirective],
   host: {
     '[attr.viewBox]': 'columns().viewBox',
     preserveAspectRatio: 'xMidYMid meet',
@@ -29,7 +33,8 @@ const SHORTEST = Math.cos((16 * Math.PI) / 180) * 0.92;
 })
 export class TvRegionColumnsComponent {
   readonly columns = input.required<RegionColumns>();
-  protected readonly spot = inject(TvSlideState).spot;
+  protected readonly state = inject(TvSlideState);
+  protected readonly spot = this.state.spot;
   protected readonly bands = BANDS;
   private readonly host = inject<ElementRef<SVGSVGElement>>(ElementRef).nativeElement;
   private size = { w: 0, h: 0 };
@@ -43,6 +48,25 @@ export class TvRegionColumnsComponent {
     ro.observe(this.host);
     inject(DestroyRef).onDestroy(() => ro.disconnect());
     effect(() => this.units());
+    const live = inject(CountUpGroup, { optional: true });
+    afterRenderEffect({ write: () => this.moveCards(this.columns(), !!live?.live) });
+  }
+
+  private places = new Map<number, { x: number; y: number }>();
+  private moveCards(c: RegionColumns, live: boolean): void {
+    const was = this.places;
+    this.places = new Map(c.labels.map((l) => [l.id, { x: +l.nm.cx, y: +l.nm.cy }]));
+    if (!live) return;
+    for (const [id, p] of this.places) {
+      const o = was.get(id);
+      if (!o || Math.hypot(o.x - p.x, o.y - p.y) < 0.5) continue;
+      this.host
+        .querySelector(`.tv-wlm[data-id="${id}"]`)
+        ?.animate(
+          [{ transform: `translate(${o.x - p.x}px, ${o.y - p.y}px)` }, { transform: 'none' }],
+          { duration: TV_LIVE_MS, easing: TV_LIVE_CSS },
+        );
+    }
   }
 
   private units(): void {

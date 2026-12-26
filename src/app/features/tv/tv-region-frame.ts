@@ -14,12 +14,11 @@ export const COLUMN_MAX = 140,
   HEADROOM = 170,
   LABEL_TEXT = 12.5;
 export const REGION_STAGE: TvBox = {
-  w: 838,
+  w: 891,
   h: 893,
   text: LABEL_TEXT,
   hit: 0,
   bleed: 14,
-  keep: { x: -20, y: -20, w: 215, h: 310 },
   fig: 1,
 };
 export const fitOf = (box: TvBox): { s: number; m: number } => ({
@@ -55,16 +54,19 @@ export function ringSpec(box: TvBox, m: number, region: Box): RingSpec {
     gap: 12 * m,
     reach: REACH * m,
     region,
-    keep: box.keep ?? null,
   };
 }
+const BAND = 0.8;
 export interface RingBand {
   x: number;
   y: number;
 }
 export const ringBand = (box: TvBox, m: number, cardW: number): RingBand =>
   cardW
-    ? { x: 0.8 * cardW + REACH * m - box.bleed / 2, y: 0.8 * (80 * m) + REACH * m - box.bleed / 2 }
+    ? {
+        x: BAND * cardW + REACH * m - box.bleed / 2,
+        y: BAND * (80 * m) + REACH * m - box.bleed / 2,
+      }
     : { x: 0, y: 0 };
 export const defaultRoom = (box: TvBox): number => {
   const fit = fitOf(box);
@@ -83,15 +85,21 @@ export function regionFrame(
   const r0 = geoRings(GEO.g[id]!.d),
     b0 = geoBox(r0),
     s0 = Math.max(b0[2] - b0[0], b0[3] - b0[1]),
-    pad0 = s0 * 0.1;
+    pad0 = s0 * (box.labels === false ? 0.1 : 0.06);
   const vb: [number, number, number, number] = [
     b0[0] - pad0,
     b0[1] - pad0,
     b0[2] - b0[0] + pad0 * 2,
     b0[3] - b0[1] + pad0 * 2 + s0 * 0.045,
   ];
-  const head = geo.length ? room : 0,
-    k = Math.min((W - 2 * band.x) / vb[2], (H - 2 * band.y - head) / vb[3]);
+  const free = H - 2 * band.y,
+    down = geo.map((x) => x.c[1] - vb[1]),
+    k = Math.min(
+      (W - 2 * band.x) / vb[2],
+      free / vb[3],
+      ...down.map((d) => (free - room) / (vb[3] - d)),
+    ),
+    head = Math.max(0, ...down.map((d) => room - d * k));
   const ex = (W - vb[2] * k) / 2 - vb[0] * k,
     ey = (H - (vb[3] * k + head)) / 2 + head - vb[1] * k;
   return {

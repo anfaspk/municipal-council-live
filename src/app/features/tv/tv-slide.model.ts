@@ -6,8 +6,7 @@ import {
   countryMap,
   Curve,
   curve,
-  Locator,
-  locator,
+  holdRegion,
   RegionShape,
   regionShape,
   TvBox,
@@ -37,6 +36,23 @@ export interface Leader {
   t: number;
   band: Band;
 }
+
+export interface Rises {
+  seq: number;
+  by: ReadonlyMap<number, number>;
+}
+export const NO_RISES: Rises = { seq: 0, by: new Map() };
+const risesOf = (old: GovSlide, next: GovSlide): Rises => {
+  const was = new Map(old.wilayat.map((w) => [w.id, w.rank]));
+  return {
+    seq: old.rises.seq + 1,
+    by: new Map(
+      next.wilayat
+        .map((w): [number, number] => [w.id, (was.get(w.id) ?? w.rank) - w.rank])
+        .filter(([, n]) => n > 0),
+    ),
+  };
+};
 
 interface SlideBase {
   uid: number;
@@ -68,7 +84,7 @@ export interface GovSlide extends SlideBase {
   hours: string[];
   wilayat: WilayatStat[];
   region: RegionShape;
-  locator: Locator;
+  rises: Rises;
 }
 export type TvSlide = NationalSlide | GovSlide;
 
@@ -113,6 +129,7 @@ export function buildSlide(
   nat: National,
   done: boolean,
   boxes: SlideBoxes = {},
+  shown?: TvSlide,
 ): TvSlide {
   const key = keys[k]!,
     nk = keys[(k + 1) % keys.length]!;
@@ -163,8 +180,11 @@ export function buildSlide(
     curve: curve(cv.vals, t),
     hours: hourLabels(cv.from, cv.to, 3),
     wilayat,
-    region: regionShape(key, wilayat, boxes.region),
-    locator: locator(key),
+    region:
+      (shown?.kind === 'gov' && shown.key === key
+        ? holdRegion(shown.region, wilayat, boxes.region)
+        : null) ?? regionShape(key, wilayat, boxes.region),
+    rises: NO_RISES,
   };
 }
 
@@ -192,6 +212,7 @@ export function refreshSlide(old: TvSlide, next: TvSlide): TvSlide {
     return {
       ...next,
       uid: old.uid,
+      rises: risesOf(old, next),
       curve: { ...next.curve, id: old.curve.id },
       region: {
         ...next.region,

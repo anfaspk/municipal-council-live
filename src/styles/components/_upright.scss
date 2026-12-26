@@ -4,7 +4,10 @@
 
 .cc-grid {
   @include mixins.tall {
-    grid-template-rows: 56px 204px 124px minmax(0, 2.2fr) minmax(200px, 1fr) auto 34px;
+    grid-template-rows: 56px 204px 124px minmax(0, 2.2fr) minmax(200px, 1fr) auto var(
+        --cc-tick,
+        34px
+      );
   }
 }
 :where(.cc-grid) {

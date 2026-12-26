@@ -13,11 +13,14 @@ import { LOGO, LOGO_DARK, MOI_LOGO, MOI_LOGO_DARK } from '../../../shared/ui/bra
 import { CountUpDirective, CountUpGroup } from '../../../shared/motion/count-up.directive';
 import { DigitsPipe, PctPipe } from '../../../shared/ui/format.pipes';
 import { TvTPipe as TPipe } from '../../../shared/ui/tv-t.pipe';
-import { TvSlide } from '../tv-slide.model';
+import { FRAME_SCOPE, FrameLoop } from '../../../shared/motion/frame-loop.service';
+import { GlideDirective } from '../../../shared/motion/glide.directive';
+import { Roll } from '../motion/roll';
+import { TvRollDirective } from '../motion/tv-roll.directive';
+import { NO_RISES, TvSlide } from '../tv-slide.model';
 import { TvCountryMapComponent } from './tv-country-map.component';
 import { TvCurveComponent } from './tv-curve.component';
 import { TvGenderComponent } from './tv-gender.component';
-import { TvLocatorComponent } from './tv-locator.component';
 import { TvRegionColumnsComponent } from './tv-region-columns.component';
 import { TvRegionShapeComponent } from './tv-region-shape.component';
 import { TvSlideState } from './tv-slide-state';
@@ -44,11 +47,12 @@ import { TvInterimWilsComponent } from './tv-interim-wils.component';
     TvCountryMapComponent,
     TvRegionShapeComponent,
     TvRegionColumnsComponent,
-    TvLocatorComponent,
     TvInterimComponent,
     TvInterimWilsComponent,
     IconComponent,
     DigitsPipe,
+    GlideDirective,
+    TvRollDirective,
   ],
   providers: [CountUpGroup, TvSlideState],
   host: {
@@ -105,6 +109,10 @@ export class TvSlideComponent {
 
   constructor() {
     this.state.order = () => this.gov()?.wilayat ?? [];
+    this.state.rises = () => (this.counters.live ? (this.gov()?.rises ?? NO_RISES) : NO_RISES);
+    const frames = inject(FrameLoop),
+      scope = inject(FRAME_SCOPE);
+    this.counters.roller = (el) => new Roll(el, frames, scope, el.hasAttribute('data-beside'));
     effect(() => {
       const id = this.featured();
       if (id !== null && this.inter()) untracked(() => this.interim.want(id));

@@ -47,6 +47,8 @@
   "goTvD": "Statistics slides for big screens",
   "goWall": "Counting statistics",
   "goWallD": "The vote count as it happens",
+  "goWallShut": "Opens when vote counting starts",
+  "goWallIn": "Counting starts in",
   "goWin": "Winners",
   "goWinD": "The elected members of every wilayat",
   "shareAll": "Governorates with the highest turnout",

@@ -1,16 +1,25 @@
-<div #list class="tv-iw-l" [style.--n]="rows().length">
+<div
+  #list
+  class="tv-iw-l"
+  [style.--n]="rows().length"
+  [mjGlide]="rows()"
+  glideRise="tv-up"
+  [glideLift]="0.03"
+>
   @for (r of rows(); track r.id) {
     @let on = $index === at();
     <button
       type="button"
-      class="tv-iw-r"
+      class="tv-iw-r tv-iw-in"
+      (animationend)="came($event)"
       [class.on]="on"
       [class.read]="!!r.wil"
       [attr.data-w]="$index"
+      [attr.data-id]="r.id"
       [attr.aria-current]="on ? 'true' : null"
       [style.--k]="$index < 12 ? $index : 12"
     >
-      <span class="p mj-num">{{ $index + 1 | digits }}</span>
+      <span class="p mj-num" [tvRoll]="$index + 1 | digits"></span>
       <span class="tv-iw-t"
         ><span class="nm">{{ r.name }}</span>
         @if (on) {

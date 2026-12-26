@@ -11,15 +11,17 @@ import {
 } from '@angular/core';
 import { InterimStore } from '../../../data/interim.store';
 import { FrameLoop } from '../../../shared/motion/frame-loop.service';
+import { GlideDirective } from '../../../shared/motion/glide.directive';
 import { reducedMotion } from '../../../shared/motion/reduced-motion';
 import { DigitsPipe } from '../../../shared/ui/format.pipes';
 import { t as tvT } from '../../../shared/ui/tv-strings';
+import { TvRollDirective } from '../motion/tv-roll.directive';
 import { INT_STEP, interimGov } from '../tv-interim.model';
 import { TvSlide } from '../tv-slide.model';
 
 @Component({
   selector: 'div[appTvInterimWils]',
-  imports: [DigitsPipe],
+  imports: [DigitsPipe, GlideDirective, TvRollDirective],
   host: {
     class: 'tv-ih tv-iw',
     role: 'group',
@@ -52,6 +54,10 @@ export class TvInterimWilsComponent {
       i = rows.findIndex((r) => r.id === this.wilayat());
     return i < 0 && rows.length ? 0 : i;
   });
+
+  protected came(e: AnimationEvent): void {
+    if (e.target === e.currentTarget) (e.target as Element).classList.remove('tv-iw-in');
+  }
 
   constructor() {
     effect(() => {

@@ -2,25 +2,28 @@
   <span class="ir-halo" aria-hidden="true"></span>
 }
 @if (cue.cue() === 'open') {
+  <span class="ir-call" aria-hidden="true"></span>
   <div class="ir-strip" [class.late]="cue.landing()">
     <p class="ir-lab">
-      <i class="ir-dot"></i><b>{{ s.kick }}</b><em class="ir-tag">{{ s.tag }}</em>
+      <span class="ir-what"><i class="ir-dot"></i><b>{{ s.kick }}</b><em class="ir-tag">{{ s.tag }}</em></span>
       @if (left(); as l) {
         <span class="ir-left">{{ s.ends }}&ngsp;<time>{{ l }}</time></span>
       }
     </p>
-    <span class="ir-hint" aria-hidden="true">{{ s.pick }}<svg class="mj-turn" [mjIcon]="'prev'"></svg></span>
+    <span class="ir-hint" aria-hidden="true">
+      <svg class="ir-hand" viewBox="0 0 24 24"><path d="M4.6 9.5a5.5 5.5 0 1 1 10.8 0" /><path d="M8.5 15V8.5a1.5 1.5 0 0 1 3 0V13l5.6 1.2a2 2 0 0 1 1.6 2.2l-.5 3.2a2 2 0 0 1-2 1.7h-4.4a2 2 0 0 1-1.6-.8L6.4 15.7a1.4 1.4 0 0 1 2.1-1.8Z" /></svg>
+      <span><b>{{ s.pick }}</b><small>{{ s.pickFor }}</small></span>
+    </span>
     <nav class="ir-govs" [attr.aria-label]="s.nav">
       @for (g of govs; track g.id; let i = $index) {
         <button
           type="button"
           class="ir-gov"
-          [style.--c]="'var(--gov-' + g.id + ')'"
           [style.--i]="i"
           [attr.aria-label]="goL(g)"
           [title]="goL(g)"
           (click)="open(g)"
-        ><i class="ir-gdot"></i><span>{{ g.name }}</span><svg [mjIcon]="'tv'"></svg></button>
+        ><span>{{ g.name }}</span><i class="ir-go"><svg class="mj-turn" [mjIcon]="'prev'"></svg></i></button>
       }
     </nav>
     <span class="ir-sheen" aria-hidden="true"></span>

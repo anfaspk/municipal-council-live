@@ -11,4 +11,5 @@ import type { HostingSettings } from './hosting.model';
 export const HOSTING: HostingSettings = {
   mode: 'internal',
   largePhotos: true,
+  autoScreens: false,
 };

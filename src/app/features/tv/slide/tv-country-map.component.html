@@ -27,7 +27,7 @@
   <svg:path class="tv-sh-comet" [attr.d]="m.outline" pathLength="1" stroke-width="2.6" />
   @for (l of m.labels; track l.id) {
     <svg:g class="tv-lab" [style.--k]="l.k">
-      <svg:text [attr.x]="l.x" [attr.y]="l.y" class="v">{{ l.t | pct }}</svg:text>
+      <svg:text [attr.x]="l.x" [attr.y]="l.y" class="v" [tvRoll]="l.t | pct"></svg:text>
       <svg:text [attr.x]="l.x" [attr.y]="l.y2" class="n">{{ l.name }}</svg:text>
       <svg:text [attr.x]="l.x" [attr.y]="l.y3" class="w">
         {{ 'wilCount' | t: { n: l.wilCount } }}

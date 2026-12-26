@@ -9,7 +9,7 @@ import { ScreenState } from '../../../core/screen/screen.state';
 import { timeLeft } from '../../../domain/interim/interim';
 import { IconComponent } from '../../../shared/ui/icon.component';
 import { InterimCue } from './interim-cue.state';
-import { CUE_GOVS, CueGov } from './interim-govs';
+import { CueGov, cueGovs } from './interim-govs';
 import { irT } from './interim-strings';
 
 @Component({
@@ -27,12 +27,13 @@ import { irT } from './interim-strings';
 export class InterimCueComponent {
   readonly cue = inject(InterimCue);
   private readonly screen = inject(ScreenState);
-  readonly govs = CUE_GOVS;
+  readonly govs = cueGovs();
   readonly s = {
     kick: irT('irKick'),
     tag: irT('irTag'),
     ends: irT('irEnds'),
     pick: irT('irPick'),
+    pickFor: irT('irPickFor'),
     nav: irT('irNav'),
   };
 

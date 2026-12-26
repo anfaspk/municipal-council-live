@@ -35,7 +35,6 @@ export interface TvBox {
   text: number;
   hit: number;
   bleed: number;
-  keep?: { x: number; y: number; w: number; h: number };
   labels?: false;
   fig?: number;
 }

@@ -34,6 +34,7 @@ export class Glide {
   constructor(
     private readonly host: HTMLElement,
     private readonly rise: string,
+    private readonly enter = false,
   ) {}
 
   update(nodes: readonly HTMLElement[], still: boolean, liftOf: (n: HTMLElement) => number): void {
@@ -62,7 +63,11 @@ export class Glide {
     if (still || !before.size) return;
     now.forEach((q, id) => {
       const p = before.get(id);
-      if (!p) return;
+      if (!p) {
+        if (this.enter)
+          q.node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+        return;
+      }
       const cur = at.get(id),
         ax: Axis = { x: p.x - q.x + (cur?.ax.x ?? 0), v: cur?.ax.v ?? 0 },
         ay: Axis = { x: p.y - q.y + (cur?.ay.x ?? 0), v: cur?.ay.v ?? 0 },

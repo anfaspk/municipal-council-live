@@ -43,9 +43,6 @@
     inset 0 0 0 1px color-mix(in srgb, var(--rg) 26%, var(--hairline)),
     0 18px 40px -24px var(--map-shadow);
 }
-[data-theme='daylight'] .tv-locw {
-  background: var(--glass-fill);
-}
 [data-theme='daylight'] .tv-lead :is(.r, b) {
   color: color-mix(in oklab, var(--rg) 60%, var(--gov-shade));
 }

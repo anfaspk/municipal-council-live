@@ -3,19 +3,36 @@
 
 .ir-strip {
   position: absolute;
-  inset: 0;
+  inset-block: (-$sp-8) (-$sp-6);
+  inset-inline: 0;
   display: flex;
   align-items: center;
-  gap: $sp-12;
+  gap: $sp-14;
   border-radius: var(--radius-pill);
   overflow: hidden;
   pointer-events: auto;
-  background: linear-gradient(
-    var(--to-start-deg),
-    transparent 40%,
-    color-mix(in srgb, var(--gold) 9%, transparent)
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 38%, transparent);
+  background:
+    radial-gradient(
+      46% 220% at var(--start-x) 50%,
+      color-mix(in srgb, var(--gold) 24%, transparent),
+      transparent
+    ),
+    var(--glass-solid);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 75%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--gold-pale) 60%, transparent),
+    0 0 26px -4px var(--gold-glow);
+}
+.ir-call {
+  position: absolute;
+  inset-block: (-$sp-8) (-$sp-6);
+  inset-inline: 0;
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 30px var(--gold);
+  opacity: 0;
+  animation: ir-call $t-1600 var(--ease-std) $t-1000 8;
 }
 .ir-strip::before {
   content: '';
@@ -39,33 +56,38 @@
 .ir-lab {
   flex: none;
   display: flex;
-  align-items: center;
-  gap: $sp-8;
+  flex-direction: column;
+  justify-content: center;
+  gap: $sp-2;
   height: 100%;
   margin: 0;
-  padding-inline: $sp-16 $sp-18;
-  background: linear-gradient(var(--to-start-deg), var(--gold-pale), var(--gold) 45%);
-  color: var(--on-gold);
-  font: 800 $fs-12 var(--font-sans);
+  padding-inline: $sp-22 $sp-14;
+  border-inline-end: 1px solid var(--hairline);
+  color: var(--ink);
+  font: 800 #{$fs-14}/ 1.3 var(--font-sans);
   white-space: nowrap;
   @include mixins.arabic;
 
   animation: ir-lab-in $t-600 var(--ease-spring) both;
 }
+.ir-what {
+  display: flex;
+  align-items: center;
+  gap: $sp-8;
+}
 .ir-lab .ir-tag {
-  color: var(--on-gold);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-gold) 45%, transparent);
+  padding-block: 0;
 }
 .ir-left {
   display: flex;
   align-items: baseline;
   gap: $sp-4;
-  padding-inline-start: $sp-10;
-  border-inline-start: 1px solid color-mix(in srgb, var(--on-gold) 30%, transparent);
-  font: 600 $fs-11 var(--font-sans);
+  color: var(--ink-muted);
+  font: 600 #{$fs-12}/ 1.3 var(--font-sans);
 }
 .ir-left time {
-  font: 700 $fs-14 var(--font-display);
+  color: var(--gold-ink);
+  font: 700 #{$fs-15}/ 1.2 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 
@@ -73,19 +95,33 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: $sp-4;
+  gap: $sp-8;
   color: var(--gold-ink);
-  font: 700 $fs-12 var(--font-sans);
   white-space: nowrap;
-  @include mixins.arabic;
-
   animation: ir-chip $t-600 var(--ease-spring) $t-200 both;
 }
-.ir-hint svg {
-  width: 14px;
-  height: 14px;
-  stroke-width: 2.2;
-  animation: ir-nudge $t-1200 var(--ease-std) infinite;
+.ir-hint > span {
+  display: flex;
+  flex-direction: column;
+}
+.ir-hint b {
+  font: 800 #{$fs-15}/ 1.3 var(--font-sans);
+  @include mixins.arabic;
+}
+.ir-hint small {
+  font: 600 #{$fs-12}/ 1.3 var(--font-sans);
+  @include mixins.arabic;
+}
+.ir-hand {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: ir-press $t-1600 var(--ease-std) infinite;
 }
 
 .ir-govs {
@@ -94,40 +130,59 @@
   height: 100%;
   display: flex;
   align-items: center;
-  gap: $sp-6;
-  padding-inline-end: $sp-6;
+  gap: $sp-8;
+  padding-inline: $sp-4 $sp-14;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .ir-gov {
-  --c: var(--gold);
-
+  position: relative;
+  isolation: isolate;
   flex: 1 1 0;
-  min-width: max-content;
+  min-width: min-content;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: $sp-6;
-  height: 26px;
+  justify-content: space-between;
+  gap: $sp-4;
+  height: 36px;
   padding-block: 0;
-  padding-inline: $sp-10;
+  padding-inline: $sp-12 $sp-5;
   border: 0;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 48%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold) 14%, transparent),
+    color-mix(in srgb, var(--gold) 34%, transparent)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 80%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--gold-pale) 70%, transparent),
+    0 4px 12px -4px var(--gold-glow);
   color: var(--ink);
-  font: 600 $fs-12 var(--font-sans);
-  white-space: nowrap;
+  font: 700 #{$fs-14}/ 1.1 var(--font-sans);
+  text-align: start;
   cursor: pointer;
   @include mixins.arabic;
   @include mixins.hit;
 
   transition:
     transform $t-200 var(--ease-std),
-    background-color $t-200 var(--ease-std),
+    color $t-200 var(--ease-std),
     box-shadow $t-200 var(--ease-std);
-  animation: ir-chip $t-600 var(--ease-spring) both;
+  animation: ir-chip $t-600 var(--ease-spring) backwards;
   animation-delay: calc(var(--i) * #{$t-50} + #{$t-300});
+}
+.ir-gov::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: $z-under;
+  border-radius: inherit;
+  background: linear-gradient(145deg, var(--c-gold-200), var(--gold));
+  opacity: 0;
+  transition: opacity $t-200 var(--ease-std);
+  animation: ir-lit $t-5000 var(--ease-std) infinite;
+  animation-delay: calc(var(--i) * #{$t-200} + #{$t-2000});
 }
 .ir-strip.late .ir-gov {
   animation-delay: calc(var(--i) * #{$t-50} + #{$t-1000});
@@ -135,56 +190,166 @@
 .ir-strip.late :is(.ir-lab, .ir-hint) {
   animation-delay: $t-800;
 }
-.ir-gdot {
+.ir-go {
   flex: none;
-  width: 8px;
-  height: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   border-radius: $radius-round;
-  background: var(--c);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 24%, transparent);
+  background: linear-gradient(145deg, var(--c-gold-200), var(--gold));
+  color: var(--on-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 24%, transparent);
+  transition:
+    transform $t-200 var(--ease-spring),
+    background-color $t-200 var(--ease-std);
 }
-.ir-gov svg {
-  flex: none;
+.ir-go svg {
   width: 14px;
   height: 14px;
-  opacity: 0.5;
-  transition:
-    opacity $t-200 var(--ease-std),
-    transform $t-200 var(--ease-std);
+  stroke-width: 2.6;
 }
-.ir-gov:active {
-  transform: scale(0.95);
+.ir-gov:focus-visible {
+  color: var(--on-gold);
+}
+.ir-gov:focus-visible .ir-go {
+  background: var(--on-gold);
+  color: var(--gold-pale);
+}
+.ir-gov:focus-visible::before {
+  opacity: 1;
+  animation: none;
 }
 @include mixins.hover {
   .ir-gov:hover {
+    color: var(--on-gold);
     transform: translateY(-2px);
-    background: color-mix(in srgb, var(--c) 26%, transparent);
     box-shadow:
-      inset 0 0 0 1px var(--c),
-      0 6px 18px -6px var(--c);
+      inset 0 0 0 1px var(--gold-pale),
+      0 8px 20px -6px var(--gold);
   }
-  .ir-gov:hover svg {
+  .ir-gov:hover::before {
     opacity: 1;
-    transform: scale(1.15);
+    animation: none;
+  }
+  .ir-gov:hover .ir-go {
+    background: var(--on-gold);
+    color: var(--gold-pale);
+    transform: translateX(calc(var(--flip) * 2px));
+  }
+}
+.ir-gov:active {
+  transform: scale(0.96);
+}
+
+.ir-gov {
+  @include mixins.lang(en) {
+    font-size: $fs-12;
+  }
+}
+.ir-strip {
+  @include mixins.tier(lg) {
+    gap: $sp-10;
+  }
+}
+.ir-govs {
+  @include mixins.tier(lg) {
+    gap: $sp-5;
+    padding-inline: 0 $sp-12;
+  }
+}
+.ir-gov {
+  @include mixins.tier(lg) {
+    gap: $sp-4;
+    padding-inline: $sp-10 $sp-5;
+    font-size: $fs-12;
+  }
+}
+.ir-go {
+  @include mixins.tier(lg) {
+    width: 18px;
+    height: 18px;
+    box-shadow: none;
+  }
+}
+.ir-gov {
+  @include mixins.tier(lg) {
+    @include mixins.lang(en) {
+      justify-content: center;
+      padding-inline: $sp-8;
+      text-align: center;
+    }
+  }
+}
+.ir-go {
+  @include mixins.tier(lg) {
+    @include mixins.lang(en) {
+      display: none;
+    }
+  }
+}
+:where(.cc-grid:has(> .ir-tk.open)) {
+  @include mixins.tall {
+    --cc-tick: 82px;
+  }
+}
+.ir-strip {
+  @include mixins.tall {
+    flex-wrap: wrap;
+    place-content: center space-between;
+    row-gap: $sp-6;
+    padding-inline: $sp-14;
+    border-radius: var(--radius-panel);
+  }
+}
+.ir-call {
+  @include mixins.tall {
+    border-radius: var(--radius-panel);
+  }
+}
+.ir-lab {
+  @include mixins.tall {
+    height: auto;
+    padding-inline: $sp-4 $sp-14;
+    border: 0;
+  }
+}
+.ir-govs {
+  @include mixins.tall {
+    flex: 1 0 100%;
+    height: 42px;
+    padding-inline: 0;
+  }
+}
+
+.ir-gov {
+  @include mixins.tall {
+    @include mixins.lang(en) {
+      padding-inline: $sp-4;
+    }
   }
 }
 
 .ir-sheen {
   position: absolute;
-  inset: 0;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
   z-index: $z-3;
   pointer-events: none;
   background: linear-gradient(
     var(--to-start-deg),
-    transparent 44%,
-    color-mix(in srgb, var(--gold-pale) 22%, transparent) 50%,
-    transparent 56%
+    transparent 30%,
+    var(--gold-pale) 50%,
+    transparent 70%
   );
   animation: ir-sheen $t-5000 var(--ease-std) $t-2000 infinite;
 }
 
 .ir-halo,
-.ir-hint svg,
+.ir-hand,
+.ir-call,
+.ir-gov::before,
 .ir-sheen {
   @include mixins.lite {
     animation: none;

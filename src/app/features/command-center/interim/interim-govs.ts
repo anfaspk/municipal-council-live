@@ -5,7 +5,5 @@ export interface CueGov {
   id: string;
   name: string;
 }
-export const CUE_GOVS: readonly CueGov[] = REGIONS.map((r) => ({
-  id: String(r.id),
-  name: bareGov(name(r)),
-}));
+export const cueGovs = (): readonly CueGov[] =>
+  REGIONS.map((r) => ({ id: String(r.id), name: bareGov(name(r)) }));

@@ -17,4 +17,5 @@ export interface HostingSettings {
   readonly mode: HostingMode;
   /** true: every screen uses the large candidate photo (iml) first, the other fields only when iml is missing */
   readonly largePhotos: boolean;
+  readonly autoScreens: boolean;
 }

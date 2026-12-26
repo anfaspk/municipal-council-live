@@ -9,12 +9,12 @@
   }
 </svg:defs>
 <svg:g class="tv-cols">
-  @for (o of c.cols; track o.i) {
+  @for (o of c.cols; track o.id) {
     <svg:g
       class="tv-col"
       [class]="o.band"
       [class.hi]="spot() === o.i"
-      [style.--j]="o.i"
+      [style.--j]="o.j"
       [style.--h]="o.h"
       [attr.data-w]="o.i"
     >
@@ -32,11 +32,20 @@
         [attr.rx]="o.arc.rx"
         [attr.ry]="o.arc.ry"
       />
-      <svg:path class="bd" [attr.fill]="url(o.band)" [attr.d]="o.body" />
+      @for (u of state.rose(o.id); track u.seq) {
+        <svg:ellipse
+          class="tv-burst"
+          [attr.cx]="o.arc.cx"
+          [attr.cy]="o.arc.cy"
+          [attr.rx]="o.arc.rx"
+          [attr.ry]="o.arc.ry"
+        />
+      }
+      <svg:path class="bd" [attr.fill]="url(o.band)" [tvEase]="{ d: o.body }" />
       <svg:ellipse
         class="cp"
         [attr.cx]="o.cap.cx"
-        [attr.cy]="o.cap.cy"
+        [tvEase]="{ cy: o.cap.cy }"
         [attr.rx]="o.cap.rx"
         [attr.ry]="o.cap.ry"
       />
@@ -46,49 +55,65 @@
   }
 </svg:g>
 <svg:g class="tv-wls">
-  @for (l of c.labels; track l.i) {
+  @for (l of c.labels; track l.id) {
     <svg:g
       class="tv-wl"
       [class]="l.band"
       [class.hi]="spot() === l.i"
-      [style.--j]="l.i"
+      [style.--j]="l.j"
       [attr.data-w]="l.i"
     >
-      <svg:path class="ld" [attr.d]="l.lead" pathLength="1" stroke-width="1.3" />
-      <svg:circle class="dt" [attr.cx]="l.dot.cx" [attr.cy]="l.dot.cy" r="3.2" />
-      <svg:g class="tv-wlc">
-        <svg:rect
-          class="bg"
-          [attr.x]="l.bg.x"
-          [attr.y]="l.bg.y"
-          [attr.width]="l.bg.w"
-          [attr.height]="l.bg.h"
-          rx="14"
-          stroke-width="1"
-        />
-        <svg:rect
-          class="tp"
-          [attr.x]="l.top.x"
-          [attr.y]="l.top.y"
-          [attr.width]="l.top.w"
-          [attr.height]="l.top.h"
-        />
-        <svg:text class="nm" [attr.x]="l.nm.cx" [attr.y]="l.nm.cy" font-size="14">
-          {{ l.name }}
-        </svg:text>
-        <svg:text
-          class="pc"
-          [attr.x]="l.pc.cx"
-          [attr.y]="l.pc.cy"
-          font-size="26"
-          [mjCountUp]="l.t"
-          countFormat="pct"
-          [countDuration]="1200"
-          countGroup="labels"
-        ></svg:text>
-        <svg:text class="ct" [attr.x]="l.ct.cx" [attr.y]="l.ct.cy" font-size="12.5">
-          {{ l.count }}
-        </svg:text>
+      <svg:path class="ld" [tvEase]="{ d: l.lead }" pathLength="1" stroke-width="1.3" />
+      <svg:circle class="dt" [tvEase]="{ cx: l.dot.cx, cy: l.dot.cy }" r="3.2" />
+      <svg:g class="tv-wlm" [attr.data-id]="l.id">
+        <svg:g class="tv-wlc">
+          @for (u of state.rose(l.id); track u.seq) {
+            <svg:rect
+              class="tv-glow-up"
+              [attr.x]="l.bg.x"
+              [attr.y]="l.bg.y"
+              [attr.width]="l.bg.w"
+              [attr.height]="l.bg.h"
+              rx="14"
+            />
+          }
+          <svg:rect
+            class="bg"
+            [attr.x]="l.bg.x"
+            [attr.y]="l.bg.y"
+            [attr.width]="l.bg.w"
+            [attr.height]="l.bg.h"
+            rx="14"
+            stroke-width="1"
+          />
+          <svg:rect
+            class="tp"
+            [attr.x]="l.top.x"
+            [attr.y]="l.top.y"
+            [attr.width]="l.top.w"
+            [attr.height]="l.top.h"
+          />
+          <svg:text class="nm" [attr.x]="l.nm.cx" [attr.y]="l.nm.cy" font-size="14">
+            {{ l.name }}
+          </svg:text>
+          <svg:text
+            class="pc"
+            [attr.x]="l.pc.cx"
+            [attr.y]="l.pc.cy"
+            font-size="26"
+            [mjCountUp]="l.t"
+            countFormat="pct"
+            [countDuration]="1200"
+            countGroup="labels"
+          ></svg:text>
+          <svg:text
+            class="ct"
+            [attr.x]="l.ct.cx"
+            [attr.y]="l.ct.cy"
+            font-size="12.5"
+            [tvRoll]="l.count"
+          ></svg:text>
+        </svg:g>
       </svg:g>
       <svg:circle class="hit" [attr.cx]="l.pc.cx" [attr.cy]="l.pc.cy" />
     </svg:g>

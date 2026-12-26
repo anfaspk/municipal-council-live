@@ -79,14 +79,26 @@
         margin-inline: auto;
       }
       .map-focus .fg-vals {
-        font-size: $fs-9-5;
+        font-size: $fs-10;
       }
       .map-focus .fg-vals b {
-        font-size: $fs-11;
+        font-size: $fs-11-5;
+      }
+      .map-focus .fg-top .mj-micro {
+        letter-spacing: 0;
+      }
+      .map-focus .fc-name {
+        font-size: $fs-16;
+      }
+      .cc-age .ix-micro {
+        font-size: $fs-16;
       }
       .cc-podium .pd-head .mj-micro {
         font-size: $fs-16;
         white-space: nowrap;
+      }
+      .cc-podium .mj-pod .who {
+        max-width: 92px;
       }
     }
     .cc-podium .mj-pods {
@@ -108,6 +120,11 @@
   }
 }
 
+.mj-cc.cc-drill .map-rail .mr-tools {
+  @include mixins.short {
+    position: static;
+  }
+}
 .cc-grid {
   @include mixins.short {
     grid-template-rows: 56px clamp(260px, 29.5%, 300px) minmax(0, 1fr) 34px;
@@ -123,28 +140,76 @@
       @include mixins.box;
     }
 
-    .map-focus .fc-in {
-      display: flex;
-      flex-flow: column wrap;
-      align-content: flex-start;
-      column-gap: $sp-40;
-      height: 100%;
+    .map-rail {
+      position: relative;
+      gap: $sp-8;
     }
-    .map-focus .fc-in > * {
-      flex: none;
-      inline-size: 100%;
+    .map-rail .mr-head {
+      min-height: 0;
     }
-    .map-focus :is(.fg-row.nv, .fg-turn) {
+    .map-rail .mr-tools {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+    }
+    .map-rail .rl-ttl {
       display: none;
     }
-    .map-focus .fc-big {
-      margin-block: $sp-4;
+    .map-rail .mr-sub {
+      flex-wrap: nowrap;
+      @include mixins.lang(en) {
+        font-size: $fs-15;
+      }
     }
-    .map-focus .fc-gt {
-      margin-top: $sp-8;
+    .map-rail .mj-row :is(.rk, .vt, .mj-pill.bare) {
+      font-size: $fs-14;
     }
-    .map-focus .fg-row {
-      margin-top: $sp-5;
+    .map-rail .mj-row .nm b {
+      @include mixins.lang(ar) {
+        font-size: $fs-15;
+        line-height: 20px;
+      }
+    }
+
+    > .cc-side .cc-age {
+      padding-block: $sp-12 $sp-10;
+    }
+    .cc-age .ix-wref .mj-micro {
+      font-size: $fs-12;
+      letter-spacing: 0;
+    }
+    .cc-age .ix-wr {
+      grid-template-columns: 24px minmax(0, 124px) minmax(0, 1fr) 196px;
+    }
+    .cc-age .ix-wn bdi {
+      font-size: $fs-15;
+    }
+    .cc-age .ix-wv {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: $sp-8;
+    }
+    .cc-age .ix-wp b {
+      font-size: $fs-16;
+    }
+    .cc-age .ix-wc {
+      font-size: $fs-13;
+    }
+
+    .map-wrap .om-lab {
+      @include mixins.lang(en) {
+        padding: $sp-2 $sp-5 $sp-3;
+      }
+    }
+    .map-wrap .om-lab .nm {
+      @include mixins.lang(en) {
+        max-width: 62px;
+        font-size: $fs-10;
+        text-align: center;
+        text-wrap: balance;
+        white-space: normal;
+      }
     }
   }
 
@@ -181,7 +246,7 @@
     .cc-podium .mj-pod .who {
       min-width: min-content;
       margin: 0;
-      text-align: end;
+      text-align: start;
     }
     .cc-podium .mj-pod .who b {
       font-size: $fs-13;
@@ -217,8 +282,27 @@
     .cc-age .ix-gr:nth-child(even) .ix-gh {
       visibility: hidden;
     }
-    .cc-side .cc-age :is(.ix-gsum, .ix-wc, .ix-ahd, .ix-aaxis) {
+    .cc-side .cc-age :is(.ix-gsum, .ix-wc, .ix-wref, .ix-ahd, .ix-aaxis) {
       display: none;
+    }
+    .map-rail .mj-row .nm b {
+      @include mixins.lang(en) {
+        font-size: $fs-12;
+        line-height: 12px;
+      }
+    }
+    .cc-age .ix {
+      gap: $sp-6;
+    }
+    .cc-age .ix-wl {
+      gap: $sp-3;
+    }
+    .cc-age .ix-wr {
+      grid-template-columns: 20px minmax(0, 140px) minmax(0, 1fr) 80px;
+    }
+    .cc-age .ix-rk {
+      width: 20px;
+      height: 20px;
     }
   }
 }

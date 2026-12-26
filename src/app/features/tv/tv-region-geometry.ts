@@ -13,7 +13,7 @@ import {
   Spot,
   TvBox,
 } from './tv-geometry-primitives';
-import { Box, ringCallouts } from './tv-callout-radial';
+import { Box, heldCallouts, ringCallouts } from './tv-callout-radial';
 import {
   cardOf,
   cardsW,
@@ -37,6 +37,7 @@ export interface WilayatStat {
   rank: number;
   i: number;
 }
+
 export function wilayatStats(g: Gov): WilayatStat[] {
   const rows = g.wils.map((r) => {
     const t = r.reg ? (r.voted / r.reg) * 100 : 0;
@@ -50,8 +51,11 @@ export function wilayatStats(g: Gov): WilayatStat[] {
     });
   return rows;
 }
+
 export interface RegionColumn {
+  id: number;
   i: number;
+  j: number;
   band: Band;
   h: string;
   glow: Ellipse;
@@ -62,7 +66,9 @@ export interface RegionColumn {
   hit?: Spot & { r: string };
 }
 export interface RegionLabel {
+  id: number;
   i: number;
+  j: number;
   band: Band;
   name: string;
   t: number;
@@ -77,6 +83,7 @@ export interface RegionLabel {
 }
 export interface RegionColumns {
   id: string;
+  size: number;
   viewBox: string;
   cols: RegionColumn[];
   labels: RegionLabel[];
@@ -96,10 +103,12 @@ export interface RegionShape {
   shock: (Spot & { r: string; sw: string }) | null;
   columns: RegionColumns | null;
 }
+
 export interface RegionPoint {
   id: number;
   at: Pt;
 }
+
 export function regionShape(
   id: string,
   wil: WilayatStat[],
@@ -120,10 +129,26 @@ export function regionShape(
           points.map((p) => ({ at: p.at, r: by.get(p.id)! })),
           box,
           outline,
+          wil.length,
         )
       : null,
   };
 }
+
+export function holdRegion(
+  old: RegionShape,
+  wil: WilayatStat[],
+  box: TvBox = REGION_STAGE,
+): RegionShape | null {
+  const was = old.columns,
+    by = new Map(wil.map((w) => [w.id, w] as const));
+  if (!was || was.cols.some((c) => !by.has(c.id)) || was.size !== wil.length) return null;
+  const g = old.grid,
+    outline: Box = { l: +g.x, t: +g.y, r: +g.x + +g.w, b: +g.y + +g.h },
+    pts = was.cols.map((c) => ({ at: [+c.pt.cx, +c.pt.cy] as Pt, r: by.get(c.id)! }));
+  return { ...old, columns: regionColumns(pts, box, outline, wil.length, was) };
+}
+
 export function regionBase(
   id: string,
   ids: ReadonlySet<number>,
@@ -179,7 +204,13 @@ export function regionBase(
   return { shape, points: geo.map((x) => ({ id: x.i, at: px(x.c) })) };
 }
 
-function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox, outline: Box): RegionColumns {
+function regionColumns(
+  pts: { at: Pt; r: WilayatStat }[],
+  box: TvBox,
+  outline: Box,
+  size: number,
+  was?: RegionColumns,
+): RegionColumns {
   const { s: fs, m } = fitOf(box),
     top = COLUMN_MAX * fs;
   const cl = pts.map((x) => ({
@@ -197,11 +228,14 @@ function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox, outline: B
   });
   const cw = Math.max(9, Math.min(17, dmin * 0.32)),
     ry = cw * 0.4;
+  const turns = new Map(was?.cols.map((c) => [c.id, c.j]));
   const cols = cl
     .slice()
     .sort((a, o) => a.Y - o.Y)
     .map(({ r, X, Y, h, T }): RegionColumn => ({
+      id: r.id,
       i: r.i,
+      j: turns.get(r.id) ?? r.i,
       band: r.band,
       h: f2(h) + 'px',
       glow: { cx: f2(X), cy: f2(Y), rx: f2(cw * 2.1), ry: f2(ry * 2.1) },
@@ -238,14 +272,23 @@ function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox, outline: B
         hit: { cx: f2(X), cy: f2((T + Y) / 2), r: f2(Math.max(box.hit, Y - T + ry * 2) / 2) },
       }),
     }));
+  const id = was?.id ?? uid('tvk');
   if (box.labels === false)
-    return { id: uid('tvk'), viewBox: '0 0 ' + box.w + ' ' + box.h, cols, labels: [] };
+    return { id, size, viewBox: '0 0 ' + box.w + ' ' + box.h, cols, labels: [] };
   const stats = cl.map((o) => cardOf(o.r, m)),
-    cards = ringCallouts(
-      cl.map((o) => ({ x: o.X, t: o.T, b: o.Y, rx: cw, ry })),
-      stats.map((x) => x.w),
-      ringSpec(box, m, outline),
-    );
+    ring = cl.map((o) => ({ x: o.X, t: o.T, b: o.Y, rx: cw, ry })),
+    ws = stats.map((x) => x.w),
+    spec = ringSpec(box, m, outline),
+    placed = new Map(was?.labels.map((l) => [l.id, l])),
+    cards =
+      (was &&
+        heldCallouts(
+          ring,
+          ws,
+          cl.map((o) => heldAt(placed.get(o.r.id)!)),
+          spec,
+        )) ??
+      ringCallouts(ring, ws, spec);
   const labels = cl
     .map((o, k): RegionLabel => {
       const { cx, cy, lead, dot } = cards[k]!,
@@ -254,7 +297,9 @@ function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox, outline: B
         r = o.r,
         card = stats[k]!;
       return {
+        id: r.id,
         i: r.i,
+        j: turns.get(r.id) ?? r.i,
         band: r.band,
         name: card.name,
         t: r.t,
@@ -268,12 +313,19 @@ function regionColumns(pts: { at: Pt; r: WilayatStat }[], box: TvBox, outline: B
         ct: { cx: f2(cx), cy: f2(cy + hh - 11 * m) },
       };
     })
-    .sort((a, o) => a.i - o.i);
+    .sort((a, o) => a.j - o.j);
   return {
-    id: uid('tvk'),
+    id,
+    size,
     viewBox: '0 0 ' + box.w + ' ' + box.h,
     cols,
     labels,
     ...(m !== 1 && { text: m }),
   };
 }
+
+const heldAt = (l: RegionLabel): { cx: number; cy: number; pts: number } => ({
+  cx: +l.nm.cx,
+  cy: +l.bg.y + +l.bg.h / 2,
+  pts: l.lead.split('L').length,
+});

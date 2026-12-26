@@ -35,7 +35,6 @@ interface Seen {
     FmtPipe,
     SharePipe,
     TPipe,
-    IconComponent,
     CandidatePhotoComponent,
     DigitsPipe,
   ],

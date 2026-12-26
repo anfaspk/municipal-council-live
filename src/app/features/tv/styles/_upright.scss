@@ -3,7 +3,7 @@
 
 .tv-body {
   @include mixins.tier(lg) {
-    grid-template-columns: minmax(0, min(880px, 46cqi)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, min(var(--tv-info-w), 46cqi)) minmax(0, 1fr);
     gap: $sp-40;
   }
 }
@@ -98,12 +98,6 @@
     inset: 2%;
     width: 96%;
     height: 95%;
-  }
-}
-.tv-map > .tv-locw {
-  @include mixins.tall {
-    top: 2%;
-    inset-inline-end: 2%;
   }
 }
 

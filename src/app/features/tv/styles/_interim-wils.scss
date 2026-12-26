@@ -38,8 +38,10 @@
   background: none;
   text-align: start;
   cursor: pointer;
-  animation: tv-int-in $t-700 var(--ease-expo) calc($t-250 + var(--k) * $t-80) backwards;
   @include mixins.hit;
+}
+.tv-iw-in {
+  animation: tv-int-in $t-700 var(--ease-expo) calc($t-250 + var(--k) * $t-80) backwards;
 }
 .tv-iw-r .p {
   flex: none;

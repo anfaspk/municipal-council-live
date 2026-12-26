@@ -24,6 +24,7 @@ const FORMAT: Record<CountFormat, (v: number) => string> = {
 export class CountUpGroup {
   private readonly members = new Set<CountUpDirective>();
   live = false;
+  roller: ((el: Element) => { to(text: string): void; finish(): void }) | null = null;
 
   add(d: CountUpDirective): void {
     this.members.add(d);
@@ -51,10 +52,12 @@ export class CountUpDirective {
   private readonly scope = inject(FRAME_SCOPE);
   private tween: FrameHandle | null = null;
   private last: number | null = null;
+  private readonly roll: ReturnType<NonNullable<CountUpGroup['roller']>> | null;
 
   constructor() {
     const members = inject(CountUpGroup, { optional: true });
     members?.add(this);
+    this.roll = members?.roller?.(this.el) ?? null;
     effect(() => {
       const v = this.value(),
         text = this.text();
@@ -63,7 +66,9 @@ export class CountUpDirective {
         this.last = v;
         this.tween?.stop();
         this.tween = null;
-        if (members?.live && from !== null && from !== v) {
+        this.roll?.finish();
+        if (members?.live && from !== null && this.roll) this.roll.to(text);
+        else if (members?.live && from !== null && from !== v) {
           const format = FORMAT[this.countFormat()];
           this.tween = countUp(this.frames, this.el, v, {
             scope: this.scope,
@@ -76,12 +81,14 @@ export class CountUpDirective {
     });
     inject(DestroyRef).onDestroy(() => {
       this.tween?.stop();
+      this.roll?.finish();
       members?.remove(this);
     });
   }
 
   play(): void {
     this.tween?.stop();
+    this.roll?.finish();
     const format = FORMAT[this.countFormat()];
     this.tween = countUp(this.frames, this.el, this.value(), {
       dur: this.countDuration(),

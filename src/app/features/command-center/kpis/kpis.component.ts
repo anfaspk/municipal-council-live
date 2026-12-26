@@ -15,11 +15,14 @@ import type { Screen } from '../../../core/screen/screen-prefs';
 import { ScreenState } from '../../../core/screen/screen.state';
 import type { CountStore } from '../../../data/count.store';
 import { TurnoutStore } from '../../../data/turnout.store';
+import { timeLeft } from '../../../domain/interim/interim';
 import { BootFlag } from '../../../shared/motion/boot';
 import { IconComponent, IconName } from '../../../shared/ui/icon.component';
 import { Kpi, KpiTileComponent } from '../../../shared/ui/kpi-tile.component';
 import { TPipe } from '../../../shared/ui/t.pipe';
 import { DetailState } from '../detail/detail.state';
+import { CountStart } from '../interim/count-start.state';
+import { cueSecs } from '../interim/interim-cue.model';
 
 interface Go {
   readonly screen: Screen;
@@ -40,10 +43,13 @@ const WINNERS: Go = { screen: 'winners', icon: 'medal', label: 'goWin', desc: 'g
   imports: [IconComponent, KpiTileComponent, TPipe],
   template: `<div class="mj-glass mj-tile k1" [kpi]="pop" [value]="popValue()" fig="kpi.population"></div>
     @for (g of links(); track g.screen) {
-    <button class="mj-glass mj-kpi cc-go" type="button" [attr.data-go]="g.screen" (click)="screen.show(g.screen)">
+    @let shut = g.screen === 'wall' && !clock.counting();
+    @let left = shut ? timer() : null;
+    <button class="mj-glass mj-kpi cc-go" type="button" [class.soon]="left !== null" [disabled]="shut" [attr.data-go]="g.screen" (click)="screen.show(g.screen)">
       <span class="holo"></span><span class="ghost"><svg [mjIcon]="g.icon"></svg></span>
       <span class="top"><span class="mj-kpi-header">{{ g.label | t }}</span><span class="cc-go-ic"><svg [mjIcon]="g.icon"></svg></span></span>
-      <span class="foot"><span class="cc-go-d">{{ g.desc | t }}</span><span class="cc-go-cta"><svg class="cc-go-arr" [mjIcon]="'next'"></svg></span></span>
+      <span class="foot"><span class="cc-go-d">{{ (left !== null ? 'goWallIn' : shut ? 'goWallShut' : g.desc) | t }}</span>
+        @if (left !== null) {<b class="cc-go-t">{{ left }}</b>} @else if (!shut) {<span class="cc-go-cta"><svg class="cc-go-arr" [mjIcon]="'next'"></svg></span>}</span>
     </button>
   }`,
   encapsulation: ViewEncapsulation.None,
@@ -51,7 +57,12 @@ const WINNERS: Go = { screen: 'winners', icon: 'medal', label: 'goWin', desc: 'g
 })
 export class KpisComponent {
   protected readonly screen = inject(ScreenState);
-  private readonly clock = inject(ServerClock);
+  protected readonly clock = inject(ServerClock);
+  private readonly toCount = inject(CountStart).left;
+  protected readonly timer = computed(() => {
+    const l = this.toCount();
+    return l === null ? null : timeLeft(cueSecs(l) * 1000);
+  });
   private readonly detail = inject(DetailState);
   private readonly injector = inject(Injector);
   private readonly count = signal<CountStore | null>(null);

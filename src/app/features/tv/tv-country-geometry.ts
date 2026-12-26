@@ -2,7 +2,7 @@ import { uid } from '../../shared/ui/uid';
 import { GEO } from '../../domain/geo/geo.data';
 import { Gov } from '../../domain/stats/stats';
 import { Band, band, turnout } from '../../domain/stats/turnout';
-import { f2, layoutLabels, LayoutItem, lifts, Lift, Spot, TvBox } from './tv-geometry-primitives';
+import { f2, layoutLabels, LayoutItem, lifts, Lift, TvBox } from './tv-geometry-primitives';
 import { name } from '../../domain/format';
 export interface CountryRegion {
   id: string;
@@ -94,20 +94,5 @@ export function countryMap(ranked: readonly Gov[], box: TvBox = COUNTRY_STAGE): 
     regions,
     labels,
     ...(m !== 1 && { text: m }),
-  };
-}
-
-export interface Locator {
-  viewBox: string;
-  regions: { id: string; d: string; on: boolean }[];
-  ping: Spot;
-}
-
-export function locator(id: string): Locator {
-  const c = GEO.g[id]!.c;
-  return {
-    viewBox: '-10 -10 620 ' + f2(GEO.h + 20),
-    regions: Object.entries(GEO.g).map(([k, g]) => ({ id: k, d: g.d, on: k === id })),
-    ping: { cx: f2(c[0]), cy: f2(c[1]) },
   };
 }

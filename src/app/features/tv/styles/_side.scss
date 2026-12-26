@@ -38,6 +38,8 @@
   grid-auto-flow: column;
 }
 .tv-wr {
+  position: relative;
+  order: var(--at);
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
   gap: $sp-1 $sp-12;
@@ -66,6 +68,7 @@
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--band) 60%, transparent);
 }
 .tv-wr .nm {
+  grid-row: 1;
   font: 600 #{$fs-17}/ 22px var(--font-sans);
   @include mixins.ellipsis;
 }
@@ -77,6 +80,7 @@
   color: var(--band-ink);
 }
 .tv-wr .ct {
+  grid-row: 2;
   grid-column: 2;
   justify-self: start;
   font: 500 #{$fs-13}/ 18px var(--font-sans);
@@ -86,6 +90,10 @@
   font-style: normal;
   font-weight: 700;
   color: var(--stat-voted);
+}
+.tv-wr .of {
+  display: inline-block;
+  white-space: pre;
 }
 .tv-wr.hi {
   background: color-mix(in srgb, var(--band) 14%, transparent);

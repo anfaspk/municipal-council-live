@@ -27,6 +27,25 @@
   --go: var(--live);
   --go-ink: var(--live);
 }
+.cc-go:disabled {
+  cursor: default;
+}
+.cc-go[data-go='wall']:disabled:not(.soon) {
+  --go: var(--ink-muted);
+  --go-ink: var(--ink-muted);
+}
+.cc-go:disabled:not(.soon) .mj-kpi-header {
+  color: var(--ink-muted);
+}
+.cc-go .cc-go-t {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: $fs-26;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--live-ink);
+}
 .cc-go[data-go='winners'] {
   --go: var(--wn-amber);
   --go-ink: var(--gold-ink);
@@ -163,40 +182,40 @@
 }
 
 @include mixins.hover {
-  .cc-go:hover {
+  .cc-go:enabled:hover {
     translate: 0 calc(-1 * #{$sp-3});
     box-shadow:
       var(--shadow-panel),
       0 $sp-16 $sp-32 calc(-1 * #{$sp-16}) color-mix(in srgb, var(--go) 28%, transparent),
       inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 30%, transparent);
   }
-  .cc-go:hover .holo::after {
+  .cc-go:enabled:hover .holo::after {
     scale: 1 1;
     opacity: 0.6;
   }
-  .cc-go:hover .ghost {
+  .cc-go:enabled:hover .ghost {
     scale: 1.1;
     opacity: 0.1;
   }
-  .cc-go:hover .cc-go-ic {
+  .cc-go:enabled:hover .cc-go-ic {
     scale: 1.06;
     rotate: calc(var(--flip) * -4deg);
   }
-  .cc-go:hover .cc-go-ic::after {
+  .cc-go:enabled:hover .cc-go-ic::after {
     scale: 1.08;
     opacity: 0.85;
   }
-  .cc-go:hover .cc-go-cta {
+  .cc-go:enabled:hover .cc-go-cta {
     background-color: color-mix(in srgb, var(--go) 20%, var(--glass-solid));
     box-shadow:
       inset 0 0 0 $sp-1 color-mix(in srgb, var(--go) 45%, transparent),
       0 0 $sp-10 color-mix(in srgb, var(--go) 22%, transparent);
   }
-  .cc-go:hover .cc-go-arr {
+  .cc-go:enabled:hover .cc-go-arr {
     translate: calc(var(--flip) * #{$sp-2}) 0;
   }
 }
-.cc-go:active {
+.cc-go:enabled:active {
   scale: 0.985;
 }
 @media (forced-colors: active) {

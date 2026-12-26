@@ -14,6 +14,7 @@ import { GEO } from '../../domain/geo/geo.data';
 import { lang } from '../../domain/locale';
 import { ServerClock } from '../clock/server-clock.service';
 import { log } from '../log/log';
+import { AUTO_SCREENS } from './auto-screens';
 import { leaveFor } from './error-page';
 import {
   isRegion,
@@ -51,6 +52,7 @@ export class ScreenState {
   private readonly clock = inject(ServerClock);
   private readonly injector = inject(Injector);
   private readonly swap = inject(SCREEN_SWAP);
+  private readonly autoScreens = inject(AUTO_SCREENS);
   private readonly govs = Object.keys(GEO.g);
   private readonly prefs = loadScreenPrefs(this.govs);
   private readonly boot = parseScreenBoot(location.search, this.govs, wilIds(GEO.wilPt));
@@ -100,7 +102,7 @@ export class ScreenState {
       if (this.clock.phase() === 'loading') return;
       const atLoad = first;
       first = false;
-      if (!this.clock.counting() || this.wallShown) return;
+      if (!this.autoScreens || !this.clock.counting() || this.wallShown) return;
       this.wallShown = true;
       if (atLoad && untracked(this._chosen)) return;
       untracked(() => this.autoShow('wall'));

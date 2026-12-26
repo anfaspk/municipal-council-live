@@ -1,0 +1,181 @@
+@use '../../../../styles/mixins';
+@use '../../../../styles/scales' as *;
+
+
+.tv-roll {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+:is(.tv-roll, .tv-roll-t, .tv-roll-o, .tv-roll-c) {
+  font-style: normal;
+}
+.tv-roll-t {
+  opacity: 0;
+}
+.tv-roll-o {
+  position: absolute;
+  inset: 0 -1em -0.16em;
+  mask: linear-gradient(transparent, #000 0.1em, #000 calc(100% - 0.1em), transparent);
+}
+.tv-roll-c {
+  position: absolute;
+  inset-block-start: calc((var(--line) - var(--step)) / 2);
+  inset-inline-start: 1em;
+  line-height: var(--step);
+  white-space: pre;
+  text-align: center;
+  will-change: transform;
+}
+.tv-roll-c::before {
+  content: attr(data-s);
+  display: block;
+  direction: var(--dir);
+}
+.tv-pct.tv-rolling {
+  background: none;
+}
+.tv-pct .tv-roll-c::before {
+  background: linear-gradient(
+      180deg,
+      var(--ink) calc(var(--step) / 2 - 0.24em),
+      color-mix(in srgb, var(--rg-end) 85%, var(--ink)) calc(var(--step) / 2 + 0.43em)
+    )
+    0 0 / 100% var(--step);
+  background-clip: text;
+}
+
+.tv-up {
+  position: relative;
+  z-index: $z-2;
+}
+.tv-wr.tv-up {
+  background: color-mix(in oklab, var(--rg) 16%, var(--canvas-1));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--rg) 55%, transparent),
+    0 16px 34px -14px var(--shadow-ink-70);
+}
+
+.tv-rose {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--to-end-deg),
+    color-mix(in srgb, var(--rg) 34%, transparent),
+    color-mix(in srgb, var(--rg) 5%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg) 55%, transparent);
+  opacity: 0;
+  animation: tv-lit $t-3600 var(--ease-std) both;
+  @include mixins.lite {
+    animation: none;
+  }
+}
+.tv-rose::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 35%;
+  background: linear-gradient(
+    var(--to-end-deg),
+    transparent,
+    color-mix(in srgb, var(--paper) 26%, transparent),
+    transparent
+  );
+  transform: translateX(calc(var(--flip) * -100%));
+  animation: tv-sweep $t-1100 var(--ease-std) $t-500 both;
+}
+@keyframes tv-lit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes tv-sweep {
+  from {
+    transform: translateX(calc(var(--flip) * -100%));
+  }
+  to {
+    transform: translateX(calc(var(--flip) * 300%));
+  }
+}
+.tv-climb {
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $sp-4;
+  height: 18px;
+  padding-inline: $sp-6;
+  border-radius: $r-9;
+  font: 700 #{$fs-12}/ 1 var(--font-display);
+  color: var(--canvas-0);
+  background: var(--band-ink);
+  box-shadow: 0 4px 12px -4px var(--shadow-ink-70);
+  animation: tv-climb $t-4800 var(--ease-std) both;
+}
+.tv-climb::before {
+  content: '';
+  width: 7px;
+  height: 6px;
+  background: currentcolor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+@keyframes tv-climb {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  8%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.tv-glow-up {
+  fill: color-mix(in srgb, var(--band) 14%, transparent);
+  stroke: var(--band);
+  stroke-width: 2;
+  opacity: 0;
+  animation: tv-lit $t-3600 var(--ease-std) both;
+}
+.tv-burst {
+  fill: none;
+  stroke: var(--band);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tv-burst $t-1600 var(--ease-expo) both;
+}
+@keyframes tv-burst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+.tv-glow-up,
+.tv-burst {
+  @include mixins.lite {
+    animation: none;
+  }
+}

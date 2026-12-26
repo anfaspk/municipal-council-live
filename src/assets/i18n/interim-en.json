@@ -3,11 +3,12 @@
   "irTag": "Not final",
   "irCueT": "Announced at {t}",
   "irCueTNow": "Announced in a moment",
-  "irCueS": "The governorates will appear in the strip below; choose one to follow its results",
+  "irCueS": "A button for each governorate will appear in the strip below; click one to see its results",
   "irSec": "seconds",
   "irCueL": "Preliminary results are announced in {n|second}",
   "irEnds": "Ends in",
-  "irPick": "Choose a governorate",
+  "irPick": "Click a governorate",
+  "irPickFor": "to see its results",
   "irNav": "Preliminary results by governorate",
   "irGo": "{g}: show the preliminary results in presentation mode",
   "irCntKick": "Vote counting",
@@ -15,5 +16,6 @@
   "irCntT": "Counting starts at {t}",
   "irCntTNow": "Counting starts in a moment",
   "irCntS": "The screen switches to the counting board by itself when it starts, to follow the results live",
+  "irCntStay": "Open the counting board when it starts, to follow the results live",
   "irCntL": "Vote counting starts in {n|second}"
 }

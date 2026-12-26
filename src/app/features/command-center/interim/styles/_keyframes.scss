@@ -69,9 +69,29 @@
     transform: translateY(14px) scale(0.9);
   }
 }
-@keyframes ir-nudge {
+@keyframes ir-press {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(3px) scale(0.88);
+  }
+}
+@keyframes ir-lit {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.45;
+  }
+}
+@keyframes ir-call {
   50% {
-    transform: translateX(calc(var(--flip) * 4px));
+    opacity: 0.8;
   }
 }
 @keyframes ir-sheen {

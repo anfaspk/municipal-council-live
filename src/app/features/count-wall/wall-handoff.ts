@@ -1,9 +1,11 @@
 import { DestroyRef, effect, inject, untracked } from '@angular/core';
+import { AUTO_SCREENS } from '../../core/screen/auto-screens';
 import { ScreenState } from '../../core/screen/screen.state';
 import { CountStore } from '../../data/count.store';
 import { publishedCount } from '../../domain/count/diff';
 
 export function handOffToWinners(): void {
+  if (!inject(AUTO_SCREENS)) return;
   const screen = inject(ScreenState),
     feed = inject(CountStore);
   let from: number | null = null;

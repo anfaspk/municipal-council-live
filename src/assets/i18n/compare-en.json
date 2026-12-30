@@ -15,6 +15,7 @@
   "cmpRegistered": "Registered voters",
   "cmpMen": "Men",
   "cmpWomen": "Women",
+  "cmpOfVoters": "Of voters",
   "cmpNoData": "No data",
   "cmpNoVote": "No votes recorded here for this election",
   "cmpVs": "vs {y}",

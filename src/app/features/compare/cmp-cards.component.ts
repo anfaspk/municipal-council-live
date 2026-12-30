@@ -102,8 +102,9 @@ function liveGroup(): CountUpGroup {
       </dl>
       @if (v.has) {
         <footer class="cmp-ec-foot">
-          <span class="cmp-sx m"><span mjGlyph="m"></span>{{ 'cmpMen' | cmpT }} <b>{{ v.men === null ? '—' : pct(v.men) }}</b></span>
-          <span class="cmp-sx f"><span mjGlyph="f"></span>{{ 'cmpWomen' | cmpT }} <b>{{ v.women === null ? '—' : pct(v.women) }}</b></span>
+          <span>{{ 'cmpOfVoters' | cmpT }}</span>
+          <span class="cmp-sx m"><span mjGlyph="m"></span>{{ 'cmpMen' | cmpT }} <b>{{ v.menPart === null ? '—' : pct(v.menPart) }}</b></span>
+          <span class="cmp-sx f"><span mjGlyph="f"></span>{{ 'cmpWomen' | cmpT }} <b>{{ v.womenPart === null ? '—' : pct(v.womenPart) }}</b></span>
           @if (v.peak) {
             <span class="cmp-peak" [title]="v.lastVote ? ('cmpLastVote' | cmpT: { t: v.lastVote }) : ''">{{ 'cmpPeak' | cmpT: { h: v.peak } }}</span>
           }

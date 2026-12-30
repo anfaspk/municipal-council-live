@@ -15,6 +15,7 @@
   "cmpRegistered": "الناخبون المسجلون",
   "cmpMen": "الذكور",
   "cmpWomen": "الإناث",
+  "cmpOfVoters": "من المصوّتين",
   "cmpNoData": "لا توجد بيانات",
   "cmpNoVote": "لم تُسجَّل أصوات لهذه الانتخابات هنا",
   "cmpVs": "عن {y}",

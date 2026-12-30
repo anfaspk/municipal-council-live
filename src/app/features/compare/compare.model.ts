@@ -51,6 +51,8 @@ export interface ElView {
   rows: readonly ElRow[];
   men: number | null;
   women: number | null;
+  menPart: number | null;
+  womenPart: number | null;
   delta: number | null;
   vs: string | null;
   peak: string | null;
@@ -92,6 +94,8 @@ export function electionViews(els: readonly CmpElection[]): ElView[] {
       rows,
       men: turnoutOf(e, 'm'),
       women: turnoutOf(e, 'f'),
+      menPart: share(e.v.m, e.v.t, e.has),
+      womenPart: share(e.v.f, e.v.t, e.has),
       delta: prev ? change(turnoutOf(prev), t) : null,
       vs: prev ? labelOf(prev) : null,
       peak: peak ? hourStr(peak.h) : null,
